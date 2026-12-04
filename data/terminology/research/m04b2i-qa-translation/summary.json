@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "M04B2I-TRANSLATION-QA-SUMMARY-1",
+  "totalCurrentGeneratedTranslations": 2505,
+  "declaredReviewed": 2260,
+  "declaredVariant": 1627,
+  "declaredExact": 633,
+  "reportConceptsParsed": 2307,
+  "reportConceptsMatched": 2307,
+  "variantPatchRecords": 1263,
+  "variantCorrectionsApplied": 1263,
+  "exactUnchanged": 626,
+  "unresolvedGroupedCorrections": 418,
+  "missingFromReport": 198,
+  "patchUnique": 1889,
+  "unresolvedUnique": 418,
+  "missingUnique": 198,
+  "accountingUnionCount": 2505,
+  "accountingPairwiseDisjoint": true,
+  "verifiedStatusChanges": 0,
+  "finalTotalConcepts": 3432,
+  "finalVietnameseCoverage": 3432,
+  "finalStatusCounts": {
+    "VERIFIED": 841,
+    "PROVISIONAL_SOURCED": 86,
+    "PROVISIONAL_TRANSLATED": 2505,
+    "NO_TRANSLATION_AVAILABLE": 0
+  },
+  "release": "UNRELEASED",
+  "reportDeclaredCounts": {
+    "variant": 1627,
+    "exact": 633,
+    "reviewed": 2260
+  },
+  "reportRowsParsed": {
+    "variant": 822,
+    "exact": 628
+  },
+  "deterministic": true
+}

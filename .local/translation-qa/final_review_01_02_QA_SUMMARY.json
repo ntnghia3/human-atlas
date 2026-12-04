@@ -1,0 +1,16 @@
+{
+  "input01Records": 200,
+  "input02Records": 200,
+  "totalUniqueTargets": 400,
+  "decisionCounts": {
+    "CORRECT": 313,
+    "KEEP": 87
+  },
+  "sourceSupportedFinalAuditAdjustments": 30,
+  "sourceSensitiveStillProvisional": 11,
+  "missingTargets": [],
+  "duplicateTargetIds": [],
+  "englishMismatches": 0,
+  "oldVietnameseMismatches": 0,
+  "note": "Translation QA only. Do not promote these records to VERIFIED without source evidence."
+}

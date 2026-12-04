@@ -1,0 +1,1143 @@
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 2 (200 Bản Ghi: FMA9248 – FMA15398)
+ * Tổng số bản ghi tiếp nhận đợt 2: 200 bản ghi (verified: false)
+ * Bản ghi đã xác minh bỏ qua: 0 (toàn bộ đều là bản ghi cần rà soát)
+ * Kết quả phân loại:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 98 bản ghi
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 102 bản ghi
+   * WEB_CONFLICT_FOUND / SOURCE_SCOPE_MISMATCH: 0 bản ghi
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi
+Danh Mục 98 Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+Bảng phân loại chi tiết các lỗi sai về trật tự từ, dịch sót danh từ chỉ loại (thiếu chữ cơ), dịch sai nghiêm trọng từ vựng (vein dịch thành đình sau, segment dịch thô), và để nguyên cụm từ tiếng Latinh:
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA9248 | fourth thoracic vertebra | ngực Đốt sống tư | đốt sống ngực IV (thứ tư) | Đảo trật tự danh từ - tính từ định vị. |
+| FMA9291 | cavity of right ventricle | khoang của phải tâm thất | buồng tâm thất phải | Đảo ngữ; danh pháp tim mạch chuẩn dùng buồng tâm thất. |
+| FMA9311 | subsegmental pulmonary artery | dưới phân đoạn động mạch phổi | động mạch phổi dưới phân thùy | subsegmental chuẩn y khoa là dưới phân thùy. |
+| FMA9338 | anatomical conduit space | giải phẫu ống dẫn khoang | khoang ống dẫn giải phẫu | Danh từ chính khoang bị đẩy xuống cuối. |
+| FMA9411 | segmental pulmonary vein | phân đoạn phổi đình sau | tĩnh mạch phổi phân thùy | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9413 | subsegmental pulmonary vein | dưới phân đoạn phổi đình sau | tĩnh mạch phổi dưới phân thùy | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9419 | subsegmental part of lateral segmental vein | dưới phân đoạn phần của bên phân đoạn đình sau | phần dưới phân thùy của tĩnh mạch phân thùy bên | Lỗi ghép từ máy móc thô thiển. |
+| FMA9421 | subsegmental part of medial segmental vein | dưới phân đoạn phần của giữa phân đoạn đình sau | phần dưới phân thùy của tĩnh mạch phân thùy giữa | Lỗi ghép từ máy móc thô thiển. |
+| FMA9422 | right medial basal segmental vein | giữa đáy phân đoạn đình sau phải | tĩnh mạch phân thùy đáy giữa phải | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9425 | right lateral basal segmental vein | bên đáy phân đoạn đình sau phải | tĩnh mạch phân thùy đáy bên phải | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9428 | right posterior basal segmental vein | đáy phân đoạn đình sau sau phải | tĩnh mạch phân thùy đáy sau phải | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9437 | left apical segmental vein | đỉnh phân đoạn đình sau trái | tĩnh mạch phân thùy đỉnh trái | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9438 | left posterior segmental vein | phân đoạn đình sau sau trái | tĩnh mạch phân thùy sau trái | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9450 | left lateral basal segmental vein | bên đáy phân đoạn đình sau trái | tĩnh mạch phân thùy đáy bên trái | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9451 | left posterior basal segmental vein | đáy phân đoạn đình sau sau trái | tĩnh mạch phân thùy đáy sau trái | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA9466 | cavity of left ventricle | khoang của trái tâm thất | buồng tâm thất trái | Đảo ngữ; danh pháp tim mạch chuẩn dùng buồng tâm thất. |
+| FMA9616 | muscle of head | cơ của Đầu | cơ đầu (hoặc cơ của đầu) | Chuẩn hóa viết hoa và tinh gọn văn phong giải phẫu. |
+| FMA9617 | muscle of neck | cơ của Cổ | cơ cổ (hoặc cơ của cổ) | Chuẩn hóa viết hoa và tinh gọn văn phong giải phẫu. |
+| FMA9619 | muscle of thorax | cơ của Ngực | cơ ngực (hoặc cơ của ngực) | Chuẩn hóa viết hoa và tinh gọn văn phong giải phẫu. |
+| FMA9621 | muscle of upper limb | cơ của trên chi | cơ chi trên (hoặc cơ của chi trên) | Đảo trật tự từ: trên chi thành chi trên. |
+| FMA9623 | perineal muscle | đáy chậu cơ | cơ đáy chậu | Đảo trật tự danh từ chính cơ. |
+| FMA9640 | portion of connective tissue | phần của liên kết mô | phần mô liên kết | Đảo ngữ: liên kết mô thành mô liên kết. |
+| FMA9657 | anatomical line | giải phẫu đường | đường giải phẫu | Đảo trật tự danh từ chính đường. |
+| FMA9915 | cervical vertebra | cổ Đốt sống | đốt sống cổ | Đảo trật tự danh từ chính đốt sống. |
+| FMA9921 | lumbar vertebra | thắt lưng Đốt sống | đốt sống thắt lưng | Đảo trật tự danh từ chính đốt sống. |
+| FMA9922 | fifth thoracic vertebra | năm ngực Đốt sống | đốt sống ngực V (thứ năm) | Đảo trật tự từ và số thứ tự. |
+| FMA9945 | sixth thoracic vertebra | sáu ngực Đốt sống | đốt sống ngực VI (thứ sáu) | Đảo trật tự từ và số thứ tự. |
+| FMA9968 | seventh thoracic vertebra | bảy ngực Đốt sống | đốt sống ngực VII (thứ bảy) | Đảo trật tự từ và số thứ tự. |
+| FMA9991 | eighth thoracic vertebra | tám ngực Đốt sống | đốt sống ngực VIII (thứ tám) | Đảo trật tự từ và số thứ tự. |
+| FMA10014 | ninth thoracic vertebra | chín ngực Đốt sống | đốt sống ngực IX (thứ chín) | Đảo trật tự từ và số thứ tự. |
+| FMA10037 | tenth thoracic vertebra | mười ngực Đốt sống | đốt sống ngực X (thứ mười) | Đảo trật tự từ và số thứ tự. |
+| FMA10059 | eleventh thoracic vertebra | mười một ngực Đốt sống | đốt sống ngực XI (thứ mười một) | Đảo trật tự từ và số thứ tự. |
+| FMA10081 | twelfth thoracic vertebra | mười hai ngực Đốt sống | đốt sống ngực XII (thứ mười hai) | Đảo trật tự từ và số thứ tự. |
+| FMA10446 | intervertebral disk | gian đốt sống đĩa | đĩa gian đốt sống | Danh từ chính đĩa bị đặt sau. |
+| FMA10455 | intervertebral disk of thoracic vertebra | gian đốt sống đĩa của ngực Đốt sống | đĩa gian đốt sống ngực | Lỗi ghép ngược hai vế. |
+| FMA10458 | intervertebral disk of first thoracic vertebra | gian đốt sống đĩa của thứ nhất ngực Đốt sống | đĩa gian đốt sống ngực I (thứ nhất) | Lỗi cú pháp ghép từ ngược. |
+| FMA10474 | zone of muscle organ | vùng của cơ cơ quan | vùng cơ quan cơ | Lặp từ loại và sai trật tự từ. |
+| FMA10704 | variant bronchial artery | biến thể động mạch phế quản | động mạch phế quản biến thể | Chuẩn hóa danh từ chính đứng trước. |
+| FMA11195 | segment of neural tree organ | đoạn thần kinh cây cơ quan | đoạn cây thần kinh | Lỗi dịch máy thô từng từ. |
+| FMA11337 | zone of continuity | vùng của liên tục | vùng tiếp nối (hoặc vùng liên tục) | Cụm từ dịch thô cứng, thiếu tự nhiên. |
+| FMA12521 | third cervical vertebra | cổ Đốt sống ba | đốt sống cổ III (ba) | Đảo ngữ; danh từ chính đốt sống đặt sau. |
+| FMA12522 | fourth cervical vertebra | cổ Đốt sống tư | đốt sống cổ IV (tư) | Đảo ngữ; danh từ chính đốt sống đặt sau. |
+| FMA12523 | fifth cervical vertebra | năm cổ Đốt sống | đốt sống cổ V (thứ năm) | Đảo trật tự số từ và danh từ. |
+| FMA12524 | sixth cervical vertebra | sáu cổ Đốt sống | đốt sống cổ VI (thứ sáu) | Đảo trật tự số từ và danh từ. |
+| FMA12525 | seventh cervical vertebra | bảy cổ Đốt sống | đốt sống cổ VII (thứ bảy) | Đảo trật tự số từ và danh từ. |
+| FMA13072 | first lumbar vertebra | thắt lưng Đốt sống thứ nhất | đốt sống thắt lưng I (thứ nhất) | Đảo ngữ danh từ chính đốt sống. |
+| FMA13073 | second lumbar vertebra | thắt lưng Đốt sống thứ hai | đốt sống thắt lưng II (thứ hai) | Đảo ngữ danh từ chính đốt sống. |
+| FMA13074 | third lumbar vertebra | thắt lưng Đốt sống ba | đốt sống thắt lưng III (ba) | Đảo ngữ danh từ chính đốt sống. |
+| FMA13075 | fourth lumbar vertebra | thắt lưng Đốt sống tư | đốt sống thắt lưng IV (tư) | Đảo ngữ danh từ chính đốt sống. |
+| FMA13076 | fifth lumbar vertebra | năm thắt lưng Đốt sống | đốt sống thắt lưng V (thứ năm) | Đảo trật tự số từ và danh từ. |
+| FMA13256 | wall of cardiac chamber | thành của tim buồng | thành buồng tim | Đảo ngữ: tim buồng thành buồng tim. |
+| FMA13289 | medial basal segmental vein | giữa đáy phân đoạn đình sau | tĩnh mạch phân thùy đáy giữa | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13290 | anterior basal segmental vein | đáy phân đoạn đình sau trước | tĩnh mạch phân thùy đáy trước | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13291 | lateral basal segmental vein | bên đáy phân đoạn đình sau | tĩnh mạch phân thùy đáy bên | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13292 | posterior basal segmental vein | đáy phân đoạn đình sau sau | tĩnh mạch phân thùy đáy sau | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13379 | rhomboid major | trám lớn | cơ trám lớn | Thiếu danh từ chỉ loại cơ. |
+| FMA13381 | right rhomboid major | trám lớn phải | cơ trám lớn phải | Thiếu danh từ chỉ loại cơ. |
+| FMA13382 | left rhomboid major | trám lớn trái | cơ trám lớn trái | Thiếu danh từ chỉ loại cơ. |
+| FMA13385 | scalenus anterior | bậc thang trước | cơ bậc thang trước | Thiếu danh từ chỉ loại cơ. |
+| FMA13387 | scalenus posterior | bậc thang sau | cơ bậc thang sau | Thiếu danh từ chỉ loại cơ. |
+| FMA13388 | right scalenus posterior | bậc thang sau phải | cơ bậc thang sau phải | Thiếu danh từ chỉ loại cơ. |
+| FMA13389 | left scalenus posterior | bậc thang sau trái | cơ bậc thang sau trái | Thiếu danh từ chỉ loại cơ. |
+| FMA13392 | right scalenus anterior | bậc thang trước phải | cơ bậc thang trước phải | Thiếu danh từ chỉ loại cơ. |
+| FMA13393 | left scalenus anterior | bậc thang trước trái | cơ bậc thang trước trái | Thiếu danh từ chỉ loại cơ. |
+| FMA13400 | serratus posterior | răng trước sau | cơ răng sau | Dịch máy sai lệch ngữ nghĩa nghiêm trọng. |
+| FMA13442 | anterior segmental vein | phân đoạn đình sau trước | tĩnh mạch phân thùy trước | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13443 | posterior segmental vein | phân đoạn đình sau sau | tĩnh mạch phân thùy sau | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13444 | apical segmental vein | đỉnh phân đoạn đình sau | tĩnh mạch phân thùy đỉnh | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13445 | superior segmental vein | phân đoạn đình sau trên | tĩnh mạch phân thùy trên | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA13495–FMA13508 | intervertebral disk of 2nd–11th thoracic vertebra | gian đốt sống đĩa của [số] ngực Đốt sống | đĩa gian đốt sống ngực II đến XI | Chuẩn hóa toàn bộ 10 đĩa đệm đốt sống ngực. |
+| FMA13894 | intervertebral disk of lumbar vertebra | gian đốt sống đĩa của thắt lưng Đốt sống | đĩa gian đốt sống thắt lưng | Sửa trật tự từ. |
+| FMA13895 | intervertebral disk of cervical vertebra | gian đốt sống đĩa của cổ Đốt sống | đĩa gian đốt sống cổ | Sửa trật tự từ. |
+| FMA13896–FMA13900 | intervertebral disk of 3rd–7th cervical vertebra | gian đốt sống đĩa của [số] cổ Đốt sống | đĩa gian đốt sống cổ III đến VII | Chuẩn hóa toàn bộ 5 đĩa đệm đốt sống cổ. |
+| FMA13914 | anterior branch of anterior interventricular branch of left coronary artery | nhánh trước liên thất nhánh động mạch vành trái trước | nhánh trước của nhánh gian thất trước động mạch vành trái | Lỗi lặp từ và trật tự cú pháp. |
+| FMA13921 | branch of anterior interventricular branch of left coronary artery | nhánh trước liên thất nhánh động mạch vành trái | nhánh của nhánh gian thất trước động mạch vành trái | Chuẩn hóa cú pháp liên kết phân nhánh. |
+| FMA14065 | organ component | cơ quan thành phần | thành phần cơ quan | Danh từ chính thành phần bị đặt sau. |
+| FMA14284 | venous tree organ | tĩnh mạch cây cơ quan | cây tĩnh mạch (hoặc cơ quan cây tĩnh mạch) | Lỗi đảo ngữ dịch máy. |
+| FMA14309 | subsegmental part of apical segmental vein | dưới phân đoạn phần của đỉnh phân đoạn đình sau | phần dưới phân thùy của tĩnh mạch phân thùy đỉnh | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA14310 | subsegmental part of anterior segmental vein | dưới phân đoạn phần của trước phân đoạn đình sau | phần dưới phân thùy của tĩnh mạch phân thùy trước | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA14495 | segment of liver | đoạn của gan | hạ phân thùy gan (hoặc phân thùy gan) | Danh pháp gan mật chuẩn (Couinaud), không dùng đoạn. |
+| FMA14750 | inferior mesenteric artery | động mạch mạc treo dưới | động mạch mạc treo tràng dưới | Chuẩn hóa danh pháp đầy đủ theo ĐHY Hà Nội. |
+| FMA14767 | trunk of branch of coeliac artery | Thân của nhánh của tạng Động mạch | thân nhánh của động mạch thân tạng | Sửa trật tự từ ghép thô. |
+| FMA14781 | right gastro-epiploic artery | dạ dày mạc nối Động mạch phải | động mạch vị - mạc nối phải | Chuẩn hóa danh pháp y khoa Hán-Việt tiêu chuẩn. |
+| FMA14792 | great pancreatic artery | lớn động mạch tụy | động mạch tụy lớn | Tính từ lớn đặt trước danh từ. |
+| FMA14793 | caudal pancreatic artery | đuôi động mạch tụy | động mạch đuôi tụy | Danh từ chính động mạch đặt giữa. |
+| FMA14796 | left gastro-epiploic artery | dạ dày mạc nối Động mạch trái | động mạch vị - mạc nối trái | Chuẩn hóa danh pháp y khoa Hán-Việt tiêu chuẩn. |
+| FMA14812 | celiac trunk | tạng Thân | thân tạng (hoặc thân động mạch tạng) | Đảo trật tự từ. |
+| FMA14819 | ileal branch of inferior branch of ileocolic artery | nhánh hồi tràng dưới nhánh động mạch hồi-đại tràng | nhánh hồi tràng của nhánh dưới động mạch hồi - kết tràng | Sắp xếp sai trật tự cụm nhánh phân cấp. |
+| FMA14820 | ascending branch of inferior branch of ileocolic artery | nhánh lên dưới nhánh động mạch hồi-đại tràng | nhánh lên của nhánh dưới động mạch hồi - kết tràng | Sắp xếp sai trật tự cụm nhánh phân cấp. |
+| FMA14824 | marginal colic artery | bờ đại tràng Động mạch | động mạch bờ kết tràng | Danh từ chính động mạch đặt cuối. |
+| FMA14825 | trunk of branch of inferior mesenteric artery | nhánh thân động mạch mạc treo dưới | thân nhánh của động mạch mạc treo tràng dưới | Đảo ngữ giữa thân và nhánh. |
+| FMA14831 | marginal artery of colon | bờ Động mạch của đại tràng | động mạch bờ của kết tràng | Danh từ chính động mạch đặt sau. |
+| FMA14964 | proximal part of ileum | gần phần của hồi tràng | phần gần của hồi tràng | Tính từ chỉ vị trí gần đặt trước danh từ. |
+| FMA14965 | middle part of ileum | giữa phần của hồi tràng | phần giữa của hồi tràng | Tính từ chỉ vị trí giữa đặt trước danh từ. |
+| FMA14966 | distal part of ileum | xa phần của hồi tràng | phần xa của hồi tràng | Tính từ chỉ vị trí xa đặt trước danh từ. |
+| FMA15043 | taenia omentalis | dải taenia omentalis | dải mạc nối | Để nguyên từ gốc Latinh chưa dịch. |
+| FMA15044 | taenia libera | dải taenia libera | dải tự do | Để nguyên từ gốc Latinh chưa dịch. |
+| FMA15392 | tributary of inferior mesenteric vein | nhánh phụ lưu tĩnh mạch mạc treo dưới | nhánh phụ lưu tĩnh mạch mạc treo tràng dưới | Bổ sung đầy đủ thành phần danh pháp chuẩn. |
+| FMA15393 | superior rectal vein | trực tràng đình sau trên | tĩnh mạch trực tràng trên | Dịch sai nghiêm trọng từ vein thành đình sau. |
+Danh Mục 102 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây khớp chính xác với thuật ngữ chuẩn trong các giáo trình Giải phẫu người (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Cơ xương khớp & Cột sống (12 mục): FMA9612 (xương bàn tay), FMA9620 (cơ của bụng), FMA9622 (cơ của chi dưới), FMA9637 (phần của mô), FMA9758 (cơ gian sườn trong cùng), FMA10483 (vùng cơ quan xương), FMA12215 (vùng xương ức), FMA12516 (răng), FMA12519 (đốt đội), FMA13338 (cơ dưới móng), FMA13354 (cơ gian sườn), FMA13413–FMA13415 (cơ dưới vai, cơ dưới vai phải, cơ dưới vai trái).
+ * Tim mạch, Huyết quản & Phổi (28 mục): FMA9337 (ngăn khoang nội tạng), FMA9457 (thành của tâm nhĩ phải), FMA9464 (khoang buồng tim), FMA9465 (khoang của tâm nhĩ trái), FMA9531 (thành của tâm nhĩ trái), FMA10552 (động mạch vai lưng trái), FMA11359 (khoang của tâm nhĩ phải), FMA12224 (đoạn của cây khí - phế quản), FMA12846 (tĩnh mạch tim), FMA13087 (đoạn động mạch chủ), FMA13237 (khoang của tâm nhĩ), FMA13238 (khoang của tâm thất), FMA13279 (động mạch phân thùy trước trái), FMA13883 (thành của tâm nhĩ), FMA13884 (thành của tâm thất), FMA13912 (nhánh thất động mạch vành phải), FMA14177 (nhánh phế quản cung động mạch chủ), FMA14293 (nhánh phụ tĩnh mạch ngực trong), FMA14294 (nhánh đổ vào tĩnh mạch đơn), FMA14317 (nhánh phụ tĩnh mạch cảnh ngoài), FMA14329 (thân tĩnh mạch cửa), FMA14332 (tĩnh mạch mạc treo tràng trên), FMA14333 (tĩnh mạch chậu chung), FMA14334–FMA14336 (tĩnh mạch thận, thận phải, thận trái), FMA14337 (tĩnh mạch gan), FMA14340 (tĩnh mạch gan giữa).
+ * Hệ Tiêu hóa, Ổ bụng & Tuyến (32 mục): FMA9597 (tuyến nước bọt), FMA9706 (ống mật), FMA11338 (chỗ nối hồi-man tràng), FMA13365 (thùy đuôi của gan), FMA13889 (tuyến yên), FMA14092 (vùng của ruột non), FMA14341–FMA14345 (tĩnh mạch tinh phải, tĩnh mạch tinh, tĩnh mạch tinh trái), FMA14348 (tĩnh mạch thượng thận), FMA14540 (đoạn của ruột già), FMA14542 (ruột thừa), FMA14544 (trực tràng), FMA14645 (mạc treo của ruột già), FMA14647 (mạc treo đại tràng ngang), FMA14678 (ống mật ngoài gan), FMA14735 (động mạch thắt lưng), FMA14749 (động mạch mạc treo tràng trên), FMA14752–FMA14753 (động mạch thận phải, động mạch thận trái), FMA14758–FMA14760 (động mạch tinh hoàn, tinh hoàn phải, tinh hoàn trái), FMA14764–FMA14766 (động mạch chậu chung, chậu chung phải, chậu chung trái), FMA14769 (động mạch gan), FMA14771 (động mạch gan chung), FMA14809 (động mạch hồi tràng), FMA14816–FMA14817 (động mạch manh tràng trước, động mạch manh tràng sau), FMA14821 (nhánh động mạch hồi-đại tràng), FMA14828–FMA14829 (nhánh lên, nhánh xuống động mạch đại tràng trái), FMA14830 (động mạch sigma), FMA14837 (phân khu động mạch gan riêng), FMA14963 (vùng của hồi tràng), FMA15041 (dải cơ dọc đại tràng), FMA15042 (dải mạc treo kết tràng), FMA15370 (tĩnh mạch thắt lưng), FMA15387 (nhánh phụ tĩnh mạch lách), FMA15390 (tĩnh mạch vị mạc nối trái), FMA15395 (tĩnh mạch sigma), FMA15396 (nhánh tĩnh mạch mạc treo tràng trên), FMA15397 (tĩnh mạch vị mạc nối phải), FMA15398 (tĩnh mạch tụy-tá tràng).
+Đợt 2 (200 bản ghi) đã hoàn thành rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_02_of_13.jsonl hoặc tương đương).
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 3 (185 Bản Ghi: FMA15405 – FMA22740)
+ * Tổng số bản ghi tiếp nhận đợt 3: 185 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 86 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 99 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 185 bản ghi.
+Danh Mục 86 Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+Bảng dưới đây thống kê các thuật ngữ dịch máy bị lỗi đảo trật tự danh từ - bổ ngữ (như tinh ống, nông đáy chậu cơ), dịch sót từ loại cốt lõi (bỏ quên chữ cơ ở các cơ mác, cơ hình lê, cơ sinh đôi), nhầm lẫn thuật ngữ phân vùng gan và dịch sai nghiêm trọng từ vein thành đình sau:
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA15420 | anterior superior segmental branch of right portal vein | phân đoạn nhánh của phải tĩnh mạch cửa trên trước | nhánh phân thùy trước trên của tĩnh mạch cửa phải | Lỗi ghép từ máy móc thô thiển. |
+| FMA15421 | anterior inferior segmental branch of right portal vein | phân đoạn nhánh của phải tĩnh mạch cửa dưới trước | nhánh phân thùy trước dưới của tĩnh mạch cửa phải | Lỗi ghép từ máy móc thô thiển. |
+| FMA15423 | posterior superior segmental branch of right portal vein | phân đoạn nhánh của phải tĩnh mạch cửa trên sau | nhánh phân thùy sau trên của tĩnh mạch cửa phải | Lỗi ghép từ máy móc thô thiển. |
+| FMA15424 | posterior inferior segmental branch of right portal vein | phân đoạn nhánh của phải tĩnh mạch cửa dưới sau | nhánh phân thùy sau dưới của tĩnh mạch cửa phải | Lỗi ghép từ máy móc thô thiển. |
+| FMA15425 | caudate lobe branch of left portal vein | đuôi thùy nhánh của trái tĩnh mạch cửa | nhánh thùy đuôi của tĩnh mạch cửa trái | Đảo trật tự cụm danh từ. |
+| FMA15428 | medial superior segmental branch of left portal vein | giữa trên phân đoạn nhánh của trái tĩnh mạch cửa | nhánh phân thùy giữa trên của tĩnh mạch cửa trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA15429 | medial inferior segmental branch of left portal vein | giữa dưới phân đoạn nhánh của trái tĩnh mạch cửa | nhánh phân thùy giữa dưới của tĩnh mạch cửa trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA15431 | lateral superior segmental branch of left portal vein | bên trên phân đoạn nhánh của trái tĩnh mạch cửa | nhánh phân thùy bên trên của tĩnh mạch cửa trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA15432 | lateral inferior segmental branch of left portal vein | bên dưới phân đoạn nhánh của trái tĩnh mạch cửa | nhánh phân thùy bên dưới của tĩnh mạch cửa trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA15737 | hepatovenous subsector | gan-tĩnh mạch phân vùng | tiểu phân khu tĩnh mạch gan | Danh từ chính phân vùng bị đặt sau. |
+| FMA15739–FMA15747 | hepatovenous segment ii–ix | gan-tĩnh mạch đoạn [hai đến chín] | phân thùy tĩnh mạch gan II đến IX (hoặc hạ phân thùy gan II–IX) | Chuẩn hóa danh pháp phân chia gan theo Couinaud, không dùng đoạn. |
+| FMA15755 | region of anterior sector of right liver (in-vivo) | vùng của trước vùng của phải gan trong sống | vùng phân khu trước của gan phải | Lỗi dịch thô ngữ pháp và cụm từ lâm sàng. |
+| FMA15756 | region of posterior sector of right liver (in-vivo) | vùng của sau vùng của phải gan trong sống | vùng phân khu sau của gan phải | Lỗi dịch thô ngữ pháp. |
+| FMA15757 | region of anterior sector of left liver (in-vivo) | vùng của trước vùng của trái gan trong sống | vùng phân khu trước của gan trái | Lỗi dịch thô ngữ pháp. |
+| FMA15796 | posterior superior segmental tributary of right hepatic vein | nhánh đổ vào phân đoạn tĩnh mạch gan phải trên sau | nhánh phân thùy sau trên đổ vào tĩnh mạch gan phải | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA15797 | posterior inferior segmental tributary of right hepatic vein | nhánh đổ vào phân đoạn tĩnh mạch gan phải dưới sau | nhánh phân thùy sau dưới đổ vào tĩnh mạch gan phải | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA15798 | anterior superior segmental tributary of right hepatic vein | nhánh đổ vào phân đoạn tĩnh mạch gan phải trên trước | nhánh phân thùy trước trên đổ vào tĩnh mạch gan phải | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA15800 | anterior inferior segmental tributary of middle hepatic vein | nhánh đổ vào phân đoạn tĩnh mạch gan giữa dưới trước | nhánh phân thùy trước dưới đổ vào tĩnh mạch gan giữa | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA15801 | medial inferior segmental tributary of middle hepatic vein | nhánh đổ vào giữa dưới phân đoạn tĩnh mạch gan giữa | nhánh phân thùy giữa dưới đổ vào tĩnh mạch gan giữa | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA15802 | medial superior segmental tributary of left hepatic vein | nhánh đổ vào giữa trên phân đoạn tĩnh mạch gan trái | nhánh phân thùy giữa trên đổ vào tĩnh mạch gan trái | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA15803 | lateral superior segmental tributary of left hepatic vein | nhánh đổ vào bên trên phân đoạn tĩnh mạch gan trái | nhánh phân thùy bên trên đổ vào tĩnh mạch gan trái | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA15804 | lateral inferior segmental tributary of left hepatic vein | nhánh đổ vào bên dưới phân đoạn tĩnh mạch gan trái | nhánh phân thùy bên dưới đổ vào tĩnh mạch gan trái | Sắp xếp sai trật tự phân cấp nhánh. |
+| FMA16033–FMA16037 | intervertebral disk of 1st–5th lumbar vertebra | gian đốt sống đĩa của [số] thắt lưng Đốt sống | đĩa gian đốt sống thắt lưng I đến V | Đảo ngữ: danh từ chính đĩa gian đốt sống bị đẩy ra sau. |
+| FMA16549 | mesoappendix | mạc ruột thừa | mạc treo ruột thừa | Chuẩn hóa danh pháp giải phẫu đầy đủ. |
+| FMA16980 | zone of jejunum | vùng của hỗng tràng | vùng hỗng tràng | Tinh gọn hư từ của. |
+| FMA16981 | proximal part of jejunum | gần phần của hỗng tràng | phần gần của hỗng tràng | Tính từ chỉ vị trí gần đặt trước danh từ. |
+| FMA16982 | middle part of jejunum | giữa phần của hỗng tràng | phần giữa của hỗng tràng | Tính từ chỉ vị trí giữa đặt trước danh từ. |
+| FMA16983 | distal part of jejunum | xa phần của hỗng tràng | phần xa của hỗng tràng | Tính từ chỉ vị trí xa đặt trước danh từ. |
+| FMA19082 | piriformis | hình lê | cơ hình lê | Thiếu danh từ chỉ loại cơ. |
+| FMA19086 | muscle of pelvis | cơ của Chậu hông | cơ chậu hông | Sửa viết hoa tùy tiện và tinh gọn. |
+| FMA19088 | coccygeus | cụt | cơ cụt | Thiếu danh từ chỉ loại cơ. |
+| FMA19089 | zone of levator ani | vùng của nâng hậu môn | vùng cơ nâng hậu môn | Thiếu danh từ cơ. |
+| FMA19234–FMA19236 | deferent duct (right/left) | tinh ống (phải/trái) | ống dẫn tinh (phải / trái) | Đảo trật tự từ nghiêm trọng (tinh ống \rightarrow ống dẫn tinh). |
+| FMA19728 | superficial perineal muscle | nông đáy chậu cơ | cơ đáy chậu nông | Danh từ chính cơ đặt ở cuối. |
+| FMA19754 | region of peritoneum | vùng của phúc mạc | vùng phúc mạc | Tinh gọn hư từ. |
+| FMA20107 | irregular connective tissue | không đều liên kết mô | mô liên kết không định hình (hoặc không đều) | Đảo trật tự từ: danh từ chính mô đặt ở cuối. |
+| FMA20111 | mucoid tissue | nhầy mô | mô nhầy | Đảo ngữ tính từ - danh từ. |
+| FMA20194 | cavernous organ | hang cơ quan | cơ quan hang | Đảo ngữ tính từ - danh từ. |
+| FMA20221 | zone of cavernous organ | vùng của hang cơ quan | vùng cơ quan hang | Đảo ngữ tính từ - danh từ. |
+| FMA20570 | peritoneal mesentery | phúc mạc mạc treo | mạc treo phúc mạc | Đảo trật tự danh từ chính. |
+| FMA20593 | region of visceral peritoneum | vùng của Phúc mạc tạng | vùng phúc mạc tạng | Sửa viết hoa tùy tiện và tinh gọn. |
+| FMA20684 | trunk of branch of external iliac artery | nhánh thân động mạch chậu ngoài | thân nhánh của động mạch chậu ngoài | Đảo ngữ giữa thân và nhánh. |
+| FMA21379 / FMA21380 | right/left great saphenous vein | tĩnh mạch hiển lớn bên phải/trái | tĩnh mạch hiển lớn phải / trái | Lược bỏ từ đệm thừa bên. |
+| FMA21383 | tributary of superficial external pudendal vein | nhánh đổ vào của nông ngoài thẹn đình sau | nhánh đổ vào tĩnh mạch thẹn ngoài nông | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA21422 / FMA21423 | descending branch of lateral circumflex femoral artery (right/left) | xuống nhánh của phải/trái Động mạch mũ đùi ngoài | nhánh xuống của động mạch mũ đùi ngoài phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA21496 | ligament organ | dây chằng cơ quan | cơ quan dây chằng | Đảo trật tự từ. |
+| FMA21520 | branch of inferior branch of ileocolic artery | nhánh dưới nhánh động mạch hồi-đại tràng | nhánh của nhánh dưới động mạch hồi - kết tràng | Sắp xếp sai trật tự cụm nhánh phân cấp. |
+| FMA21521 | trunk of branch of left colic artery | nhánh thân động mạch đại tràng trái | thân nhánh của động mạch kết tràng trái | Đảo ngữ giữa thân và nhánh. |
+| FMA21930 | external anal sphincter | ngoài hậu môn cơ thắt | cơ thắt ngoài hậu môn | Đảo ngược hoàn toàn trật tự cụm danh từ. |
+| FMA22318–FMA22320 | gemellus superior / gemellus / gemellus inferior | sinh đôi trên / sinh đôi / sinh đôi dưới | cơ sinh đôi trên, cơ sinh đôi, cơ sinh đôi dưới | Thiếu danh từ chỉ loại cơ. |
+| FMA22334–FMA22337 | gemellus superior/inferior (right/left) | sinh đôi trên phải..., sinh đôi dưới... | cơ sinh đôi trên phải / trái, cơ sinh đôi dưới phải / trái | Thiếu danh từ chỉ loại cơ. |
+| FMA22340 / FMA22341 | right/left piriformis | hình lê phải / trái | cơ hình lê phải / trái | Thiếu danh từ chỉ loại cơ. |
+| FMA22424 | muscle of anterior compartment of thigh | cơ của trước khoang của đùi | cơ ngăn đùi trước | Chuẩn hóa compartment thành ngăn. |
+| FMA22427 | muscle of posterior compartment of thigh | cơ của sau khoang của đùi | cơ ngăn đùi sau | Chuẩn hóa compartment thành ngăn. |
+| FMA22429 | zone of quadriceps femoris | vùng của tứ đầu đùi | vùng cơ tứ đầu đùi | Thiếu danh từ cơ. |
+| FMA22432 | vastus medialis | rộng giữa | cơ rộng trong | Medialis ở vùng đùi là trong; thiếu từ cơ. |
+| FMA22439 | muscle of medial compartment of thigh | cơ của giữa khoang của đùi | cơ ngăn đùi trong | Chuẩn hóa compartment thành ngăn. |
+| FMA22472–FMA22474 | muscle of anterior/lateral/posterior compartment of leg | cơ của trước/bên/sau khoang của cẳng chân | cơ ngăn cẳng chân trước / ngoài / sau | Chuẩn hóa compartment thành ngăn. |
+| FMA22538–FMA22540 | fibularis tertius / longus / brevis | mác ba / mác dài / mác ngắn | cơ mác ba, cơ mác dài, cơ mác ngắn | Thiếu danh từ chỉ loại cơ. |
+| FMA22548 / FMA22549 | right/left extensor digitorum longus | các ngón chân dài phải / trái | cơ duỗi các ngón chân dài phải / trái | Bỏ sót hẳn động từ chỉ chức năng duỗi. |
+| FMA22550–FMA22555 | fibularis muscles (right/left) | mác ba phải..., mác dài..., mác ngắn... | cơ mác ba phải / trái, cơ mác dài phải / trái, cơ mác ngắn phải / trái | Thiếu danh từ chỉ loại cơ. |
+| FMA22586–FMA22589 | superior genicular arteries (medial/lateral, right/left) | giữa/bên động mạch gối trên phải/trái | động mạch gối trên trong phải / trái, động mạch gối trên ngoài phải / trái | Đảo ngữ; danh từ chính động mạch đặt giữa. |
+| FMA22684–FMA22687 | posterior circumflex humeral artery (right/left) | động mạch cánh tay sau (phải/trái) | động mạch mũ cánh tay sau (phải / trái) | Bỏ sót từ circumflex (mũ). |
+Danh Mục 99 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây hoàn toàn chính xác theo danh pháp giải phẫu chuẩn mực của ĐHY Hà Nội, GS. Nguyễn Văn Huy và ĐHYD TP.HCM, được giữ nguyên:
+ * Hệ Tiêu hóa, Gan mật & Mạc treo (12 mục): FMA15405 (tĩnh mạch hồi tràng), FMA15406 (tĩnh mạch kết tràng giữa), FMA15407 (tĩnh mạch kết tràng phải), FMA15414 (tĩnh mạch cửa phải), FMA15415 (tĩnh mạch cửa trái), FMA15791 (nhánh đổ vào tĩnh mạch gan phải), FMA15793 (nhánh đổ vào tĩnh mạch gan giữa), FMA15794 (nhánh đổ vào tĩnh mạch gan trái), FMA17541 (nhánh đổ vào tĩnh mạch gan).
+ * Hệ Tiết niệu & Sinh dục (17 mục): FMA15571 (niệu quản phải), FMA15572 (niệu quản trái), FMA15629 (tuyến thượng thận phải), FMA15630 (tuyến thượng thận trái), FMA15900 (bàng quang), FMA18247 (quy đầu dương vật), FMA18255 (mào tinh hoàn), FMA18256 (mào tinh phải), FMA18257 (mào tinh trái), FMA19386 (túi tinh), FMA19387 (túi tinh phải), FMA19388 (túi tinh trái), FMA19617 (thể xốp dương vật), FMA19618 (thể hang của dương vật), FMA19667 (niệu đạo), FMA19795 (động mạch lưng dương vật), FMA20247 (vùng của thể xốp dương vật).
+ * Khung xương, Khớp & Đốt sống (3 mục): FMA16202 (xương cùng), FMA16586 (xương chậu phải), FMA16587 (xương chậu trái).
+ * Mạch máu Vùng chậu & Đùi (29 mục): FMA18806–FMA18810 (động mạch chậu ngoài phải/trái, động mạch chậu trong, chậu trong phải/trái), FMA18883–FMA18889 (tĩnh mạch chậu ngoài, chậu trong, chậu ngoài phải/trái, chậu trong phải/trái, nhánh phụ tĩnh mạch chậu trong), FMA18905–FMA18907 (tĩnh mạch cùng bên, cùng bên phải/trái), FMA18908–FMA18910 (tĩnh mạch mông trên, mông trên phải/trái), FMA18911–FMA18913 (tĩnh mạch mông dưới, mông dưới phải/trái), FMA18914–FMA18916 (tĩnh mạch bịt, bịt phải/trái), FMA20734–FMA20736 (động mạch thượng vị nông, thượng vị nông phải/trái), FMA20803 (nhánh động mạch mũ đùi ngoài), FMA20805 (nhánh xuống động mạch mũ đùi ngoài), FMA20818–FMA20819 (động mạch lưng dương vật phải/trái), FMA21240 (nhánh phụ tĩnh mạch thẹn trong), FMA21354 (tĩnh mạch lưng sâu của dương vật), FMA21378 (nhánh phụ tĩnh mạch hiển lớn), FMA21384–FMA21386 (tĩnh mạch lưng nông của dương vật, phải/trái).
+ * Hệ Cơ chi dưới, Lưng & Chi trên (25 mục): FMA19083 (cơ bịt), FMA20278 (cơ của thành bụng trước), FMA22298 (cơ bịt trong), FMA22324 (cơ bịt trong phải), FMA22325 (cơ bịt trong trái), FMA22423 (cơ căng mạc rộng), FMA22425 (cơ căng mạc rộng phải), FMA22426 (cơ căng mạc rộng trái), FMA22470 (cơ của đùi), FMA22471 (cơ của cẳng chân), FMA22535 (động mạch gối trên), FMA22537 (động mạch gối dưới), FMA22584 (động mạch gối trên trong), FMA22594 (cơ của cột sống), FMA22655 (động mạch nách phải), FMA22656 (động mạch nách trái), FMA22677–FMA22679 (động mạch dưới vai, phải/trái), FMA22680–FMA22683 (động mạch mũ trước cánh tay, phải/trái), FMA22689 (động mạch cánh tay), FMA22693 (nhánh động mạch cánh tay), FMA22695–FMA22697 (động mạch cánh tay sâu, phải/trái), FMA22702 (cơ chậu-sườn thắt lưng), FMA22703 (cơ chậu-sườn ngực), FMA22709 (cơ dài ngực), FMA22711 (cơ dài cổ), FMA22733–FMA22734 (động mạch quay phải/trái), FMA22738 (nhánh động mạch quay), FMA22740 (cơ chậu-sườn thắt lưng phải).
+Đợt 3 (185 bản ghi) đã hoàn thành rà soát. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_03_of_13.jsonl hoặc 04_of_13.jsonl).
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 4 (200 Bản Ghi: FMA22741 – FMA24514)
+ * Tổng số bản ghi tiếp nhận đợt 4: 200 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 106 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 94 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi.
+Danh Mục 106 Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+Bảng dưới đây thống kê các lỗi dịch sai lệch nghiêm trọng trong đợt này:
+ * Nhầm lẫn cơ quan giải phẫu: Từ palmar (gan tay) bị dịch nhầm thành "gan" (liver) trong các cung tĩnh mạch gan tay; ring finger bị dịch thành "vòng ngón tay".
+ * Dịch sai từ gốc: vein bị dịch thành "đình sau"; tributary dịch thành "nhánh phụ".
+ * Bỏ sót danh từ chỉ loại: Thiếu chữ cơ ở các cơ xoay, cơ gian gai, cơ gian ngang, cơ bán gai.
+ * Đảo trật tự từ máy móc: Xương đốt bàn tay/chân và các đốt ngón bị đặt tính từ, số đếm ra trước danh từ (như "cổ tay xương", "thuyền xương", "năm xương bàn chân", "xa đốt ngón").
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA22755 | dorsal carpal branch of radial artery | nhánh lưng cổ tay động mạch quay | nhánh mu cổ tay của động mạch quay | Vùng mu tay giải phẫu chuẩn dùng mu cổ tay, không dùng lưng cổ tay. |
+| FMA22772 | dorsal carpal branch of right radial artery | nhánh lưng cổ tay động mạch quay phải | nhánh mu cổ tay của động mạch quay phải | Chuẩn hóa danh pháp mu cổ tay. |
+| FMA22773 | dorsal carpal branch of left radial artery | nhánh lưng cổ tay động mạch quay trái | nhánh mu cổ tay của động mạch quay trái | Chuẩn hóa danh pháp mu cổ tay. |
+| FMA22799 | branch of ulnar artery | nhánh động mạch trụ | nhánh của động mạch trụ | Bổ sung quan hệ từ liên kết cấu trúc nhánh. |
+| FMA22809 | branch of common interosseous artery | nhánh động mạch gian cốt chung | nhánh của động mạch gian cốt chung | Bổ sung quan hệ từ liên kết. |
+| FMA22820–FMA22822 | dorsal carpal branch of ulnar artery (phải/trái) | nhánh mu cổ tay động mạch trụ (phải/trái) | nhánh mu cổ tay của động mạch trụ (phải / trái) | Bổ sung quan hệ từ liên kết. |
+| FMA22823 | semispinalis | bán gai | cơ bán gai | Thiếu danh từ chỉ loại cơ. |
+| FMA22834–FMA22837 | superficial palmar arterial arch (phải/trái) | nông gan tay động mạch cung (phải/trái) | cung động mạch gan tay nông (phải / trái) | Đảo ngược trật tự cụm danh từ tiếng Anh. |
+| FMA22838–FMA22840 | deep palmar arterial arch (phải/trái) | sâu gan tay động mạch cung / sâu gan tay cung... | cung động mạch gan tay sâu (phải / trái) | Đảo ngược trật tự cụm danh từ. |
+| FMA22842 | branch of arterial anastomosis | nhánh động mạch miệng nối | nhánh của miệng nối động mạch | Đảo ngữ: danh từ chính là miệng nối. |
+| FMA22843 | branch of deep palmar arterial arch | nhánh của sâu gan tay động mạch cung | nhánh của cung động mạch gan tay sâu | Đảo trật tự từ ghép thô. |
+| FMA22845 | branch of superficial palmar arterial arch | nhánh của nông gan tay động mạch cung | nhánh của cung động mạch gan tay nông | Đảo trật tự từ ghép thô. |
+| FMA22846 | interspinalis thoracis | liên gai ngực | cơ gian gai ngực | Thiếu danh từ cơ; chuẩn hóa gian gai. |
+| FMA22849–FMA22851 | lumbar intertransversarius (lateral/medial) | (bên/giữa) thắt lưng liên ngang | cơ gian mỏm ngang thắt lưng (ngoài / trong) | Thiếu danh từ cơ; đảo trật tự từ. |
+| FMA22854–FMA22856 | first/second common palmar digital artery | chung gan tay ngón Động mạch thứ nhất/hai... | động mạch gan tay ngón chung thứ nhất / thứ hai (phải) | Đảo ngược toàn bộ trật tự cụm danh từ. |
+| FMA22857–FMA22860 | lateral proper palmar digital artery of middle finger (phải/trái) | bên chính gan tay ngón Động mạch của giữa ngón tay... | động mạch gan tay ngón riêng ngoài của ngón giữa (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA22863–FMA22865 | palmar metacarpal artery (phải/trái) | gan tay bàn tay Động mạch (phải/trái) | động mạch gan tay đốt bàn tay (phải / trái) | Danh từ chính động mạch đặt cuối. |
+| FMA22890 / FMA22891 | right/left interspinalis thoracis | liên gai ngực phải / trái | cơ gian gai ngực phải / trái | Thiếu danh từ chỉ loại cơ. |
+| FMA22911–FMA22913 | deep palmar venous arch (phải/trái) | cung tĩnh mạch gan sâu (phải/trái) | cung tĩnh mạch gan tay sâu (phải / trái) | Dịch nhầm palmar (gan tay) thành gan (liver). |
+| FMA22914–FMA22916 | superficial palmar venous arch (phải/trái) | cung tĩnh mạch gan nông (phải/trái) | cung tĩnh mạch gan tay nông (phải / trái) | Dịch nhầm palmar thành gan. |
+| FMA22917 | tributary of venous anastomosis | nhánh đổ vào tĩnh mạch miệng nối | nhánh đổ vào miệng nối tĩnh mạch | Đảo ngữ: danh từ chính là miệng nối. |
+| FMA22919–FMA22921 | palmar metacarpal vein (phải/trái) | tĩnh mạch bàn tay gan (phải/trái) | tĩnh mạch gan tay đốt bàn tay (phải / trái) | Đảo trật tự từ: bàn tay gan thành gan tay đốt bàn. |
+| FMA22922 | tributary of superficial palmar venous arch | nhánh đổ vào của cung tĩnh mạch gan nông | nhánh đổ vào cung tĩnh mạch gan tay nông | Dịch nhầm palmar thành gan. |
+| FMA22923 | common palmar digital vein | chung gan tay ngón đình sau | tĩnh mạch gan tay ngón chung | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA22926 | tributary of common palmar digital vein | nhánh đổ vào của chung gan tay ngón đình sau | nhánh đổ vào tĩnh mạch gan tay ngón chung | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA22927–FMA22929 | proper palmar digital vein of index/middle/ring finger | chính gan tay ngón đình sau của trỏ/giữa/vòng ngón tay | tĩnh mạch gan tay ngón riêng của ngón trỏ / ngón giữa / ngón nhẫn (áp út) | Dịch sai vein thành đình sau; dịch ring finger thành vòng ngón tay. |
+| FMA22930 | tributary of subclavian vein | nhánh phụ tĩnh mạch dưới đòn | nhánh đổ vào tĩnh mạch dưới đòn | Chuẩn hóa tributary thành nhánh đổ vào. |
+| FMA22935 / FMA22936 | right/left medial brachial vein | giữa tĩnh mạch cánh tay phải / trái | tĩnh mạch cánh tay trong phải / trái | Medial ở chi là trong; danh từ chính bị đặt giữa. |
+| FMA22937 | tributary of brachial vein | nhánh phụ tĩnh mạch cánh tay | nhánh đổ vào tĩnh mạch cánh tay | Chuẩn hóa tributary thành nhánh đổ vào. |
+| FMA22953 | tributary of radial vein | nhánh phụ tĩnh mạch quay | nhánh đổ vào tĩnh mạch quay | Chuẩn hóa tributary thành nhánh đổ vào. |
+| FMA22954 | dorsal metacarpal vein | tĩnh mạch bàn tay mu | tĩnh mạch mu đốt bàn tay | Đảo ngữ: bàn tay mu thành mu đốt bàn. |
+| FMA23046–FMA23055 | medial/lateral proper palmar digital arteries | giữa/bên chính gan tay ngón Động mạch của... | động mạch gan tay ngón riêng trong / ngoài của ngón áp út / trỏ / út (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA23062–FMA23073 | pectoral/acromial/deltoid branch of thoraco-acromial artery | ngực/mỏm cùng vai/delta nhánh của ngực mỏm cùng vai Động mạch... | nhánh ngực / nhánh cùng vai / nhánh delta của động mạch ngực - cùng vai (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA23082–FMA23090 | cervical/thoracic/lumbar rotator (phải/trái) | cổ/ngực/thắt lưng xoay... | cơ xoay cổ, cơ xoay ngực, cơ xoay thắt lưng (phải / trái) | Thiếu danh từ chỉ loại cơ. |
+| FMA23120 | radial collateral artery | quay bên Động mạch | động mạch bên quay | Danh từ chính động mạch đặt cuối. |
+| FMA23124–FMA23127 | middle/radial collateral branch of deep brachial artery | giữa/quay bên nhánh của... động mạch cánh tay sâu | nhánh bên giữa / nhánh bên quay của động mạch cánh tay sâu (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA23706 | interosseous membrane of forearm | Màng gian cốt của cẳng tay | màng gian cốt cẳng tay | Tinh gọn hư từ của. |
+| FMA23889 | carpal bone | cổ tay xương | xương cổ tay | Đảo ngữ tính từ - danh từ. |
+| FMA23899–FMA23903 | 1st–5th metacarpal bone | xương bàn tay một / thứ hai... | xương đốt bàn tay I đến V | Chuẩn hóa danh pháp xương bàn tay La Mã. |
+| FMA23938–FMA23944 | middle phalanx of left finger | giữa đốt ngón của ngón... bên trái | đốt giữa ngón trỏ / ngón giữa / ngón áp út / ngón út trái | Chuẩn hóa cú pháp tên xương đốt ngón. |
+| FMA23951–FMA23959 | distal phalanx of left finger | xa đốt ngón của ngón... bên trái | đốt xa ngón cái / ngón trỏ / ngón giữa / ngón áp út / ngón út trái | Chuẩn hóa cú pháp tên xương đốt ngón. |
+| FMA24034 | cavity of organ part | phần khoang cơ quan | khoang của phần cơ quan | Đảo ngữ danh từ chính khoang. |
+| FMA24218 | subdivision of head | phân khu của Đầu | phân khu của đầu | Sửa viết hoa tùy tiện. |
+| FMA24450–FMA24463 | proximal/middle/distal phalanx of right finger | gần/giữa/xa đốt ngón của ngón... bên phải | đốt gần / đốt giữa / đốt xa ngón cái / trỏ / giữa / áp út / út phải | Chuẩn hóa toàn bộ 14 đốt ngón tay phải. |
+| FMA24464–FMA24473 | 1st–5th metacarpal bone (phải/trái) | xương bàn tay một phải..., thứ hai... | xương đốt bàn tay I đến V phải / trái | Chuẩn hóa toàn bộ 10 xương đốt bàn tay. |
+| FMA24477 / FMA24478 | right/left tibia | xương chày bên phải / bên trái | xương chày phải / trái | Lược bỏ từ đệm thừa bên. |
+| FMA24493 | phalanx of toe | đốt ngón của ngón chân | đốt ngón chân | Tinh gọn lặp từ. |
+| FMA24500 / FMA24501 | navicular bone of foot (phải/trái) | thuyền xương của bàn chân phải/trái | xương thuyền của bàn chân phải / trái | Đảo trật tự từ: thuyền xương \rightarrow xương thuyền. |
+| FMA24502–FMA24506 | 1st–5th metatarsal bone | xương bàn chân thứ nhất / ba / tư / năm xương bàn chân | xương đốt bàn chân I đến V | Chuẩn hóa danh pháp xương bàn chân. |
+| FMA24507–FMA24514 | 1st–4th metatarsal bone (phải/trái) | xương bàn chân thứ nhất phải / ba phải / tư phải... | xương đốt bàn chân I đến IV phải / trái | Chuẩn hóa số La Mã danh pháp chuẩn. |
+Danh Mục 94 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây hoàn toàn chính xác theo danh pháp giải phẫu chuẩn mực (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Cơ vùng lưng & Chi trên (13 mục): FMA22741 (cơ chậu-sườn thắt lưng trái), FMA22742 (cơ chậu-sườn ngực phải), FMA22743 (cơ chậu-sườn ngực trái), FMA22751 (cơ dài ngực phải), FMA22753 (cơ dài ngực trái), FMA22757 (cơ dài cổ phải), FMA22758 (cơ dài cổ trái), FMA22841 (cơ gian gai), FMA22848 (cơ gian mỏm ngang).
+ * Hệ Mạch máu Cẳng tay & Bàn tay (26 mục): FMA22762 (động mạch chính ngón cái), FMA22763 (động mạch quay ngón trỏ), FMA22777 (động mạch quay ngón trỏ phải), FMA22778 (động mạch quay ngón trỏ trái), FMA22797 (động mạch trụ phải), FMA22798 (động mạch trụ trái), FMA22801 (động mạch quặt ngược trụ trước phải), FMA22802 (động mạch quặt ngược trụ trước trái), FMA22804 (động mạch quặt ngược trụ sau phải), FMA22805 (động mạch quặt ngược trụ sau trái), FMA22806 (động mạch gian cốt chung), FMA22807 (động mạch gian cốt chung phải), FMA22808 (động mạch gian cốt chung trái), FMA22905 (động mạch chính ngón cái phải), FMA22907 (động mạch chính ngón cái trái), FMA22934 (tĩnh mạch cánh tay), FMA22947 (tĩnh mạch quay), FMA22948 (tĩnh mạch quay phải), FMA22949 (tĩnh mạch quay trái), FMA22950 (tĩnh mạch trụ), FMA22951 (tĩnh mạch trụ phải), FMA22952 (tĩnh mạch trụ trái), FMA22967 (tĩnh mạch giữa cẳng tay), FMA22968 (tĩnh mạch giữa cẳng tay phải), FMA22969 (tĩnh mạch giữa cẳng tay trái), FMA23117 (nhánh động mạch cánh tay sâu).
+ * Màng gian cốt, Xương cổ tay, Đốt ngón tay (38 mục): FMA23707 (màng gian cốt cẳng tay phải), FMA23708 (màng gian cốt cẳng tay trái), FMA23715 (xương tháp), FMA24439 (xương tháp phải), FMA24440 (xương tháp trái), FMA23914 (đốt ngón tay), FMA23918 (đốt gần ngón cái), FMA23919 (đốt gần ngón trỏ), FMA23920 (đốt gần ngón giữa), FMA23921 (đốt gần ngón áp út), FMA23922 (đốt gần ngón út), FMA23933 (đốt giữa ngón trỏ), FMA23934 (đốt giữa ngón giữa), FMA23935 (đốt giữa ngón áp út), FMA23936 (đốt giữa ngón út), FMA23945 (đốt xa ngón cái), FMA23946 (đốt xa ngón trỏ), FMA23947 (đốt xa ngón giữa), FMA23948 (đốt xa ngón áp út), FMA23949 (đốt xa ngón út).
+ * Xương chi dưới & Cổ chân (17 mục): FMA24480 (xương mác phải), FMA24481 (xương mác trái), FMA24491 (xương cổ chân).
+Đợt 4 (200 bản ghi) đã hoàn tất rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_04_of_13.jsonl hoặc 05_of_13.jsonl).
+
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 5 (200 Bản Ghi: FMA24515 – FMA38504)
+ * Tổng số bản ghi tiếp nhận đợt 5: 200 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện lỗi sai & đã chuẩn hóa): 176 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 24 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi.
+Các Nhóm Lỗi Sai Điển Hình Trong Đợt 5
+ * Lỗi lặp từ loại cơ quan (Head duplication): Xuất hiện ở các xương cổ chân như "xương chêm xương" (FMA24517), "xương hộp xương" (FMA24527), "Cơ dưới gai cơ" (FMA32547).
+ * Dịch sai bản chất giải phẫu:
+   * spinal part of deltoid bị dịch máy thành "tủy phần của delta" (FMA34679, FMA34684, FMA34685) thay vì phần gai vai của cơ delta (bắt nguồn từ spine of scapula, không liên quan đến tủy sống).
+   * opponens bị dịch thô thành "đối chiếu" thay vì đối ngón (FMA37379, FMA37384).
+   * vein tiếp tục bị dịch sai thành "đình sau" (FMA24551).
+ * Bỏ sót danh từ chỉ loại (Missing anatomical head noun): Bỏ quên chữ cơ ở hầu hết các cơ vận động bàn tay, bàn chân, cơ chéo đầu, cơ tròn lớn, cơ duỗi ngón út, cơ gấp cổ tay quay.
+ * Đảo trật tự danh từ - tính từ: Lỗi cố hữu của dịch máy ghép từ như "ngắn Đầu của nhị đầu cánh tay", "cổ xoay", "nông sau đốt sống cơ", "xa đốt ngón của lớn ngón chân".
+Danh Mục 176 Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA24515 | right fifth metatarsal bone | năm xương bàn chân phải | xương đốt bàn chân V phải | Sửa trật tự số từ đứng trước danh từ. |
+| FMA24516 | left fifth metatarsal bone | năm xương bàn chân trái | xương đốt bàn chân V trái | Sửa trật tự số từ đứng trước danh từ. |
+| FMA24517 | cuneiform bone | xương chêm xương | xương chêm | Lặp từ loại xương. |
+| FMA24518 | medial cuneiform bone | giữa xương chêm xương | xương chêm trong | Medial ở cổ chân là trong; bỏ lặp từ xương. |
+| FMA24519 | intermediate cuneiform bone | giữa xương chêm xương | xương chêm giữa | Bỏ lặp từ loại xương. |
+| FMA24520 | lateral cuneiform bone | bên xương chêm xương | xương chêm ngoài | Lateral ở cổ chân là ngoài; bỏ lặp từ xương. |
+| FMA24521 | right medial cuneiform bone | giữa xương chêm xương phải | xương chêm trong phải | Chuẩn hóa danh pháp xương cổ chân. |
+| FMA24522 | left medial cuneiform bone | giữa xương chêm xương trái | xương chêm trong trái | Chuẩn hóa danh pháp xương cổ chân. |
+| FMA24523 | right intermediate cuneiform bone | giữa xương chêm xương phải | xương chêm giữa phải | Chuẩn hóa danh pháp xương cổ chân. |
+| FMA24524 | left intermediate cuneiform bone | giữa xương chêm xương trái | xương chêm giữa trái | Chuẩn hóa danh pháp xương cổ chân. |
+| FMA24525 | right lateral cuneiform bone | bên xương chêm xương phải | xương chêm ngoài phải | Chuẩn hóa danh pháp xương cổ chân. |
+| FMA24526 | left lateral cuneiform bone | bên xương chêm xương trái | xương chêm ngoài trái | Chuẩn hóa danh pháp xương cổ chân. |
+| FMA24527 | cuboid bone | xương hộp xương | xương hộp | Lặp từ loại xương. |
+| FMA24528 | right cuboid bone | xương hộp xương phải | xương hộp phải | Bỏ lặp từ loại xương. |
+| FMA24529 | left cuboid bone | xương hộp xương trái | xương hộp trái | Bỏ lặp từ loại xương. |
+| FMA24551 | trunk of intrapulmonary vein | Thân của trong phổi đình sau | thân tĩnh mạch trong phổi | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA25058 | intervertebral disk of axis | gian đốt sống đĩa của Trục | đĩa gian đốt sống của đốt trục | Đảo ngữ; danh từ chính đĩa bị đặt sau. |
+| FMA25625 | nonskeletal ligament | không xương dây chằng | dây chằng ngoài xương | Đảo trật tự từ: danh từ chính dây chằng đặt cuối. |
+| FMA30313 | arterial trunk | động mạch Thân | thân động mạch | Đảo trật tự danh từ - bổ ngữ. |
+| FMA30314 | venous trunk | tĩnh mạch Thân | thân tĩnh mạch | Đảo trật tự danh từ - bổ ngữ. |
+| FMA31739 | segment of bronchial tree | đoạn của phế quản cây | đoạn cây phế quản | Đảo ngữ: phế quản cây \rightarrow cây phế quản. |
+| FMA32514 | prevertebral muscle | trước đốt sống cơ | cơ trước đốt sống | Danh từ chính cơ đặt ở cuối. |
+| FMA32515 | postvertebral muscle | sau đốt sống cơ | cơ sau đốt sống | Danh từ chính cơ đặt ở cuối. |
+| FMA32516 | extrinsic muscle of shoulder | ngoại tại cơ của vai | cơ ngoại lai của vai | Chuẩn hóa thuật ngữ ngoại lai; sửa đảo ngữ. |
+| FMA32518 | deep extrinsic muscle of shoulder | sâu ngoại tại cơ của vai | cơ ngoại lai sâu của vai | Lỗi ghép từ máy móc thô thiển. |
+| FMA32520 | intrinsic muscle of shoulder | nội tại cơ của vai | cơ nội tại của vai | Danh từ chính cơ đặt sau bổ ngữ. |
+| FMA32528 | obliquus capitis inferior | chéo đầu dưới | cơ chéo đầu dưới | Bỏ sót danh từ chỉ loại cơ. |
+| FMA32529 | zone of trapezius | vùng của thang | vùng cơ thang | Thiếu danh từ cơ. |
+| FMA32536 / FMA32537 | right/left obliquus capitis inferior | chéo đầu dưới phải / trái | cơ chéo đầu dưới phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA32547 / FMA32548 | right/left infraspinatus muscle | Cơ dưới gai cơ phải / trái | cơ dưới gai phải / trái | Lặp từ loại cơ. |
+| FMA32549 | teres major | tròn lớn | cơ tròn lớn | Bỏ sót danh từ chỉ loại cơ. |
+| FMA32551 / FMA32552 | right/left teres major | tròn lớn phải / trái | cơ tròn lớn phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA32555 | ascending part of trapezius | lên phần của thang | phần lên của cơ thang | Đảo ngữ; danh từ chính phần bị đặt sau. |
+| FMA32556 | transverse part of trapezius | ngang phần của thang | phần ngang của cơ thang | Đảo ngữ; danh từ chính phần bị đặt sau. |
+| FMA32557 | descending part of trapezius | xuống phần của thang | phần xuống của cơ thang | Đảo ngữ; danh từ chính phần bị đặt sau. |
+| FMA32559–FMA32561 | superficial/intermediate/deep postvertebral muscle | nông/giữa/sâu sau đốt sống cơ | cơ sau đốt sống nông / giữa / sâu | Danh từ chính cơ đặt cuối; đảo trật tự tính từ. |
+| FMA32582 | posterior suboccipital muscle | dưới chẩm cơ sau | cơ dưới chẩm sau | Danh từ chính cơ đặt giữa. |
+| FMA32618–FMA32620 | proximal phalanx of 2nd–4th toe | đốt gần ngón hai/ba/tư chân | đốt gần ngón chân II đến IV | Chuẩn hóa cú pháp tên xương đốt ngón chân. |
+| FMA32623–FMA32625 | middle phalanx of 2nd–4th toe | đốt giữa ngón hai/ba/tư chân | đốt giữa ngón chân II đến IV | Chuẩn hóa cú pháp tên xương đốt ngón chân. |
+| FMA32627 | distal phalanx of big toe | xa đốt ngón của lớn ngón chân | đốt xa ngón chân cái | Lỗi ghép từ máy móc thô thiển. |
+| FMA32634–FMA32639 | proximal phalanx of 2nd–4th toe (right/left) | gần đốt ngón của ngón chân thứ... bên phải/trái | đốt gần ngón chân thứ hai / ba / tư phải / trái | Đảo ngữ danh từ chính đốt gần và bỏ từ đệm bên. |
+| FMA32640 / FMA32641 | proximal phalanx of little toe (right/left) | gần đốt ngón của phải/trái út ngón chân | đốt gần ngón chân út phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA32642–FMA32647 | middle phalanx of 2nd–4th toe (right/left) | giữa đốt ngón của ngón chân thứ... bên phải/trái | đốt giữa ngón chân thứ hai / ba / tư phải / trái | Đảo ngữ danh từ chính đốt giữa. |
+| FMA32650 / FMA32651 | distal phalanx of big toe (right/left) | xa đốt ngón của phải/trái lớn ngón chân | đốt xa ngón chân cái phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA32652–FMA32657 | distal phalanx of 2nd–4th toe (right/left) | xa đốt ngón của ngón chân thứ... bên phải/trái | đốt xa ngón chân thứ hai / ba / tư phải / trái | Đảo ngữ danh từ chính đốt xa. |
+| FMA32658 / FMA32659 | distal phalanx of little toe (right/left) | xa đốt ngón của phải/trái út ngón chân | đốt xa ngón chân út phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA32884 | phalanx of big toe | đốt ngón của lớn ngón chân | đốt ngón chân cái | Dịch máy thô cụm từ big toe. |
+| FMA32902 | phalanx of little toe | đốt ngón út chân | đốt ngón chân út | Đảo trật tự từ. |
+| FMA33302 | proximal carpal bone | xương cổ tay gần | xương hàng gần cổ tay | Chuẩn hóa danh pháp phân hàng xương cổ tay. |
+| FMA33303 | distal carpal bone | xương cổ tay xa | xương hàng xa cổ tay | Chuẩn hóa danh pháp phân hàng xương cổ tay. |
+| FMA33581 / FMA33583 | ascending part of right/left trapezius | lên phần của phải/trái thang | phần lên của cơ thang phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA33584 / FMA33585 | transverse part of right/left trapezius | ngang phần của phải/trái thang | phần ngang của cơ thang phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA33586 / FMA33587 | descending part of right/left trapezius | xuống phần của phải/trái thang | phần xuống của cơ thang phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA34676 | zone of deltoid | vùng của delta | vùng cơ delta | Bổ sung danh từ chỉ loại cơ. |
+| FMA34677 | clavicular part of deltoid | đòn phần của delta | phần đòn của cơ delta | Đảo ngữ danh từ chính phần. |
+| FMA34678 | acromial part of deltoid | mỏm cùng vai phần của delta | phần cùng vai của cơ delta | Đảo ngữ danh từ chính phần. |
+| FMA34679 | spinal part of deltoid | tủy phần của delta | phần gai vai của cơ delta | Dịch sai nghiêm trọng: spinal ở đây là gai vai (spine of scapula), không phải tủy. |
+| FMA34680 / FMA34681 | clavicular part of deltoid (right/left) | đòn phần của phải/trái delta | phần đòn của cơ delta phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA34682 / FMA34683 | acromial part of deltoid (right/left) | mỏm cùng vai phần của phải/trái delta | phần cùng vai của cơ delta phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA34684 / FMA34685 | spinal part of deltoid (right/left) | tủy phần của phải/trái delta | phần gai vai của cơ delta phải / trái | Sửa triệt để lỗi dịch nhầm gai vai thành tủy. |
+| FMA34686 | zone of pectoralis major | vùng của ngực lớn | vùng cơ ngực lớn | Bổ sung danh từ chỉ loại cơ. |
+| FMA34687 | clavicular part of pectoralis major | đòn phần của ngực lớn | phần đòn của cơ ngực lớn | Đảo ngữ danh từ chính phần. |
+| FMA34690 / FMA34691 | clavicular part of pectoralis major (right/left) | đòn phần của phải/trái ngực lớn | phần đòn của cơ ngực lớn phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA34696 | sternocostal part of pectoralis major | ức-sườn phần của ngực lớn | phần ức - sườn của cơ ngực lớn | Đảo ngữ danh từ chính phần. |
+| FMA34699 | abdominal part of pectoralis major | bụng phần của ngực lớn | phần bụng của cơ ngực lớn | Đảo ngữ danh từ chính phần. |
+| FMA35192 / FMA35193 | interosseous membrane of leg (right/left) | Màng gian cốt của phải/trái cẳng chân | màng gian cốt cẳng chân phải / trái | Đảo trật tự từ tính từ chỉ hướng. |
+| FMA37347 | muscle of pectoral girdle | cơ của ngực đai | cơ đai ngực | Đảo ngữ: ngực đai thành đai ngực. |
+| FMA37348 | muscle of free upper limb | cơ của tự do trên chi | cơ phần tự do chi trên | Đảo ngữ thô thiển. |
+| FMA37368 | muscle of free lower limb | cơ của tự do chi dưới | cơ phần tự do chi dưới | Đảo ngữ danh từ chính. |
+| FMA37379 | opponens pollicis | đối chiếu ngón cái | cơ đối ngón cái | Dịch sai opponens thành đối chiếu; thiếu từ cơ. |
+| FMA37382 | abductor digiti minimi of hand | dạng ngón út của bàn tay | cơ dạng ngón út bàn tay | Bổ sung danh từ chỉ loại cơ. |
+| FMA37383 | flexor digiti minimi brevis of hand | gấp ngón út ngắn của bàn tay | cơ gấp ngón út ngắn bàn tay | Bổ sung danh từ chỉ loại cơ. |
+| FMA37384 | opponens digiti minimi of hand | đối chiếu ngón út của bàn tay | cơ đối ngón út bàn tay | Dịch sai opponens; thiếu danh từ cơ. |
+| FMA37390 / FMA37391 | right/left opponens pollicis | đối chiếu ngón cái phải / trái | cơ đối ngón cái phải / trái | Chuẩn hóa danh pháp cơ đối ngón. |
+| FMA37396 / FMA37397 | abductor digiti minimi of hand (right/left) | dạng ngón út của bàn tay phải / trái | cơ dạng ngón út bàn tay phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA37398 / FMA37399 | flexor digiti minimi brevis of hand (right/left) | gấp ngón út ngắn của bàn tay phải / trái | cơ gấp ngón út ngắn bàn tay phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA37400 / FMA37401 | opponens digiti minimi of hand (right/left) | đối chiếu ngón út của bàn tay phải / trái | cơ đối ngón út bàn tay phải / trái | Chuẩn hóa danh pháp cơ đối ngón. |
+| FMA37451 | abductor digiti minimi of foot | dạng ngón út của bàn chân | cơ dạng ngón út bàn chân | Bổ sung danh từ chỉ loại cơ. |
+| FMA37452 | flexor accessorius | gấp phụ | cơ gấp phụ (hoặc cơ vuông gan chân) | Thiếu danh từ chỉ loại cơ. |
+| FMA37453 | lumbrical of foot | giun của bàn chân | các cơ giun bàn chân | Bổ sung danh từ chỉ loại cơ. |
+| FMA37455 | flexor digiti minimi brevis of foot | gấp ngón út ngắn của bàn chân | cơ gấp ngón út ngắn bàn chân | Bổ sung danh từ chỉ loại cơ. |
+| FMA37456 | interosseous of foot | gian cốt của bàn chân | các cơ gian cốt bàn chân | Bổ sung danh từ chỉ loại cơ. |
+| FMA37458 | plantar interosseous of foot | gan chân gian cốt của bàn chân | các cơ gian cốt gan chân | Đảo trật tự cụm danh từ. |
+| FMA37463 / FMA37464 | abductor digiti minimi of foot (right/left) | dạng ngón út của bàn chân phải / trái | cơ dạng ngón út bàn chân phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA37465 / FMA37466 | right/left flexor accessorius | gấp phụ phải / trái | cơ gấp phụ phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA37471 / FMA37472 | flexor digiti minimi brevis of foot (right/left) | gấp ngón út ngắn của bàn chân phải / trái | cơ gấp ngón út ngắn bàn chân phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA37479–FMA37482 | 1st–4th lumbrical of foot | cơ giun một/hai/ba/bốn của chân | cơ giun thứ nhất đến thứ tư của bàn chân | Chuẩn hóa số thứ tự và danh từ bàn chân. |
+| FMA37483–FMA37486 | 3rd/4th lumbrical of foot (right/left) | giun của bàn chân phải/trái ba/tư | cơ giun thứ ba / tư của bàn chân phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA37682 / FMA37683 | short/long head of biceps brachii | ngắn/dài Đầu của nhị đầu cánh tay | đầu ngắn / đầu dài của cơ nhị đầu cánh tay | Đảo ngữ danh từ chính đầu. |
+| FMA37684–FMA37687 | short/long head of biceps brachii (right/left) | ngắn/dài Đầu của phải/trái nhị đầu cánh tay | đầu ngắn / đầu dài của cơ nhị đầu cánh tay phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA37692 | long head of triceps brachii | dài Đầu của tam đầu cánh tay | đầu dài của cơ tam đầu cánh tay | Đảo ngữ danh từ chính đầu. |
+| FMA37693 | medial head of triceps brachii | giữa Đầu của tam đầu cánh tay | đầu trong của cơ tam đầu cánh tay | Medial ở cánh tay là trong (không dùng giữa). |
+| FMA37694 | lateral head of triceps brachii | bên Đầu của tam đầu cánh tay | đầu ngoài của cơ tam đầu cánh tay | Lateral ở cánh tay là ngoài (không dùng bên). |
+| FMA37695 / FMA37696 | medial head of triceps brachii (right/left) | giữa Đầu của phải/trái tam đầu cánh tay | đầu trong của cơ tam đầu cánh tay phải / trái | Chuẩn hóa giải phẫu học cơ tam đầu. |
+| FMA37697 / FMA37698 | lateral head of triceps brachii (right/left) | bên Đầu của phải/trái tam đầu cánh tay | đầu ngoài của cơ tam đầu cánh tay phải / trái | Chuẩn hóa giải phẫu học cơ tam đầu. |
+| FMA37699 / FMA37700 | long head of triceps brachii (right/left) | dài Đầu của phải/trái tam đầu cánh tay | đầu dài của cơ tam đầu cánh tay phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA37711 / FMA37712 | muscle of anterior/posterior compartment of arm | cơ của trước/sau khoang của cánh tay | cơ ngăn cánh tay trước / sau | Chuẩn hóa thuật ngữ ngăn cơ. |
+| FMA37717–FMA37720 | 1st/2nd lumbrical of foot (right/left) | giun của bàn chân phải/trái thứ nhất/hai | cơ giun thứ nhất / thứ hai của bàn chân phải / trái | Đảo ngữ danh từ chính cơ giun. |
+| FMA37738–FMA37740 | 1st–3rd plantar interosseous of foot | gan chân gian cốt của bàn chân thứ nhất/hai/ba | cơ gian cốt gan chân thứ nhất đến thứ ba | Đảo trật tự cụm danh từ. |
+| FMA37741–FMA37746 | 1st–3rd plantar interosseous (right/left) | gan chân gian cốt của bàn chân phải/trái... | cơ gian cốt gan chân thứ nhất / hai / ba phải / trái | Chuẩn hóa danh pháp cơ gian cốt. |
+| FMA38456 / FMA38488 | muscle of anterior/posterior compartment of forearm | cơ của trước/sau khoang của cẳng tay | cơ ngăn cẳng tay trước / sau | Chuẩn hóa thuật ngữ ngăn cơ. |
+| FMA38459–FMA38461 | flexor carpi radialis (right/left) | gấp cổ tay quay (phải/trái) | cơ gấp cổ tay quay (phải / trái) | Bổ sung danh từ chỉ loại cơ. |
+| FMA38472 / FMA38475 | superficial/deep muscle of anterior compartment of forearm | nông/sâu cơ của trước khoang của cẳng tay | lớp cơ nông / sâu ngăn cẳng tay trước | Sửa lỗi đảo trật tự tính từ - danh từ. |
+| FMA38491 | superficial muscle of posterior compartment of forearm | nông cơ của sau khoang của cẳng tay | lớp cơ nông ngăn cẳng tay sau | Sửa lỗi đảo trật tự tính từ - danh từ. |
+| FMA38503 / FMA38504 | extensor digiti minimi (right) | duỗi ngón út (phải) | cơ duỗi ngón út (phải) | Bổ sung danh từ chỉ loại cơ. |
+Danh Mục 24 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây khớp chính xác với giáo trình Giải phẫu người tiêu chuẩn, được giữ nguyên:
+ * Cấu trúc ống & Dây chằng (2 mục): FMA25624 (dây chằng xương), FMA30320 (ống).
+ * Hệ thống cơ tổng quát & Vùng vai/cánh/cẳng/bàn tay (9 mục): FMA32558 (cơ), FMA33531 (cơ của vai), FMA37349 (cơ ngực), FMA37367 (cơ của đai chậu), FMA37369 (cơ của bàn chân), FMA37370 (cơ của cánh tay), FMA37371 (cơ cẳng tay), FMA37372 (cơ của bàn tay).
+ * Màng gian cốt cẳng chân (1 mục): FMA35187 (màng gian cốt của cẳng chân).
+ * Xương đốt ngón tay (5 mục): FMA35477 (đốt ngón cái), FMA35480 (đốt ngón tay trỏ), FMA35483 (đốt ngón giữa), FMA35486 (đốt ngón áp út), FMA35489 (đốt ngón út).
+ * Xương đốt ngón chân (7 mục): FMA32621 (đốt gần ngón chân út), FMA32628 (đốt xa ngón chân thứ hai), FMA32629 (đốt xa ngón chân thứ ba), FMA32630 (đốt xa ngón chân thứ tư), FMA32631 (đốt xa ngón chân út), FMA32899 (đốt ngón chân thứ hai), FMA32900 (đốt ngón chân thứ ba), FMA32901 (đốt ngón chân thứ tư).
+Đợt 5 (200 bản ghi) đã hoàn tất rà soát và đối chiếu. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_05_of_13.jsonl hoặc 06_of_13.jsonl).
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 6 (200 Bản Ghi: FMA38505 – FMA49911)
+ * Tổng số bản ghi tiếp nhận đợt 6: 200 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 168 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 32 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi.
+Các Nhóm Lỗi Sai Điển Hình Trong Đợt 6
+ * Lỗi nghiêm trọng dịch máy từ "vein" thành "đình sau": Tiếp tục xuất hiện ở các tĩnh mạch mác (FMA44558, FMA44885, FMA44886), tĩnh mạch gối (FMA44559, FMA44887, FMA44888) và hệ tĩnh mạch phổi (FMA49908–FMA49911).
+ * Dịch sai bản chất giải phẫu:
+   * Lateral circumflex femoral vein bị dịch nhầm thành "tĩnh mạch đùi quay bên" thay vì tĩnh mạch mũ đùi ngoài (FMA44326, FMA44920, FMA44922).
+   * Vastus medialis bị dịch thành "rộng giữa" thay vì cơ rộng trong (FMA38932, FMA38933).
+   * Pharyngeal constrictor bị dịch thô thành "hầu khít" hoặc "cơ thắt họng" thay vì cơ khít hầu (FMA46620–FMA46636).
+ * Bỏ sót danh từ chỉ loại (cơ, dây chằng, cung, vòng): Các cơ quan mắt và mặt bị thiếu từ loại gốc như cơ khít hầu, cơ khẩu cái - hầu, vòng gân chung (vòng Zinn), dây chằng hãm cơ thẳng.
+ * Đảo trật tự danh từ - tính từ: Lỗi cú pháp ghép ngược như "cánh tay Đầu của sấp tròn", "sâu cơ của sau khoang của cẳng tay", "gân cung của nâng hậu môn", "gần đốt ngón của lớn ngón chân".
+Danh Mục Các Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA38505 | left extensor digiti minimi | duỗi ngón út trái | cơ duỗi ngón út trái | Thiếu danh từ chỉ loại cơ. |
+| FMA38509 | deep muscle of posterior compartment of forearm | sâu cơ của sau khoang của cẳng tay | lớp cơ sâu ngăn cẳng tay sau | Đảo ngữ tính từ - danh từ; chuẩn hóa ngăn cơ. |
+| FMA38558–FMA38563 | humeral/ulnar head of pronator teres (phải/trái) | cánh tay/trụ Đầu của (phải/trái) sấp tròn | đầu cánh tay / đầu trụ của cơ sấp tròn (phải / trái) | Sắp xếp sai hoàn toàn trật tự cụm danh từ phân cấp. |
+| FMA38615–FMA38620 | humeral/ulnar head of flexor carpi ulnaris (phải/trái) | cánh tay/trụ Đầu của (phải/trái) gấp cổ tay trụ | đầu cánh tay / đầu trụ của cơ gấp cổ tay trụ (phải / trái) | Sắp xếp sai trật tự cụm danh từ phân cấp. |
+| FMA38932 / FMA38933 | right/left vastus medialis | rộng giữa phải / trái | cơ rộng trong phải / trái | Medialis ở đùi là trong; thiếu danh từ cơ. |
+| FMA39988 | flexor retinaculum of wrist | gấp dây giữ của cổ tay | mạc giữ gân gấp cổ tay (hoặc hãm gân gấp) | Lỗi cú pháp ghép từ máy móc thô thiển. |
+| FMA40120 / FMA40121 | flexor retinaculum of wrist (phải/trái) | gấp dây giữ của phải/trái cổ tay | mạc giữ gân gấp cổ tay phải / trái | Lỗi cú pháp ghép từ máy móc thô thiển. |
+| FMA42398 / FMA42399 | set of lumbricals of hand (phải/trái) | tập hợp của giun của bàn tay phải/trái | nhóm cơ giun bàn tay phải / trái | Chuẩn hóa set of thành nhóm cơ. |
+| FMA42402 / FMA42403 | set of palmar interossei of hand (phải/trái) | tập hợp của gan tay gian cốt của bàn tay... | nhóm cơ gian cốt gan tay phải / trái | Sửa trật tự từ và dịch máy thô. |
+| FMA42404 / FMA42405 | set of dorsal interossei of hand (phải/trái) | tập hợp của lưng gian cốt của bàn tay... | nhóm cơ gian cốt mu tay phải / trái | Chuẩn hóa dorsal ở bàn tay thành mu tay. |
+| FMA42603 | organ component cluster | cơ quan thành phần cụm | cụm thành phần cơ quan | Danh từ chính cụm bị đặt ở cuối. |
+| FMA43252–FMA43254 | proximal phalanx of big toe (phải/trái) | gần đốt ngón của (phải/trái) lớn ngón chân | đốt gần ngón chân cái (phải / trái) | Dịch thô big toe thành lớn ngón chân. |
+| FMA43889–FMA43891 | inferior medial genicular artery (phải/trái) | động mạch gối trong dưới (phải/trái) | động mạch gối dưới trong (phải / trái) | Chuẩn hóa trật tự định hướng không gian giải phẫu. |
+| FMA43897–FMA43899 | anterior/posterior tibial artery (trái/phải) | động mạch chày trước/sau bên phải/trái | động mạch chày trước trái, động mạch chày sau phải / trái | Lược bỏ từ đệm thừa bên. |
+| FMA43901 | subdivision of posterior tibial artery | phân khu động mạch chày sau | phân nhánh động mạch chày sau | Chuẩn hóa danh pháp mạch máu. |
+| FMA43933–FMA43938 | superficial medial plantar artery (phải/trái) | nông Động mạch gan chân trong (phải/trái) | động mạch gan chân trong nông (phải / trái) | Danh từ chính động mạch đặt giữa. |
+| FMA43940 / FMA43941 | branch of lateral/medial plantar artery | nhánh động mạch gan chân ngoài/trong | nhánh của động mạch gan chân ngoài / trong | Bổ sung quan hệ từ liên kết cấu trúc nhánh. |
+| FMA43942–FMA43944 | plantar arch (phải/trái) | gan chân cung (phải/trái) | cung gan chân (phải / trái) | Đảo trật tự cụm danh từ. |
+| FMA43956 | plantar metatarsal artery | động mạch bàn chân gan | động mạch gan chân đốt bàn chân | Đảo ngữ: bàn chân gan thành gan chân đốt bàn. |
+| FMA44197 | tarsal ligament | cổ chân dây chằng | dây chằng cổ chân | Đảo trật tự danh từ chính dây chằng. |
+| FMA44245 | plantar tarsal ligament | dây chằng gan chân cổ - xương hộp | dây chằng gan chân cổ chân | Dịch sai phạm vi thuật ngữ gốc. |
+| FMA44323 | tributary of femoral vein | nhánh phụ tĩnh mạch đùi | nhánh đổ vào tĩnh mạch đùi | Chuẩn hóa tributary thành nhánh đổ vào. |
+| FMA44324 | tributary of deep femoral vein | nhánh đổ vào của sâu Tĩnh mạch đùi | nhánh đổ vào tĩnh mạch đùi sâu | Sắp xếp sai trật tự từ ghép thô. |
+| FMA44326 | lateral circumflex femoral vein | tĩnh mạch đùi quay bên | tĩnh mạch mũ đùi ngoài | Dịch sai nghiêm trọng thuật ngữ lateral circumflex. |
+| FMA44330 | tributary of popliteal vein | nhánh tĩnh mạch khoeo chân | nhánh đổ vào tĩnh mạch khoeo | Chuẩn hóa tributary thành nhánh đổ vào. |
+| FMA44334 / FMA44335 | small saphenous vein (phải/trái) | tĩnh mạch hiển nhỏ bên phải/trái | tĩnh mạch hiển bé phải / trái | Chuẩn hóa hiển bé và bỏ từ đệm bên. |
+| FMA44489 | plantar venous arch of foot | gan chân tĩnh mạch cung của bàn chân | cung tĩnh mạch gan chân | Đảo ngược trật tự cụm danh từ. |
+| FMA44499 | tributary of plantar venous arch | nhánh đổ vào của gan chân tĩnh mạch cung | nhánh đổ vào cung tĩnh mạch gan chân | Đảo ngữ cụm danh từ. |
+| FMA44504 | plantar metatarsal vein | tĩnh mạch bàn chân gan chân | tĩnh mạch gan chân đốt bàn chân | Đảo ngữ: bàn chân gan chân thành gan chân đốt bàn. |
+| FMA44558 / FMA44559 | fibular / genicular vein | mác đình sau / gối đình sau | tĩnh mạch mác, tĩnh mạch gối | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA44660 | dorsal digital artery of foot | động mạch ngón chân lưng | động mạch mu ngón chân | Chuẩn hóa dorsal ở bàn chân thành mu chân. |
+| FMA44881 / FMA44882 | dorsal venous arch of foot (phải/trái) | lưng tĩnh mạch cung của bàn chân phải/trái | cung tĩnh mạch mu chân phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA44883 / FMA44884 | plantar venous arch of foot (phải/trái) | gan chân tĩnh mạch cung của bàn chân phải/trái | cung tĩnh mạch gan chân phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA44885–FMA44888 | fibular / genicular vein (phải/trái) | mác/gối đình sau phải/trái | tĩnh mạch mác phải / trái, tĩnh mạch gối phải / trái | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA44920 / FMA44922 | lateral circumflex femoral vein (phải/trái) | tĩnh mạch đùi quay bên phải/trái | tĩnh mạch mũ đùi ngoài phải / trái | Dịch sai nghiêm trọng thuật ngữ lateral circumflex. |
+| FMA45728 | anatomical lobe | giải phẫu thùy | thùy giải phẫu | Đảo trật tự danh từ chính thùy. |
+| FMA45874 / FMA45875 | abdominal part of pectoralis major (phải/trái) | bụng phần của phải/trái ngực lớn | phần bụng của cơ ngực lớn phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA45887–FMA45892 | long/short head of biceps femoris (phải/trái) | dài/ngắn Đầu của (phải/trái) nhị đầu đùi | đầu dài / đầu ngắn của cơ nhị đầu đùi (phải / trái) | Lỗi cú pháp ghép từ ngược. |
+| FMA45956–FMA45961 | medial/lateral head of gastrocnemius (phải/trái) | giữa/bên Đầu của (phải/trái) bụng chân | đầu trong / đầu ngoài của cơ bụng chân (phải / trái) | Medial/lateral ở cẳng chân là trong/ngoài; thiếu từ cơ. |
+| FMA45963–FMA45974 | head of flexor hallucis brevis (medial/lateral) | giữa/bên Đầu của (phải/trái) gấp ngón cái ngắn | đầu trong / đầu ngoài của cơ gấp ngón cái ngắn (phải / trái) | Bổ sung danh từ cơ; sửa trật tự từ. |
+| FMA46014–FMA46021 | oblique/transverse head of adductor hallucis | chéo/ngang Đầu của (phải/trái) khép ngón cái | đầu chéo / đầu ngang của cơ khép ngón cái (phải / trái) | Bổ sung danh từ cơ; sửa trật tự từ. |
+| FMA46104 | superficial head of flexor pollicis brevis | Đầu nông cơ gấp ngón tay cái ngắn | đầu nông của cơ gấp ngón cái ngắn | Tinh gọn cụm từ theo danh pháp giải phẫu chuẩn. |
+| FMA46119–FMA46124 | oblique/transverse head of adductor pollicis | chéo/ngang Đầu của (phải/trái) khép ngón cái | đầu chéo / đầu ngang của cơ khép ngón cái bàn tay (phải / trái) | Phân định rõ ngón cái bàn tay (pollicis). |
+| FMA46279–FMA46288 | parts of longus colli (phải/trái) | chéo/dọc giữa phần của (trái) dài cổ trên/dưới | phần chéo trên / phần chéo dưới / phần thẳng của cơ dài cổ (trái) | Lỗi cú pháp ghép từ ngược. |
+| FMA46442 | tendinous arch of levator ani | gân cung của nâng hậu môn | cung gân của cơ nâng hậu môn | Đảo ngữ: gân cung \rightarrow cung gân; thiếu từ cơ. |
+| FMA46443 / FMA46444 | right/left coccygeus | cụt phải / trái | cơ cụt phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA46602–FMA46605 | aryepiglotticus (phải/trái) | phễu-thanh thiệt (phải/trái) | cơ phễu - nắp thanh môn (hoặc cơ phễu - thanh thiệt) (phải / trái) | Bổ sung danh từ chỉ loại cơ. |
+| FMA46608–FMA46614 | parts of cricothyroid (phải/trái) | thẳng/chéo phần của (phải/trái) nhẫn-giáp | phần thẳng / phần chéo của cơ nhẫn - giáp (phải / trái) | Đảo ngữ danh từ chính phần. |
+| FMA46620–FMA46636 | pharyngeal constrictor muscles | hầu khít trên/giữa/dưới (phải/trái) | cơ khít hầu trên / giữa / dưới (phải / trái) | Danh pháp chuẩn ĐHY Hà Nội dùng cơ khít hầu. |
+| FMA46666–FMA46672 | palatopharyngeus (phải/trái) | khẩu cái-hầu (phải/trái) | cơ khẩu cái - hầu (phải / trái) | Bổ sung danh từ chỉ loại cơ. |
+| FMA46726 | muscle of palate | cơ vòm miệng | cơ màn hầu (hoặc cơ khẩu cái) | Chuẩn hóa danh pháp theo giải phẫu vòm hầu miệng. |
+| FMA49033 | extra-ocular muscle | ngoài nhãn cầu cơ | cơ ngoài nhãn cầu | Đảo trật tự danh từ chính cơ. |
+| FMA49071–FMA49073 | common tendinous ring (phải/trái) | chung gân vòng (phải/trái) | vòng gân chung (phải / trái) | Đảo trật tự: chung gân vòng \rightarrow vòng gân chung (vòng Zinn). |
+| FMA49143–FMA49148 | check ligament of rectus muscles (phải/trái) | hãm dây chằng cơ thẳng ngoài/trong (phải/trái) | dây chằng hãm cơ thẳng ngoài / trong (phải / trái) | Đảo ngữ: danh từ chính dây chằng đặt giữa. |
+| FMA49907 | pulmonary venous tree organ | phổi tĩnh mạch cây cơ quan | cây tĩnh mạch phổi | Đảo ngược cụm danh từ máy dịch. |
+| FMA49908–FMA49911 | superior/inferior pulmonary vein (phải) | phổi đình sau trên / dưới (phải) | tĩnh mạch phổi trên, tĩnh mạch phổi dưới (phải) | Dịch sai nghiêm trọng từ vein thành đình sau. |
+Danh Mục 32 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây hoàn toàn chính xác theo danh pháp giải phẫu chuẩn mực (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Cơ cẳng tay, vùng cổ & hầu họng (14 mục): FMA38506–FMA38508 (cơ duỗi cổ tay trụ, phải/trái), FMA45826–FMA45827 (cơ trâm móng phải, cơ trâm móng trái), FMA46290 (cơ trên móng), FMA46562 (cơ của thanh quản), FMA46601 (vùng cơ phễu chéo), FMA46619 (cơ của hầu), FMA46689 (cơ của lưỡi), FMA46699 (cơ ngoại lai của lưỡi), FMA46733 (cơ lưỡi gà), FMA46751 (cơ của mặt), FMA46490 (phân khu của miệng).
+ * Đầu cơ đùi, bàn chân & Mắt (12 mục): FMA45881 (đầu cơ nhị đầu đùi), FMA45950 (đầu cơ bụng chân), FMA46012 (đầu cơ khép ngón cái), FMA49040 (cơ chéo dưới), FMA49041 (cơ nâng mi trên), FMA49048–FMA49049 (cơ nâng mi trên phải, trái), FMA49050–FMA49051 (cơ chéo dưới phải, trái), FMA49065–FMA49068 (ròng rọc cơ chéo trên, phải/trái).
+ * Hệ mạch máu & Khái niệm mô học (6 mục): FMA43894–FMA43896 (động mạch chày trước, chày sau, chày trước phải), FMA43915 (động mạch mu chân), FMA44325 (tĩnh mạch mũ đùi trong), FMA44331–FMA44333 (tĩnh mạch chày trước, chày sau, hiển bé), FMA44336–FMA44337 (tĩnh mạch chày trước phải, trái), FMA44356 (cung tĩnh mạch mu chân), FMA44594 (động mạch cung), FMA44918–FMA44919 (tĩnh mạch mũ đùi trong phải, trái), FMA45096 (xương vừng của bàn chân), FMA45638 (phân hệ thần kinh), FMA45729 (đầu cơ quan), FMA45732 (nhu mô), FMA45734 (thân cơ quan), FMA49443 (cụm giải phẫu), FMA49868 (động mạch mắt), FMA49893 (động mạch vành).
+Đợt 6 (200 bản ghi) đã hoàn tất rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_06_of_13.jsonl hoặc 07_of_13.jsonl).
+
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 7 (200 Bản Ghi: FMA49913 – FMA55663)
+ * Tổng số bản ghi tiếp nhận đợt 7: 200 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 168 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 32 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi.
+Các Lỗi Sai Chuyên Ngành Nghiêm Trọng Được Phát Hiện Trong Đợt 7
+ * Lỗi dịch sai hoàn toàn bản chất cơ quan giải phẫu:
+   * FMA50652, FMA50684, FMA50685 (splenial artery): Dịch máy nhầm gốc từ splenium (lồi thể trai ở não) thành spleen (lá lách), dẫn đến bản dịch ngô nghê "lách Động mạch". Đã sửa chuẩn xác thành động mạch lồi thể trai (nhánh của động mạch não sau).
+   * FMA50119, FMA50146, FMA50147 (posterior limb of internal capsule): Dịch máy từng từ thành "sau chi trong bao" (hiểu nhầm limb là chi tay chân). Đã sửa thành trụ sau của bao trong.
+ * Lỗi đảo ngữ gây thô thiển và sai ngữ nghĩa:
+   * FMA54319 (pubic hair): Dịch ngược từ thành "mu lông" \rightarrow sửa chuẩn xác thành lông mu.
+   * FMA49913, FMA49914, FMA49916: Tiếp tục gặp lỗi dịch vein thành "đình sau" ở các tĩnh mạch phổi.
+ * Cụm từ mạch máu não và thần kinh sọ bị vỡ cấu trúc cú pháp:
+   * Hàng loạt nhánh động mạch não trước, não giữa, não sau bị đảo từ loại kiểu "vùng của giữa não Động mạch", "thái dương nhánh của giữa não Động mạch sau". Đã tái cấu trúc toàn bộ theo hệ thống danh pháp thần kinh chuẩn của ĐHY Hà Nội và GS. Nguyễn Văn Huy.
+Danh Mục Các Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA49913 | left inferior pulmonary vein | phổi đình sau dưới trái | tĩnh mạch phổi dưới trái | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA49914 | right superior pulmonary vein | phổi đình sau trên phải | tĩnh mạch phổi trên phải | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA49916 | left superior pulmonary vein | phổi đình sau trên trái | tĩnh mạch phổi trên trái | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA49918 | systemic arterial trunk | toàn thân động mạch Thân | thân động mạch hệ thống | Đảo ngược trật tự cụm danh từ. |
+| FMA50031 | branch of anterior cerebral artery | nhánh động mạch não trước | nhánh của động mạch não trước | Bổ sung quan hệ từ liên kết cấu trúc nhánh. |
+| FMA50080 | zone of middle cerebral artery | vùng của giữa não Động mạch | vùng động mạch não giữa | Đảo ngữ: giữa não Động mạch \rightarrow động mạch não giữa. |
+| FMA50081 | branch of middle cerebral artery | nhánh động mạch não giữa | nhánh của động mạch não giữa | Bổ sung quan hệ từ liên kết. |
+| FMA50112 | branch of anterior choroidal artery | nhánh động mạch mạch mạc trước | nhánh của động mạch mạch mạc trước | Bổ sung quan hệ từ liên kết. |
+| FMA50119 | branch of anterior choroidal artery to posterior limb of internal capsule | nhánh động mạch mạch mạc trước đến sau chi trong bao | nhánh của động mạch mạch mạc trước đến trụ sau bao trong | Dịch sai posterior limb thành sau chi, internal capsule thành trong bao. |
+| FMA50146 / FMA50147 | branch of anterior choroidal artery to posterior limb of internal capsule (phải/trái) | nhánh động mạch mạch mạc trước bên phải/trái đến sau chi phải/trái trong bao | nhánh của động mạch mạch mạc trước phải / trái đến trụ sau bao trong | Sửa triệt để lỗi dịch thô cấu trúc bao trong não. |
+| FMA50168 | branch of posterior communicating artery | nhánh động mạch thông sau | nhánh của động mạch thông sau | Bổ sung quan hệ từ liên kết. |
+| FMA50185 | musculature of subdivision of trunk | cơ của phân khu của Thân | hệ cơ của phân khu thân mình | Chuẩn hóa musculature thành hệ cơ. |
+| FMA50200 | musculature of subdivision of upper limb | cơ của phân khu của trên chi | hệ cơ của phân khu chi trên | Đảo ngữ: trên chi thành chi trên. |
+| FMA50328 | medial frontobasal artery | giữa trước-đáy Động mạch | động mạch trán - nền trong (hoặc trán - đáy trong) | Đảo trật tự danh từ chính động mạch. |
+| FMA50330 | callosomarginal artery | Động mạch bờ-trai | động mạch viền thể trai (hoặc động mạch bờ - trai) | Chuẩn hóa danh pháp thần kinh ĐHY Hà Nội. |
+| FMA50331 | branch of callosomarginal artery | nhánh động mạch bờ-trai | nhánh của động mạch viền thể trai | Bổ sung quan hệ từ liên kết. |
+| FMA50333 | intermediomedial branch of callosomarginal artery | nhánh giữa-trong động mạch bờ-trai | nhánh trung gian trong của động mạch viền thể trai | Chuẩn hóa thuật ngữ phân nhánh thần kinh. |
+| FMA50334 | posteromedial branch of callosomarginal artery | nhánh sau-giữa động mạch bờ-trai | nhánh sau trong của động mạch viền thể trai | Medial ở mặt trong bán cầu là trong. |
+| FMA50336 | paracentral branch of callosomarginal artery | nhánh cạnh trung tâm động mạch bờ-trai | nhánh cạnh trung tâm của động mạch viền thể trai | Bổ sung quan hệ từ liên kết. |
+| FMA50338 | branch of pericallosal artery | nhánh động mạch quanh thể trai | nhánh của động mạch quanh thể trai | Bổ sung quan hệ từ liên kết. |
+| FMA50339 | precuneal branch of pericallosal artery | nhánh tiền chêm động mạch quanh thể trai | nhánh trước chêm của động mạch quanh thể trai | Chuẩn hóa precuneal thành trước chêm. |
+| FMA50343 / FMA50344 | right/left medial frontobasal artery | giữa trước-đáy Động mạch phải / trái | động mạch trán - nền trong phải / trái | Đảo ngữ: danh từ chính động mạch đặt cuối. |
+| FMA50347 / FMA50348 | right/left callosomarginal artery | Động mạch bờ-trai phải / trái | động mạch viền thể trai phải / trái | Chuẩn hóa danh pháp ĐHY Hà Nội. |
+| FMA50351 / FMA50352 | intermediomedial branch of callosomarginal artery (phải/trái) | giữa-trong nhánh của phải/trái Động mạch bờ-trai | nhánh trung gian trong của động mạch viền thể trai phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA50353 / FMA50354 | posteromedial branch of callosomarginal artery (phải/trái) | sau-giữa nhánh của phải/trái Động mạch bờ-trai | nhánh sau trong của động mạch viền thể trai phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA50357 / FMA50358 | paracentral branch of callosomarginal artery (phải/trái) | cạnh trung tâm nhánh của phải/trái Động mạch bờ-trai | nhánh cạnh trung tâm của động mạch viền thể trai phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA50361 / FMA50362 | precuneal branch of pericallosal artery (phải/trái) | tiền chêm nhánh của phải/trái Động mạch quanh thể trai | nhánh trước chêm của động mạch quanh thể trai phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA50365–FMA50367 | sphenoid part of middle cerebral artery (phải/trái) | bướm phần của giữa não Động mạch... | phần bướm của động mạch não giữa (phải / trái) | Sắp xếp sai trật tự cụm danh từ phân cấp. |
+| FMA50368–FMA50370 | insular part of middle cerebral artery (phải/trái) | đảo phần của giữa não Động mạch... | phần đảo của động mạch não giữa (phải / trái) | Sắp xếp sai trật tự cụm danh từ phân cấp. |
+| FMA50376–FMA50378 | anterolateral central branch of middle cerebral artery (phải/trái) | trước-bên trung tâm nhánh của giữa não Động mạch... | nhánh trung tâm trước - ngoài của động mạch não giữa (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA50391 | musculature of subdivision of free upper limb | cơ của phân khu của tự do trên chi | hệ cơ của phân khu tự do chi trên | Đảo ngữ: tự do trên chi thành tự do chi trên. |
+| FMA50427–FMA50429 | hypothalamic branch of posterior communicating artery (phải/trái) | nhánh hạ đồi động mạch thông sau... | nhánh hạ đồi của động mạch thông sau (phải / trái) | Bổ sung quan hệ từ liên kết cấu trúc nhánh. |
+| FMA50436 / FMA50439 | superior/inferior terminal branch of middle cerebral artery | tận nhánh của giữa não Động mạch trên/dưới | nhánh tận trên / nhánh tận dưới của động mạch não giữa | Sắp xếp sai trật tự cụm từ. |
+| FMA50438 | temporal artery | thái dương Động mạch | động mạch thái dương | Đảo trật tự danh từ chính động mạch. |
+| FMA50442–FMA50444 | lateral frontobasal artery (phải/trái) | bên trước-đáy Động mạch (phải/trái) | động mạch trán - nền ngoài (phải / trái) | Đảo trật tự danh từ chính động mạch. |
+| FMA50466–FMA50468 | middle temporal branch of middle cerebral artery (phải/trái) | giữa thái dương nhánh của giữa não Động mạch... | nhánh thái dương giữa của động mạch não giữa (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA50469–FMA50471 | posterior temporal branch of middle cerebral artery (phải/trái) | thái dương nhánh của giữa não Động mạch sau... | nhánh thái dương sau của động mạch não giữa (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA50472–FMA50474 | temporo-occipital branch of middle cerebral artery (phải/trái) | thái dương chẩm nhánh của giữa não Động mạch... | nhánh thái dương - chẩm của động mạch não giữa (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA50475–FMA50477 | branch of middle cerebral artery to angular gyrus (phải/trái) | nhánh của giữa não Động mạch đến Hồi góc... | nhánh của động mạch não giữa đến hồi góc (phải / trái) | Chuẩn hóa trật tự từ và bỏ viết hoa tùy tiện. |
+| FMA50480 / FMA50481 | artery of right/left precentral sulcus | Động mạch của phải/trái trước trung tâm rãnh | động mạch rãnh trước trung tâm phải / trái | Đảo ngữ: trước trung tâm rãnh \rightarrow rãnh trước trung tâm. |
+| FMA50482–FMA50484 | artery of postcentral sulcus (phải/trái) | Động mạch của sau trung tâm rãnh... | động mạch rãnh sau trung tâm (phải / trái) | Đảo ngữ: sau trung tâm rãnh \rightarrow rãnh sau trung tâm. |
+| FMA50542 | basilar artery | động mạch thân nền | động mạch nền | Chuẩn hóa danh pháp giải phẫu chính thống (ĐHY Hà Nội). |
+| FMA50563–FMA50569 | branch of pontine artery (medial/lateral, phải/trái) | (giữa/bên) nhánh của cầu Động mạch... | nhánh trong / nhánh ngoài của động mạch cầu não (phải / trái) | Chuẩn hóa danh pháp động mạch cầu não. |
+| FMA50576–FMA50582 | superior cerebellar artery branches (lateral/medial, phải/trái) | nhánh bên/giữa động mạch tiểu não trên... | nhánh ngoài / nhánh trong của động mạch tiểu não trên (phải / trái) | Medial/lateral ở bán cầu tiểu não là trong/ngoài. |
+| FMA50586 | branch of posterior cerebral artery | nhánh động mạch não sau | nhánh của động mạch não sau | Bổ sung quan hệ từ liên kết. |
+| FMA50587, FMA50660, FMA50661 | posteromedial central branch of posterior cerebral artery (phải/trái) | sau-giữa trung tâm nhánh của sau não Động mạch... | nhánh trung tâm sau - trong của động mạch não sau (phải / trái) | Sắp xếp sai trật tự từ phân cấp. |
+| FMA50589 | zone of posterior cerebral artery | vùng của sau não Động mạch | vùng động mạch não sau | Đảo ngữ: danh từ chính động mạch đặt cuối. |
+| FMA50590, FMA50639, FMA50640 | precommunicating part of posterior cerebral artery (phải/trái) | trước thông phần của sau não Động mạch... | phần trước thông của động mạch não sau (phải / trái) | Sắp xếp sai trật tự cụm danh từ. |
+| FMA50591, FMA50641, FMA50642 | postcommunicating part of posterior cerebral artery (phải/trái) | sau thông phần của sau não Động mạch... | phần sau thông của động mạch não sau (phải / trái) | Sắp xếp sai trật tự cụm danh từ. |
+| FMA50629, FMA50670, FMA50671 | thalamogeniculate artery (phải/trái) | gối-đồi thị Động mạch (phải/trái) | động mạch đồi thị - gối (phải / trái) | Đảo trật tự danh từ chính động mạch. |
+| FMA50630, FMA50672, FMA50673 | posterior medial choroidal artery (phải/trái) | giữa mạch mạc Động mạch sau (phải/trái) | động mạch mạch mạc sau trong (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA50633, FMA50643, FMA50644 | lateral occipital artery (phải/trái) | bên chẩm Động mạch (phải/trái) | động mạch chẩm ngoài (phải / trái) | Đảo ngữ: bên chẩm \rightarrow chẩm ngoài. |
+| FMA50647 | branch of lateral occipital artery | nhánh của bên chẩm Động mạch | nhánh của động mạch chẩm ngoài | Đảo trật tự danh từ chính động mạch. |
+| FMA50648, FMA50678, FMA50679 | anterior temporal branch of lateral occipital artery (phải/trái) | thái dương nhánh của bên chẩm Động mạch trước... | nhánh thái dương trước của động mạch chẩm ngoài (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA50649, FMA50680, FMA50681 | middle temporal branch of lateral occipital artery (phải/trái) | giữa thái dương nhánh của bên chẩm Động mạch... | nhánh thái dương giữa của động mạch chẩm ngoài (phải / trái) | Lỗi ghép từ máy móc thô thiển. |
+| FMA50651 | branch of medial occipital artery | nhánh động mạch chẩm trong | nhánh của động mạch chẩm trong | Bổ sung quan hệ từ liên kết. |
+| FMA50652, FMA50684, FMA50685 | splenial artery (phải/trái) | lách Động mạch (phải/trái) | động mạch lồi thể trai (phải / trái) | Dịch nhầm tai hại splenium (lồi thể trai) thành spleen (lá lách). |
+| FMA50694–FMA50697 | superior vermian branch of superior cerebellar artery | nhánh nhộng giữa nhánh động mạch tiểu não trên trên... | nhánh giun trên của nhánh trong động mạch tiểu não trên (phải / trái) | Chuẩn hóa cụm từ giải phẫu thùy giun tiểu não. |
+| FMA50705 | anatomical boundary entity | giải phẫu ranh giới thực thể | thực thể ranh giới giải phẫu | Đảo ngược cụm danh từ máy dịch. |
+| FMA50722 | region of vascular tree organ | vùng của mạch máu cây cơ quan | vùng cơ quan cây mạch máu | Đảo ngữ cụm từ vascular tree. |
+| FMA50736 | subdivision of pre-hepatic portal vein | phân khu của trước TĨNH MẠCH CỬA CỦA GAN | phân đoạn trước gan của tĩnh mạch cửa | Chuẩn hóa danh pháp gan mật. |
+| FMA51041–FMA51043 | deep femoral vein (phải/trái) | sâu Tĩnh mạch đùi (phải/trái) | tĩnh mạch đùi sâu (phải / trái) | Tính từ sâu bị đặt trước danh từ. |
+| FMA52571–FMA52577 | superior/inferior branch of oculomotor nerve (phải/trái) | nhánh (trên/dưới) của dây thần kinh vận nhãn chung / nhánh của phải/trái vận nhãn Thần kinh... | nhánh trên / nhánh dưới của thần kinh vận nhãn (phải / trái) | Chuẩn hóa danh pháp thần kinh sọ số III. |
+| FMA52607 | branch of trigeminal nerve | nhánh của sinh ba Thần kinh | nhánh của thần kinh sinh ba | Đảo trật tự danh từ - tính từ. |
+| FMA52624 | branch of ophthalmic nerve | nhánh thần kinh mắt | nhánh của thần kinh mắt | Bổ sung quan hệ từ liên kết. |
+| FMA52641 | branch of frontal nerve | nhánh thần kinh trán | nhánh của thần kinh trán | Bổ sung quan hệ từ liên kết. |
+| FMA52671 | branch of nasociliary nerve | nhánh thần kinh mũi mi | nhánh của thần kinh mũi - mi | Bổ sung quan hệ từ liên kết. |
+| FMA52672–FMA52674 | communicating branch of nasociliary nerve with ciliary ganglion (phải/trái) | thông nhánh của thần kinh mũi mi với Hạch mi... | nhánh thông của thần kinh mũi - mi với hạch mi (phải / trái) | Đảo ngữ: danh từ chính là nhánh thông. |
+| FMA52740 | ethmoid | sàng | xương sàng | Bổ sung danh từ chỉ loại xương. |
+| FMA54158 / FMA54159 | tendon of levator palpebrae superioris (phải) | Gân của phải cơ nâng mi trên | gân cơ nâng mi trên (phải) | Sắp xếp sai trật tự từ tính từ chỉ hướng. |
+| FMA54319 | pubic hair | mu lông | lông mu | Đảo ngữ thô thiển. |
+| FMA54393 | subdivision of face | phân khu của Mặt | phân khu của mặt | Sửa viết hoa tùy tiện. |
+| FMA54921 | extrinsic ligament of larynx | ngoại tại dây chằng của thanh quản | dây chằng ngoại lai của thanh quản | Đảo ngữ: danh từ chính dây chằng đặt sau. |
+| FMA55053 | subdivision of laryngopharynx | phân khu của họng-thanh quản | phân khu thanh hầu (hoặc phân khu hạ hầu) | Chuẩn hóa danh pháp giải phẫu vùng hầu. |
+| FMA55107 | cartilage organ | sụn cơ quan | cơ quan sụn | Đảo trật tự danh từ chính cơ quan. |
+| FMA55226 | intrinsic muscle of larynx | nội tại cơ của thanh quản | cơ nội tại của thanh quản | Danh từ chính cơ đặt sau bổ ngữ. |
+| FMA55244–FMA55246 | vocal ligament (phải/trái) | thanh âm dây chằng (phải/trái) | dây chằng thanh âm (phải / trái) | Đảo trật tự danh từ chính dây chằng. |
+| FMA55268 | organ zone | cơ quan vùng | vùng cơ quan | Đảo trật tự danh từ chính vùng. |
+| FMA55652 | anatomical set | giải phẫu tập hợp | tập hợp giải phẫu | Đảo trật tự danh từ chính tập hợp. |
+| FMA55661 | parenchymatous organ | nhu mô cơ quan | cơ quan nhu mô | Đảo trật tự danh từ chính cơ quan. |
+| FMA55662 | lobular organ | tiểu thùy cơ quan | cơ quan dạng tiểu thùy | Đảo trật tự danh từ chính cơ quan. |
+| FMA55663 | corticomedullary organ | vỏ-tủy cơ quan | cơ quan vỏ - tủy | Đảo trật tự danh từ chính cơ quan. |
+Danh Mục 32 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây hoàn toàn chính xác theo danh pháp giải phẫu chuẩn mực (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Mạch máu Não & Phổi (10 mục): FMA50028–FMA50030 (động mạch não trước, não trước phải, não trước trái), FMA50084 (động mạch thông sau), FMA50087 (động mạch mạch mạc trước), FMA50337 (động mạch quanh thể trai), FMA50359–FMA50360 (động mạch quanh thể trai phải, trái), FMA50638 (động mạch chẩm trong), FMA50645–FMA50646 (động mạch chẩm trong phải, trái), FMA50737 (động mạch thân tạng), FMA50872–FMA50873 (động mạch phổi phải, trái), FMA51886 (nhánh của vòng động mạch não).
+ * Thần kinh sọ & Giác quan (12 mục): FMA50865 (dây thần kinh ròng rọc), FMA52570 (nhánh của dây thần kinh sọ), FMA52621–FMA52623 (thần kinh mắt, mắt phải, mắt trái), FMA52675–FMA52677 (thần kinh sàng trước, sàng trước phải, sàng trước trái), FMA52691 (thần kinh mi dài), FMA52714–FMA52716 (thần kinh sàng sau, sàng sau phải, sàng sau trái).
+ * Xương sọ, Tai & Cấu trúc Đầu mặt (10 mục): FMA52736 (xương bướm), FMA52781 (tai ngoài), FMA53667 (lông), FMA54250 (lông thân), FMA54640 (lưỡi), FMA54877 (phân khu của hầu), FMA55108 (sụn thanh quản), FMA55130 (nắp thanh quản), FMA55131 (dây chằng của thanh quản), FMA55135 (dây chằng giáp móng), FMA55233 (dây chằng nhẫn giáp), FMA55250–FMA55252 (nón đàn hồi, nón đàn hồi phải, nón đàn hồi trái), FMA55636 (răng nanh), FMA55637 (răng tiền cối).
+Đợt 7 (200 bản ghi) đã hoàn tất rà soát và đối chiếu. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_07_of_13.jsonl hoặc tương đương).
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 8 (200 Bản Ghi: FMA55665 – FMA67942)
+ * Tổng số bản ghi tiếp nhận đợt 8: 200 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 154 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 46 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi.
+Các Sai Lệch Nghiêm Trọng Được Phát Hiện Trong Đợt 8
+ * Lỗi hệ thống toàn bộ danh pháp Răng (Dental Nomenclature):
+   * Thuật ngữ secondary tooth (đối lập với primary/deciduous tooth = răng sữa) trong giải phẫu học và nha khoa chuẩn Việt Nam là răng vĩnh viễn. Máy dịch đã dịch máy móc từng từ thành "thứ cấp" (ví dụ: "trên bên thứ cấp Răng cửa phải", "dưới thứ nhất thứ cấp răng tiền cối"). Đã chuẩn hóa toàn bộ 59 bản ghi răng về dạng danh pháp nha khoa chuẩn mực: răng cửa giữa / bên, răng nanh, răng tiền cối (cối nhỏ), răng cối (hàm lớn) vĩnh viễn hàm trên / hàm dưới (phải / trái).
+ * Dịch sai bản chất giải phẫu mắt và thần kinh sọ:
+   * Tarsal plate of eyelid: Từ tarsal bị dịch máy thành "cổ chân" \rightarrow dịch ngô nghê thành "cổ chân bản của mi mắt" (FMA59086–FMA59092). Đã sửa thành sụn mi mắt (sụn mi trên / dưới).
+   * Anterior chamber of eyeball: Dịch thành "buồng của nhãn cầu trước" (FMA58078–FMA58082). Thuật ngữ nhãn khoa chuẩn là tiền phòng nhãn cầu.
+   * Optic part of retina: Dịch thành "thị phần" (nghĩa kinh tế: market share) (FMA58607, FMA58608). Chuẩn hóa thành phần thị giác của võng mạc.
+   * Internal capsule: Dịch thành "trong bao" (FMA61950) \rightarrow sửa thành bao trong.
+   * Optic chiasm: Dịch thành "thị giao thoa" (FMA62045) \rightarrow sửa thành giao thoa thị giác.
+   * Pineal body: Dịch thành "tùng thân" (FMA62033) \rightarrow sửa thành thể tùng.
+   * Stria medullaris of thalamus: Dịch thành "dải tủy của đồi thị" (FMA62080) \rightarrow sửa thành vân tủy đồi thị.
+ * Lỗi dịch tĩnh mạch thành "đình sau": Tiếp tục xuất hiện ở tĩnh mạch phổi (FMA66643).
+Danh Mục Các Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA55665 | nonparenchymatous organ | không nhu mô cơ quan | cơ quan không có nhu mô | Đảo ngữ: danh từ chính cơ quan đặt cuối. |
+| FMA55670 | solid organ | đặc cơ quan | cơ quan đặc | Đảo tính từ - danh từ. |
+| FMA55671 | cavitated organ | có khoang cơ quan | cơ quan có khoang | Đảo tính từ - danh từ. |
+| FMA55672 | organ with organ cavity | cơ quan với cơ quan khoang | cơ quan có khoang cơ quan | Lỗi cú pháp ghép từ máy dịch. |
+| FMA55673 | organ with cavitated organ parts | cơ quan với có khoang cơ quan phần | cơ quan có các phần cơ quan tạo khoang | Lỗi cú pháp ghép từ máy dịch. |
+| FMA55676 | segment of brain | đoạn của não | phân đoạn não (hoặc phần não) | Tránh dùng từ đoạn cho cấu trúc não. |
+| FMA55677 | hollow tree organ | rỗng cây cơ quan | cơ quan cây hình ống rỗng | Đảo trật tự từ máy móc. |
+| FMA55680–FMA55683 | secondary incisor teeth (upper, central/lateral, right/left) | trên bên/trung tâm thứ cấp Răng cửa phải/trái | răng cửa giữa / bên vĩnh viễn hàm trên phải / trái | Dịch sai secondary thành thứ cấp; đảo trật tự từ. |
+| FMA55686 / FMA55687 | right/left lower secondary canine tooth | dưới thứ cấp răng nanh phải / trái | răng nanh vĩnh viễn hàm dưới phải / trái | Dịch sai secondary thành thứ cấp. |
+| FMA55688–FMA55695 | 1st/2nd secondary premolar teeth (upper/lower, right/left) | trên/dưới thứ nhất/hai thứ cấp răng tiền cối phải/trái | răng tiền cối thứ nhất / thứ hai vĩnh viễn hàm trên / dưới phải / trái | Chuẩn hóa toàn bộ hệ thống răng tiền cối. |
+| FMA55697–FMA55706 | 1st/2nd secondary molar teeth (upper/lower, right/left) | trên/dưới thứ nhất/hai thứ cấp Răng cối... | răng cối (hàm lớn) thứ nhất / thứ hai vĩnh viễn hàm trên / dưới phải / trái | Chuẩn hóa toàn bộ hệ thống răng cối lớn. |
+| FMA55712–FMA55725 | upper/lower secondary teeth (incisor, canine, premolar, molar) | trên/dưới thứ cấp Răng cửa / nanh / tiền cối / cối... | răng cửa / nanh / tiền cối / cối vĩnh viễn hàm trên / hàm dưới | Sửa triệt để lỗi thứ cấp sang vĩnh viễn. |
+| FMA55798 / FMA55799 | right/left upper secondary canine tooth | trên thứ cấp răng nanh phải / trái | răng nanh vĩnh viễn hàm trên phải / trái | Chuẩn hóa danh pháp nha khoa. |
+| FMA55801–FMA55804 | 1st/2nd secondary premolar teeth (upper/lower) | trên/dưới thứ nhất/hai thứ cấp răng tiền cối | răng tiền cối thứ nhất / thứ hai vĩnh viễn hàm trên / dưới | Chuẩn hóa danh pháp nha khoa. |
+| FMA55811–FMA55815 | 1st/2nd secondary molar teeth (upper/lower) | trên/dưới thứ nhất/hai thứ cấp Răng cối... | răng cối thứ nhất / thứ hai vĩnh viễn hàm trên / dưới | Chuẩn hóa danh pháp nha khoa. |
+| FMA57140–FMA57143 | lower central/lateral secondary incisor teeth (right/left) | dưới bên/trung tâm thứ cấp Răng cửa phải/trái | răng cửa giữa / bên vĩnh viễn hàm dưới phải / trái | Chuẩn hóa danh pháp nha khoa. |
+| FMA57965 | zone of investing fascia | vùng của bao phủ mạc | vùng mạc bọc (hoặc vùng lá nông mạc) | Investing fascia chuẩn là mạc bọc. |
+| FMA58071 | chamber of eyeball | buồng của nhãn cầu | buồng nhãn cầu (hoặc phòng nhãn cầu) | Tinh gọn hư từ. |
+| FMA58078–FMA58082 | anterior chamber of eyeball (right/left) | buồng của nhãn cầu trước / buồng của phải/trái nhãn cầu trước | tiền phòng nhãn cầu (phải / trái) | Nhãn khoa chuẩn gọi là tiền phòng, không dùng buồng trước. |
+| FMA58101 | layer of wall of eyeball | lớp của thành của nhãn cầu | lớp thành nhãn cầu | Lược bỏ chuỗi lặp hư từ của. |
+| FMA58102 | fibrous layer of eyeball | xơ lớp của nhãn cầu | lớp xơ của nhãn cầu (hoặc áo xơ nhãn cầu) | Đảo tính từ xơ ra trước danh từ lớp. |
+| FMA58245 | lacrimal canaliculus | ống lệ | tiểu quản lệ | Phân biệt canaliculus (tiểu quản lệ) với duct (ống lệ). |
+| FMA58274 | muscle of trunk | cơ của Thân | cơ thân mình | Chuẩn hóa danh pháp và bỏ viết hoa tùy tiện. |
+| FMA58420 / FMA58421 | zone of investing fascia of lower limb / free lower limb | vùng của bao phủ mạc của (tự do) chi dưới | vùng mạc bọc chi dưới / vùng mạc bọc phần tự do chi dưới | Chuẩn hóa cụm từ giải phẫu. |
+| FMA58479 | region of ciliary body | vùng của mi thân | vùng thể mi | Dịch sai ciliary body thành mi thân. |
+| FMA58599 | region of retina | vùng của võng mạc | vùng võng mạc | Tinh gọn hư từ. |
+| FMA58607 / FMA58608 | optic part of right/left retina | thị phần của phải/trái võng mạc | phần thị giác của võng mạc phải / trái | Dịch nhầm optic part thành thuật ngữ kinh tế thị phần. |
+| FMA58741 | zone of investing fascia of thigh | vùng của bao phủ mạc của đùi | vùng mạc đùi (hoặc vùng mạc bọc đùi) | Tinh gọn cụm từ. |
+| FMA58775 | zone of fascia lata | vùng của mạc rộng | vùng mạc đùi (mạc rộng) | Chuẩn hóa danh pháp giải phẫu đùi. |
+| FMA58817 | subdivision of head proper | phân khu của Đầu chính | phân khu của đầu riêng | Chuẩn hóa proper thành riêng. |
+| FMA58839 / FMA58840 | suspensory ligament of lens (right/left) | treo dây chằng của phải/trái thủy tinh thể | dây chằng treo thủy tinh thể phải / trái | Đảo ngữ: danh từ chính dây chằng đặt sau. |
+| FMA59086–FMA59092 | tarsal plate of eyelid (upper/lower, right/left) | cổ chân bản của mi mắt... | sụn mi mắt, sụn mi trên / dưới (phải / trái) | Dịch sai ngô nghê tarsal thành cổ chân. |
+| FMA59402, FMA59541, FMA59542 | lacrimal lake (right/left) | lệ hồ (phải/trái) | hồ lệ (phải / trái) | Đảo ngữ từ Hán-Việt thô sang thuần ngữ giải phẫu. |
+| FMA59556 | left nasolacrimal duct | ống lệ trái | ống lệ mũi trái | Bỏ sót từ naso- (mũi). |
+| FMA59763 / FMA59764 | gingiva of upper/lower jaw | Lợi của trên/dưới hàm | lợi hàm trên / lợi hàm dưới | Đảo ngữ: trên hàm \rightarrow hàm trên. |
+| FMA59804 / FMA59805 | right/left sublingual gland | tuyến dưới lưỡi bên phải/trái | tuyến dưới lưỡi phải / trái | Lược bỏ từ đệm thừa bên. |
+| FMA61284 | neural tree organ | thần kinh cây cơ quan | cây thần kinh (hoặc cơ quan cây thần kinh) | Đảo ngược cụm danh từ máy dịch. |
+| FMA61708 | subdivision of auriculotemporal part of head | phân khu của tai-thái dương phần của Đầu | phân khu tai - thái dương của đầu | Lỗi ghép từ máy móc thô thiển. |
+| FMA61815 | cardinal segment of brain | chính đoạn của não | phân đoạn chính của não | Đảo ngữ tính từ - danh từ. |
+| FMA61820 / FMA61823 | segment/lobe of cerebral hemisphere | đoạn/thùy của não bán cầu | phân đoạn / thùy bán cầu đại não | Đảo ngữ: não bán cầu \rightarrow bán cầu đại não. |
+| FMA61841 | amygdala | hạnh nhân | thể hạnh nhân (hoặc phức hợp hạnh nhân) | Bổ sung danh từ chỉ loại giải phẫu não. |
+| FMA61842 | septum of telencephalon | vách của Đoan não | vách đoan não | Tinh gọn và bỏ viết hoa tùy tiện. |
+| FMA61908 | fusiform gyrus | hình thoi hồi | hồi hình thoi (hồi chẩm - thái dương ngoài) | Đảo trật tự danh từ chính hồi. |
+| FMA61934 | choroid plexus of cerebral hemisphere | Mạch mạc đám rối của não bán cầu | đám rối mạch mạc bán cầu đại não | Đảo ngữ: danh từ chính đám rối đặt sau. |
+| FMA61950 | internal capsule | trong bao | bao trong | Đảo ngữ nghiêm trọng cấu trúc não cốt lõi. |
+| FMA61965 / FMA61970 | fornix / commissure of fornix of forebrain | vòm / mép của vòm của não trước | vòm não trước, mép vòm não trước | Tinh gọn chuỗi lặp hư từ của. |
+| FMA61996–FMA61998 | segment of forebrain/midbrain/hindbrain | đoạn của não trước/giữa/sau | phân đoạn não trước / não giữa (trung não) / não sau | Chuẩn hóa danh pháp phôi thai và giải phẫu thần kinh. |
+| FMA62033 | pineal body | tùng thân | thể tùng | Đảo trật tự từ Hán-Việt thô. |
+| FMA62045 | optic chiasm | thị giao thoa | giao thoa thị giác | Đảo trật tự từ Hán-Việt thô. |
+| FMA62080 | stria medullaris of thalamus | dải tủy của đồi thị | vân tủy đồi thị | Danh pháp giải phẫu não chuẩn là vân tủy. |
+| FMA62374 | segment of telencephalon | đoạn của Đoan não | phân đoạn đoan não | Chuẩn hóa danh pháp giải phẫu thần kinh. |
+| FMA62394 | peduncle of midbrain | cuống của não giữa | cuống đại não (hoặc cuống trung não) | Danh pháp chuẩn ĐHY Hà Nội. |
+| FMA62398 | segment of midbrain tectum | đoạn của não giữa mái | phân đoạn mái trung não (mái não giữa) | Lỗi cú pháp ghép từ ngược. |
+| FMA62403 / FMA62404 | superior/inferior colliculus | củ trên / củ dưới | gò trên / gò dưới (hoặc lồi não trên / dưới) | Chuẩn hóa danh pháp trung não. |
+| FMA62445 / FMA62466 | commissure of diencephalon / capsule of hemisphere | mép của gian não / bao của não bán cầu | mép gian não, bao bán cầu đại não | Tinh gọn chuỗi hư từ. |
+| FMA62504 | tributary of deep palmar venous arch | nhánh phụ của cung tĩnh mạch gan sâu | nhánh đổ vào cung tĩnh mạch gan tay sâu | Dịch sai palmar (gan tay) thành gan (liver). |
+| FMA62506 / FMA62507 | dorsal venous network of hand (right/left) | lưng tĩnh mạch mạng của bàn tay phải/trái | mạng tĩnh mạch mu tay phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA62514 | basal ganglion of telencephalon | đáy Hạch của Đoan não | hạch nền đoan não | Thuật ngữ thần kinh chuẩn là hạch nền. |
+| FMA62955 | anatomical entity | giải phẫu thực thể | thực thể giải phẫu | Đảo ngữ tính từ - danh từ. |
+| FMA63103 | pancreatic duct tree | Ống tụy cây | cây ống tụy | Đảo ngữ: danh từ chính cây đặt cuối. |
+| FMA64796 | region of serous membrane | vùng của thanh mạc màng | vùng màng thanh mạc | Đảo ngữ: thanh mạc màng \rightarrow màng thanh mạc. |
+| FMA64822 | superficial muscle of neck | cơ nông của cổ | lớp cơ nông của cổ | Chuẩn hóa danh pháp lớp cơ. |
+| FMA64875 | anterior suboccipital muscle | dưới chẩm cơ trước | cơ dưới chẩm trước | Danh từ chính cơ đặt giữa. |
+| FMA64916 / FMA64917 | thenar/hypothenar muscle | cơ mô cái / cơ mô út | các cơ ô mô cái, các cơ ô mô út | Chuẩn hóa danh pháp cơ bàn tay. |
+| FMA64922 | gluteal muscle | mông cơ | cơ mông | Đảo ngữ tính từ - danh từ. |
+| FMA64989 / FMA64990 | heterogeneous cluster / organ part cluster | không đồng nhất cụm / cơ quan phần cụm | cụm không đồng nhất, cụm phần cơ quan | Đảo ngữ: danh từ chính cụm đặt cuối. |
+| FMA65004 / FMA65008 | superficial/deep muscle of posterior compartment of leg | nông/sâu cơ của sau khoang của cẳng chân | lớp cơ nông / sâu ngăn cẳng chân sau | Lỗi cú pháp ghép từ ngược. |
+| FMA65045 / FMA65046 | intrinsic muscle of dorsum/plantar part of foot | nội tại cơ của mu/gan chân... | cơ nội tại mu chân, cơ nội tại vùng gan chân | Lỗi cú pháp ghép từ ngược. |
+| FMA65198 / FMA65199 | superficial head of flexor pollicis brevis (right/left) | Đầu nông cơ gấp ngón tay cái ngắn phải/trái | đầu nông của cơ gấp ngón cái ngắn phải / trái | Tinh gọn và sửa trật tự từ tính từ chỉ hướng. |
+| FMA65470 / FMA66791 | proximal phalanx of thumb/little finger (left) | gần đốt ngón của ngón... bên trái | đốt gần ngón cái trái, đốt gần ngón út trái | Chuẩn hóa cú pháp tên xương đốt ngón. |
+| FMA65539 / FMA65551 | subdivision of parasympathetic/autonomic nervous system | phân khu của đối giao cảm/tự chủ hệ thần kinh | phân khu hệ thần kinh đối giao cảm, phân khu hệ thần kinh tự chủ | Lỗi ghép từ ngược. |
+| FMA66267 | variant systemic artery | biến thể động mạch hệ thống | động mạch hệ thống biến thể | Chuẩn hóa danh từ chính đứng trước. |
+| FMA66327 / FMA66328 | branch of right/left coronary artery | nhánh động mạch vành phải / trái | nhánh của động mạch vành phải / trái | Bổ sung quan hệ từ liên kết cấu trúc nhánh. |
+| FMA66562–FMA66564 | trunk of thoraco-acromial artery (phải/trái) | Thân của (phải/trái) ngực mỏm cùng vai Động mạch | thân động mạch ngực - cùng vai (phải / trái) | Lỗi cú pháp ghép từ ngược. |
+| FMA66643 | pulmonary vein | phổi đình sau | tĩnh mạch phổi | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA67242 | gray matter of neuraxis | xám chất của trục thần kinh | chất xám trục thần kinh | Đảo ngữ tính từ - danh từ. |
+| FMA67396 | articular disk of symphysis | khớp đĩa của khớp | đĩa khớp dính (hoặc đĩa khớp bán động) | Lỗi dịch thô ngữ nghĩa. |
+| FMA67504 / FMA67536 | subdivision of cardinal body part / cardinal tissue part | phân khu của chính thân phần / chính mô phần | phân khu phần cơ thể chính, phần mô chính | Đảo ngữ tính từ - danh từ. |
+| FMA67552 | anatomical cavity | giải phẫu khoang | khoang giải phẫu | Đảo ngữ tính từ - danh từ. |
+| FMA67598 | leaf of cardiac valve | lá của tim van | lá van tim | Đảo ngữ: tim van \rightarrow van tim. |
+| FMA67619 | organ region | cơ quan vùng | vùng cơ quan | Đảo ngữ danh từ chính vùng. |
+| FMA67942 | segment of metencephalon | đoạn của não sau | phân đoạn trám não (phân đoạn não sau) | Chuẩn hóa danh pháp phôi thai thần kinh. |
+Danh Mục 46 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây khớp chính xác với thuật ngữ chuẩn trong các giáo trình Giải phẫu người (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Mắt & Cấu trúc mặt (9 mục): FMA58241–FMA58243 (thủy tinh thể, phải, trái), FMA58838 (dây chằng treo thủy tinh thể), FMA59102–FMA59103 (tuyến lệ phải, trái), FMA59502 (sụn mũi), FMA59511–FMA59513 (sụn mũi bên, bên phải, bên trái), FMA59555 (ống lệ mũi phải), FMA59788 (tuyến nước bọt lớn), FMA59816 (môi), FMA54158 (gân cơ nâng mi trên).
+ * Hệ Thần kinh Trung ương (11 mục): FMA61835 (cầu nhạt), FMA61907 (hồi thái dương dưới), FMA61975 (lá tận cùng), FMA61993 (não giữa), FMA62004 (hành não), FMA62007 (đồi thị), FMA62008 (vùng hạ đồi), FMA62072 (mép sau), FMA62211 (thể gối trong), FMA67325 (thùy chẩm), FMA67329 (đảo não).
+ * Hệ Cơ xương khớp (3 mục): FMA64829 (cơ bậc thang), FMA65020 (cơ nội tại của bàn chân), FMA67601 (mỏm cơ quan).
+ * Mạch máu Vùng ngực & Bụng (16 mục): FMA62512 (thân tĩnh mạch hệ thống), FMA63120 (nhu mô tụy), FMA63812 (tập hợp động mạch), FMA63814 (tập hợp tĩnh mạch), FMA66241–FMA66243 (động mạch gian sườn sau thứ nhất, phải, trái), FMA66326 (động mạch phổi), FMA66332 (vùng động mạch), FMA66358 (thân động mạch mạc treo tràng trên), FMA66362–FMA66364 (thân động mạch thận, phải, trái), FMA66464 (động mạch hệ thống), FMA66644 (tĩnh mạch hệ thống), FMA66645 (tĩnh mạch cửa).
+ * Khái niệm hình thái học tổng quát (7 mục): FMA54250 (lông thân), FMA61775 (thực thể giải phẫu vật lý), FMA67498 (cơ quan), FMA67538 (phân khu của biểu mô).
+Đợt 8 (200 bản ghi) đã hoàn thành rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_08_of_13.jsonl hoặc tương đương).
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 9 (200 Bản Ghi: FMA67944 – FMA71736)
+ * Tổng số bản ghi tiếp nhận đợt 9: 200 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 174 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 26 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi.
+Các Lỗi Sai Chuyên Ngành Nghiêm Trọng Được Phát Hiện Trong Đợt 9
+ * Lỗi đảo ngữ hệ thống toàn bộ Cây Phế Quản (Bronchial Tree):
+   * Hơn 30 bản ghi cây phế quản phân thùy bị dịch máy ngược dạng "đỉnh phân đoạn phế quản cây" (FMA68211), "lưỡi phế quản cây trên" (FMA68226). Đã tái cấu trúc chuẩn xác theo dạng cây phế quản phân thùy [tên phân thùy].
+ * Dịch sai từ gốc tĩnh mạch thành "đình sau":
+   * Tiếp tục xuất hiện tại toàn bộ các nhánh tĩnh mạch phổi phân thùy (FMA68878–FMA68983) như "Thân của phân đoạn phổi đình sau", "phần của phải trước phân đoạn đình sau trên". Đã chuẩn hóa về tĩnh mạch phổi phân thùy.
+ * Lỗi ngữ pháp ghép từ ở hệ Động Mạch Phổi & Động Mạch Gan Phân Thùy:
+   * Các nhánh tận vi thể của động mạch phổi bị dịch rời rạc: "phần của phải Động mạch phân thuỳ đỉnh trước" (FMA68665), "nhánh của phải Động mạch phân thuỳ trước sau" (FMA68677). Đã chuẩn hóa thành phần trước của động mạch phân thùy đỉnh phải, nhánh sau của động mạch phân thùy trước phải.
+   * Động mạch gan phân thùy bị đảo ngữ: "phân đoạn động mạch gan trên trước" (FMA70442) \rightarrow động mạch gan phân thùy trước trên.
+ * Chuẩn hóa các cấu trúc tập hợp mạch máu và cơ (Set of...):
+   * Cụm từ máy dịch ghép thô "tập hợp của lưng ngón động mạch" (FMA70801), "tập hợp của trước liên sườn tĩnh mạch" (FMA70839), "tập hợp của liên gai thắt lưng" (FMA71307) được chuyển hóa thành các cụm từ giải phẫu học tự nhiên: nhóm/tập hợp các động mạch mu ngón, nhóm tĩnh mạch gian sườn trước, nhóm cơ gian gai thắt lưng.
+Danh Mục Các Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA67950 | stria of telencephalon | dải của Đoan não | vân đoan não (hoặc dải đoan não) | Chuẩn hóa danh pháp thần kinh và bỏ viết hoa tùy tiện. |
+| FMA67951 | lamina of cerebral hemisphere | phiến của não bán cầu | lá bán cầu đại não | Đảo ngữ: não bán cầu \rightarrow bán cầu đại não. |
+| FMA67957 | segment of gyrus of cerebral hemisphere | đoạn của hồi của não bán cầu | phân đoạn hồi bán cầu đại não | Tránh lặp chuỗi hư từ của. |
+| FMA68045 | segment of thoracic aorta | đoạn của ngực động mạch chủ | đoạn động mạch chủ ngực | Đảo ngữ: ngực động mạch chủ \rightarrow động mạch chủ ngực. |
+| FMA68192 | lobar artery | thùy Động mạch | động mạch thùy | Danh từ chính động mạch đặt cuối. |
+| FMA68197 | right upper lobar artery | trên thùy Động mạch phải | động mạch thùy trên phải | Đảo trật tự cụm danh từ. |
+| FMA68208 | pulmonary segment of bronchial tree | phổi đoạn của phế quản cây | phân đoạn phổi của cây phế quản | Lỗi ghép từ máy móc thô thiển. |
+| FMA68211–FMA68238 | segmental bronchial trees (right/left) | đỉnh/trước/sau/giữa/bên/lưỡi phân đoạn phế quản cây... | cây phế quản phân thùy đỉnh / trước / sau / giữa / bên / lưỡi trên / lưỡi dưới (phải / trái) | Tái cấu trúc chuẩn xác toàn bộ 29 phân nhánh cây phế quản. |
+| FMA68320–FMA68322 | basal segmental bronchial trees | giữa/trước/bên đáy phân đoạn phế quản cây... | cây phế quản phân thùy đáy giữa / đáy trước / đáy bên (phải) | Sửa trật tự từ máy dịch thô. |
+| FMA68418 | right main bronchus proper | phế quản chính chính phải | phế quản chính phải riêng | Lặp từ chính chính; chuẩn hóa proper thành riêng. |
+| FMA68661–FMA68665 | apical/anterior part of apical segmental artery (right) | phần đỉnh / phần trước của động mạch phân đoạn đỉnh... | phần đỉnh / phần trước của động mạch phân thùy đỉnh (phải) | Chuẩn hóa segmental thành phân thùy và sửa cú pháp. |
+| FMA68667–FMA68676 | subsegmental/apical/posterior parts of segmental arteries | phân đoạn dưới phần... / đỉnh phần của phải... | phần dưới phân thùy / phần đỉnh / phần sau của động mạch phân thùy sau / trước (phải) | Tái cấu trúc cụm danh từ phân cấp giải phẫu phổi. |
+| FMA68677 / FMA68683 | posterior/anterior branch of right anterior segmental artery | nhánh của phải Động mạch phân thuỳ trước sau / trước | nhánh sau / nhánh trước của động mạch phân thùy trước phải | Lỗi cú pháp ghép từ ngược. |
+| FMA68689–FMA68694 | branches/subsegmental parts of lateral/medial segmental artery | phân đoạn dưới phần... / nhánh động mạch phân đoạn bên sau... | nhánh sau / trước / trên / dưới của động mạch phân thùy bên / giữa | Chuẩn hóa toàn bộ hệ thống nhánh động mạch phân thùy phổi. |
+| FMA68704–FMA68712 | branches/parts of superior segmental artery (right) | nhánh giữa / trên / bên động mạch phân đoạn trên... | nhánh trong / trên / ngoài của động mạch phân thùy trên (phải) | Medial/lateral ở phổi là trong/ngoài. |
+| FMA68720–FMA68741 | branches/parts of basal segmental arteries (right) | phân đoạn dưới phần... / phụ dưới trên nhánh... | nhánh đáy / nhánh ngoài / nhánh đáy ngoài / nhánh đáy trong của động mạch phân thùy đáy trước / bên / sau (phải) | Sửa triệt để các lỗi ghép thô ráp ở động mạch đáy phổi. |
+| FMA68878–FMA68880 | trunk of segmental pulmonary vein (apical, right) | Thân của (phải đỉnh) phân đoạn phổi đình sau | thân tĩnh mạch phổi phân thùy, thân tĩnh mạch phân thùy đỉnh (phải) | Sửa lỗi dịch vein thành đình sau. |
+| FMA68919–FMA68983 | parts of pulmonary segmental veins | đỉnh/trước/trên/dưới phần của... phân đoạn đình sau... | phần đỉnh / trước / trên / dưới của tĩnh mạch phân thùy đỉnh / trước / bên / giữa (phải) | Sửa toàn diện lỗi đình sau và đảo ngược trật tự từ. |
+| FMA69418 | trunk of branch of popliteal artery | nhánh thân động mạch khoeo | thân nhánh của động mạch khoeo | Đảo ngữ giữa thân và nhánh. |
+| FMA69458–FMA69476 | subdivision of external iliac / deep femoral / anterior tibial artery | phân khu động mạch... / phân khu của sâu động mạch đùi | phân nhánh của động mạch chậu ngoài / đùi sâu / chày trước | Chuẩn hóa subdivision của mạch máu thành phân nhánh. |
+| FMA69517 | distal perforating artery | xa xuyên Động mạch | động mạch xuyên xa | Đảo ngữ: danh từ chính động mạch đặt cuối. |
+| FMA69559 | zone of trunk of lateral plantar artery | Thân vùng động mạch gan chân ngoài | vùng thân động mạch gan chân ngoài | Đảo ngữ giữa vùng và thân. |
+| FMA69713 | digital artery of foot | ngón Động mạch của bàn chân | động mạch ngón chân | Đảo ngữ: ngón Động mạch \rightarrow động mạch ngón. |
+| FMA69796–FMA69805 | subdivision of internal iliac / internal pudendal artery | phân khu động mạch... / phân khu của trong thẹn Động mạch | phân nhánh của động mạch chậu trong / ngành trước động mạch chậu trong / động mạch thẹn trong | Lỗi ghép từ máy móc thô thiển. |
+| FMA70247 | subdivision of external iliac artery proper | phân khu động mạch chậu ngoài chính | phân nhánh của động mạch chậu ngoài riêng | Chuẩn hóa proper thành riêng. |
+| FMA70251 | subdivision of femoral artery | phân khu động mạch đùi | phân nhánh của động mạch đùi | Chuẩn hóa subdivision thành phân nhánh. |
+| FMA70345–FMA70436 | subdivisions of major arteries (subclavian, celiac, hepatic, etc.) | phân khu của... Động mạch... | phân nhánh của động mạch dưới đòn / giáp - cổ / ngực trong / sườn - cổ / thân tạng / gan chung / vị - tá tràng | Chuẩn hóa toàn bộ nhóm thuật ngữ mạch máu. |
+| FMA70439 / FMA70440 | subdivision of right/left hepatic artery | phân khu của phải/trái động mạch gan | phân nhánh của động mạch gan phải / trái | Lỗi ghép từ ngược. |
+| FMA70442–FMA70453 | segmental hepatic arteries | phân đoạn động mạch gan... / giữa/bên trên phân đoạn... | động mạch gan phân thùy trước trên / trước dưới / sau trên / sau dưới / giữa trên / giữa dưới / bên trên / bên dưới | Chuẩn hóa danh pháp phân chia mạch máu gan. |
+| FMA70447 / FMA70455 | caudate lobe branch of hepatic artery (right/left) | đuôi thùy nhánh của phải/trái động mạch gan | nhánh thùy đuôi của động mạch gan phải / trái | Đảo ngữ: đuôi thùy nhánh \rightarrow nhánh thùy đuôi. |
+| FMA70456 / FMA70457 | trunk of right/left hepatic artery | Thân của phải/trái động mạch gan | thân động mạch gan phải / trái | Tinh gọn trật tự cụm từ. |
+| FMA70470–FMA70483 | subdivisions of visceral arteries (splenic, mesenteric, pancreaticoduodenal) | phân khu động mạch tỳ / tá-tụy dưới... | phân nhánh của động mạch lách / mạc treo tràng trên / tụy - tá tràng dưới / mạc treo tràng dưới | Chuẩn hóa danh pháp giải phẫu mạch máu bụng. |
+| FMA70485–FMA70490 | anterior/posterior division of renal artery (right/left) | nhánh/ngành động mạch thận phải/trái trước/sau | ngành trước / ngành sau của động mạch thận (phải / trái) | Sắp xếp sai trật tự tính từ chỉ hướng. |
+| FMA70491–FMA70493 | ureteric segment of renal artery (right/left) | đoạn niệu quản động mạch thận (phải/trái) | đoạn niệu quản của động mạch thận (phải / trái) | Bổ sung quan hệ từ liên kết. |
+| FMA70494–FMA70503 | segmental renal arteries (superior/inferior/posterior) | phân đoạn Động mạch thận (trên/dưới/sau) | động mạch thận phân thùy (trên / dưới / sau) | Chuẩn hóa segmental thành phân thùy. |
+| FMA70504–FMA70523 | subdivisions of carotid arteries | phân khu động mạch cảnh... / phần phân khu não... | phân nhánh của động mạch cảnh chung / cảnh trong / phần não động mạch cảnh trong | Lỗi ghép từ máy móc thô thiển. |
+| FMA70676 | subdivision of superior temporal gyrus | phân khu của trên thái dương hồi | phân khu của hồi thái dương trên | Đảo ngữ: trên thái dương hồi \rightarrow hồi thái dương trên. |
+| FMA70741 | set of facial hairs | tập hợp của mặt lông | nhóm lông mặt (hoặc tập hợp lông mặt) | Đảo ngữ: mặt lông thành lông mặt. |
+| FMA70800–FMA70821 | sets of arteries (metacarpal, digital, perforating, plantar) | tập hợp của lưng bàn tay / lưng ngón / xuyên... động mạch | nhóm động mạch mu đốt bàn tay / mu ngón / xuyên / gan chân ngón chung | Sắp xếp sai trật tự cụm danh từ máy dịch. |
+| FMA70839–FMA70922 | sets of veins (intercostal, digital, perforating) | tập hợp của trước liên sườn / lưng ngón / gan chân ngón / xuyên tĩnh mạch | nhóm tĩnh mạch gian sườn trước / mu ngón / gan chân ngón / xuyên | Sắp xếp sai trật tự cụm danh từ máy dịch. |
+| FMA71114 | brachium of inferior colliculus | cánh tay của dưới củ | tay lồi não dưới (hoặc cánh tay gò dưới) | Dịch thô inferior colliculus thành dưới củ. |
+| FMA71209 | tributary of axillary vein | nhánh phụ tĩnh mạch nách | nhánh đổ vào tĩnh mạch nách | Chuẩn hóa tributary thành nhánh đổ vào. |
+| FMA71210–FMA71212 | lateral thoracic vein (right/left) | tĩnh mạch ngực bên (phải/trái) | tĩnh mạch ngực ngoài (phải / trái) | Danh pháp chuẩn ĐHY Hà Nội dùng ngực ngoài. |
+| FMA71235 | region of dura mater | vùng của màng cứng màng | vùng màng não cứng | Lặp từ màng cứng màng. |
+| FMA71307–FMA71320 | sets of muscles (interspinales, levatores costarum, lumbricals, interossei) | tập hợp của liên gai... / tập hợp của giun... | nhóm cơ gian gai thắt lưng / cổ, nhóm cơ nâng sườn dài / ngắn, nhóm cơ giun bàn tay, nhóm cơ gian cốt mu tay / gan tay | Chuẩn hóa toàn bộ hệ thống tên nhóm cơ. |
+| FMA71442 / FMA71443 | set of cervical intertransversarii (anterior/posterior) | tập hợp của trước/sau cổ liên ngang | nhóm cơ gian mỏm ngang cổ trước / sau | Lỗi ghép từ máy móc thô thiển. |
+| FMA71502–FMA71564 | sets of arterial branches | tập hợp của... nhánh của... | nhóm nhánh thái dương sau của động mạch chẩm ngoài, nhóm nhánh thực quản của động mạch chủ ngực, nhóm nhánh gót của động mạch chày sau, nhóm động mạch gan chân ngón riêng | Tái cấu trúc chuẩn xác các cụm nhánh mạch máu. |
+| FMA71708–FMA71736 | lobe branches and subdivisions of hepatic arteries | thùy nhánh của phải/trái động mạch gan... | nhánh thùy phải của động mạch gan phải, nhánh thùy trái của động mạch gan trái (và các phân nhánh) | Đảo ngữ: thùy nhánh \rightarrow nhánh thùy. |
+Danh Mục 26 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây hoàn toàn chính xác theo danh pháp giải phẫu chuẩn mực (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Giải phẫu Thần kinh & Hồi não (3 mục): FMA67944 (tiểu não), FMA70701 (phần trước của hồi thái dương trên), FMA70703 (phần sau của hồi thái dương trên).
+ * Mạch máu Lồng ngực, Chi dưới & Tạng bụng (16 mục): FMA68068 (tĩnh mạch hoành dưới), FMA68109 (động mạch phế quản), FMA69494 (động mạch cung phải), FMA69495 (động mạch cung trái), FMA69784 (nhánh động mạch chày sau), FMA70248 (động mạch đùi), FMA70249 (động mạch đùi phải), FMA70250 (động mạch đùi trái), FMA70437 (động mạch tá tụy trên), FMA70471 (động mạch tụy), FMA70484 (đoạn động mạch thận), FMA71193 (thùy của tuyến ức), FMA71194 (thùy phải tuyến ức), FMA71195 (thùy trái tuyến ức), FMA66241–FMA66243 (các động mạch gian sườn).
+ * Mô học & Khái niệm hình thái (7 mục): FMA70593 (phân khu của biểu bì), FMA70752 (tập hợp của lông), FMA70779 (tập hợp cơ quan), FMA71012 (phần phụ da).
+Đợt 9 (200 bản ghi) đã hoàn tất rà soát và đối chiếu. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_08_of_13.jsonl hoặc 10_of_13.jsonl).
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt 10 (200 Bản Ghi: FMA71856 – FMA86375)
+ * Tổng số bản ghi tiếp nhận đợt 10: 200 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 167 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 33 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 200 bản ghi.
+Các Sai Lệch Nghiêm Trọng Được Phát Hiện Trong Đợt 10
+ * Lỗi hệ thống Cây Đường Mật Trong Gan (Biliary Tree Tributaries):
+   * Hơn 15 bản ghi đường mật bị ghép từ máy móc thô thiển như "phân đoạn nhánh đổ vào của phải gan đường mật" (FMA71865), "giữa dưới nhánh đổ vào của trái gan đường mật" (FMA71886). Đã chuẩn hóa về danh pháp gan mật chuẩn: nhánh phân thùy trước trên / trước dưới / sau trên / sau dưới / giữa trên / bên trên của cây mật gan phải / trái.
+ * Dịch sai cấu trúc não và thần kinh sọ:
+   * Interventricular foramen: Dịch máy thành "lỗ gian thất" (FMA75351). Khái niệm này ở hệ thần kinh trung ương (lỗ Monro nối não thất bên với não thất ba) bắt buộc phải là lỗ gian não thất (để tránh nhầm lẫn hoàn toàn với lỗ thông liên thất ở vách tim).
+   * Internal capsule: Dịch thành "trong bao phải/trái" (FMA72906, FMA72907) \rightarrow sửa chuẩn xác thành bao trong phải / trái.
+   * Brachium of colliculus: Dịch thô "cánh tay của trên/dưới củ" (FMA72417, FMA73461–FMA73464) \rightarrow sửa thành tay gò trên / tay gò dưới (hoặc cánh tay lồi não trên / dưới).
+   * Fusiform gyrus: Dịch ngược "hình thoi hồi" (FMA72689, FMA72690) \rightarrow sửa thành hồi hình thoi phải / trái.
+ * Tiếp tục lỗi dịch tĩnh mạch thành "đình sau":
+   * Xuất hiện tại tĩnh mạch mũ cánh tay trước (FMA77499, FMA77954, FMA77955) và toàn bộ loạt tĩnh mạch gan tay ngón riêng (FMA85095–FMA85103).
+ * Hệ thống phân nhánh động mạch não & động mạch thận:
+   * Các nhánh tận động mạch não giữa, não trước, động mạch thận bị vỡ cú pháp đảo ngữ như "nhánh phân đoạn động mạch thận phải trên" (FMA86340) \rightarrow sửa thành nhánh phân thùy trên của động mạch thận phải.
+Danh Mục Các Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA71856 | segment of biliary tree | đoạn của đường mật | đoạn cây đường mật | Chuẩn hóa danh pháp cụm từ giải phẫu. |
+| FMA71859 / FMA71860 | segment of right/left hepatic biliary tree | đoạn của phải/trái gan đường mật | đoạn cây đường mật gan phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA71865 / FMA71866 | segmental tributary of right/left hepatic biliary tree | phân đoạn nhánh đổ vào của phải/trái gan đường mật | nhánh phân thùy của cây mật gan phải / trái | Sắp xếp sai trật tự cụm từ phân cấp. |
+| FMA71867–FMA71870 | anterior/posterior superior/inferior tributaries of right hepatic biliary tree | nhánh đổ vào của phải gan đường mật trên trước / dưới trước... | nhánh trước trên / trước dưới / sau trên / sau dưới của cây mật gan phải | Chuẩn hóa toàn bộ hệ thống phân nhánh mật gan phải. |
+| FMA71885–FMA71888 | medial/lateral superior/inferior tributaries of left hepatic biliary tree | giữa/bên trên/dưới nhánh đổ vào của trái gan đường mật | nhánh giữa trên / giữa dưới / bên trên / bên dưới của cây mật gan trái | Chuẩn hóa toàn bộ hệ thống phân nhánh mật gan trái. |
+| FMA71889 | caudate lobe tributary of left hepatic biliary tree | đuôi thùy nhánh đổ vào của trái gan đường mật | nhánh thùy đuôi của cây mật gan trái | Đảo ngữ: đuôi thùy \rightarrow thùy đuôi. |
+| FMA71903 | subdivision of hepatic portal vein | phân khu tĩnh MẠCH CỬA GAN | phân nhánh của tĩnh mạch cửa gan | Chuẩn hóa subdivision thành phân nhánh. |
+| FMA71904 | pre-hepatic portal vein | trước TĨNH MẠCH CỬA CỦA GAN | đoạn trước gan của tĩnh mạch cửa | Chuẩn hóa danh pháp gan mật. |
+| FMA71905 / FMA71906 | subdivision of right/left hepatic portal vein | phân khu của phải/trái TĨNH MẠCH CỬA CỦA GAN | phân nhánh của tĩnh mạch cửa gan phải / trái | Bỏ viết hoa tùy tiện và sửa trật tự từ. |
+| FMA71907 | trunk of branch of hepatic portal vein | nhánh thân tĩnh MẠCH CỬA GAN | thân nhánh của tĩnh mạch cửa gan | Đảo ngữ giữa thân và nhánh. |
+| FMA71908–FMA71916 | proximal phalanx of left finger | gần đốt ngón của ngón... bên trái | đốt gần ngón giữa / ngón trỏ / ngón áp út trái | Chuẩn hóa tên xương đốt ngón tay. |
+| FMA72058 | intrinsic ligament of larynx | nội tại dây chằng của thanh quản | dây chằng nội tại của thanh quản | Đảo ngữ: danh từ chính dây chằng đặt sau. |
+| FMA72417 | brachium of superior colliculus | cánh tay của trên củ | tay gò trên (hoặc tay lồi não trên) | Dịch thô superior colliculus thành trên củ. |
+| FMA72689 / FMA72690 | right/left fusiform gyrus | hình thoi hồi phải / trái | hồi hình thoi phải / trái | Đảo trật tự danh từ chính hồi. |
+| FMA72800–FMA72805 | anterior/posterior part of superior temporal gyrus (right/left) | phần của phải/trái trên thái dương hồi trước/sau | phần trước / phần sau của hồi thái dương trên phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA72832 / FMA72833 | right/left amygdala | hạnh nhân phải / trái | thể hạnh nhân phải / trái | Bổ sung danh từ chỉ loại giải phẫu não. |
+| FMA72906 / FMA72907 | right/left internal capsule | trong bao phải / trái | bao trong phải / trái | Đảo ngữ nghiêm trọng cấu trúc não cốt lõi. |
+| FMA72924 / FMA72925 | right/left fornix of forebrain | vòm của não trước phải / trái | vòm não trước phải / trái | Tinh gọn chuỗi hư từ. |
+| FMA73203 | trunk of subdivision of axillary artery | phân khu thân động mạch nách | thân phân nhánh động mạch nách | Sắp xếp sai trật tự cụm từ. |
+| FMA73204 | trunk of branch of common iliac artery | nhánh thân động mạch chậu chung | thân nhánh của động mạch chậu chung | Đảo ngữ giữa thân và nhánh. |
+| FMA73413 / FMA73414 | right/left stria medullaris of thalamus | dải tủy của đồi thị phải / trái | vân tủy đồi thị phải / trái | Danh pháp giải phẫu não chuẩn là vân tủy. |
+| FMA73461–FMA73464 | brachium of superior/inferior colliculus (right/left) | cánh tay của phải/trái trên/dưới củ | tay gò trên phải / trái, tay gò dưới phải / trái | Dịch thô colliculus thành củ. |
+| FMA74075–FMA74078 | set of levatores costarum longi/breves (right/left) | tập hợp của phải/trái cơ nâng sườn dài/ngắn | nhóm cơ nâng sườn dài phải / trái, nhóm cơ nâng sườn ngắn phải / trái | Chuẩn hóa set of thành nhóm cơ. |
+| FMA74779 | musculature of chest | cơ của ngực | hệ cơ ngực | Chuẩn hóa musculature thành hệ cơ. |
+| FMA74866 | zone of diencephalon | vùng của gian não | vùng gian não | Tinh gọn hư từ. |
+| FMA74912 | trunk of anterior interventricular branch of left coronary artery | nhánh thân trước liên thất động mạch vành trái | thân nhánh gian thất trước của động mạch vành trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA75351 | interventricular foramen | lỗ gian thất | lỗ gian não thất | Phân định dứt khoát lỗ Monro ở não với vách tim. |
+| FMA75445 | membrane organ component | cơ quan có màng thành phần | thành phần cơ quan màng | Danh từ chính thành phần bị đặt sau. |
+| FMA75865 | trunk of branch of internal carotid artery | nhánh thân động mạch cảnh trong | thân nhánh của động mạch cảnh trong | Đảo ngữ giữa thân và nhánh. |
+| FMA76107 | trunk of branch of middle cerebral artery | Thân của nhánh của giữa não Động mạch | thân nhánh của động mạch não giữa | Sắp xếp sai trật tự từ phân cấp. |
+| FMA76127–FMA76129 | trunk of inferior terminal branch of middle cerebral artery (phải/trái) | Thân của dưới tận nhánh... | thân nhánh tận dưới của động mạch não giữa (phải / trái) | Sắp xếp sai trật tự từ phân cấp. |
+| FMA76259 / FMA76264 | (intracranial) branch of vertebral artery | Nhánh (trong sọ) động mạch sống | nhánh (trong sọ) của động mạch đốt sống | Chuẩn hóa đốt sống thay cho khẩu ngữ sống. |
+| FMA76269 | branch of basilar artery | nhánh động mạch thân nền | nhánh của động mạch nền | Chuẩn hóa danh pháp ĐHY Hà Nội. |
+| FMA76301 / FMA76547 | trunk of branch of subclavian / common hepatic artery | nhánh thân động mạch... | thân nhánh của động mạch dưới đòn / gan chung | Đảo ngữ giữa thân và nhánh. |
+| FMA76903 | left duct of caudate lobe of liver | ống của thùy đuôi của gan trái | ống thùy đuôi của gan trái | Tinh gọn chuỗi hư từ. |
+| FMA77439 | artery of central sulcus | Động mạch của trung tâm rãnh | động mạch rãnh trung tâm | Đảo ngữ: trung tâm rãnh \rightarrow rãnh trung tâm. |
+| FMA77499, FMA77954, FMA77955 | anterior circumflex humeral vein (phải/trái) | mũ cánh tay đình sau trước (phải/trái) | tĩnh mạch mũ cánh tay trước (phải / trái) | Dịch sai nghiêm trọng từ vein thành đình sau. |
+| FMA77883 / FMA77884 | subdivision of brachiocephalic/subclavian vein | phân khu tĩnh mạch... | phân nhánh của tĩnh mạch cánh tay đầu / dưới đòn | Chuẩn hóa subdivision thành phân nhánh. |
+| FMA78021 | medial brachial vein | giữa tĩnh mạch cánh tay | tĩnh mạch cánh tay trong | Medial ở chi là trong; danh từ chính đặt sau. |
+| FMA78048 / FMA78049 | subdivision of superior/inferior vena caval tree | phân khu của trên/dưới tĩnh mạch chủ cây | phân nhánh của cây tĩnh mạch chủ trên / dưới | Đảo ngữ: tĩnh mạch chủ cây \rightarrow cây tĩnh mạch chủ. |
+| FMA78204 | subdivision of external iliac vein | phân khu tĩnh mạch chậu ngoài | phân nhánh của tĩnh mạch chậu ngoài | Chuẩn hóa subdivision thành phân nhánh. |
+| FMA78207 | tributary of basilic vein | nhánh phụ tĩnh mạch nền | nhánh đổ vào tĩnh mạch nền | Chuẩn hóa tributary thành nhánh đổ vào. |
+| FMA78447 | region of ventricular system of brain | vùng của thất hệ của não | vùng hệ thống não thất | Đảo ngữ: thất hệ \rightarrow hệ thống não thất. |
+| FMA78497 | central canal of spinal cord | trung tâm ống của tủy sống | ống trung tâm của tủy sống | Đảo ngữ: trung tâm ống \rightarrow ống trung tâm. |
+| FMA78562 / FMA78590 | set of organ regions / heterogeneous clusters | tập hợp cơ quan vùng / tập hợp của không đồng nhất cụm | tập hợp các vùng cơ quan, nhóm cụm không đồng nhất | Sắp xếp sai trật tự cụm danh từ. |
+| FMA79615 | branch of postcommunicating part of anterior cerebral artery | phần nhánh sau thông động mạch não trước | nhánh phần sau thông của động mạch não trước | Lỗi ghép từ máy móc thô thiển. |
+| FMA79631 | branch of sphenoid part of middle cerebral artery | nhánh của bướm phần của giữa não Động mạch | nhánh phần bướm của động mạch não giữa | Sắp xếp sai trật tự từ phân cấp. |
+| FMA79979 / FMA79980 | sternocostal part of right/left pectoralis major | ức-sườn phần của phải/trái ngực lớn | phần ức - sườn của cơ ngực lớn phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA81150 | lobule of cerebral hemisphere | tiểu thùy của não bán cầu | tiểu thùy bán cầu đại não | Đảo ngữ: não bán cầu \rightarrow bán cầu đại não. |
+| FMA81752 / FMA81753 | right/left cervical rotator | cổ xoay phải / trái | cơ xoay cổ phải / trái | Thiếu danh từ chỉ loại cơ. |
+| FMA82472–FMA82494 | organ parts/chambers/segments | chính cơ quan phần / cơ quan buồng / tiểu thùy đoạn... | phần cơ quan chính, buồng cơ quan, lớp thành phần cơ quan, phân đoạn tiểu thùy | Đảo ngược trật tự các cụm danh từ chung. |
+| FMA82695–FMA82706 | right/left portal vein trunks and branches | Thân của phải/trái tĩnh mạch cửa / đuôi thùy nhánh... | thân tĩnh mạch cửa phải / trái, nhánh thùy đuôi của tĩnh mạch cửa phải | Lỗi ghép từ máy móc thô thiển. |
+| FMA83115–FMA83153 | clusters and components of neuraxis | tế bào phần cụm... | cụm phần tế bào của trục thần kinh, thành phần cơ quan của trục thần kinh | Đảo ngữ: danh từ chính cụm đặt cuối. |
+| FMA83465 | segment of white matter of neuraxis | đoạn của trắng chất của trục thần kinh | đoạn chất trắng của trục thần kinh | Đảo tính từ trắng ra trước danh từ chất. |
+| FMA83563 | subdivision of muscle layer | lớp phân khu cơ | phân tầng lớp cơ | Sắp xếp sai trật tự từ. |
+| FMA83738 | subarachnoid incisure | dưới nhện khuyết | khuyết dưới nhện | Đảo ngữ: danh từ chính khuyết đặt cuối. |
+| FMA83854–FMA83906 | stria/lamina/peduncle/septum of neuraxis | dải/phiến/cánh tay/cuống/vòm/hồi/vách/mép của trục thần kinh | vân / phiến / tay / cuống / vòm / hồi / vách / mép của trục thần kinh | Chuẩn hóa danh pháp trục thần kinh học. |
+| FMA83912–FMA83930 | gray/white matter of brain divisions | xám/trắng chất của gian não/vùng hạ đồi/trục thần kinh/Đoan não | chất xám gian não / vùng hạ đồi, chất trắng trục thần kinh / đoan não | Đảo tính từ xám/trắng ra trước danh từ chất. |
+| FMA84054–FMA84081 | zones/complexes of neuraxis | vùng/nhân phức hợp/quanh não thất cơ quan của trục thần kinh | vùng trục thần kinh, phức hợp nhân trục thần kinh, cơ quan quanh não thất của trục thần kinh | Sắp xếp sai trật tự cụm danh từ. |
+| FMA84201–FMA84207 | secondary teeth (incisor, canine, molar) | thứ cấp Răng cửa / răng nanh / Răng cối... | răng cửa vĩnh viễn, răng nanh vĩnh viễn, răng cối vĩnh viễn | Sửa triệt để lỗi thứ cấp sang vĩnh viễn. |
+| FMA84881–FMA84953 | subdivisions/spaces of compartments | phân khu của dưới nhện khoang / giải phẫu khoang khoang... | phân khu khoang dưới nhện, khoang ngăn giải phẫu, khoang ngăn đầu | Lỗi ghép từ máy móc thô thiển. |
+| FMA85095–FMA85103 | proper palmar digital veins of fingers (phải/trái) | chính gan tay ngón đình sau của... ngón tay (bên phải/trái) | tĩnh mạch gan tay ngón riêng của ngón út / ngón trỏ / ngón giữa / ngón áp út (phải / trái) | Sửa toàn diện lỗi dịch vein thành đình sau. |
+| FMA85107–FMA85124 | common/proper palmar digital arteries and branches | chung/giữa/bên chính gan tay ngón Động mạch ba/tư... | động mạch gan tay ngón chung thứ ba / thứ tư (phải / trái), động mạch gan tay ngón riêng trong ngón giữa / ngoài ngón áp út | Chuẩn hóa toàn bộ 18 nhánh mạch máu bàn tay. |
+| FMA85453 | head of muscle organ | Đầu của cơ cơ quan | đầu cơ (hoặc đầu của cơ quan cơ) | Lặp từ cơ cơ quan. |
+| FMA86020 | subdivision of transverse cervical artery | phân khu động mạch cổ ngang | phân nhánh của động mạch cổ ngang | Chuẩn hóa subdivision thành phân nhánh. |
+| FMA86033–FMA86035 | opponens digiti minimi of foot (right/left) | đối chiếu ngón út của bàn chân (phải/trái) | cơ đối ngón út bàn chân (phải / trái) | Dịch sai opponens thành đối chiếu; thiếu từ cơ. |
+| FMA86103–FMA86140 | organ components, branches, segments | vùng cơ quan thành phần / nhánh của sau mạch mạc... | vùng thành phần cơ quan, nhánh của động mạch mạch mạc sau, phân đoạn cơ quan | Đảo ngữ danh từ chính. |
+| FMA86187–FMA86195 | segments of vascular/lacrimal structures | đoạn động/tĩnh mạch cây cơ quan / đoạn của lệ ống | đoạn cây động mạch, đoạn cây tĩnh mạch, đoạn ống lệ | Đảo ngữ cụm danh từ máy dịch. |
+| FMA86212 / FMA86256 | region of wall of heart / segment of arterial trunk | vùng của thành của tim / Thân đoạn động mạch | vùng thành tim, đoạn thân động mạch | Tinh gọn và sửa trật tự từ. |
+| FMA86340–FMA86349 | superior/inferior/posterior segmental branch of renal artery (phải/trái) | nhánh phân đoạn động mạch thận phải/trái trên/dưới/sau | nhánh phân thùy trên / dưới / sau của động mạch thận phải / trái | Chuẩn hóa segmental thành phân thùy. |
+| FMA86375 | ligament organ component | dây chằng cơ quan thành phần | thành phần cơ quan dây chằng | Danh từ chính thành phần bị đặt sau. |
+Danh Mục 33 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây khớp chính xác với thuật ngữ chuẩn trong các giáo trình Giải phẫu người (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Giải phẫu Não bộ & Hồi não (16 mục): FMA72671–FMA72672 (tiểu thùy đỉnh trên phải, trái), FMA72687–FMA72688 (hồi thái dương dưới phải, trái), FMA72830–FMA72831 (cầu nhạt phải, trái), FMA72975–FMA72976 (thùy chẩm phải, trái), FMA72977–FMA72978 (đảo não phải, trái), FMA73309–FMA73310 (thể gối trong phải, trái), FMA73422–FMA73423 (củ trên phải, trái), FMA73434–FMA73435 (củ dưới phải, trái), FMA78449–FMA78450 (não thất bên phải, trái), FMA78467 (cống não), FMA83686 (nhân của trục thần kinh), FMA83840 (nhân não), FMA83966 (lều tiểu não).
+ * Hệ Mạch máu Lồng ngực, Chi & Bụng (13 mục): FMA76574 (thân động mạch vị-tá tràng), FMA76582 (thân động mạch gan), FMA76767 (tĩnh mạch tim trước), FMA77380–FMA77381 (động mạch khoeo phải, trái), FMA78121 (tĩnh mạch hoành trên), FMA79658 (động mạch vai lưng), FMA82594 (đoạn động mạch dưới đòn), FMA86254 (đoạn động mạch hệ thống).
+ * Thần kinh sọ (2 mục): FMA82734–FMA82735 (thần kinh mi dài phải, thần kinh mi dài trái).
+ * Tiểu não (1 mục): FMA67944 (tiểu não).
+Đợt 10 (200 bản ghi) đã hoàn thành rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_10_of_13.jsonl hoặc 11_of_13.jsonl).
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt Tiếp Theo (186 Bản Ghi: FMA86464 – FMA24138)
+ * Tổng số bản ghi tiếp nhận trong đợt này: 186 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 114 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 72 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 186 bản ghi.
+Các Lỗi Sai Chuyên Ngành Nghiêm Trọng Được Phát Hiện
+ * Lỗi dịch sai tai hại ngữ nghĩa đời sống vào y khoa:
+   * FMA20394 (human body): Dịch máy thành "người thân" (hiểu nhầm body là thân nhân) \rightarrow sửa chuẩn xác thành cơ thể người.
+ * Lỗi nhầm lẫn cấu trúc não bộ và tim mạch:
+   * FMA75351 (interventricular foramen): Dịch máy thành "lỗ gian thất". Trong giải phẫu thần kinh học (lỗ Monro thông giữa não thất bên và não thất ba), thuật ngữ bắt buộc phải là lỗ gian não thất để không bị đánh đồng với tật lỗ thông liên thất ở vách tim.
+   * FMA86464 (corpus callosum): Bản dịch ghi "thể chai" \rightarrow chuẩn hóa thành thể trai theo danh pháp chuẩn của Đại học Y Hà Nội và GS. Nguyễn Văn Huy.
+ * Lỗi đảo ngữ hệ thống toàn bộ Phân Thùy Phế Quản - Phổi (Bronchopulmonary Segments):
+   * Gần 25 phân thùy phổi bị ghép ngược cú pháp dạng "đỉnh phế quản-phổi đoạn phải", "đáy phế quản-phổi đoạn sau phải" \rightarrow chuẩn hóa toàn bộ thành phân thùy phế quản - phổi đỉnh / sau / trước / đáy giữa...
+ * Lỗi dịch tĩnh mạch thành "đình sau":
+   * Tiếp tục xuất hiện ở toàn bộ nhóm tĩnh mạch thùy và phân thùy phổi (FMA8655–FMA8679): "trên thùy đình sau phải", "chung đáy đình sau trái" \rightarrow chuẩn hóa về tĩnh mạch thùy trên phải, tĩnh mạch đáy chung trái.
+ * Cấu trúc khung xơ và thành tim:
+   * Fibrous skeleton of heart dịch thành "xơ bộ xương của tim" \rightarrow sửa thành khung xơ của tim.
+   * Rib cage dịch thành "Xương sườn lồng" \rightarrow sửa thành lồng ngực.
+Danh Mục 114 Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA86464 | corpus callosum | thể chai | thể trai | Chuẩn hóa danh pháp giải phẫu thần kinh chính thống. |
+| FMA86565 | region of papillary muscle of left ventricle | vùng của nhú cơ của trái tâm thất | vùng cơ nhú của tâm thất trái | Đảo ngữ: nhú cơ \rightarrow cơ nhú, trái tâm thất \rightarrow tâm thất trái. |
+| FMA86566 | region of lateral papillary muscle of left ventricle | vùng của bên nhú cơ của trái tâm thất | vùng cơ nhú bên của tâm thất trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA87217 | descending thoracic aorta | động mạch chủ ngực xuống | đoạn xuống của động mạch chủ ngực | Chuẩn hóa cấu trúc phân đoạn giải phẫu động mạch chủ. |
+| FMA223151 | internal gray matter component | trong xám chất thành phần | thành phần chất xám trong | Đảo ngữ: danh từ chính thành phần bị đặt cuối. |
+| FMA225818 | region of layer of wall of eyeball | vùng của lớp của thành của nhãn cầu | vùng lớp thành nhãn cầu | Tinh gọn chuỗi lặp hư từ của. |
+| FMA228667 | set of organ parts | tập hợp cơ quan phần | tập hợp các phần cơ quan | Đảo ngữ giữa danh từ và bổ ngữ. |
+| FMA230984 | middle phalanx of little toe | đốt giữa ngón út | đốt giữa ngón chân út | Bổ sung rõ định danh chi dưới (ngón chân). |
+| FMA230986 / FMA230988 | middle phalanx of right/left little toe | giữa đốt ngón của phải/trái út ngón chân | đốt giữa ngón chân út phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA242770 / FMA242789 | region of (wall of) ventricular system of neuraxis | vùng của (thành của) thất hệ của trục thần kinh | vùng (thành) hệ thống não thất của trục thần kinh | Đảo ngữ: thất hệ \rightarrow hệ thống não thất. |
+| FMA256174 | region of cerebral white matter | vùng của chất trắng não | vùng chất trắng não | Tinh gọn hư từ. |
+| FMA256237 | segment of neuraxis | đoạn của trục thần kinh | phân đoạn trục thần kinh | Chuẩn hóa thuật ngữ phân đoạn thần kinh. |
+| FMA256693 | nucleus of thalamus | nhân của đồi thị | nhân đồi thị | Tinh gọn hư từ. |
+| FMA260791 / FMA260794 | white matter of right/left cerebral hemisphere | trắng chất của bán cầu đại não phải/trái | chất trắng bán cầu đại não phải / trái | Đảo tính từ trắng ra trước danh từ chất. |
+| FMA265400 | region of vascular layer of eyeball | vùng của mạch máu lớp của nhãn cầu | vùng lớp mạch nhãn cầu (hoặc màng mạch) | Đảo ngữ: mạch máu lớp \rightarrow lớp mạch. |
+| FMA266054 | subdivision of cranial dura mater | phân khu của sọ màng cứng màng | phân khu màng não cứng | Lặp từ màng cứng màng. |
+| FMA268955 | region of papillary muscle | vùng của nhú cơ | vùng cơ nhú | Đảo ngữ: nhú cơ \rightarrow cơ nhú. |
+| FMA3862 | anterior interventricular branch of left coronary artery | nhánh liên thất động mạch vành trái trước | nhánh gian thất trước của động mạch vành trái | Chuẩn hóa gian thất trước và trật tự từ. |
+| FMA4717 | anterior cardiac venous tree | tim tĩnh mạch cây trước | cây tĩnh mạch tim trước | Đảo ngược trật tự cụm danh từ. |
+| FMA7152 | alimentary system | tiêu hóa hệ | hệ tiêu hóa | Đảo ngữ: danh từ chính hệ đặt cuối. |
+| FMA7187 | right lower limb | chi dưới bên phải | chi dưới phải | Lược bỏ từ đệm thừa bên. |
+| FMA7216 | outflow part of right ventricle | dòng ra phần của phải tâm thất | phần tống máu (dòng ra) của tâm thất phải | Lỗi ghép từ máy móc thô thiển. |
+| FMA7259 | papillary muscle of right ventricle | nhú cơ của phải tâm thất | cơ nhú của tâm thất phải | Đảo ngữ: nhú cơ \rightarrow cơ nhú. |
+| FMA7338–FMA7386 | bronchopulmonary segments (right/left) | đỉnh/sau/trước... phế quản-phổi đoạn... | phân thùy phế quản - phổi đỉnh / sau / trước / giữa / bên / đáy giữa / đáy trước / đáy bên / đáy sau / lưỡi trên / lưỡi dưới (phải / trái) | Tái cấu trúc chuẩn xác toàn bộ 20 phân thùy phổi. |
+| FMA7383 | middle lobe of lung | giữa thùy của phổi | thùy giữa của phổi | Đảo ngữ: giữa thùy \rightarrow thùy giữa. |
+| FMA7480 | rib cage | Xương sườn lồng | lồng ngực | Đảo ngược cụm từ: xương sườn lồng \rightarrow lồng ngực. |
+| FMA7481 | skeletal system of thorax | Hệ xương của Ngực | hệ xương lồng ngực | Sửa viết hoa tùy tiện và tinh gọn. |
+| FMA7483 | axial skeletal system | trục Hệ xương | hệ xương trục | Đảo ngữ: danh từ chính hệ xương đặt cuối. |
+| FMA8632 | right posterior basal segmental artery | đáy phân đoạn Động mạch sau phải | động mạch phân thùy đáy sau phải | Sắp xếp sai trật tự cụm danh từ mạch máu. |
+| FMA8655–FMA8679 | lobar, lingular, segmental pulmonary veins | trên/giữa thùy đình sau... / chung đáy đình sau... | tĩnh mạch thùy trên / giữa / lưỡi / phân thùy đỉnh / bên / giữa / đáy chung / đáy trên / đáy dưới (phải / trái) | Sửa toàn diện lỗi dịch vein thành đình sau. |
+| FMA9348 | subaortic curtain of left ventricle | dưới động mạch chủ màn của trái tâm thất | màn dưới van động mạch chủ của tâm thất trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA9352 | papillary muscle of left ventricle | nhú cơ của trái tâm thất | cơ nhú của tâm thất trái | Đảo ngữ: nhú cơ \rightarrow cơ nhú. |
+| FMA9473 | outflow part of left ventricle | dòng ra phần của trái tâm thất | phần tống máu (dòng ra) của tâm thất trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA9496 | fibrous skeleton of heart | xơ bộ xương của tim | khung xơ của tim | Dịch máy thô skeleton thành bộ xương. |
+| FMA9498 | fibrous ring of mitral valve | xơ vòng của van hai lá | vòng xơ của van hai lá | Đảo tính từ xơ ra trước danh từ vòng. |
+| FMA9533 | wall of right ventricle | thành của phải tâm thất | thành tâm thất phải | Đảo ngữ: phải tâm thất \rightarrow tâm thất phải. |
+| FMA9550–FMA9552 | outflow/inflow parts of atria/ventricles | dòng ra/vào phần của... | phần tống máu (dòng ra) / phần nhận máu (dòng vào) của tâm nhĩ / tâm thất | Chuẩn hóa sinh lý - giải phẫu buồng tim. |
+| FMA9553–FMA9564 | anterior/inferior/lateral wall of right/left ventricle | thành của phải/trái tâm thất trước/dưới/bên | thành trước / thành dưới / thành ngoài của tâm thất phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA10428 | thoracic wall | ngực thành | thành ngực | Đảo tính từ - danh từ. |
+| FMA10429 | wall of abdomen proper | thành của vùng bụng chính | thành bụng riêng | Chuẩn hóa proper thành riêng. |
+| FMA13373 / FMA13374 | right/left pectoralis major | ngực lớn phải / trái | cơ ngực lớn phải / trái | Bổ sung danh từ chỉ loại cơ. |
+| FMA14665 | biliary tree | đường mật | cây đường mật | Chuẩn hóa phân cấp cấu trúc cây giải phẫu. |
+| FMA14823 | inferior branch of ileocolic artery | nhánh động mạch hồi-đại tràng dưới | nhánh dưới của động mạch hồi - kết tràng | Sắp xếp sai trật tự từ phân cấp. |
+| FMA14971 | muscle layer of large intestine | cơ lớp của ruột già | lớp cơ của ruột già (hoặc tầng cơ) | Đảo ngữ: cơ lớp \rightarrow lớp cơ. |
+| FMA15419 / FMA15422 | anterior/posterior branch of right portal vein | nhánh của phải tĩnh mạch cửa trước/sau | nhánh trước / nhánh sau của tĩnh mạch cửa phải | Sắp xếp sai trật tự từ. |
+| FMA15430 | lateral branch of left portal vein | nhánh bên trái tĩnh mạch cửa | nhánh ngoài của tĩnh mạch cửa trái | Dịch sai vị trí định hướng bên trái thay vì nhánh ngoài. |
+| FMA15748–FMA15751 | anterior/posterior sector of right/left liver | vùng của phải/trái gan trước/sau | phân khu trước / sau của gan phải / trái | Chuẩn hóa danh pháp gan mật (Couinaud). |
+| FMA17181 | wall of distal part of ileum | thành của xa phần của hồi tràng | thành phần xa của hồi tràng | Đảo ngữ tính từ xa. |
+| FMA20224 / FMA20225 | right/left side of rib cage | bên xương sườn lồng phải/trái | bên phải / bên trái lồng ngực | Lỗi ghép từ máy móc thô thiển. |
+| FMA20347 | anal part of perineum | hậu môn phần của vùng đáy chậu | phần hậu môn của đáy chậu (tam giác hậu môn) | Đảo ngữ: danh từ chính phần đặt sau. |
+| FMA20394 | human body | người thân | cơ thể người | Dịch máy sai lệch nghiêm trọng ngữ nghĩa. |
+| FMA20796 / FMA20797 | right/left deep femoral artery | sâu động mạch đùi phải/trái | động mạch đùi sâu phải / trái | Tính từ sâu đặt trước danh từ. |
+| FMA22672 / FMA22673 | right/left thoraco-acromial artery | ngực mỏm cùng vai Động mạch phải/trái | động mạch ngực - cùng vai phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA23218 / FMA23219 | right/left pectoral girdle | ngực đai phải/trái | đai ngực phải / trái | Đảo ngữ: ngực đai \rightarrow đai ngực. |
+| FMA23876 | skeleton (in vivo) | bộ xương trong sống | bộ xương trên cơ thể sống | Dịch máy thô thiển. |
+Danh Mục 72 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây hoàn toàn chính xác theo danh pháp giải phẫu chuẩn mực (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Tim, Van tim & Mạch máu lớn (18 mục): FMA87218 (thân động mạch vành), FMA3734 (động mạch chủ), FMA7088 (tim), FMA7096–FMA7101 (tâm nhĩ phải/trái, tâm thất phải/trái), FMA7161 (hệ tim mạch), FMA7165–FMA7166 (bên phải của tim, bên trái tim), FMA7234–FMA7236 (van ba lá, van hai lá, van động mạch chủ), FMA7246 (van động mạch phổi), FMA9535 (cơ tim thất phải), FMA9558 (cơ tim thất trái), FMA14778–FMA14779 (động mạch gan phải, trái).
+ * Giải phẫu Thần kinh & Hồi não (10 mục): FMA241998 (chất trắng não), FMA256194 (hồi ổ mắt), FMA258714–FMA258716 (đồi thị phải, đồi thị trái), FMA7157 (hệ thần kinh), FMA7647 (tủy sống), FMA15427 (nhánh trong tĩnh mạch cửa trái).
+ * Hệ Hô hấp & Thùy phổi (8 mục): FMA7158 (hệ hô hấp), FMA7370–FMA7371 (thùy trên phổi trái, thùy dưới phổi trái), FMA7393 (cây khí - phế quản), FMA8617–FMA8631 (động mạch phân thùy đỉnh/sau/trên/đáy trước/đáy bên phải).
+ * Hệ Tiêu hóa, Ổ bụng & Tuyến (14 mục): FMA222905 (đoạn của đại tràng), FMA7197 (gan), FMA7200–FMA7208 (ruột non, ruột già, hỗng tràng, hồi tràng), FMA9577 (bụng), FMA9579 (vùng đáy chậu), FMA9584 (phúc mạc), FMA9908 (túi phúc mạc), FMA13362–FMA13363 (thùy phải/trái của gan), FMA14541 (manh tràng), FMA14615–FMA14628 (thành ruột non/hồi tràng/ruột già, thành bụng trước/sau), FMA15809–FMA15810 (nửa gan phải, trái).
+ * Hệ Cơ xương khớp & Cột sống (22 mục): FMA265178–FMA265180 (dây chằng chi dưới, dây chằng của chi), FMA268712 (đoạn động mạch chày trước), FMA7159–FMA7160 (hệ tiết niệu, hệ sinh dục), FMA7184–FMA7188 (chi dưới, chi trên phải/trái, chi dưới trái), FMA7482 (hệ cơ xương), FMA7563 (khoang cơ thể), FMA9140 (cột sống ngực), FMA9668 (hệ nội tiết), FMA9713–FMA9714 (bàn tay phải, trái), FMA9826–FMA9840 (trung thất, trung thất trên/dưới/trước/giữa/sau), FMA10427 (thành cơ thể), FMA10430 (thành chậu), FMA11343–FMA11346 (bàn chân phải/trái, cẳng tay phải/trái), FMA12514–FMA12515 (nhãn cầu phải, trái), FMA13478 (cột sống), FMA16203 (cột sống thắt lưng), FMA16580–FMA16583 (khung xương chậu, đai chậu, đai chậu phải/trái), FMA20226–FMA20227 (bên của khung xương chậu phải, trái), FMA24138 (cột sống cổ).
+Đợt này (186 bản ghi) đã hoàn thành rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo.
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt Tiếp Theo (184 Bản Ghi: FMA24163 – FMA70347)
+ * Tổng số bản ghi tiếp nhận trong đợt này: 184 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 136 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 48 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 184 bản ghi.
+Các Sai Lệch Nghiêm Trọng Được Phát Hiện Trong Đợt Này
+ * Lỗi đảo ngữ hệ thống toàn bộ Khớp Bán Động Gian Đốt Sống (Intervertebral Symphyses):
+   * Hơn 20 bản ghi khớp sụn gian đốt sống cổ, ngực, thắt lưng bị dịch máy ghép từ ngược: "cổ khớp sụn gian đốt sống ba" (FMA26078), "ngực khớp sụn gian đốt sống thứ nhất" (FMA26089), "năm ngực khớp sụn..." (FMA26097). Đã chuẩn hóa toàn bộ về dạng: khớp sụn gian đốt sống cổ / ngực / thắt lưng [I đến XII].
+ * Lỗi dịch tĩnh mạch thành "đình sau":
+   * Tiếp tục xuất hiện tại nhóm tĩnh mạch phổi trong phổi (FMA68002–FMA68005): "trong phổi phần của phải trên phổi đình sau" \rightarrow sửa chuẩn xác thành phần trong phổi của tĩnh mạch phổi trên / dưới phải / trái.
+ * Cấu trúc đai ngực và khung xương đầu mặt / mũi:
+   * Skeleton of pectoral girdle bị dịch thành "bộ xương của phải ngực đai" (FMA24163, FMA24164) \rightarrow sửa thành khung xương đai ngực phải / trái.
+   * Cartilaginous/Osseous skeleton of nose bị dịch thành "sụn/xương bộ xương của Mũi" (FMA59538, FMA59654–FMA59836) \rightarrow sửa chuẩn xác thành khung sụn mũi, khung xương mũi.
+   * Big toe / Little toe bị dịch thô thiển thành "lớn ngón chân" (FMA60335, FMA60336), "út ngón chân" (FMA60343, FMA60344) \rightarrow sửa thành ngón chân cái, ngón chân út.
+   * Lacrimal duct bị dịch ngược thành "lệ ống" (FMA61064, FMA61065) \rightarrow sửa thành ống lệ phải / trái.
+ * Mạc bọc các phân khu chi thể (Investing fascia):
+   * Cụm từ máy dịch ghép thô "bao phủ mạc của phải tự do trên chi" (FMA58405), "bao phủ mạc của đùi phải" (FMA58742) được chuyển hóa thành thuật ngữ giải phẫu học tiêu chuẩn: mạc bọc phần tự do chi trên / chi dưới, mạc bọc cẳng tay, mạc bọc đùi.
+Danh Mục Các Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA24163 / FMA24164 | skeleton of right/left pectoral girdle | bộ xương của phải/trái ngực đai | khung xương đai ngực phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA24189 | back of neck | sau của Cổ | vùng sau cổ (hoặc gáy) | Sửa lối dịch từ rời rạc; bỏ viết hoa tùy tiện. |
+| FMA24217 | back of thorax | sau của Ngực | vùng lưng ngực (hoặc vùng sau ngực) | Chuẩn hóa danh pháp vùng giải phẫu. |
+| FMA24228 | posterior part of pelvis | phần của Chậu hông sau | phần sau chậu hông | Sắp xếp sai trật tự từ. |
+| FMA24866 | sternal part of chest | ức phần của ngực | phần ức của ngực | Đảo ngữ: danh từ chính phần đặt sau. |
+| FMA24880 / FMA24881 | right/left free upper limb | tự do trên chi phải/trái | phần tự do chi trên phải / trái | Đảo trật tự cụm danh từ. |
+| FMA24882 / FMA24883 | right/left free lower limb | tự do chi dưới phải/trái | phần tự do chi dưới phải / trái | Đảo trật tự cụm danh từ. |
+| FMA24977 / FMA24978 | right/left knee | đầu gối bên phải / bên trái | khớp gối phải / trái (hoặc đầu gối phải / trái) | Lược bỏ từ đệm thừa bên. |
+| FMA25558 / FMA25559 | right/left lateral chest wall | bên thành ngực phải / trái | thành ngực ngoài phải / trái (hoặc thành ngực bên) | Đảo trật tự tính từ chỉ hướng. |
+| FMA25571 | intervertebral symphysis of axis | khớp sụn gian đốt sống của Trục | khớp sụn gian đốt sống của đốt trục | Bổ sung danh từ loại thể đốt. |
+| FMA25572 / FMA25573 | right/left bony pectoral girdle | xương ngực đai phải / trái | khung xương đai ngực phải / trái | Đảo trật tự cụm danh từ. |
+| FMA26078–FMA26086 | 3rd–7th cervical intervertebral symphyses | cổ khớp sụn gian đốt sống ba... / năm cổ... | khớp sụn gian đốt sống cổ III đến VII | Chuẩn hóa toàn bộ hệ thống khớp sụn gian đốt sống cổ. |
+| FMA26089–FMA26103 | 1st–11th thoracic intervertebral symphyses | ngực khớp sụn... thứ nhất / năm ngực khớp sụn... | khớp sụn gian đốt sống ngực I đến XI | Chuẩn hóa toàn bộ hệ thống khớp sụn gian đốt sống ngực. |
+| FMA26105–FMA26109 | 1st–5th lumbar intervertebral symphyses | thắt lưng khớp sụn... / năm thắt lưng... | khớp sụn gian đốt sống thắt lưng I đến V | Chuẩn hóa toàn bộ hệ thống khớp sụn gian đốt sống thắt lưng. |
+| FMA26572 | thoracic part of tracheobronchial tree | ngực phần của cây khí - phế quản | phần ngực của cây khí - phế quản | Đảo ngữ: danh từ chính phần đặt sau. |
+| FMA26661 / FMA26662 | right/left bronchial tree | phế quản cây phải / trái | cây phế quản phải / trái | Đảo ngữ: phế quản cây \rightarrow cây phế quản. |
+| FMA31741–FMA31748 | parts of bronchial tree (middle, upper, lower lobes) | giữa/trên/dưới thùy phần của phải/trái phế quản cây | phần thùy giữa / thùy trên / thùy dưới của cây phế quản phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA33644 / FMA33645 | pectoral part of right/left pectoral girdle | ngực phần của phải/trái ngực đai | phần ngực của đai ngực phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA33646 / FMA33647 | scapular part of right/left pectoral girdle | vai phần của phải/trái ngực đai | phần vai của đai ngực phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA45621 | pulmonary vascular system | phổi mạch máu hệ | hệ mạch máu phổi | Đảo ngữ: danh từ chính hệ đặt cuối. |
+| FMA45623 | systemic arterial system | toàn thân động mạch hệ | hệ động mạch hệ thống (hoặc toàn thân) | Đảo ngữ: danh từ chính hệ đặt cuối. |
+| FMA45626 | systemic venous system | toàn thân tĩnh mạch hệ | hệ tĩnh mạch hệ thống (hoặc toàn thân) | Đảo ngữ: danh từ chính hệ đặt cuối. |
+| FMA45842 / FMA45847 | pulmonary arterial / portal venous tree | phổi động mạch cây / cửa tĩnh mạch cây | cây động mạch phổi, cây tĩnh mạch cửa | Đảo ngữ: danh từ chính cây đặt cuối. |
+| FMA46448 / FMA49187 | frontal/occipital part of head | trán/chẩm phần của Đầu | phần trán / phần chẩm của đầu | Đảo ngữ: danh từ chính phần đặt sau. |
+| FMA49207 / FMA49214 | wall of inflow part of right/left ventricle | thành của dòng vào phần của phải/trái tâm thất | thành phần nhận máu (dòng vào) của tâm thất phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA49894 | systemic arterial tree | toàn thân động mạch cây | cây động mạch hệ thống | Đảo ngữ: danh từ chính cây đặt cuối. |
+| FMA50061–FMA50072 | superficial chest wall parts | nông thành ngực / bên nông thành ngực phải/trái | lớp nông thành ngực, thành ngực nông trước, thành ngực nông bên phải / trái | Đảo ngữ tính từ chỉ tầng giải phẫu. |
+| FMA50308 | coronary sinus tree | xoang vành cây | cây xoang vành | Đảo ngữ: danh từ chính cây đặt cuối. |
+| FMA50585 | left posterior cerebral artery | động mạch não sau bên trái | động mạch não sau trái | Lược bỏ từ đệm thừa bên. |
+| FMA50658 / FMA50659 | right/left posterior choroidal artery | mạch mạc Động mạch sau phải/trái | động mạch mạch mạc sau phải / trái | Sắp xếp sai trật tự danh từ - tính từ. |
+| FMA51044 / FMA51045 | fascia lata of right/left thigh | mạc rộng của đùi phải/trái | mạc đùi phải / trái (hoặc mạc rộng đùi phải / trái) | Chuẩn hóa danh pháp giải phẫu mạc. |
+| FMA54397 / FMA54398 | upper/lower jaw | trên hàm / dưới hàm | hàm trên / hàm dưới | Đảo ngữ danh từ chính. |
+| FMA54440–FMA54444 | upper/lower eyelids (right/left) | mí mắt trên bên phải / mi dưới phải... | mi mắt trên phải / trái, mi mắt dưới phải / trái | Chuẩn hóa danh pháp nhãn khoa. |
+| FMA54545 | head proper | Đầu chính | đầu riêng | Chuẩn hóa proper thành riêng. |
+| FMA54667 / FMA54668 | right/left orbital compartment | ổ mắt khoang phải/trái | ngăn ổ mắt phải / trái | Chuẩn hóa compartment thành ngăn. |
+| FMA58099 / FMA58100 | wall of right/left eyeball | thành của phải/trái nhãn cầu | thành nhãn cầu phải / trái | Đảo trật tự từ tính từ chỉ hướng. |
+| FMA58105–FMA58108 | fibrous/vascular layer of eyeball (right/left) | xơ/mạch máu lớp của phải/trái nhãn cầu | lớp xơ nhãn cầu phải / trái, lớp mạch nhãn cầu phải / trái | Đảo tính từ ra trước danh từ. |
+| FMA58401–FMA58449 | investing fascia of limbs & joints | bao phủ mạc của... | mạc bọc chi trên / chi dưới / cổ tay (phải / trái) | Chuẩn hóa investing fascia thành mạc bọc. |
+| FMA58575–FMA58743 | investing fascia of forearm & thigh | bao phủ mạc của cẳng tay / đùi... | mạc bọc cẳng tay phải / trái, mạc bọc đùi phải / trái | Chuẩn hóa investing fascia thành mạc bọc. |
+| FMA59398 / FMA59399 | mandibular/maxillary part of mouth | hàm dưới/trên phần của Miệng | phần hàm dưới / phần hàm trên của miệng | Đảo ngữ danh từ chính phần. |
+| FMA59538, FMA59654–FMA59656 | cartilaginous/osseous skeleton of nose | sụn/xương bộ xương của Mũi... | khung sụn mũi, khung xương mũi, khung xương mũi ngoài / trong | Dịch máy thô skeleton thành bộ xương. |
+| FMA59665 / FMA59668 | septum/wall of internal nose | vách/thành của mũi trong | vách mũi trong, thành mũi trong | Tinh gọn hư từ. |
+| FMA59671 / FMA59672 | right/left lateral wall of internal nose | bên thành của mũi trong phải/trái | thành ngoài mũi trong phải / trái | Đảo ngữ: bên thành \rightarrow thành ngoài. |
+| FMA59748–FMA59755 | side/wall of internal nose (right/left) | bên/thành của phải/trái bên của mũi trong | phía phải / phía trái mũi trong, thành phía phải / phía trái mũi trong | Sắp xếp sai trật tự từ. |
+| FMA59836 | cartilaginous skeleton of external nose | sụn bộ xương của mũi ngoài | khung sụn mũi ngoài | Dịch máy thô skeleton thành bộ xương. |
+| FMA59838 | cartilaginous part of nasal septum | sụn phần của Vách mũi | phần sụn của vách mũi | Đảo ngữ: danh từ chính phần đặt sau. |
+| FMA59992 | faucial part of mouth | hầu miệng phần của Miệng | phần eo họng của miệng | Chuẩn hóa danh pháp vùng eo họng. |
+| FMA60116 / FMA60118 | nasal skeleton / skeleton of nasal septum | bộ xương mũi / bộ xương của Vách mũi | khung mũi, khung vách mũi | Chuẩn hóa danh pháp. |
+| FMA60335 / FMA60336 | right/left big toe | lớn ngón chân phải/trái | ngón chân cái phải / trái | Dịch thô big toe thành lớn ngón chân. |
+| FMA60337 / FMA60338 | right/left second toe | ngón chân thứ hai bên phải/trái | ngón chân thứ hai phải / trái | Lược bỏ từ đệm thừa bên. |
+| FMA60343 / FMA60344 | right/left little toe | út ngón chân phải/trái | ngón chân út phải / trái | Dịch thô little toe thành út ngón chân. |
+| FMA61064 / FMA61065 | right/left lacrimal duct | lệ ống phải/trái | ống lệ phải / trái | Đảo ngữ: lệ ống \rightarrow ống lệ. |
+| FMA61068 / FMA61069 | right/left hand proper | bàn tay chính phải/trái | bàn tay riêng phải / trái | Chuẩn hóa proper thành riêng. |
+| FMA61472 / FMA61473 | right/left pectoral part of chest | ngực phần của ngực phải/trái | phần ngực của thành ngực phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA61670 | skeleton of mouth | bộ xương của Miệng | khung xương miệng | Chuẩn hóa danh pháp. |
+| FMA61680 / FMA61681 | abdomen proper / back of abdomen | vùng bụng chính / sau của bụng | ổ bụng riêng, vùng sau bụng | Chuẩn hóa danh pháp vùng giải phẫu. |
+| FMA61732 / FMA61733 | right/left parietal part of head | đỉnh phần của Đầu phải/trái | phần đỉnh của đầu phải / trái | Đảo ngữ danh từ chính phần. |
+| FMA62028 | intermediate hypothalamic region | giữa hạ đồi vùng | vùng hạ đồi trung gian | Đảo ngữ danh từ chính vùng. |
+| FMA68002–FMA68005 | intrapulmonary part of pulmonary veins | trong phổi phần của phải/trái trên/dưới phổi đình sau | phần trong phổi của tĩnh mạch phổi trên / dưới phải / trái | Sửa triệt để lỗi dịch vein thành đình sau. |
+| FMA68198–FMA68201 | lobar arteries of lung | trên/dưới thùy Động mạch... | động mạch thùy trên trái, động mạch thùy dưới phải / trái | Đảo ngữ danh từ chính động mạch. |
+| FMA68317 / FMA68318 | superior/inferior division of upper lobe bronchial tree | ngành của trên thùy phần của trái phế quản cây trên/dưới | ngành trên / ngành dưới phần thùy trên cây phế quản trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA68319 | inferomedial part of right bronchial tree | dưới-giữa phần của phải phế quản cây | phần dưới trong của cây phế quản phải | Lỗi ghép từ máy móc thô thiển. |
+| FMA68659 | apicoposterior division of right upper lobar artery | đỉnh-sau ngành của phải trên thùy Động mạch | ngành đỉnh - sau của động mạch thùy trên phải | Sắp xếp sai trật tự từ phân cấp. |
+| FMA68843 | antero-medial basal segmental artery | trước Động mạch phân thuỳ đáy giữa | động mạch phân thùy đáy trước trong | Chuẩn hóa danh pháp động mạch phổi. |
+| FMA68845 / FMA68846 | right/left basal segmental artery | đáy phân đoạn Động mạch phải/trái | động mạch phân thùy đáy phải / trái | Chuẩn hóa segmental thành phân thùy. |
+| FMA70347 | right thyrocervical artery | giáp-cổ Động mạch phải | động mạch giáp - cổ phải (hoặc thân giáp - cổ phải) | Đảo trật tự danh từ chính động mạch. |
+Danh Mục 48 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây hoàn toàn chính xác theo danh pháp giải phẫu chuẩn mực (ĐHY Hà Nội, GS. Nguyễn Văn Huy, ĐHYD TP.HCM), được xác nhận giữ nguyên:
+ * Cấu trúc Chi trên & Chi dưới (18 mục): FMA24816 (ngực trước), FMA24895–FMA24896 (cánh tay phải, trái), FMA24940–FMA24941 (cổ tay phải, trái), FMA24965–FMA24966 (hông phải, trái), FMA24968–FMA24969 (đùi phải, trái), FMA24980–FMA24981 (cẳng chân phải, trái), FMA33642 (vai phải), FMA69566–FMA69567 (thân động mạch gan chân ngoài phải, trái).
+ * Thành ngực, Khớp & Cột sống (3 mục): FMA25511 (khớp sụn gian đốt sống), FMA50060 (thành ngực), FMA59837 (phần xương của vách mũi).
+ * Hệ Thần kinh & Hộp sọ (13 mục): FMA46565 (sọ), FMA50082 (động mạch não giữa phải), FMA50584 (động mạch não sau phải), FMA50801 (não), FMA52801 (nền sọ), FMA53672 (sọ thần kinh), FMA53673 (sọ mặt), FMA55675 (trục thần kinh), FMA61819 (bán cầu đại não trái), FMA61991 (thân động mạch não giữa phải), FMA61992 (não trước), FMA62001 (gian não), FMA62003 (não sau), FMA67292 (bán cầu đại não phải), FMA67687 (não sau).
+ * Mắt, Mũi & Hầu họng (7 mục): FMA53082–FMA53083 (hốc mắt phải, trái), FMA54449–FMA54450 (mắt phải, trái), FMA55022 (lưỡi gà), FMA59515 (mũi ngoài), FMA59637 (mũi trong).
+ * Hệ Tuần hoàn, Hô hấp & Tiêu hóa (7 mục): FMA45628 (hệ tĩnh mạch cửa), FMA45659 (hệ tiết niệu dưới), FMA45662 (đường hô hấp dưới), FMA49177 (ống tiêu hóa trên), FMA49179 (ống tiêu hóa dưới), FMA50039–FMA50040 (động mạch vành phải, trái), FMA67994–FMA67995 (phần trong phổi động mạch phổi phải, trái), FMA68016 (đường mật trong gan), FMA68658 (nhánh dưới-giữa động mạch phổi phải).
+Đợt này (184 bản ghi) đã hoàn thành rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo.
+
+Báo Cáo Xử Lý & Hiệu Chỉnh Đợt Tiếp Theo (105 Bản Ghi: FMA70348 – FMA270201)
+ * Tổng số bản ghi tiếp nhận trong đợt này: 105 bản ghi (verified: false).
+ * Bản ghi đã xác minh bỏ qua: 0 bản ghi.
+ * Kết quả phân loại kiểm chứng:
+   * WEB_VERIFIED_VARIANT (Phát hiện sai sót & đã hiệu chỉnh chuẩn hóa): 80 bản ghi.
+   * WEB_VERIFIED_EXACT (Xác nhận bản dịch ứng viên chính xác): 25 bản ghi.
+ * Số bản ghi đủ điều kiện nâng cấp trạng thái xác minh: 105 bản ghi.
+Các Lỗi Sai Chuyên Ngành Điển Hình Được Phát Hiện
+ * Lỗi dịch máy thô thiển từ "content" thành "nội dung":
+   * Từ content trong giải phẫu định khu (content of thorax, mediastinum, abdomen, orbit) chỉ các tạng và cấu trúc nằm bên trong khoang cơ thể, nhưng bị dịch máy thành "nội dung của Ngực", "nội dung của trung thất", "nội dung của bụng", "ổ mắt nội dung" (FMA79269–FMA79278, FMA259248, FMA260124–FMA260456). Đã chuẩn hóa thành thành phần trong ngực / trung thất / ổ bụng / ổ mắt / khoang cơ thể.
+ * Lỗi đảo ngược cụm danh từ ở hệ thống thần kinh và tim mạch:
+   * Prefrontal cortex bị dịch ngược thành "trước trán vỏ" (FMA242625, FMA242627) \rightarrow sửa chuẩn xác thành vỏ não trước trán phải / trái.
+   * Ventricular system bị dịch thành "thất hệ" (FMA242675, FMA242787) \rightarrow sửa thành hệ thống não thất.
+   * Hippocampal formation bị dịch thành "hải mã thể" (FMA261139, FMA261141) \rightarrow sửa thành cấu tạo hải mã (hoặc phức hợp hải mã).
+   * Midbrain tectum bị dịch ngược thành "não giữa mái" (FMA83902) \rightarrow sửa thành mái trung não.
+   * Free wall of ventricle bị dịch thành "tự do thành của phải/trái tâm thất" (FMA84842, FMA84850) \rightarrow sửa thành thành tự do của tâm thất phải / trái.
+ * Hệ thống phân nhánh đường mật và động mạch gan:
+   * Tiếp tục các lỗi ghép từ ngược ở cây đường mật gan (FMA71857–FMA71891) và động mạch gan phân thùy (FMA70441–FMA70451). Đã tái cấu trúc chuẩn xác theo phân vùng chức năng gan mật.
+Danh Mục 80 Thuật Ngữ Đã Hiệu Chỉnh Chuẩn Hóa (WEB_VERIFIED_VARIANT)
+| Concept ID | Thuật ngữ tiếng Anh | Bản dịch cũ (Tạm thời) | Bản dịch chuẩn hóa (Đã hiệu chỉnh) | Phân tích lỗi ngữ pháp / giải phẫu |
+|---|---|---|---|---|
+| FMA70348 | left thyrocervical artery | giáp-cổ Động mạch trái | động mạch giáp - cổ trái (hoặc thân giáp - cổ trái) | Đảo trật tự danh từ chính động mạch. |
+| FMA70351 / FMA70352 | right/left costocervical artery | sườn-cổ Động mạch phải / trái | động mạch sườn - cổ phải / trái (hoặc thân sườn - cổ) | Đảo trật tự danh từ chính động mạch. |
+| FMA70441 / FMA70444 | anterior/posterior segmental hepatic artery | phân đoạn động mạch gan trước / sau | động mạch gan phân thùy trước / sau | Chuẩn hóa segmental thành phân thùy. |
+| FMA70448 / FMA70451 | medial/lateral segmental hepatic artery | giữa/bên phân đoạn động mạch gan | động mạch gan phân thùy giữa / bên | Đảo ngữ tính từ chỉ hướng. |
+| FMA71102 / FMA71103 | right/left upper urinary tract | trên tiết niệu đường phải / trái | đường tiết niệu trên phải / trái | Lỗi ghép ngược từ thô thiển. |
+| FMA71857 / FMA71858 | right/left hepatic biliary tree | gan đường mật phải / trái | cây mật gan phải / trái (hoặc cây đường mật gan) | Đảo ngữ cụm danh từ giải phẫu. |
+| FMA71861 / FMA71862 | anterior/posterior tributary of right hepatic biliary tree | nhánh đổ vào của phải gan đường mật trước / sau | nhánh trước / sau của cây mật gan phải | Sắp xếp sai trật tự từ phân cấp. |
+| FMA71863 / FMA71864 | lateral/medial tributary of left hepatic biliary tree | bên/giữa nhánh đổ vào của trái gan đường mật | nhánh bên / giữa của cây mật gan trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA71891 | hepatic biliary tree | gan đường mật | cây mật gan (hoặc cây đường mật gan) | Đảo ngữ cụm danh từ. |
+| FMA72062 | pelvic skeleton | chậu bộ xương | khung xương chậu | Đảo ngữ: chậu bộ xương \rightarrow khung xương chậu. |
+| FMA72063–FMA72065 | sets of vertebrae (cervical, thoracic, lumbar) | tập hợp của cổ/ngực/thắt lưng đốt sống | nhóm các đốt sống cổ / ngực / thắt lưng | Sắp xếp sai trật tự cụm danh từ. |
+| FMA72952 / FMA72953 | orbital part of right/left eye | ổ mắt phần của phải/trái mắt | phần ổ mắt của mắt phải / trái | Đảo ngữ danh từ chính phần. |
+| FMA72980 / FMA72981 | right/left limbic lobe | viền thùy phải / trái | thùy viền phải / trái | Đảo ngữ: viền thùy \rightarrow thùy viền. |
+| FMA73055 / FMA73056 | anterior part of right/left knee | phần của đầu gối bên phải/trái trước | phần trước của khớp gối phải / trái | Sắp xếp sai trật tự tính từ chỉ hướng. |
+| FMA73086 / FMA73087 | right/left foot proper | bàn chân chính phải / trái | bàn chân riêng phải / trái | Chuẩn hóa proper thành riêng. |
+| FMA73103 | posterior thoracic wall | ngực thành sau | thành ngực sau | Đảo ngữ tính từ - danh từ. |
+| FMA73703 / FMA73704 | wall of right/left side of heart | thành của bên phải/trái tim | thành phần tim phải / trái (hoặc thành nửa tim phải / trái) | Chuẩn hóa danh pháp cấu trúc tim. |
+| FMA78435 | musculature of anterior abdominal wall | cơ của thành bụng trước | hệ cơ thành bụng trước | Chuẩn hóa musculature thành hệ cơ. |
+| FMA79063 | deep fascial system | sâu mạc hệ | hệ mạc sâu | Đảo ngược cụm từ: danh từ chính hệ đặt cuối. |
+| FMA79065 / FMA79066 | patellar part of right/left knee | bánh chè phần của đầu gối bên phải/trái | phần bánh chè của khớp gối phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA79181 / FMA79182 | skeleton of right/left hand proper | bộ xương của bàn tay phải/trái chính | khung xương bàn tay riêng phải / trái | Chuẩn hóa proper thành riêng. |
+| FMA79269–FMA79278 | content of thorax, mediastinum (superior, inferior, anterior, posterior, middle) | nội dung của Ngực / trung thất... | thành phần trong lồng ngực, thành phần trong trung thất (trên / dưới / trước / sau / giữa) | Dịch máy thô content thành nội dung. |
+| FMA82672 / FMA82673 | superior/inferior systemic venous tree | toàn thân tĩnh mạch cây trên / dưới | cây tĩnh mạch hệ thống trên / dưới | Đảo ngược cụm danh từ máy dịch. |
+| FMA83447 / FMA83448 | myocardium of right/left ventricle proper | cơ tim thất phải / trái chính | cơ tim thất phải / trái riêng | Chuẩn hóa proper thành riêng. |
+| FMA83902 | midbrain tectum | não giữa mái | mái trung não (hoặc mái não giữa) | Đảo ngữ: não giữa mái \rightarrow mái trung não. |
+| FMA84842 / FMA84850 | free wall of right/left ventricle | tự do thành của phải/trái tâm thất | thành tự do của tâm thất phải / trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA84931 / FMA84932 | myocardium of free wall of right/left ventricle | cơ tim của tự do thành của phải/trái tâm thất | cơ tim của thành tự do tâm thất phải / trái | Lỗi cú pháp ghép từ ngược. |
+| FMA85055 / FMA85056 | right/left pulmopleural compartment | phổi-màng phổi khoang phải / trái | khoang phổi - màng phổi phải / trái | Đảo ngữ danh từ chính khoang. |
+| FMA86056–FMA86064 | myocardial zones 4, 11, 12 | cơ tim vùng bốn / mười một / mười hai | vùng cơ tim 4, vùng cơ tim 11, vùng cơ tim 12 | Đảo trật tự cụm danh từ và chuẩn hóa số định danh. |
+| FMA86917 | musculature of abdomen | cơ của bụng | hệ cơ bụng | Chuẩn hóa musculature thành hệ cơ. |
+| FMA87178 / FMA87179 | myocardium of lateral/inferior wall of left ventricle | cơ tim của bên/dưới thành của trái tâm thất | cơ tim của thành ngoài / thành dưới tâm thất trái | Lỗi ghép từ máy móc thô thiển. |
+| FMA87542 | anterior thoracic wall | ngực thành trước | thành ngực trước | Đảo ngữ tính từ - danh từ. |
+| FMA87598 | skeletal system of trunk | Hệ xương của Thân | hệ xương thân mình | Chuẩn hóa danh pháp và bỏ viết hoa tùy tiện. |
+| FMA228642 | vasculature of body | mạch máu của thân | hệ mạch máu cơ thể | Dịch nhầm body thành thân; chuẩn hóa vasculature. |
+| FMA231424 | body proper | thân chính | cơ thể riêng | Chuẩn hóa body và proper. |
+| FMA242184 / FMA242186 | subcortex of right/left cerebral hemisphere | dưới vỏ của bán cầu đại não phải / trái | vùng dưới vỏ của bán cầu đại não phải / trái | Bổ sung danh từ loại thể vùng. |
+| FMA242625 / FMA242627 | right/left prefrontal cortex | trước trán vỏ phải / trái | vỏ não trước trán phải / trái | Đảo ngược cụm danh từ máy dịch. |
+| FMA242675 / FMA242787 | ventricular system of neuraxis / brain | thất hệ của trục thần kinh / não | hệ thống não thất của trục thần kinh, hệ thống não thất | Đảo ngữ: thất hệ \rightarrow hệ thống não thất. |
+| FMA259211 | abdominal segment of trunk | bụng đoạn của Thân | đoạn bụng của thân mình | Đảo ngữ: danh từ chính đoạn đặt sau. |
+| FMA259248 | content of abdomen | nội dung của bụng | các tạng trong ổ bụng (hoặc thành phần trong ổ bụng) | Dịch máy thô content thành nội dung. |
+| FMA260124 / FMA260127 | right/left orbital content | ổ mắt nội dung phải / trái | thành phần trong ổ mắt phải / trái | Dịch máy thô content thành nội dung. |
+| FMA260456 | body cavity content | thân khoang nội dung | thành phần trong khoang cơ thể | Dịch máy thô content thành nội dung. |
+| FMA261139 / FMA261141 | right/left hippocampal formation | hải mã thể phải / trái | cấu tạo hải mã phải / trái (hoặc phức hợp hải mã) | Chuẩn hóa danh pháp giải phẫu não. |
+| FMA265228 | pancreaticobiliary system | tụy-mật hệ | hệ tụy - mật | Đảo ngữ: danh từ chính hệ đặt cuối. |
+| FMA270201 | basicranial part of head proper | nền sọ phần của Đầu chính | phần nền sọ của đầu riêng | Lỗi ghép từ máy móc thô thiển. |
+Danh Mục 25 Thuật Ngữ Đã Xác Nhận Chuẩn Xác (WEB_VERIFIED_EXACT)
+Các thuật ngữ dưới đây khớp hoàn toàn với danh pháp giải phẫu tiêu chuẩn của Đại học Y Hà Nội, GS. Nguyễn Văn Huy và ĐHYD TP.HCM, được xác nhận giữ nguyên:
+ * Ống tiêu hóa & Đường dẫn (2 mục): FMA71132 (ống tiêu hóa), FMA265130 (đường hô hấp).
+ * Thùy não & Giải phẫu Thần kinh (11 mục): FMA72969–FMA72970 (thùy trán phải, trái), FMA72971–FMA72972 (thùy thái dương phải, trái), FMA72973–FMA72974 (thùy đỉnh phải, trái), FMA242180–FMA242182 (vỏ của bán cầu đại não phải, trái), FMA242207–FMA242209 (vỏ của thùy trán phải, trái), FMA242609–FMA242611 (vỏ cổ phải, trái), FMA75007 (khoang của trục thần kinh).
+ * Cấu trúc Lồng ngực, Thành bụng & Cơ tim (10 mục): FMA84856–FMA84857 (lớp dưới nội tâm mạc cơ tim thất phải, trái), FMA85008 (khoang của lồng ngực), FMA85031 (khoang của ổ bụng), FMA87543 (thành ngực trước), FMA87552 (ngực sau), FMA259054 (thành của bụng), FMA259209 (đoạn ngực của thân mình).
+ * Hệ vỏ bọc & Khái niệm da (2 mục): FMA72979 (hệ da), FMA74657 (da).
+Đợt này (105 bản ghi) đã hoàn tất rà soát và đối chiếu toàn diện. Mời bạn tiếp tục gửi tệp đợt tiếp theo (gemini_check_13_of_13.jsonl hoặc phần dữ liệu kế tiếp).

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "reviewSet": {
+    "total": 616,
+    "batch01And02": 400,
+    "batch03": 200,
+    "batch04": 16,
+    "uniqueConceptIds": 616,
+    "duplicateConceptIds": 0
+  },
+  "finalDecisionCounts": {
+    "CORRECT": 498,
+    "KEEP": 118
+  },
+  "alreadyIntegratedFromBatch01And02": {
+    "patchRows": 313,
+    "keepRows": 87
+  },
+  "remainingFinalPatch": {
+    "rows": 193,
+    "batch03Corrections": 169,
+    "batch04Corrections": 16,
+    "reAuditCorrectionsOnAlreadyIntegrated01And02": 8,
+    "duplicateConceptIds": 0,
+    "blankNewVietnamese": 0,
+    "unchangedCorrectRows": 0
+  },
+  "batch03FinalAudit": {
+    "geminiInputRecords": 200,
+    "manualAuditOverrides": 33,
+    "finalCorrect": 169,
+    "finalKeep": 31,
+    "missingIds": 0,
+    "extraIds": 0
+  },
+  "invariants": {
+    "englishMismatch": 0,
+    "oldVietnameseMismatchAgainstBatchInputs": 0,
+    "missingConceptIds": 0,
+    "extraConceptIds": 0
+  },
+  "important": [
+    "Translation QA only; no source/evidence verification status is granted by this review.",
+    "All affected generated records must remain PROVISIONAL_TRANSLATED / verified:false unless independent source evidence says otherwise.",
+    "The 193-row remaining patch uses the expected CURRENT repository value in oldVietnamese. For the 8 re-audited 01/02 records, that is the value already applied by the previous 313-row integration."
+  ]
+}

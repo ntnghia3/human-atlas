@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "M04B2E0-source-acquisition-matrix-1",
+  "milestone": "M04B2E-0",
+  "status": "SOURCE_ACQUISITION_PLANNING_ONLY",
+  "strategy": {
+    "name": "MULTI_AUTHORITY_SOURCE_FIRST_BULK_EXPANSION",
+    "candidateGenerators": [
+      "NVH2008",
+      "MOH2025_BODY_STRUCTURE",
+      "NETTER_VI if exact edition is available"
+    ],
+    "corroborationAuthorities": [
+      "HMU2022",
+      "UMP2023_T1",
+      "UMP2023_T2",
+      "UMP_SYSTEM2023",
+      "NQQ2012_T1_T2",
+      "HUE2006",
+      "TRINH_VAN_MINH"
+    ],
+    "keyRule": "Generate candidates only from directly attested bilingual/identity-linked evidence. Use Vietnamese-only textbooks to corroborate, detect variants/conflicts, or fill gaps only when exact concept identity can be pinned.",
+    "noMajorityVote": true,
+    "noNewestSourceWinner": true,
+    "noAiTranslation": true,
+    "researchOnly": true
+  },
+  "sources": [
+    {
+      "sourceKey": "NVH2008",
+      "priority": 1,
+      "role": [
+        "BULK_BILINGUAL_CANDIDATE_GENERATOR",
+        "AUTHORITY_EVIDENCE"
+      ],
+      "title": "Thuật ngữ giải phẫu Anh - Việt",
+      "institution": "Nhà xuất bản Y học / Nguyễn Văn Huy (chủ biên), Chu Văn Tuệ Bình",
+      "year": 2008,
+      "pages": 312,
+      "registeredRevision": "NVH-2008-312P",
+      "language": "en-vi",
+      "authorityTier": "A",
+      "bibliographicEvidence": "NXB Y học 2025 catalogue lists the 2008, 312-page work; Huế medical library also catalogs it.",
+      "accessLeads": [
+        "https://images.xuatbanyhoc.vn/Files/2025-06-30/document-20250630170725501.pdf",
+        "https://www.scribd.com/document/689063262/TU-%C4%90IE-N-GIA-I-PHA-U"
+      ],
+      "bulkPotential": "VERY_HIGH",
+      "extractionMode": "LOCAL_FULLTEXT_DICTIONARY_ENTRY_EXTRACTION",
+      "why": "Bilingual English–Vietnamese terminology with anatomical codes and page/entry structure; best first-pass bulk candidate source.",
+      "copyrightHandling": "Do not redistribute the source. Extract only structured research evidence needed for the project from a legally obtained local copy."
+    },
+    {
+      "sourceKey": "MOH2025_BODY_STRUCTURE",
+      "priority": 2,
+      "role": [
+        "BULK_BILINGUAL_CANDIDATE_GENERATOR",
+        "ONTOLOGY_BRIDGE_CANDIDATE",
+        "CORROBORATION"
+      ],
+      "title": "Danh mục mã dùng chung thuật ngữ y học lâm sàng - Đợt 1, Phụ lục cấu trúc cơ thể",
+      "institution": "Bộ Y tế",
+      "year": 2025,
+      "registeredRevision": null,
+      "language": "en-vi",
+      "authorityTier": "A-GOV",
+      "bibliographicEvidence": "Decision 2427/QĐ-BYT dated 25/07/2025 with attached body-structure appendix.",
+      "accessLeads": [
+        "https://www.ksbtkhanhhoa.vn/VanBan/ChiTiet/8847"
+      ],
+      "bulkPotential": "VERY_HIGH",
+      "extractionMode": "LOCAL_OR_OFFICIAL_PDF_STRUCTURED_ROW_EXTRACTION",
+      "why": "Large Vietnamese-English body-structure list with SNOMED CT identifiers; excellent for bulk corroboration and ontology bridging.",
+      "guard": "Do not equate SNOMED rows to FMA unless exact English identity or a trustworthy ontology bridge is pinned."
+    },
+    {
+      "sourceKey": "HMU2022",
+      "priority": 3,
+      "role": [
+        "AUTHORITY_CORROBORATION",
+        "VARIANT_CONFLICT_DETECTION",
+        "GAP_FILLING"
+      ],
+      "title": "Giải phẫu người: dùng cho sinh viên hệ bác sĩ",
+      "institution": "Trường Đại học Y Hà Nội, Bộ môn Giải phẫu",
+      "year": 2022,
+      "pages": 730,
+      "isbn": "9786046658351",
+      "registeredRevision": "HMU-2022-ISBN-9786046658351",
+      "language": "vi",
+      "authorityTier": "A",
+      "bibliographicEvidence": "Library catalog confirms Nguyễn Văn Huy (chủ biên), NXB Y học, 2022, ISBN 9786046658351, 730 pages.",
+      "accessLeads": [
+        "https://phucvu.thuvientphcm.gov.vn/Item/ItemDetail/798605",
+        "https://www.scribd.com/document/897466230/Gia-i-pha-u-ngu-o-i-Nguye-n-Va-n-Huy-2022",
+        "https://it.scribd.com/document/989318314/Gi%E1%BA%A3i-Ph%E1%BA%ABu-Ng%C6%B0%E1%BB%9Di-YHN-2022"
+      ],
+      "bulkPotential": "HIGH",
+      "extractionMode": "TARGETED_LOCAL_FULLTEXT_ATTESTATION_INDEX",
+      "why": "Broad modern Vietnamese anatomy textbook covering all major systems; strongest for modern HMU wording and corroboration.",
+      "guard": "Prefer exact headings, figure labels, tables, or unmistakable named-structure passages with page locators; do not infer English identity from Vietnamese prose alone."
+    },
+    {
+      "sourceKey": "UMP2023_T1",
+      "priority": 4,
+      "role": [
+        "AUTHORITY_CORROBORATION",
+        "VARIANT_CONFLICT_DETECTION",
+        "GAP_FILLING"
+      ],
+      "title": "Giải phẫu học: Chương trình Y đa khoa đổi mới, Tập 1",
+      "institution": "Đại học Y Dược Thành phố Hồ Chí Minh, Bộ môn Giải phẫu học",
+      "year": 2023,
+      "pages": 237,
+      "isbn": "9786046660095",
+      "registeredRevision": null,
+      "language": "vi",
+      "authorityTier": "A",
+      "bibliographicEvidence": "Library catalog: Tập 1, NXB Y học 2023, 237 pages, ISBN 9786046660095; covers general anatomy, cardiovascular, respiratory, urinary modules.",
+      "accessLeads": [
+        "https://library.fpt.edu.vn/SearchBook/Detail?detail_id=20733",
+        "https://www.scribd.com/document/989500997/Sa-ch-Gia-i-Pha-u-Ho-c-Ta-p-1-Nguye-n-Hoa-ng-Vu"
+      ],
+      "bulkPotential": "HIGH",
+      "extractionMode": "TARGETED_LOCAL_FULLTEXT_ATTESTATION_INDEX",
+      "why": "Modern UMP teaching terminology for cardiovascular, respiratory, urinary and general anatomy.",
+      "guard": "Register exact edition/revision before evidence import."
+    },
+    {
+      "sourceKey": "UMP2023_T2",
+      "priority": 5,
+      "role": [
+        "AUTHORITY_CORROBORATION",
+        "VARIANT_CONFLICT_DETECTION",
+        "GAP_FILLING"
+      ],
+      "title": "Giải phẫu học: Chương trình Y đa khoa đổi mới, Tập 2",
+      "institution": "Đại học Y Dược Thành phố Hồ Chí Minh, Bộ môn Giải phẫu học",
+      "year": 2023,
+      "pages": 437,
+      "registeredRevision": "UMP-2023-PROGRAM-T2-437P",
+      "language": "vi",
+      "authorityTier": "A",
+      "bibliographicEvidence": "Library record: Nguyễn Hoàng Vũ (chủ biên), NXB Y học 2023, 437 pages; modules include digestive, reproductive, musculoskeletal, nervous, endocrine and sensory systems.",
+      "accessLeads": [
+        "https://lib.hpmu.edu.vn/Catalog/BibInfo.aspx?bib_id=20847",
+        "https://www.scribd.com/document/922950729/giaiphauhocchuongtrinhydakhoadoimoi-tap2-ythuquan"
+      ],
+      "bulkPotential": "HIGH",
+      "extractionMode": "TARGETED_LOCAL_FULLTEXT_ATTESTATION_INDEX",
+      "why": "Modern UMP terminology across systems complementary to Tập 1; already registered and proven useful in M04B2C."
+    },
+    {
+      "sourceKey": "UMP_SYSTEM2023",
+      "priority": 6,
+      "role": [
+        "AUTHORITY_CORROBORATION",
+        "VARIANT_CONFLICT_DETECTION",
+        "GAP_FILLING"
+      ],
+      "title": "Giải phẫu học hệ thống",
+      "institution": "Đại học Y Dược Thành phố Hồ Chí Minh, Bộ môn Giải phẫu học",
+      "year": 2023,
+      "pages": 425,
+      "isbn": "9786046662921",
+      "registeredRevision": "UMP-2023-SYSTEM-425P",
+      "language": "vi",
+      "authorityTier": "A",
+      "bibliographicEvidence": "National Library catalog: 6th edition revised/supplemented, NXB Y học 2023, 425 pages, ISBN 978-604-66-6292-1.",
+      "accessLeads": [
+        "https://opac.nlv.gov.vn/chi-tiet-tai-lieu/giai-phau-hoc-he-thong-202510224690518142931"
+      ],
+      "bulkPotential": "HIGH_IF_FULLTEXT_AVAILABLE",
+      "extractionMode": "TARGETED_LOCAL_FULLTEXT_ATTESTATION_INDEX",
+      "why": "System-organized UMP terminology spanning skeletal, muscular, cardiovascular, nervous, digestive, urinary, reproductive, sensory and endocrine systems.",
+      "guard": "Current verified web evidence is bibliographic; local full text is required for bulk extraction."
+    },
+    {
+      "sourceKey": "NQQ2012_T1_T2",
+      "priority": 7,
+      "role": [
+        "SECOND_AUTHORITY_CORROBORATION",
+        "HISTORICAL_VARIANT_DETECTION"
+      ],
+      "title": "Bài giảng Giải phẫu học, Tập 1–2",
+      "institution": "Đại học Y Dược Thành phố Hồ Chí Minh / Nguyễn Quang Quyền",
+      "year": 2012,
+      "pages": "~540 + 594",
+      "registeredRevision": null,
+      "language": "vi",
+      "authorityTier": "A-HISTORICAL",
+      "bibliographicEvidence": "Multiple catalog/access records identify the UMP anatomy textbook set, NXB Y học, 2012.",
+      "accessLeads": [
+        "https://www.scribd.com/document/660999223/Bai-Gi%25E1%25BA%25A3ng-Gi%25E1%25BA%25A3i-Ph%25E1%25BA%25ABu-H%25E1%25BB%258Dc-T%25E1%25BA%25ADp-2-Nguy%25E1%25BB%2585n-Quang-Quy%25E1%25BB%2581n-Recognized"
+      ],
+      "bulkPotential": "MEDIUM_HIGH",
+      "extractionMode": "TARGETED_LOCAL_FULLTEXT_ATTESTATION_INDEX",
+      "why": "Useful second UMP-era authority and variant detector; should not override newer UMP usage automatically."
+    },
+    {
+      "sourceKey": "HUE2006",
+      "priority": 8,
+      "role": [
+        "CORROBORATION",
+        "GAP_FILLING"
+      ],
+      "title": "Giáo trình Giải phẫu học hệ Điều dưỡng dài hạn",
+      "institution": "Trường Đại học Y Dược Huế, Bộ môn Giải phẫu học",
+      "year": 2006,
+      "pages": null,
+      "registeredRevision": null,
+      "language": "vi",
+      "authorityTier": "B",
+      "bibliographicEvidence": "Accessible preview identifies the university, anatomy department, title, year and editorial board.",
+      "accessLeads": [
+        "https://www.studocu.vn/vn/document/truong-dai-hoc-y-duoc-dai-hoc-hue/file-bai-giang/giai-phau-cho-dieu-duong-dai-hoc/114080899"
+      ],
+      "bulkPotential": "MEDIUM",
+      "extractionMode": "TARGETED_LOCAL_FULLTEXT_ATTESTATION_INDEX",
+      "why": "Useful independent institutional corroboration, but older and designed for nursing; lower priority than HMU/UMP."
+    },
+    {
+      "sourceKey": "NETTER_VI",
+      "priority": 9,
+      "role": [
+        "BILINGUAL_GLOSSARY_CANDIDATE",
+        "CORROBORATION"
+      ],
+      "title": "Atlas giải phẫu người (Vietnamese translation editions)",
+      "institution": "Frank H. Netter; Vietnamese translation by Nguyễn Quang Quyền / Phạm Đăng Diệu; Vietnamese publishers vary by edition",
+      "year": "edition-dependent",
+      "registeredRevision": "NETTER2015_or_project_registered_version_if_exact",
+      "language": "en-vi",
+      "authorityTier": "B",
+      "bibliographicEvidence": "Vietnamese editions are cataloged and described as including Việt–Anh / Anh–Việt terminology; exact project edition must be pinned before use.",
+      "accessLeads": [
+        "https://bvnguyentriphuong.com.vn/tin-tu-cac-co-so-y-te/atlas-giai-phau-nguoi-frank-h-netter-ban-tieng-viet",
+        "https://lib.qnu.edu.vn/TraCuuTaiLieuSo2XemChiTiet.aspx?Id=81798"
+      ],
+      "bulkPotential": "HIGH_IF_MATCHING_EDITION_FULLTEXT_AVAILABLE",
+      "extractionMode": "LOCAL_GLOSSARY_OR_LABEL_EXTRACTION",
+      "why": "Potentially very high-value bilingual terminology/label source, but edition identity must match project registration exactly.",
+      "guard": "Do not mix 1996/2007/2013/2023/2024/2025 Vietnamese editions into one authority record."
+    },
+    {
+      "sourceKey": "TRINH_VAN_MINH",
+      "priority": 10,
+      "role": [
+        "CORROBORATION",
+        "GAP_FILLING"
+      ],
+      "title": "Giải phẫu người, 3 tập",
+      "institution": "Trịnh Văn Minh et al.",
+      "year": "2011–2018 editions",
+      "registeredRevision": null,
+      "language": "vi",
+      "authorityTier": "B",
+      "bibliographicEvidence": "HMU course/reference materials cite the 3-volume work; web access leads exist.",
+      "accessLeads": [
+        "https://yhoctonghop.vn/thu-vien-sach-y-hoc/sach-y-hoc-co-so/sach-giai-phau"
+      ],
+      "bulkPotential": "MEDIUM",
+      "extractionMode": "TARGETED_LOCAL_FULLTEXT_ATTESTATION_INDEX",
+      "why": "Independent established Vietnamese anatomy reference useful for corroboration and gaps.",
+      "guard": "Pin exact volume and edition before importing evidence."
+    }
+  ]
+}

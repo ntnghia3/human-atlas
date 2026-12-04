@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "m04b2e2a-pack-manifest-1",
+  "files": {
+    "M04B2E2A_PUBLIC_SOURCE_ACCESS_REGISTRY.json": {
+      "sha256": "5ecae93a3642f8ccd968fefbd01cec7c1cc8a950039bd864063ff9bfb9f2362e",
+      "bytes": 9624
+    },
+    "M04B2E2A_SOURCE_ACQUISITION_REPORT.md": {
+      "sha256": "12cb0ec9cee012382f4cc372dde40d43d4290286d4ca3f4be00151ddcaf88f45",
+      "bytes": 3191
+    },
+    "M04B2E2_CODEX_PUBLIC_WEB_BULK_INGESTION_PROMPT.md": {
+      "sha256": "fc4b7e83c1d4709e114dbebc05613efaa48b7883a2d6b9461fc423f8da22ed1c",
+      "bytes": 7789
+    },
+    "README_RUNBOOK.md": {
+      "sha256": "0e7b72101747dfc38436ac5fe469119bf0502c1ed7898dbb39c3b0fc17e6afb1",
+      "bytes": 503
+    }
+  }
+}

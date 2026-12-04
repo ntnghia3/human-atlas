@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "M04B2I-TRANSLATION-QA-FINAL-REVIEW-MANIFEST-1",
+  "finalReviewFile": "final-review-needed.jsonl",
+  "totalCount": 616,
+  "chunkSize": 200,
+  "chunkCount": 4,
+  "firstConceptId": "FMA3710",
+  "lastConceptId": "FMA242789",
+  "sourceAccounting": {
+    "generated": 2505,
+    "patch": 1889,
+    "unresolved": 418,
+    "missing": 198,
+    "union": 2505
+  },
+  "chunks": [
+    {
+      "file": "final-review-chunks/final_review_01_of_04.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA3710",
+      "lastConceptId": "FMA8645",
+      "sha256": "5e54e05509f5e4727c32b2ac7bea72093ecb810bf05c0fb5c72bf7b9ceb2220e"
+    },
+    {
+      "file": "final-review-chunks/final_review_02_of_04.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA8646",
+      "lastConceptId": "FMA68322",
+      "sha256": "4ca82ee71ffe93eaadddc80942892dcd892185d62eb59920edd16042f206b5ec"
+    },
+    {
+      "file": "final-review-chunks/final_review_03_of_04.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA68661",
+      "lastConceptId": "FMA86187",
+      "sha256": "2b4fb315afb54e7e490a9a32ba338811d1df14c2fd6f3a7aeca9c2bd98b889b3"
+    },
+    {
+      "file": "final-review-chunks/final_review_04_of_04.jsonl",
+      "count": 16,
+      "firstConceptId": "FMA86188",
+      "lastConceptId": "FMA242789",
+      "sha256": "0b8ece8798860d62dda6ec95ce5629e3d9ca52eccbf343f632a56e57a5407df7"
+    }
+  ]
+}

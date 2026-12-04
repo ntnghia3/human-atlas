@@ -1,0 +1,238 @@
+Repository:
+D:\Nghia\human-atlas
+
+TASK:
+Integrate the already-reviewed Vietnamese translation corrections into the current M04B2I localization dataset.
+
+IMPORTANT ROLE BOUNDARY:
+- Gemini/manual review already decided the Vietnamese wording.
+- You are NOT being asked to translate terminology.
+- Do NOT invent, improve, rewrite, normalize, or research any Vietnamese term beyond the supplied patch.
+- Your job is deterministic integration + validation only.
+
+INPUT FILES:
+1. provisional_translated_patch_01_02_313.jsonl
+   - AUTHORITATIVE PATCH INPUT for this task.
+   - Contains exactly the records whose Vietnamese value must change.
+
+2. final_review_01_02_CHECKED.jsonl
+   - Audit/reference file for the full 400 reviewed concepts.
+   - Do not independently derive patches from it when the patch file already specifies the changes.
+
+3. final_review_01_02_SOURCE_SENSITIVE_11.jsonl
+   - Guardrail list.
+   - These remain provisional translations even after wording corrections.
+   - Do NOT promote them to VERIFIED or sourced status.
+
+4. final_review_01_02_QA_SUMMARY.json
+   - Audit metadata only.
+
+Do NOT use:
+- translated2.txt
+- final_review_03_of_04.jsonl
+- final_review_04_of_04.jsonl
+- final_review_03_04_INPUT_216.jsonl
+
+Those are not authoritative patch inputs for this integration.
+
+==================================================
+PRE-FLIGHT
+==================================================
+
+First inspect the repository and determine the existing deterministic pipeline that owns:
+
+data/terminology/research/m04b2i/provisional-translations.jsonl
+data/terminology/research/m04b2i/localization-records.jsonl
+data/terminology/research/m04b2i/localization-catalog.json
+data/terminology/research/m04b2i/run-manifest.json
+
+Also inspect:
+scripts/m04b2i-final-qa.mjs
+scripts/test-m04b2i-final-qa.mjs
+scripts/validate-localization.mjs
+package.json
+
+Do not bypass the repository's generation pipeline if one already exists.
+
+==================================================
+PATCH CONTRACT
+==================================================
+
+Read:
+provisional_translated_patch_01_02_313.jsonl
+
+For every patch row:
+
+- match strictly by conceptId;
+- require current dataset English label == patch `english`;
+- require current Vietnamese value == patch `oldVietnamese`;
+- require patch decision == "CORRECT";
+- require newVietnamese to be nonblank;
+- require newVietnamese != oldVietnamese.
+
+If ANY concept fails these preconditions:
+- do not silently force the update;
+- report it as a DRIFT_CONFLICT;
+- do not guess how to resolve it.
+
+Apply ONLY:
+old Vietnamese -> newVietnamese
+
+Do NOT alter the English label.
+
+==================================================
+EVIDENCE INVARIANTS
+==================================================
+
+These are translation-QA corrections only.
+
+For every patched record, preserve existing:
+
+- evidenceStatus
+- translationMethod
+- verified
+- sourceRefs
+- provenance
+- componentEvidence unless the existing deterministic pipeline must regenerate it mechanically
+- generatedFromVerifiedLexicon
+- generationMethod
+- sourceDisposition
+- variants
+- blockers
+
+In particular:
+
+PROVISIONAL_TRANSLATED must remain PROVISIONAL_TRANSLATED.
+
+verified:false must remain false for these generated/provisional records.
+
+Do NOT create sourceRefs.
+
+Do NOT add provenance.
+
+Do NOT promote anything to VERIFIED.
+
+Do NOT treat a better Vietnamese translation as source verification.
+
+The records listed in:
+final_review_01_02_SOURCE_SENSITIVE_11.jsonl
+
+must explicitly remain provisional.
+
+==================================================
+SYNCHRONIZATION
+==================================================
+
+Do not hand-edit multiple generated copies independently if the repo has one source-of-truth/generator.
+
+Update the correct upstream QA/overlay/input representation and regenerate downstream artifacts deterministically.
+
+After integration, the following must agree for every patched concept:
+
+- provisional-translations.jsonl
+- localization-records.jsonl
+- localization-catalog.json
+
+Update run-manifest/digests only through the established deterministic workflow where applicable.
+
+Preserve all previous M04B2I final-QA corrections and UI localization work.
+
+==================================================
+EXPECTED ACCOUNTING
+==================================================
+
+Expected patch input:
+313 records.
+
+Expected:
+- 313 conceptIds found
+- 313 English matches
+- 313 oldVietnamese matches
+- 313 corrections applied
+- 0 duplicate patch IDs
+- 0 unknown conceptIds
+- 0 drift conflicts
+
+The 87 KEEP records from the 400-review set require NO data change.
+
+Do not apply any of the unresolved 03/04 records in this task.
+
+==================================================
+GLOBAL INVARIANTS
+==================================================
+
+After integration:
+
+- total localization coverage remains 3432/3432
+- VERIFIED count remains unchanged
+- PROVISIONAL_SOURCED count remains unchanged
+- PROVISIONAL_TRANSLATED count remains unchanged
+- English-only count remains 0
+- official release remains UNRELEASED
+- no source/reviewer/release claims are fabricated
+
+Historical expected counts before this patch:
+- VERIFIED: 841
+- PROVISIONAL_SOURCED: 86
+- PROVISIONAL_TRANSLATED: 2505
+
+If current repository counts differ before you start, inspect and report the drift instead of forcing historical numbers.
+
+==================================================
+VALIDATION
+==================================================
+
+Run at minimum:
+
+npm run test:terminology
+npm run test:localization
+npm run test:m04b2i:final-qa
+npm run check
+npm run build
+git diff --check
+
+Also run any dedicated M04B2I/localization regression tests already present and relevant.
+
+Add or update a deterministic validator only if needed to prove:
+
+- all 313 intended corrections landed;
+- no unrelated Vietnamese term changed;
+- status/evidence counts did not change;
+- no verified/source status was promoted;
+- regenerated artifacts are synchronized.
+
+==================================================
+REPORT
+==================================================
+
+Create:
+
+docs/en-vi/PROVISIONAL_TRANSLATION_QA_INTEGRATION_REPORT.md
+
+Report:
+
+- patch records supplied
+- patches applied
+- KEEP records requiring no change
+- drift conflicts
+- unknown IDs
+- before/after class counts
+- files changed
+- tests run/results
+- confirmation that no evidence status was promoted
+- confirmation that unresolved 03/04 records were not touched
+
+==================================================
+GIT SAFETY
+==================================================
+
+Do NOT:
+- git add .
+- commit
+- push
+- reset --hard
+- clean untracked files
+
+Leave changes unstaged for owner review.
+
+STOP after validation and report.

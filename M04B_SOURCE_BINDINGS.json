@@ -1,0 +1,50 @@
+{
+  "FIPAT_TA2": {
+    "sourceId": "FIPAT_TA2",
+    "sourceRevision": "TA2-2019-online",
+    "edition": "Second edition",
+    "authorityTier": "authoritative",
+    "accessStatus": "METADATA_ONLY",
+    "locatorCapability": "INSUFFICIENT"
+  },
+  "NVH2008": {
+    "sourceId": "NVH2008",
+    "sourceRevision": "NVH-2008-312P",
+    "edition": "2008",
+    "authorityTier": "authoritative",
+    "accessStatus": "PARTIAL_ACCESS",
+    "locatorCapability": "TERM_ID"
+  },
+  "HMU2022": {
+    "sourceId": "HMU2022",
+    "sourceRevision": "HMU-2022-ISBN-9786046658351",
+    "edition": "2022",
+    "authorityTier": "authoritative",
+    "accessStatus": "PARTIAL_ACCESS",
+    "locatorCapability": "PAGE"
+  },
+  "UMP2023_SYS": {
+    "sourceId": "UMP2023_SYS",
+    "sourceRevision": "UMP-2023-SYSTEM-6E-ISBN-9786046662921",
+    "edition": "Xuất bản lần thứ 6, có sửa chữa bổ sung",
+    "authorityTier": "authoritative",
+    "accessStatus": "METADATA_ONLY",
+    "locatorCapability": "INSUFFICIENT"
+  },
+  "UMP2023_T2": {
+    "sourceId": "UMP2023_T2",
+    "sourceRevision": "UMP-2023-PROGRAM-T2-437P",
+    "edition": "Tập 2",
+    "authorityTier": "authoritative",
+    "accessStatus": "PARTIAL_ACCESS",
+    "locatorCapability": "PAGE"
+  },
+  "NETTER2015": {
+    "sourceId": "NETTER2015",
+    "sourceRevision": "NETTER-VI-2015-ISBN-9786046613206",
+    "edition": "In lần thứ 1 theo ấn bản lần thứ 6 của Elsevier, có sửa chữa bổ sung",
+    "authorityTier": "authoritative",
+    "accessStatus": "METADATA_ONLY",
+    "locatorCapability": "INSUFFICIENT"
+  }
+}

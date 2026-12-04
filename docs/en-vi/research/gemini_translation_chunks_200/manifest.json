@@ -1,0 +1,87 @@
+{
+  "source_file": "localization-records.jsonl",
+  "total_source_records": 3432,
+  "total_target_records": 2505,
+  "chunk_size": 200,
+  "chunk_count": 13,
+  "chunks": [
+    {
+      "file": "gemini_check_01_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA3710",
+      "lastConceptId": "FMA9209"
+    },
+    {
+      "file": "gemini_check_02_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA9248",
+      "lastConceptId": "FMA15398"
+    },
+    {
+      "file": "gemini_check_03_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA15405",
+      "lastConceptId": "FMA22740"
+    },
+    {
+      "file": "gemini_check_04_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA22741",
+      "lastConceptId": "FMA24514"
+    },
+    {
+      "file": "gemini_check_05_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA24515",
+      "lastConceptId": "FMA38504"
+    },
+    {
+      "file": "gemini_check_06_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA38505",
+      "lastConceptId": "FMA49911"
+    },
+    {
+      "file": "gemini_check_07_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA49913",
+      "lastConceptId": "FMA55663"
+    },
+    {
+      "file": "gemini_check_08_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA55665",
+      "lastConceptId": "FMA67942"
+    },
+    {
+      "file": "gemini_check_09_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA67944",
+      "lastConceptId": "FMA71736"
+    },
+    {
+      "file": "gemini_check_10_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA71856",
+      "lastConceptId": "FMA86375"
+    },
+    {
+      "file": "gemini_check_11_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA86464",
+      "lastConceptId": "FMA24138"
+    },
+    {
+      "file": "gemini_check_12_of_13.jsonl",
+      "count": 200,
+      "firstConceptId": "FMA24163",
+      "lastConceptId": "FMA70347"
+    },
+    {
+      "file": "gemini_check_13_of_13.jsonl",
+      "count": 105,
+      "firstConceptId": "FMA70348",
+      "lastConceptId": "FMA270201"
+    }
+  ]
+}

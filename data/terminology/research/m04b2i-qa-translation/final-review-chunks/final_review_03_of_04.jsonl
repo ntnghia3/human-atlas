@@ -1,0 +1,200 @@
+{"conceptId":"FMA68661","english":"apical part of apical segmental artery","currentVietnamese":"phần đỉnh động mạch phân đoạn đỉnh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68662","english":"apical part of right apical segmental artery","currentVietnamese":"đỉnh phần của phải Động mạch phân thuỳ đỉnh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68664","english":"anterior part of apical segmental artery","currentVietnamese":"phần động mạch phân đoạn đỉnh trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68665","english":"anterior part of right apical segmental artery","currentVietnamese":"phần của phải Động mạch phân thuỳ đỉnh trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68667","english":"subsegmental part of apical segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn đỉnh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68668","english":"subsegmental part of posterior segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68669","english":"apical part of posterior segmental artery","currentVietnamese":"phần đỉnh động mạch phân đoạn sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68670","english":"apical part of right posterior segmental artery","currentVietnamese":"đỉnh phần của phải Động mạch phân thuỳ sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68672","english":"posterior part of posterior segmental artery","currentVietnamese":"phần động mạch phân đoạn sau sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68673","english":"posterior part of right posterior segmental artery","currentVietnamese":"phần của phải Động mạch phân thuỳ sau sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68675","english":"subsegmental part of anterior segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68676","english":"posterior part of anterior segmental artery","currentVietnamese":"phần động mạch phân đoạn trước sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68677","english":"posterior branch of right anterior segmental artery","currentVietnamese":"nhánh của phải Động mạch phân thuỳ trước sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68682","english":"anterior branch of anterior segmental artery","currentVietnamese":"nhánh động mạch phân đoạn trước trước","reason":"MISSING_FROM_REPORT"}
+{"conceptId":"FMA68683","english":"anterior branch of right anterior segmental artery","currentVietnamese":"nhánh của phải Động mạch phân thuỳ trước trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68689","english":"subsegmental part of lateral segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn bên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68690","english":"posterior branch of lateral segmental artery","currentVietnamese":"nhánh động mạch phân đoạn bên sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68691","english":"anterior branch of lateral segmental artery","currentVietnamese":"nhánh động mạch phân đoạn bên trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68692","english":"subsegmental part of medial segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn giữa","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68693","english":"superior branch of medial segmental artery","currentVietnamese":"nhánh động mạch phân đoạn giữa trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68694","english":"inferior branch of medial segmental artery","currentVietnamese":"nhánh động mạch phân đoạn giữa dưới","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68704","english":"medial branch of superior segmental artery","currentVietnamese":"nhánh giữa động mạch phân đoạn trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68705","english":"subsegmental part of superior segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68706","english":"medial branch of right superior segmental artery","currentVietnamese":"giữa nhánh của phải Động mạch phân thuỳ trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68708","english":"superior branch of superior segmental artery","currentVietnamese":"nhánh động mạch phân đoạn trên trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68709","english":"superior branch of right superior segmental artery","currentVietnamese":"nhánh của phải Động mạch phân thuỳ trên trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68711","english":"lateral branch of superior segmental artery","currentVietnamese":"nhánh bên động mạch phân đoạn trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68712","english":"lateral branch of right superior segmental artery","currentVietnamese":"bên nhánh của phải Động mạch phân thuỳ trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68720","english":"subsegmental part of anterior basal segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn đáy trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68721","english":"lateral branch of anterior basal segmental artery","currentVietnamese":"nhánh bên động mạch phân đoạn đáy trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68722","english":"basal branch of anterior basal segmental artery","currentVietnamese":"nhánh đáy động mạch phân đoạn đáy trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68723","english":"basal branch of right anterior basal segmental artery","currentVietnamese":"đáy nhánh của phải Động mạch phân thuỳ đáy trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68725","english":"lateral branch of right anterior basal segmental artery","currentVietnamese":"bên nhánh của phải Động mạch phân thuỳ đáy trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68727","english":"subsegmental part of lateral basal segmental artery","currentVietnamese":"phân đoạn dưới phần động mạch phân đoạn đáy bên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68728","english":"lateral branch of right lateral basal segmental artery","currentVietnamese":"bên nhánh của phải Động mạch phân thuỳ đáy bên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68733","english":"subsegmental part of posterior basal segmental artery","currentVietnamese":"dưới phân đoạn phần của sau đáy phân đoạn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68734","english":"accessory subsuperior branch of posterior basal segmental artery","currentVietnamese":"phụ dưới trên nhánh của sau đáy phân đoạn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68735","english":"accessory subsuperior branch of right posterior basal segmental artery","currentVietnamese":"phụ dưới trên nhánh của phải sau đáy phân đoạn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68737","english":"laterobasal branch of posterior basal segmental artery","currentVietnamese":"bên-đáy nhánh của sau đáy phân đoạn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68738","english":"laterobasal branch of right posterior basal segmental artery","currentVietnamese":"bên-đáy nhánh của phải sau đáy phân đoạn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68740","english":"mediobasal branch of posterior basal segmental artery","currentVietnamese":"giữa-đáy nhánh của sau đáy phân đoạn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68741","english":"mediobasal branch of right posterior basal segmental artery","currentVietnamese":"giữa-đáy nhánh của phải sau đáy phân đoạn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68919","english":"apical part of apical segmental vein","currentVietnamese":"đỉnh phần của đỉnh phân đoạn đình sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68920","english":"anterior part of apical segmental vein","currentVietnamese":"phần của đỉnh phân đoạn đình sau trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68921","english":"anterior part of right apical segmental vein","currentVietnamese":"phần của phải đỉnh phân đoạn đình sau trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68926","english":"superior part of right anterior segmental vein","currentVietnamese":"phần của phải trước phân đoạn đình sau trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68928","english":"inferior part of right anterior segmental vein","currentVietnamese":"phần của phải trước phân đoạn đình sau dưới","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68944","english":"posterior part of lateral segmental vein","currentVietnamese":"phần của bên phân đoạn đình sau sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68945","english":"anterior part of lateral segmental vein","currentVietnamese":"phần của bên phân đoạn đình sau trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68982","english":"superior part of medial segmental vein","currentVietnamese":"phần của giữa phân đoạn đình sau trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA68983","english":"inferior part of medial segmental vein","currentVietnamese":"phần của giữa phân đoạn đình sau dưới","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA69458","english":"subdivision of external iliac artery","currentVietnamese":"phân khu động mạch chậu ngoài","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA69459","english":"subdivision of deep femoral artery","currentVietnamese":"phân khu của sâu động mạch đùi","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA69476","english":"subdivision of anterior tibial artery","currentVietnamese":"phân khu động mạch chày trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA69796","english":"subdivision of internal iliac artery","currentVietnamese":"phân khu động mạch chậu trong","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA69803","english":"subdivision of anterior division of internal iliac artery","currentVietnamese":"phân khu trước ngành động mạch chậu trong","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA69805","english":"subdivision of internal pudendal artery","currentVietnamese":"phân khu của trong thẹn Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70345","english":"subdivision of subclavian artery","currentVietnamese":"phân khu động mạch dưới đòn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70353","english":"subdivision of thyrocervical artery","currentVietnamese":"phân khu của giáp-cổ Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70358","english":"subdivision of internal thoracic artery","currentVietnamese":"phân khu động mạch ngực trong","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70399","english":"subdivision of costocervical artery","currentVietnamese":"phân khu của sườn-cổ Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70408","english":"subdivision of thoraco-acromial artery","currentVietnamese":"phân khu của ngực mỏm cùng vai Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70422","english":"subdivision of subscapular artery","currentVietnamese":"phân khu động mạch dưới vai","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70429","english":"subdivision of celiac artery","currentVietnamese":"phân khu động mạch thân tạng","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70433","english":"subdivision of common hepatic artery","currentVietnamese":"phân khu động mạch gan chung","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70436","english":"subdivision of gastroduodenal artery","currentVietnamese":"phân khu động mạch vị-tá tràng","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70442","english":"anterior superior segmental hepatic artery","currentVietnamese":"phân đoạn động mạch gan trên trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70443","english":"anterior inferior segmental hepatic artery","currentVietnamese":"phân đoạn động mạch gan dưới trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70445","english":"posterior superior segmental hepatic artery","currentVietnamese":"phân đoạn động mạch gan trên sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70446","english":"posterior inferior segmental hepatic artery","currentVietnamese":"phân đoạn động mạch gan dưới sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70449","english":"medial superior segmental hepatic artery","currentVietnamese":"giữa trên phân đoạn động mạch gan","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70450","english":"medial inferior segmental hepatic artery","currentVietnamese":"giữa dưới phân đoạn động mạch gan","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70452","english":"lateral superior segmental hepatic artery","currentVietnamese":"bên trên phân đoạn động mạch gan","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70453","english":"lateral inferior segmental hepatic artery","currentVietnamese":"bên dưới phân đoạn động mạch gan","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70470","english":"subdivision of splenic artery","currentVietnamese":"phân khu động mạch tỳ","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70478","english":"subdivision of superior mesenteric artery","currentVietnamese":"phân khu động mạch mạc treo tràng trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70481","english":"subdivision of inferior pancreaticoduodenal artery","currentVietnamese":"phân khu động mạch tá-tụy dưới","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70483","english":"subdivision of inferior mesenteric artery","currentVietnamese":"phân khu động mạch mạc treo dưới","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70485","english":"anterior division of renal artery","currentVietnamese":"nhánh trước động mạch thận","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70486","english":"anterior division of right renal artery","currentVietnamese":"ngành động mạch thận phải trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70487","english":"anterior division of left renal artery","currentVietnamese":"ngành động mạch thận trái trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70488","english":"posterior division of renal artery","currentVietnamese":"nhánh sau động mạch thận","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70489","english":"posterior division of right renal artery","currentVietnamese":"ngành động mạch thận phải sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70490","english":"posterior division of left renal artery","currentVietnamese":"ngành động mạch thận trái sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70494","english":"segmental renal artery","currentVietnamese":"phân đoạn Động mạch thận","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70499","english":"superior segmental renal artery","currentVietnamese":"phân đoạn Động mạch thận trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70502","english":"inferior segmental renal artery","currentVietnamese":"phân đoạn Động mạch thận dưới","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70503","english":"posterior segmental renal artery","currentVietnamese":"phân đoạn Động mạch thận sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70504","english":"subdivision of common carotid artery","currentVietnamese":"phân khu động mạch cảnh chung","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70506","english":"subdivision of internal carotid artery","currentVietnamese":"phân khu động mạch cảnh trong","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70523","english":"subdivision of cerebral part of internal carotid artery","currentVietnamese":"phần phân khu não động mạch cảnh trong","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70800","english":"set of dorsal metacarpal arteries","currentVietnamese":"tập hợp của lưng bàn tay động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70801","english":"set of dorsal digital arteries","currentVietnamese":"tập hợp của lưng ngón động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70815","english":"set of perforating arteries","currentVietnamese":"tập hợp của xuyên động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70821","english":"set of common plantar digital arteries","currentVietnamese":"tập hợp của chung gan chân ngón động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70839","english":"set of anterior intercostal veins","currentVietnamese":"tập hợp của trước liên sườn tĩnh mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70917","english":"set of dorsal digital veins","currentVietnamese":"tập hợp của lưng ngón tĩnh mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70919","english":"set of plantar digital veins","currentVietnamese":"tập hợp của gan chân ngón tĩnh mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA70922","english":"set of perforating veins","currentVietnamese":"tập hợp của xuyên tĩnh mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71307","english":"set of interspinales lumborum","currentVietnamese":"tập hợp của liên gai thắt lưng","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71309","english":"set of interspinales cervicis","currentVietnamese":"tập hợp của liên gai cổ","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71313","english":"set of levatores costarum longi","currentVietnamese":"tập hợp cơ nâng sườn dài","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71314","english":"set of levatores costarum breves","currentVietnamese":"tập hợp cơ nâng sườn ngắn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71318","english":"set of lumbricals of hand","currentVietnamese":"tập hợp của giun của bàn tay","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71319","english":"set of dorsal interossei of hand","currentVietnamese":"tập hợp của lưng gian cốt của bàn tay","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71320","english":"set of palmar interossei of hand","currentVietnamese":"tập hợp của gan tay gian cốt của bàn tay","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71708","english":"right lobe branch of right hepatic artery","currentVietnamese":"thùy nhánh của phải động mạch gan phải","reason":"MISSING_FROM_REPORT"}
+{"conceptId":"FMA71710","english":"left lobe branch of left hepatic artery","currentVietnamese":"thùy nhánh của trái động mạch gan trái","reason":"MISSING_FROM_REPORT"}
+{"conceptId":"FMA71867","english":"anterior superior tributary of right hepatic biliary tree","currentVietnamese":"nhánh đổ vào của phải gan đường mật trên trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71868","english":"anterior inferior tributary of right hepatic biliary tree","currentVietnamese":"nhánh đổ vào của phải gan đường mật dưới trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71869","english":"posterior superior tributary of right hepatic biliary tree","currentVietnamese":"nhánh đổ vào của phải gan đường mật trên sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71870","english":"posterior inferior tributary of right hepatic biliary tree","currentVietnamese":"nhánh đổ vào của phải gan đường mật dưới sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71885","english":"medial superior tributary of left hepatic biliary tree","currentVietnamese":"giữa trên nhánh đổ vào của trái gan đường mật","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71886","english":"medial inferior tributary of left hepatic biliary tree","currentVietnamese":"giữa dưới nhánh đổ vào của trái gan đường mật","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71887","english":"lateral superior tributary of left hepatic biliary tree","currentVietnamese":"bên trên nhánh đổ vào của trái gan đường mật","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71888","english":"lateral inferior tributary of left hepatic biliary tree","currentVietnamese":"bên dưới nhánh đổ vào của trái gan đường mật","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71908","english":"proximal phalanx of left middle finger","currentVietnamese":"gần đốt ngón của ngón giữa bàn tay bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71915","english":"proximal phalanx of left index finger","currentVietnamese":"gần đốt ngón của ngón trỏ bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA71916","english":"proximal phalanx of left ring finger","currentVietnamese":"gần đốt ngón của ngón áp út bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA72671","english":"right superior parietal lobule","currentVietnamese":"Tiểu thuỳ đỉnh trên phải","reason":"MISSING_FROM_REPORT"}
+{"conceptId":"FMA72800","english":"anterior part of right superior temporal gyrus","currentVietnamese":"phần của phải trên thái dương hồi trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA72801","english":"anterior part of left superior temporal gyrus","currentVietnamese":"phần của trái trên thái dương hồi trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA72804","english":"posterior part of right superior temporal gyrus","currentVietnamese":"phần của phải trên thái dương hồi sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA72805","english":"posterior part of left superior temporal gyrus","currentVietnamese":"phần của trái trên thái dương hồi sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA74075","english":"set of right levatores costarum longi","currentVietnamese":"tập hợp của phải cơ nâng sườn dài","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA74076","english":"set of left levatores costarum longi","currentVietnamese":"tập hợp của trái cơ nâng sườn dài","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA74077","english":"set of right levatores costarum breves","currentVietnamese":"tập hợp của phải cơ nâng sườn ngắn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA74078","english":"set of left levatores costarum breves","currentVietnamese":"tập hợp của trái cơ nâng sườn ngắn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA76259","english":"branch of vertebral artery","currentVietnamese":"Nhánh động mạch sống","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA76264","english":"intracranial branch of vertebral artery","currentVietnamese":"Nhánh trong sọ động mạch sống","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA76301","english":"trunk of branch of subclavian artery","currentVietnamese":"nhánh thân động mạch dưới đòn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA76547","english":"trunk of branch of common hepatic artery","currentVietnamese":"nhánh thân động mạch gan chung","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA77883","english":"subdivision of brachiocephalic vein","currentVietnamese":"phân khu tĩnh mạch cánh tay đầu","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA77884","english":"subdivision of subclavian vein","currentVietnamese":"phân khu tĩnh mạch dưới đòn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA78562","english":"set of organ regions","currentVietnamese":"tập hợp cơ quan vùng","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA78590","english":"set of heterogeneous clusters","currentVietnamese":"tập hợp của không đồng nhất cụm","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA79274","english":"content of superior mediastinum","currentVietnamese":"nội dung của trung thất trên","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA79275","english":"content of inferior mediastinum","currentVietnamese":"nội dung của trung thất dưới","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA79276","english":"content of anterior mediastinum","currentVietnamese":"nội dung của trung thất trước","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA79277","english":"content of posterior mediastinum","currentVietnamese":"nội dung của trung thất sau","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA79278","english":"content of middle mediastinum","currentVietnamese":"nội dung của trung thất giữa","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA82472","english":"cardinal organ part","currentVietnamese":"chính cơ quan phần","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA82478","english":"lobular organ component","currentVietnamese":"tiểu thùy cơ quan thành phần","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA82481","english":"organ chamber","currentVietnamese":"cơ quan buồng","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA82485","english":"organ component layer","currentVietnamese":"cơ quan thành phần lớp","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA82695","english":"trunk of right portal vein","currentVietnamese":"Thân của phải tĩnh mạch cửa","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83115","english":"cell part cluster","currentVietnamese":"tế bào phần cụm","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83143","english":"cell part cluster of neuraxis","currentVietnamese":"tế bào phần cụm của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83153","english":"organ component of neuraxis","currentVietnamese":"cơ quan thành phần của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83854","english":"stria of neuraxis","currentVietnamese":"dải của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83856","english":"lamina of neuraxis","currentVietnamese":"phiến của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83857","english":"brachium of neuraxis","currentVietnamese":"cánh tay của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83860","english":"peduncle of neuraxis","currentVietnamese":"cuống của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83865","english":"fornix of neuraxis","currentVietnamese":"vòm của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83874","english":"gyrus of neuraxis","currentVietnamese":"hồi của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83904","english":"septum of neuraxis","currentVietnamese":"vách của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83906","english":"commissure of neuraxis","currentVietnamese":"mép của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83912","english":"gray matter of diencephalon","currentVietnamese":"xám chất của gian não","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83915","english":"gray matter of hypothalamus","currentVietnamese":"xám chất của vùng hạ đồi","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83929","english":"white matter of neuraxis","currentVietnamese":"trắng chất của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA83930","english":"white matter of telencephalon","currentVietnamese":"trắng chất của Đoan não","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84054","english":"zone of neuraxis","currentVietnamese":"vùng của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84059","english":"nuclear complex of neuraxis","currentVietnamese":"nhân phức hợp của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84081","english":"circumventricular organ of neuraxis","currentVietnamese":"quanh não thất cơ quan của trục thần kinh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84201","english":"secondary incisor tooth","currentVietnamese":"thứ cấp Răng cửa","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84203","english":"secondary canine tooth","currentVietnamese":"thứ cấp răng nanh","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84207","english":"secondary molar tooth","currentVietnamese":"thứ cấp Răng cối; Răng hàm lớn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84881","english":"subdivision of subarachnoid space","currentVietnamese":"phân khu của dưới nhện khoang","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84926","english":"anatomical compartment space","currentVietnamese":"giải phẫu khoang khoang","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA84953","english":"space of compartment of head","currentVietnamese":"khoang của khoang của Đầu","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85095","english":"proper palmar digital vein of little finger","currentVietnamese":"chính gan tay ngón đình sau của út ngón tay","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85096","english":"proper palmar digital vein of right index finger","currentVietnamese":"chính gan tay ngón đình sau của ngón trỏ bên phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85097","english":"proper palmar digital vein of left index finger","currentVietnamese":"chính gan tay ngón đình sau của ngón trỏ bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85098","english":"proper palmar digital vein of right middle finger","currentVietnamese":"chính gan tay ngón đình sau của ngón giữa bàn tay bên phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85099","english":"proper palmar digital vein of left middle finger","currentVietnamese":"chính gan tay ngón đình sau của ngón giữa bàn tay bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85100","english":"proper palmar digital vein of right ring finger","currentVietnamese":"chính gan tay ngón đình sau của ngón áp út bên phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85101","english":"proper palmar digital vein of left ring finger","currentVietnamese":"chính gan tay ngón đình sau của ngón áp út bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85102","english":"proper palmar digital vein of right little finger","currentVietnamese":"chính gan tay ngón đình sau của ngón út bên phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85103","english":"proper palmar digital vein of left little finger","currentVietnamese":"chính gan tay ngón đình sau của ngón út bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85107","english":"third common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch ba","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85108","english":"fourth common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch tư","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85109","english":"branch of first common palmar digital artery","currentVietnamese":"nhánh của thứ nhất chung gan tay ngón Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85110","english":"branch of second common palmar digital artery","currentVietnamese":"nhánh của thứ hai chung gan tay ngón Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85111","english":"medial proper palmar digital artery of middle finger","currentVietnamese":"giữa chính gan tay ngón Động mạch của giữa ngón tay","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85112","english":"medial proper palmar digital artery of right middle finger","currentVietnamese":"giữa chính gan tay ngón Động mạch của ngón giữa bàn tay bên phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85114","english":"lateral proper palmar digital artery of ring finger","currentVietnamese":"bên chính gan tay ngón Động mạch của vòng ngón tay","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85115","english":"lateral proper palmar digital artery of right ring finger","currentVietnamese":"bên chính gan tay ngón Động mạch của ngón áp út bên phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85116","english":"lateral proper palmar digital artery of left ring finger","currentVietnamese":"bên chính gan tay ngón Động mạch của ngón áp út bên trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85117","english":"branch of third common palmar digital artery","currentVietnamese":"nhánh của ba chung gan tay ngón Động mạch","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85118","english":"left first common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch thứ nhất trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85119","english":"right second common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch thứ hai phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85120","english":"left second common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch thứ hai trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85121","english":"right third common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch ba phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85122","english":"left third common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch ba trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85123","english":"right fourth common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch tư phải","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA85124","english":"left fourth common palmar digital artery","currentVietnamese":"chung gan tay ngón Động mạch tư trái","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA86056","english":"myocardial zone 4","currentVietnamese":"cơ tim vùng bốn","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA86063","english":"myocardial zone 11","currentVietnamese":"cơ tim vùng mười một","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA86064","english":"myocardial zone 12","currentVietnamese":"cơ tim vùng mười hai","reason":"UNRESOLVED_GROUPED"}
+{"conceptId":"FMA86187","english":"segment of arterial tree organ","currentVietnamese":"đoạn động mạch cây cơ quan","reason":"UNRESOLVED_GROUPED"}

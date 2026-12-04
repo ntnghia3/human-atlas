@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "m04b2e2a-public-source-access-1",
+  "milestone": "M04B2E-2A",
+  "status": "RESEARCH_ONLY",
+  "retrievalDate": "2026-09-21",
+  "policy": {
+    "noLoginBypass": true,
+    "noPaywallBypass": true,
+    "noCaptchaBypass": true,
+    "noWholeBookRepositoryCopy": true,
+    "storeOnlyMatchedEvidenceInRepo": true,
+    "preserveAuthorityVsAccessCopy": true,
+    "noAiTranslation": true,
+    "noMechanicalTermSynthesis": true
+  },
+  "sources": [
+    {
+      "sourceId": "NVH2008",
+      "priority": 1,
+      "role": [
+        "BILINGUAL_CANDIDATE_GENERATOR",
+        "AUTHORITY_EVIDENCE"
+      ],
+      "authority": {
+        "title": "Thuật ngữ giải phẫu Anh - Việt",
+        "year": 2008,
+        "publisher": "Nhà xuất bản Y học",
+        "authors": [
+          "Nguyễn Văn Huy (chủ biên)",
+          "Chu Văn Tuệ Bình"
+        ],
+        "pages": 312,
+        "officialMetadataUrl": "https://images.xuatbanyhoc.vn/Files/2025-06-30/document-20250630170725501.pdf"
+      },
+      "access": {
+        "type": "PUBLIC_RENDERED_WEB_ACCESS_COPY",
+        "url": "https://www.scribd.com/document/689063262/TU-%C4%90IE-N-GIA-I-PHA-U",
+        "observedRenderedDocumentPages": 538,
+        "observedFullTextIndexing": true,
+        "requiresLoginForBasicRead": false,
+        "isAuthority": false
+      },
+      "bulkStrategy": "Match atlas English names directly against rendered dictionary entries; preserve exact Vietnamese source wording and printed TA-style entry/page locator. Do not copy unmatched dictionary content into the repository."
+    },
+    {
+      "sourceId": "HMU2022",
+      "priority": 2,
+      "role": [
+        "AUTHORITY_CORROBORATION",
+        "TERM_ATTESTATION"
+      ],
+      "authority": {
+        "title": "Giải phẫu người: dùng cho sinh viên hệ bác sĩ",
+        "year": 2022,
+        "publisher": "Nhà xuất bản Y học",
+        "institution": "Trường Đại học Y Hà Nội, Bộ môn Giải phẫu",
+        "editor": "Nguyễn Văn Huy",
+        "isbn": "9786046658351",
+        "pages": 730,
+        "officialMetadataUrl": "https://phucvu.thuvientphcm.gov.vn/Item/ItemDetail/798605"
+      },
+      "access": {
+        "type": "PUBLIC_RENDERED_WEB_ACCESS_COPY",
+        "url": "https://it.scribd.com/document/989318314/Gi%E1%BA%A3i-Ph%E1%BA%ABu-Ng%C6%B0%E1%BB%9Di-YHN-2022",
+        "observedRenderedDocumentPages": 732,
+        "observedFullTextIndexing": true,
+        "requiresLoginForBasicRead": false,
+        "isAuthority": false
+      },
+      "bulkStrategy": "Use Vietnamese candidate terms already attested by bilingual/structured sources, then exact-search HMU rendered text. Accept only explicit anatomical naming contexts with a page/section locator; do not mine arbitrary prose as terminology."
+    },
+    {
+      "sourceId": "UMP2023_T1",
+      "priority": 2,
+      "role": [
+        "AUTHORITY_CORROBORATION",
+        "TERM_ATTESTATION"
+      ],
+      "authority": {
+        "title": "Giải phẫu học: Chương trình Y đa khoa đổi mới, Tập 1",
+        "year": 2023,
+        "publisher": "Nhà xuất bản Y học",
+        "institution": "Đại học Y Dược Thành phố Hồ Chí Minh, Bộ môn Giải phẫu học",
+        "editor": "Nguyễn Hoàng Vũ",
+        "isbn": "9786046660095",
+        "pages": 237,
+        "officialMetadataUrl": "https://library.fpt.edu.vn/SearchBook/Detail?detail_id=20733"
+      },
+      "access": {
+        "type": "PUBLIC_RENDERED_WEB_ACCESS_COPY",
+        "url": "https://www.scribd.com/document/843036645/Gi%E1%BA%A3i-Ph%E1%BA%ABu-H%E1%BB%8Dc-Ch%C6%B0%C6%A1ng-Trinh-y-%C4%90a-Khoa-%C4%90%E1%BB%95i-M%E1%BB%9Bi-T%E1%BA%ADp-1-2023",
+        "observedRenderedDocumentPages": 245,
+        "observedFullTextIndexing": true,
+        "requiresLoginForBasicRead": false,
+        "isAuthority": false
+      },
+      "bulkStrategy": "Candidate-driven exact Vietnamese search; preserve Tập 1 provenance separately from all other UMP editions."
+    },
+    {
+      "sourceId": "UMP2023_T2",
+      "priority": 2,
+      "role": [
+        "AUTHORITY_CORROBORATION",
+        "TERM_ATTESTATION"
+      ],
+      "authority": {
+        "title": "Giải phẫu học: Chương trình Y đa khoa đổi mới, Tập 2",
+        "year": 2023,
+        "publisher": "Nhà xuất bản Y học",
+        "institution": "Đại học Y Dược Thành phố Hồ Chí Minh, Bộ môn Giải phẫu học",
+        "editor": "Nguyễn Hoàng Vũ",
+        "pages": 437,
+        "officialMetadataUrl": "https://lib.hpmu.edu.vn/Catalog/BibInfo.aspx?bib_id=20847"
+      },
+      "access": {
+        "type": "PUBLIC_RENDERED_WEB_ACCESS_COPY",
+        "url": "https://www.scribd.com/document/922950729/giaiphauhocchuongtrinhydakhoadoimoi-tap2-ythuquan",
+        "observedRenderedDocumentPages": 441,
+        "observedFullTextIndexing": true,
+        "requiresLoginForBasicRead": false,
+        "isAuthority": false
+      },
+      "bulkStrategy": "Candidate-driven exact Vietnamese search; preserve Tập 2 provenance separately. Do not merge with Tập 1 or System Anatomy."
+    },
+    {
+      "sourceId": "MOH2025_BODY_STRUCTURE",
+      "priority": 1,
+      "role": [
+        "STRUCTURED_BILINGUAL_CANDIDATE_GENERATOR",
+        "SNOMED_BRIDGE_SOURCE",
+        "VIETNAMESE_STANDARDIZATION_EVIDENCE"
+      ],
+      "authority": {
+        "title": "Danh mục mã dùng chung thuật ngữ y học lâm sàng - Đợt 1, Phụ lục 1: Danh mục cấu trúc cơ thể",
+        "decision": "2427/QĐ-BYT",
+        "decisionDate": "2025-07-25",
+        "institution": "Bộ Y tế",
+        "decisionPageUrl": "https://www.ksbtkhanhhoa.vn/VanBan/ChiTiet/8847"
+      },
+      "access": {
+        "type": "PUBLIC_OFFICIAL_PDF",
+        "url": "https://syt.daknong.gov.vn/upload/2005704/20250909/03_Phu_luc_01__Danh_muc_Cau_truc_co_the__signed_6ef8a.pdf",
+        "observedFullTextIndexing": true,
+        "isAuthority": true
+      },
+      "bulkStrategy": "Parse all structured rows to local staging. Match by SNOMED bridge when independently established, otherwise exact compatible English scope. Store only matched rows in repository research corpora. Never strip qualifiers such as Entire/body structure/right/left."
+    },
+    {
+      "sourceId": "UMP_SYSTEM2023",
+      "priority": 3,
+      "role": [
+        "AUTHORITY_METADATA_ONLY_UNTIL_PUBLIC_FULLTEXT_FOUND"
+      ],
+      "authority": {
+        "title": "Giải phẫu học hệ thống",
+        "year": 2023,
+        "edition": "Xuất bản lần thứ 6, có sửa chữa bổ sung",
+        "publisher": "Nhà xuất bản Y học",
+        "institution": "Đại học Y Dược Thành phố Hồ Chí Minh, Bộ môn Giải phẫu học",
+        "editor": "Lê Văn Cường",
+        "isbn": "978-604-66-6292-1",
+        "pages": 425,
+        "officialMetadataUrl": "https://opac.nlv.gov.vn/chi-tiet-tai-lieu/giai-phau-hoc-he-thong-202510224690518142931"
+      },
+      "access": {
+        "type": "NO_VERIFIED_PUBLIC_FULLTEXT",
+        "url": null,
+        "isAuthority": null
+      },
+      "bulkStrategy": "Do not fabricate. Keep metadata-only until a lawful public/full text is actually available."
+    },
+    {
+      "sourceId": "HMU2004_OFFICIAL_DIGITAL",
+      "priority": 4,
+      "role": [
+        "SUPPLEMENTAL_HISTORICAL_AUTHORITY"
+      ],
+      "authority": {
+        "title": "Bài giảng Giải phẫu học",
+        "year": 2004,
+        "institution": "Trường Đại học Y Hà Nội",
+        "publisher": "Nhà xuất bản Y học",
+        "contributor": "Nguyễn Văn Huy",
+        "officialDigitalLibraryUrl": "https://opac.huemed-univ.edu.vn/DigitalDocument/Detail?fileId=12506&treeId=-1"
+      },
+      "access": {
+        "type": "OFFICIAL_DIGITAL_LIBRARY_DOWNLOAD_PAGE",
+        "url": "https://opac.huemed-univ.edu.vn/DigitalDocument/Detail?fileId=12506&treeId=-1",
+        "isAuthority": true
+      },
+      "bulkStrategy": "Use only as a separately versioned historical source; never merge with HMU2022."
+    },
+    {
+      "sourceId": "NQQ2012",
+      "priority": 4,
+      "role": [
+        "SUPPLEMENTAL_CORROBORATION"
+      ],
+      "authority": {
+        "title": "Giản yếu Giải phẫu người",
+        "year": 2012,
+        "publisher": "Nhà xuất bản Y học",
+        "authors": [
+          "Nguyễn Quang Quyền",
+          "Phạm Đăng Diệu",
+          "Nguyễn Văn Đức",
+          "Nguyễn Văn Cường"
+        ],
+        "pages": 482
+      },
+      "access": {
+        "type": "THIRD_PARTY_PUBLIC_ACCESS_LEAD",
+        "url": "https://tailieuykhoamienphi.com/pdf-gian-yeu-giai-phau-nguoi-gs-nguyen-quang-quyen/",
+        "isAuthority": false
+      },
+      "bulkStrategy": "Do not treat host as authority. Use only after edition identity is pinned and access is available without circumvention."
+    },
+    {
+      "sourceId": "HUE2006",
+      "priority": 4,
+      "role": [
+        "SUPPLEMENTAL_CORROBORATION"
+      ],
+      "authority": {
+        "title": "Giáo trình Giải phẫu học - Hệ Điều dưỡng dài hạn",
+        "year": 2006,
+        "institution": "Trường Đại học Y Dược Huế, Bộ môn Giải phẫu học"
+      },
+      "access": {
+        "type": "PUBLIC_PREVIEW_ACCESS_COPY",
+        "url": "https://www.studocu.vn/vn/document/truong-dai-hoc-y-duoc-dai-hoc-thai-nguyen/giai-phau-hoc/giao-trinh-giai-phau-hoc-he-dieu-duong-hue-2006/143365328",
+        "isAuthority": false
+      },
+      "bulkStrategy": "Use only explicit terminology visible in the accessible preview; do not infer missing pages."
+    }
+  ]
+}

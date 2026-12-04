@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "M04B2E0-pack-manifest-1",
+  "files": {
+    "M04B2E0_SOURCE_ACQUISITION_MATRIX.json": {
+      "sha256": "1d219def08686362cfc5a8514dde28007aa21d0ee49e68ecf1786291819fdafd",
+      "bytes": 12428
+    },
+    "M04B2E0_SOURCE_ACQUISITION_REPORT.md": {
+      "sha256": "d7fe9861486422793094522dfea8a9f066ab0663f89c492dc6597e855287cf24",
+      "bytes": 3876
+    },
+    "M04B2E1_CODEX_BULK_INGESTION_PROMPT.md": {
+      "sha256": "26a992dc8d798b6b46093f28446029e323e08c1be66888676c703e36fc422051",
+      "bytes": 10513
+    }
+  }
+}

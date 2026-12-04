@@ -1,0 +1,11 @@
+{"conceptId":"FMA7145","english":"membrane organ","oldVietnamese":"cơ quan có màng","newVietnamese":"cơ quan màng","decision":"CORRECT","reason":"Dịch literal không tự nhiên."}
+{"conceptId":"FMA7146","english":"organ component gland","oldVietnamese":"cơ quan thành phần tuyến","newVietnamese":"tuyến thành phần cơ quan","decision":"CORRECT","reason":"Sai trật tự từ."}
+{"conceptId":"FMA9550","english":"outflow part of right atrium","oldVietnamese":"dòng ra phần của tâm nhĩ phải","newVietnamese":"phần tống máu của tâm nhĩ phải","decision":"CORRECT","reason":"Sai trật tự từ và dịch literal."}
+{"conceptId":"FMA9551","english":"outflow part of left atrium","oldVietnamese":"dòng ra phần của tâm nhĩ trái","newVietnamese":"phần tống máu của tâm nhĩ trái","decision":"CORRECT","reason":"Sai trật tự từ và dịch literal."}
+{"conceptId":"FMA9552","english":"inflow part of right ventricle","oldVietnamese":"dòng vào phần của phải tâm thất","newVietnamese":"phần nhận máu của tâm thất phải","decision":"CORRECT","reason":"Sai trật tự từ và dịch literal."}
+{"conceptId":"FMA9564","english":"inflow part of left ventricle","oldVietnamese":"dòng vào phần của trái tâm thất","newVietnamese":"phần nhận máu của tâm thất trái","decision":"CORRECT","reason":"Sai trật tự từ và dịch literal."}
+{"conceptId":"FMA60118","english":"skeleton of nasal septum","oldVietnamese":"bộ xương của Vách mũi","newVietnamese":"khung vách mũi","decision":"CORRECT","reason":"Chuẩn hóa thuật ngữ khung vách mũi."}
+{"conceptId":"FMA62466","english":"capsule of cerebral hemisphere","oldVietnamese":"bao của não bán cầu","newVietnamese":"bao bán cầu đại não","decision":"CORRECT","reason":"Sai trật tự từ."}
+{"conceptId":"FMA64990","english":"organ part cluster","oldVietnamese":"cơ quan phần cụm","newVietnamese":"cụm phần cơ quan","decision":"CORRECT","reason":"Sai trật tự từ."}
+{"conceptId":"FMA67504","english":"subdivision of cardinal body part","oldVietnamese":"phân khu của chính thân phần","newVietnamese":"phân khu phần cơ thể chính","decision":"CORRECT","reason":"Sai trật tự từ."}
+{"conceptId":"FMA67536","english":"cardinal tissue part","oldVietnamese":"chính mô phần","newVietnamese":"phần mô chính","decision":"CORRECT","reason":"Sai trật tự từ."}

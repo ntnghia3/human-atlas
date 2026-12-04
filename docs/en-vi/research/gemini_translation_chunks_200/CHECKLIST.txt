@@ -1,0 +1,18 @@
+Total source records: 3432
+Gemini target records: 2505
+Chunk size: 200
+Chunk count: 13
+
+[ ] gemini_check_01_of_13.jsonl — 200 records — FMA3710 .. FMA9209
+[ ] gemini_check_02_of_13.jsonl — 200 records — FMA9248 .. FMA15398
+[ ] gemini_check_03_of_13.jsonl — 200 records — FMA15405 .. FMA22740
+[ ] gemini_check_04_of_13.jsonl — 200 records — FMA22741 .. FMA24514
+[ ] gemini_check_05_of_13.jsonl — 200 records — FMA24515 .. FMA38504
+[ ] gemini_check_06_of_13.jsonl — 200 records — FMA38505 .. FMA49911
+[ ] gemini_check_07_of_13.jsonl — 200 records — FMA49913 .. FMA55663
+[ ] gemini_check_08_of_13.jsonl — 200 records — FMA55665 .. FMA67942
+[ ] gemini_check_09_of_13.jsonl — 200 records — FMA67944 .. FMA71736
+[ ] gemini_check_10_of_13.jsonl — 200 records — FMA71856 .. FMA86375
+[ ] gemini_check_11_of_13.jsonl — 200 records — FMA86464 .. FMA24138
+[ ] gemini_check_12_of_13.jsonl — 200 records — FMA24163 .. FMA70347
+[ ] gemini_check_13_of_13.jsonl — 105 records — FMA70348 .. FMA270201
