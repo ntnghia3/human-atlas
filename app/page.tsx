@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Camera, ChevronRight, Focus, Info, Layers3, Pause, RotateCcw, RotateCw, Search, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Camera, ChevronRight, Focus, Info, Layers3, Pause, RotateCcw, RotateCw, Search, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -9,7 +9,7 @@ import {Switch} from '@/components/ui/switch';
 import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type SceneError} from './scene';
-import {DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type Part, type SceneState, type SystemId, type View} from './anatomy';
+import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type Part, type SceneState, type SystemId, type View} from './anatomy';
 import type {CameraOrientation} from './camera-state';
 import {createSearchMatcher} from './search-normalization';
 import {
@@ -44,7 +44,7 @@ import {
 // rendered Vietnamese status now comes from getEvidencePresentation().
 void evidenceStatusLabelKey;
 
-const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], isolate: false, view: 'three-quarter', rotate: false, reset: 0, zoom: 0, focus: 0};
+const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], individualSelection: null, manuallyHidden: [], isolate: false, view: 'three-quarter', rotate: false, reset: 0, zoom: 0, focus: 0};
 const viewMessageKeys: Record<View, MessageKey> = {
   'three-quarter': 'camera.threeQuarter',
   anterior: 'camera.front',
@@ -355,7 +355,7 @@ export default function Home() {
     const matches = createSearchMatcher(memberBrowse.query);
     return memberRows.filter(row => row.searchNames.some(matches));
   }, [memberBrowse.query, memberRows]);
-  const visibleCount = atlas?.parts.filter(part => state.isolate ? state.selected.includes(part.id) : state.visible.includes(part.system) || state.selected.includes(part.id)).length ?? 0;
+  const visibleCount = useMemo(() => atlas?.parts.filter(createPartVisibility(state)).length ?? 0, [atlas, state.isolate, state.manuallyHidden, state.selected, state.visible]);
 
   const displaySystemName = (item: (typeof SYSTEMS)[number]) => {
     const terminologyName = resolveSystemName(item, language, undefined, TERMINOLOGY_SOURCES);
@@ -386,7 +386,7 @@ export default function Home() {
     setCameraMenuOpen(false);
     clearMemberBrowsing();
     setChosen(concept);
-    setState(current => ({...current, selected: concept.elements, isolate: false, rotate: false}));
+    setState(current => ({...current, selected: concept.elements, individualSelection: null, isolate: false, rotate: false}));
     setDetails(true);
     setPanel(null);
   };
@@ -405,10 +405,35 @@ export default function Home() {
     setCameraMenuOpen(false);
     const concept = atlas?.concepts.find(item => item.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [id]};
     setChosen(concept);
-    setState(current => ({...current, selected: [id], isolate: false, rotate: false}));
+    setState(current => ({...current, selected: [id], individualSelection: id, isolate: false, rotate: false}));
     setDetails(true);
     setPanel(null);
   };
+  const hideSelectedPart = () => {
+    const id = state.individualSelection;
+    if (!id || state.isolate || state.manuallyHidden.includes(id)) return;
+    const parentContext = memberReturnContext;
+    setState(current => current.individualSelection !== id || current.isolate || current.manuallyHidden.includes(id)
+      ? current
+      : {...current, manuallyHidden: [...current.manuallyHidden, id], selected: parentContext?.concept.elements ?? [], individualSelection: null});
+    if (parentContext) {
+      setChosen(parentContext.concept);
+      setMemberBrowse({query: parentContext.query, visibleCount: parentContext.visibleCount});
+      setMemberReturnContext(null);
+      setDetails(true);
+      setPanel(null);
+      window.requestAnimationFrame(() => {
+        if (detailScroll.current) detailScroll.current.scrollTop = parentContext.scrollTop;
+      });
+    } else {
+      clearMemberBrowsing();
+      setChosen(null);
+      setDetails(false);
+    }
+  };
+  const undoLastHide = () => setState(current => current.manuallyHidden.length
+    ? {...current, manuallyHidden: current.manuallyHidden.slice(0, -1)}
+    : current);
   const openMemberPart = (id: string) => {
     if (!chosen || !parts.has(id)) return;
     setMemberReturnContext({
@@ -423,7 +448,7 @@ export default function Home() {
     if (!memberReturnContext) return;
     const context = memberReturnContext;
     setChosen(context.concept);
-    setState(current => ({...current, selected: context.concept.elements, isolate: false, rotate: false}));
+    setState(current => ({...current, selected: context.concept.elements, individualSelection: null, isolate: false, rotate: false}));
     setMemberBrowse({query: context.query, visibleCount: context.visibleCount});
     setMemberReturnContext(null);
     setDetails(true);
@@ -436,7 +461,7 @@ export default function Home() {
     clearMemberBrowsing();
     detailFocusReturn.current = null;
     setDetails(false);
-    setState(current => ({...current, selected: [], isolate: false, visible: current.visible.includes(id) ? current.visible.filter(item => item !== id) : [...current.visible, id]}));
+    setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: current.visible.includes(id) ? current.visible.filter(item => item !== id) : [...current.visible, id]}));
   };
   const closeCameraMenu = (restoreFocus: boolean) => {
     setCameraMenuOpen(false);
@@ -514,6 +539,7 @@ export default function Home() {
       </header>
       <nav className="top-actions" aria-label={t('navigation.explorerPanels')}>
         <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
+        {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
         <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
         <div className="language-switcher" role="group" aria-label={t('language.label')}>
           {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
@@ -522,17 +548,17 @@ export default function Home() {
       <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
           <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{activeSystems.length}</Badge></div>
         <div className="layer-presets">
-          <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id))} onClick={() => setState(current => ({...current, selected: [], isolate: false, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
-          <Button variant="ghost" aria-pressed={state.visible.length === 1 && state.visible[0] === 'skeletal'} onClick={() => setState(current => ({...current, selected: [], isolate: false, visible: ['skeletal']}))}>{t('controls.skeleton')}</Button>
-          <Button variant="ghost" aria-pressed={state.visible.length === 6 && ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'].every(id => state.visible.includes(id as SystemId))} onClick={() => setState(current => ({...current, selected: [], isolate: false, visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive']}))}>{t('controls.organs')}</Button>
+          <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
+          <Button variant="ghost" aria-pressed={state.visible.length === 1 && state.visible[0] === 'skeletal'} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: ['skeletal']}))}>{t('controls.skeleton')}</Button>
+          <Button variant="ghost" aria-pressed={state.visible.length === 6 && ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'].every(id => state.visible.includes(id as SystemId))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive']}))}>{t('controls.organs')}</Button>
         </div>
         <div className="system-list">
           {activeSystems.map(item => <div className={`system-row ${state.visible.includes(item.id) ? 'enabled' : ''}`} key={item.id}>
-            <Button variant="ghost" className="system-name" title={t('controls.showOnlySystem')} onClick={() => setState(current => ({...current, visible: [item.id], isolate: false, selected: []}))}><span className="system-dot" style={{background: item.color}}/>{displaySystemName(item)}<span className="system-count">{counts[item.id]}</span></Button>
+            <Button variant="ghost" className="system-name" title={t('controls.showOnlySystem')} onClick={() => setState(current => ({...current, visible: [item.id], isolate: false, selected: [], individualSelection: null}))}><span className="system-dot" style={{background: item.color}}/>{displaySystemName(item)}<span className="system-count">{counts[item.id]}</span></Button>
             <Switch checked={state.visible.includes(item.id)} onCheckedChange={() => toggle(item.id)} aria-label={t('controls.toggleSystem', {system: displaySystemName(item)})}/>
           </div>)}
         </div>
-        <div className="panel-foot"><span>{t('controls.piecesVisible', {count: visibleCount.toLocaleString()})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], isolate: false}))}>{t('controls.hideAll')}</Button></div>
+        <div className="panel-foot"><span>{t('controls.piecesVisible', {count: visibleCount.toLocaleString()})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false}))}>{t('controls.hideAll')}</Button></div>
       </section>
       {panel === 'search' && <section className="search-panel glass" aria-label={t('controls.search')}>
         <div className="panel-heading"><span>{t('controls.search')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('search.close')}><X size={18}/></Button></div>
@@ -628,7 +654,7 @@ export default function Home() {
             </div>}
             <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">{t('detail.viewSource')} <ArrowUpRight size={14}/></a>
           </div>
-          <div className="detail-actions"><Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => setState(current => ({...current, isolate: !current.isolate, explode: 0}))}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><Button variant="ghost" className="secondary-action" onClick={() => {clearMemberBrowsing(); setState(current => ({...current, selected: [], isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
+          <div className="detail-actions">{state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && <Button variant="ghost" className="secondary-action" onClick={hideSelectedPart}>{t('detail.hidePart')}</Button>}{state.manuallyHidden.length > 0 && <Button variant="ghost" className="secondary-action" onClick={undoLastHide}><Undo2 size={16}/>{t('controls.undoHide')}</Button>}<Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => setState(current => ({...current, isolate: !current.isolate, explode: 0}))}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><Button variant="ghost" className="secondary-action" onClick={() => {clearMemberBrowsing(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
         </SheetContent>
       </Sheet>
       <Sheet open={about} onOpenChange={setAbout}>

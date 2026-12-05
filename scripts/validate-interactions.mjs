@@ -5,6 +5,7 @@ import {createExplosionLayout} from '../app/explosion-layout.ts';
 import {cameraOrientationForDirection,captureFullBodyCameraState,focusCameraOn,presetViewForDirection,restoreFullBodyCameraState,setPresetCameraDirection,zoomCamera} from '../app/camera-state.ts';
 import {PointerTap} from '../app/pointer-tap.ts';
 import {nextModelChunk} from '../app/model-download.ts';
+import {createPartVisibility} from '../app/anatomy.ts';
 import {atlasTools} from '../app/agent-tools.ts';
 import {createSearchMatcher} from '../app/search-normalization.ts';
 
@@ -18,6 +19,16 @@ assert.match(pageSource,/setMemberBrowse\(\{query: context\.query, visibleCount:
 assert.match(pageSource,/scrollTop: detailScroll\.current\?\.scrollTop/,'member selection must capture the parent list scroll position');
 assert.match(pageSource,/detailScroll\.current\.scrollTop = context\.scrollTop/,'returning to a concept must restore the list scroll position');
 assert.match(pageSource,/aria-label=\{t\('controls\.toggleSystem', \{system: displaySystemName\(item\)\}\)\}/,'system toggles must have distinct localized accessible names');
+assert.match(pageSource,/state\.individualSelection === selected\?\.id/,'the individual hide action must not appear for concept selections');
+assert.match(pageSource,/manuallyHidden: \[\.\.\.current\.manuallyHidden, id\]/,'manual hides must be appended in action order');
+assert.match(pageSource,/current\.manuallyHidden\.slice\(0, -1\)/,'undo must restore manual hides in reverse order');
+assert.match(pageSource,/const parentContext = memberReturnContext/,'hiding a browsed member must retain its parent-concept return context');
+assert.match(pageSource,/selected: parentContext\?\.concept\.elements \?\? \[\]/,'hiding a browsed member must return to its parent concept');
+assert.match(pageSource,/setMemberBrowse\(\{query: parentContext\.query, visibleCount: parentContext\.visibleCount\}\)/,'hiding a browsed member must preserve the parent filter and list extent');
+assert.match(pageSource,/detailScroll\.current\.scrollTop = parentContext\.scrollTop/,'hiding a browsed member must restore the parent list position');
+assert.match(pageSource,/parts\.filter\(createPartVisibility\(state\)\)/,'visible-piece counts must use the shared effective visibility rule');
+assert.match(sceneSource,/const visibleParts=atlas\.parts\.filter\(isVisible\)/,'exploded layout must use the shared effective visibility rule');
+assert.match(sceneSource,/data\.set\(\[dx,dy,dz,isVisible\(p\)\?1:0\]/,'rendering and picking must use the shared effective visibility rule');
 assert.match(pageSource,/camera\.zoomIn/,'camera zoom controls must be exposed in the UI');
 assert.match(pageSource,/camera\.zoomOut/,'camera zoom controls must include zoom out');
 assert.match(pageSource,/camera\.focusSelection/,'camera focus control must be exposed in the UI');
@@ -37,6 +48,21 @@ for (const file of ['atlas.json']) {
   assert.equal(atlas.concepts.length,3432);
   assert.equal(atlas.concepts.filter(concept=>concept.elements.length>50).length,113);
   assert.equal(Math.max(...atlas.concepts.map(concept=>concept.elements.length)),atlas.parts.length,'the atlas contains a concept with every modeled part');
+  const heartParts=heart.elements.map(id=>atlas.parts.find(part=>part.id===id));
+  const hiddenHeartPart=heartParts[0],visibleHeartPeer=heartParts[1];
+  const visibilityState={explode:0,visible:[...new Set(heartParts.map(part=>part.system))],selected:[],individualSelection:hiddenHeartPart.id,manuallyHidden:[hiddenHeartPart.id],isolate:false,view:'three-quarter',rotate:false,reset:0,zoom:0,focus:0};
+  let isVisible=createPartVisibility(visibilityState);
+  assert.equal(isVisible(hiddenHeartPart),false,'manual hide must suppress only the hidden member of a multi-part concept');
+  assert.equal(isVisible(visibleHeartPeer),true,'other members of the same concept must remain visible');
+  const selectedDisabledSystem={...hiddenHeartPart,id:'selected-disabled-system',system:'integumentary'};
+  assert.equal(createPartVisibility({...visibilityState,selected:[selectedDisabledSystem.id]})(selectedDisabledSystem),true,'individual selection must continue to override a disabled body system');
+  assert.equal(createPartVisibility({...visibilityState,selected:[hiddenHeartPart.id]})(hiddenHeartPart),false,'normal selection must not undo a manual hide');
+  assert.equal(createPartVisibility({...visibilityState,selected:[hiddenHeartPart.id],isolate:true})(hiddenHeartPart),true,'isolation must reveal a previously hidden selected part');
+  const visibleHeartParts=heartParts.filter(isVisible);
+  assert.equal(visibleHeartParts.length,heartParts.length-1,'visible-part counts must exclude each manual hide');
+  const explodedHeart=createExplosionLayout(visibleHeartParts);
+  assert.equal(explodedHeart.cells.has(hiddenHeartPart.id),false,'hidden parts must be omitted from the exploded layout');
+  assert.equal(explodedHeart.cells.has(visibleHeartPeer.id),true,'visible concept peers must remain in the exploded layout');
   assert.equal(nextModelChunk([...atlas.chunks.keys()],heart.elements,chunkByPartId),8);
   assert.equal(nextModelChunk([...atlas.chunks.keys()].filter(chunk=>chunk!==8),heart.elements,chunkByPartId),9);
   const kidneyCenter=id=>{

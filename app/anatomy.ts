@@ -20,7 +20,15 @@ export interface Part {id:string;name:string;conceptId:string;system:SystemId;ch
 export interface Concept {id:string;name:string;elements:string[]}
 export interface Atlas {version:string;sex?:'male';source?:string;scope?:string;parts:Part[];concepts:Concept[];chunks:{url:string;bytes:number;gzip?:string;gzipBytes?:number}[];triangles:number}
 export type View = 'three-quarter'|'anterior'|'posterior'|'left-lateral'|'right-lateral'|'front'|'back'|'side';
-export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];isolate:boolean;view:View|null;rotate:boolean;reset:number;zoom:number;focus:number}
+export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];individualSelection:string|null;manuallyHidden:string[];isolate:boolean;view:View|null;rotate:boolean;reset:number;zoom:number;focus:number}
+export function createPartVisibility(state:SceneState):(part:Part)=>boolean{
+ const visibleSystems=new Set(state.visible),selected=new Set(state.selected),manuallyHidden=new Set(state.manuallyHidden);
+ return (part:Part)=>{
+  if(state.isolate)return selected.has(part.id);
+  if(manuallyHidden.has(part.id))return false;
+  return visibleSystems.has(part.system)||selected.has(part.id);
+ };
+}
 export const DEFAULT_VISIBLE:SystemId[] = ['cardiac','sensory','skeletal','muscular','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','connective'];
 export const EXPLANATIONS:Record<string,string> = {
  'heart':'A muscular pump in the chest. Its right side sends blood to the lungs; its left side sends blood through the systemic circulation.',
