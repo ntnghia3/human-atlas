@@ -4,20 +4,20 @@ import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {createExplosionLayout} from './explosion-layout';
-import {captureFullBodyCameraState,presetViewForDirection,restoreFullBodyCameraState,setPresetCameraDirection,type FullBodyCameraState} from './camera-state';
+import {cameraOrientationForDirection,captureFullBodyCameraState,focusCameraOn,presetViewForDirection,restoreFullBodyCameraState,setPresetCameraDirection,zoomCamera,type CameraOrientation,type FullBodyCameraState} from './camera-state';
 import {decodeModelResponse,nextModelChunk} from './model-download';
 import {PointerTap} from './pointer-tap';
 import {SYSTEMS,type Atlas,type Part,type SceneState,type View} from './anatomy';
 export type SceneError = 'webgl'|'atlasLoad'|'chunkLoad'|'contextLost';
 export type ChunkFailure={chunk:number;attempts:number};
 export const MAX_CHUNK_ATTEMPTS=3;
-interface Props {atlas:Atlas;state:SceneState;ariaLabel:string;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void}
-export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelect,onViewChange,retryRequests,onChunkState,onError}:Props){
- const host=useRef<HTMLDivElement>(null),latest=useRef(state),select=useRef(onSelect),viewChange=useRef(onViewChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
- latest.current=state;select.current=onSelect;viewChange.current=onViewChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
+interface Props {atlas:Atlas;state:SceneState;ariaLabel:string;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;onOrientationChange:(orientation:CameraOrientation)=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void}
+export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelect,onViewChange,onOrientationChange,retryRequests,onChunkState,onError}:Props){
+ const host=useRef<HTMLDivElement>(null),latest=useRef(state),select=useRef(onSelect),viewChange=useRef(onViewChange),orientationChange=useRef(onOrientationChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
+ latest.current=state;select.current=onSelect;viewChange.current=onViewChange;orientationChange.current=onOrientationChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
  useEffect(()=>{for(const [chunk,value] of Object.entries(retryRequests)){const index=Number(chunk);if(value<=(handledRetryRequests.current[index]??0))continue;handledRetryRequests.current[index]=value;retryChunk.current(index);}},[retryRequests]);
  useEffect(()=>{
-  const el=host.current!;let disposed=false,frame=0,dirty=true,lastView:SceneState['view']|''='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,indicatedView=latest.current.view;
+   const el=host.current!;let disposed=false,frame=0,dirty=true,lastView:SceneState['view']|''='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,indicatedView=latest.current.view,lastZoom=latest.current.zoom,lastFocus=latest.current.focus;
   const syncViewIndicator=(view:SceneState['view'])=>{if(indicatedView===view)return;indicatedView=view;lastView=view;viewChange.current(view);};
   let lastState:SceneState|null=null;
   const abort=new AbortController();
@@ -26,10 +26,13 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
   renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<768?1.5:2));renderer.setClearColor('#f2f3f3');renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;el.appendChild(renderer.domElement);
   renderer.domElement.setAttribute('aria-label',ariaLabel);
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.005,100),controls=new OrbitControls(camera,renderer.domElement);
-  camera.position.set(1.4,1.05,3.6);controls.target.set(0,.85,0);controls.enableDamping=true;controls.dampingFactor=.085;controls.minDistance=.07;controls.maxDistance=40;controls.maxPolarAngle=Math.PI*.96;
-  const cameraDirection=camera.position.clone().sub(controls.target).normalize();
+   camera.position.set(1.4,1.05,3.6);controls.target.set(0,.85,0);controls.dampingFactor=.085;controls.minDistance=.07;controls.maxDistance=40;controls.maxPolarAngle=Math.PI*.96;
+   const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');controls.enableDamping=!motionPreference.matches;
+   const updateMotionPreference=()=>{controls.enableDamping=!motionPreference.matches;};motionPreference.addEventListener('change',updateMotionPreference);
+   const cameraDirection=camera.position.clone().sub(controls.target).normalize(),cameraRight=new T.Vector3();
+   let indicatedOrientation:CameraOrientation={leftOnScreenRight:true,viewingFromLeft:false,viewingFromRight:false};
   controls.addEventListener('end',()=>syncViewIndicator(presetViewForDirection(cameraDirection)));
-  controls.addEventListener('change',()=>{cameraDirection.copy(camera.position).sub(controls.target).normalize();syncViewIndicator(presetViewForDirection(cameraDirection));dirty=true;});
+   controls.addEventListener('change',()=>{cameraDirection.copy(camera.position).sub(controls.target).normalize();syncViewIndicator(presetViewForDirection(cameraDirection));const cameraRightX=cameraRight.set(1,0,0).applyQuaternion(camera.quaternion).x,nextOrientation=cameraOrientationForDirection(cameraDirection,cameraRightX,indicatedOrientation.leftOnScreenRight);if(nextOrientation.leftOnScreenRight!==indicatedOrientation.leftOnScreenRight||nextOrientation.viewingFromLeft!==indicatedOrientation.viewingFromLeft||nextOrientation.viewingFromRight!==indicatedOrientation.viewingFromRight){indicatedOrientation=nextOrientation;orientationChange.current(nextOrientation);}dirty=true;});
   const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pmrem.fromScene(room,.04);scene.environment=env.texture;room.dispose();pmrem.dispose();
   scene.add(new T.HemisphereLight(0xffffff,0xa7acb2,1.05));
   const key=new T.DirectionalLight(0xfffaf4,2.3);key.position.set(-2,4,3);scene.add(key);
@@ -107,10 +110,10 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
    const aspect=camera.aspect,mobile=el.clientWidth<768,normalDistance=mobile?Math.max(4.5,1.8*el.clientHeight/Math.max(160,el.clientHeight-350)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))):4;
    const reservedHeight=mobile?350:270;const availableAspect=Math.max(.35,(el.clientWidth-(mobile?40:340))/Math.max(160,el.clientHeight-reservedHeight));const atlasDistance=Math.max(packingHeight,packingWidth/availableAspect)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*(el.clientHeight/Math.max(160,el.clientHeight-reservedHeight))*1.08;
    const distance=T.MathUtils.lerp(normalDistance,Math.max(.2,atlasDistance),extent);
-   if(extent>.8)cameraDirection.set(0,.02,1).normalize();
+    if(extent>.8)setPresetCameraDirection(cameraDirection,'anterior');
    controls.target.set(extent>.1&&el.clientWidth>767?-packingWidth*.12:0,extent>.1||mobile?.85:.68,0);camera.position.copy(controls.target).addScaledVector(cameraDirection,distance);controls.update();dirty=true;
   };
-  const setViewDirection=(view:View)=>setPresetCameraDirection(cameraDirection,view);
+   const setViewDirection=(view:View)=>setPresetCameraDirection(cameraDirection,view);
   const resize=()=>{layoutKey='';lastState=null;renderer.setPixelRatio(Math.min(devicePixelRatio,el.clientWidth<768||el.clientHeight<600?1.5:2));camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight);fit(amount);};const observer=new ResizeObserver(resize);observer.observe(el);
   const raycaster=new T.Raycaster(),pointer=new T.Vector2(),tap=new PointerTap(),worldBox=new T.Box3(),hitPoint=new T.Vector3();
   const down=(e:PointerEvent)=>{hover.hidden=true;tap.down(e.pointerId,e.clientX,e.clientY,e.pointerType==='touch'?12:5);};
@@ -145,7 +148,7 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
    }
    const presetChanged=s.view!==lastView||s.reset!==lastReset,resetChanged=s.reset!==lastReset;
    if(presetChanged){if(s.view!==null){setViewDirection(s.view);fit(amount);}lastView=s.view;indicatedView=s.view;lastReset=s.reset;}
-   if(moving&&!s.isolate){if(amount>.5)setViewDirection('front');else if(s.view!==null)setViewDirection(s.view);fit(Math.max(0,(amount-.3)/.7));}
+    if(moving&&!s.isolate){if(amount>.5)setViewDirection('anterior');else if(s.view!==null)setViewDirection(s.view);fit(Math.max(0,(amount-.3)/.7));}
    const isolateKey=s.isolate?s.selected.join(',')+':'+s.reset+':'+s.inspectorOpen+':'+camera.aspect:'';
    if(isolateKey!==lastIsolate||(s.isolate&&moving)){
     if(s.isolate){if(!lastIsolate)fullBodyCameraState=captureFullBodyCameraState(camera,controls,s.view);const box=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))box.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
@@ -153,12 +156,14 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
     }else if(lastIsolate){camera.clearViewOffset();if(fullBodyCameraState&&!resetChanged){const restoredView=restoreFullBodyCameraState(camera,controls,cameraDirection,fullBodyCameraState);syncViewIndicator(restoredView);dirty=true;}else if(!presetChanged)fit(amount);fullBodyCameraState=null;}
     lastIsolate=isolateKey;
    }
+    if(s.zoom!==lastZoom){const delta=s.zoom-lastZoom;lastZoom=s.zoom;if(delta!==0)zoomCamera(camera,controls,Math.pow(.85,delta));}
+    if(s.focus!==lastFocus){lastFocus=s.focus;if(s.selected.length){const selectedBounds=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))selectedBounds.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});if(!selectedBounds.isEmpty())focusCameraOn(camera,controls,selectedBounds.getCenter(new T.Vector3()));}}
    controls.enableRotate=amount<.8;controls.mouseButtons.LEFT=amount<.8?T.MOUSE.ROTATE:T.MOUSE.PAN;controls.touches.ONE=amount<.8?T.TOUCH.ROTATE:T.TOUCH.PAN;ground.visible=platform.visible=ring.visible=innerRing.visible=amount<.5&&!s.isolate;markers.visible=amount>.75;controls.autoRotate=s.rotate&&!s.isolate&&amount<.4;controls.autoRotateSpeed=.65;controls.update();if(controls.autoRotate)dirty=true;
    if(dirty){renderer.render(scene,camera);targets=[];if(amount>.45){const hasSolid=atlas.parts.some((p,i)=>p.system!=='integumentary'&&data[i*4+3]>.5);atlas.parts.forEach((p,i)=>{if(!pickers[i]||data[i*4+3]<.5||(hasSolid&&p.system==='integumentary'))return;let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;for(let corner=0;corner<8;corner++){projected.set(p.bounds[(corner&1)?1:0][0]+data[i*4],p.bounds[(corner&2)?1:0][1]+data[i*4+1],p.bounds[(corner&4)?1:0][2]+data[i*4+2]).project(camera);const x=(projected.x+1)*el.clientWidth/2,y=(1-projected.y)*el.clientHeight/2;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}projected.copy(centers[i]).add(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])).project(camera);if(projected.z< -1||projected.z>1)return;targets.push({index:i,x:(projected.x+1)*el.clientWidth/2,y:(1-projected.y)*el.clientHeight/2,left,right,top,bottom});});}dirty=false;}
 
   };animate();
   const contextLost=(e:Event)=>{e.preventDefault();reportError.current('contextLost');};renderer.domElement.addEventListener('webglcontextlost',contextLost);
-  return()=>{disposed=true;retryChunk.current=()=>{};abort.abort();cancelAnimationFrame(frame);observer.disconnect();controls.dispose();geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene.traverse(o=>{if(o instanceof T.Mesh&&!geometries.includes(o.geometry)){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});env.dispose();partTexture.dispose();selectionTexture.dispose();markerGeometry.dispose();markerMaterial.dispose();hover.remove();renderer.dispose();renderer.domElement.remove();};
+   return()=>{disposed=true;retryChunk.current=()=>{};abort.abort();cancelAnimationFrame(frame);observer.disconnect();motionPreference.removeEventListener('change',updateMotionPreference);controls.dispose();geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene.traverse(o=>{if(o instanceof T.Mesh&&!geometries.includes(o.geometry)){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});env.dispose();partTexture.dispose();selectionTexture.dispose();markerGeometry.dispose();markerMaterial.dispose();hover.remove();renderer.dispose();renderer.domElement.remove();};
  },[atlas]);
  useEffect(()=>{const canvas=host.current?.querySelector('canvas');if(canvas)canvas.setAttribute('aria-label',ariaLabel);},[ariaLabel]);
  return <div className="scene" ref={host}/>;

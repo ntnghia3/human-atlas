@@ -11,9 +11,16 @@ export interface FullBodyCameraState {
 }
 
 interface CameraControlsState {target:Vector3;maxDistance:number;enableDamping:boolean;autoRotate:boolean;update:()=>void}
+interface ZoomCameraControlsState extends CameraControlsState {minDistance:number}
+
+export interface CameraOrientation {leftOnScreenRight:boolean;viewingFromLeft:boolean;viewingFromRight:boolean}
 
 const presetDirections:Record<View,readonly [number,number,number]>={
  'three-quarter':[.35,.06,1],
+ anterior:[0,.02,1],
+ posterior:[0,.02,-1],
+ 'left-lateral':[1,.02,0],
+ 'right-lateral':[-1,.02,0],
  front:[0,.02,1],
  side:[1,.02,0],
  back:[0,.02,-1],
@@ -30,6 +37,35 @@ export function presetViewForDirection(direction:Vector3):View|null{
   if(score>best){best=score;match=view;}
  }
  return match;
+}
+
+export function cameraOrientationForDirection(direction:Vector3,cameraRightX:number,previousLeftOnScreenRight=true):CameraOrientation{
+ const leftOnScreenRight=Math.abs(cameraRightX)<.08?previousLeftOnScreenRight:cameraRightX>0;
+ return {leftOnScreenRight,viewingFromLeft:direction.x>.7,viewingFromRight:direction.x<-.7};
+}
+
+function withStableOrbitControls(controls:CameraControlsState,updateCamera:()=>void){
+ const enableDamping=controls.enableDamping,autoRotate=controls.autoRotate;
+ controls.enableDamping=false;controls.autoRotate=false;controls.update();
+ updateCamera();controls.update();
+ controls.enableDamping=enableDamping;controls.autoRotate=autoRotate;
+}
+
+export function focusCameraOn(camera:PerspectiveCamera,controls:CameraControlsState,target:Vector3){
+ withStableOrbitControls(controls,()=>{
+  const offset=camera.position.clone().sub(controls.target);
+  if(offset.lengthSq()===0)return;
+  controls.target.copy(target);camera.position.copy(target).add(offset);
+ });
+}
+
+export function zoomCamera(camera:PerspectiveCamera,controls:ZoomCameraControlsState,scale:number){
+ withStableOrbitControls(controls,()=>{
+  const offset=camera.position.clone().sub(controls.target),distance=offset.length();
+  if(distance===0)return;
+  const nextDistance=Math.max(controls.minDistance,Math.min(controls.maxDistance,distance*scale));
+  camera.position.copy(controls.target).addScaledVector(offset,nextDistance/distance);
+ });
 }
 
 export function captureFullBodyCameraState(camera:PerspectiveCamera,controls:CameraControlsState,view:View|null):FullBodyCameraState{
