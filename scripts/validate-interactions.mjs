@@ -13,6 +13,11 @@ import {createShareHash,createShareUrl,parseShareHash,shareViewForState} from '.
 
 const pageSource=await readFile(new URL('../app/page.tsx',import.meta.url),'utf8');
 const sceneSource=await readFile(new URL('../app/scene.tsx',import.meta.url),'utf8');
+const chunkStateHandler=pageSource.match(/onChunkState=\{\(loaded, failed\) => \{([\s\S]*?)\n\s*\}\}/)?.[1];
+assert.ok(chunkStateHandler,'the scene chunk-state handler must remain available');
+assert.match(chunkStateHandler,/setProgress\(value\)/,'chunk progress must continue to update');
+assert.doesNotMatch(chunkStateHandler,/setError\(\s*['"]['"]\s*\)/,'successful chunk loading must not clear an unresolved renderer error');
+assert.match(pageSource,/onError=\{code => setError\(translate\(/,'renderer errors must continue to use the localized shared error state');
 assert.match(pageSource,/chosen\.elements\.flatMap/,'member browsing must use the selected Concept.elements list');
 assert.match(pageSource,/searchNames: \[englishName, part\.name, vietnameseName\]/,'member filtering must include English and Vietnamese labels');
 assert.match(pageSource,/filteredMemberRows\.slice\(0, memberBrowse\.visibleCount\)/,'member browsing must render a limited list extent');

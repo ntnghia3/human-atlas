@@ -6,6 +6,8 @@ import {
   matchesTerminologyQuery,
   terminologySearchTerms,
 } from '../app/terminology.ts';
+import {normalizeSearchText} from '../app/search-normalization.ts';
+import {PRODUCTION_TERMINOLOGY_OVERLAY, RESEARCH_LOCALIZATION_CATALOG as M04B2I_LOCALIZATION_CATALOG} from '../app/terminology-data.ts';
 import {computeCoverage, REPOSITORY_ROOT, validateTerminologyData} from './validate-terminology.mjs';
 
 const paths = {
@@ -90,8 +92,9 @@ const coverage = validation.coverage;
 check(coverage.sourceVerifiedEntries === 0, `source-verified coverage must remain zero; found ${coverage.sourceVerifiedEntries}`);
 check(coverage.medicallyReviewedEntries === 0, `medical-review coverage must remain zero; found ${coverage.medicallyReviewedEntries}`);
 check(coverage.releaseEligibleEntries === 0, `release-eligible coverage must remain zero; found ${coverage.releaseEligibleEntries}`);
-check(coverage.searchableTerminologyEntries === 0, `production searchable coverage must remain zero; found ${coverage.searchableTerminologyEntries}`);
 check(releaseDocument.releaseStatus === 'UNRELEASED', 'release manifest must remain UNRELEASED');
+check(Object.keys(PRODUCTION_TERMINOLOGY_OVERLAY).length === 0, 'UNRELEASED terminology entries must not activate a production release overlay');
+for (const conceptId of pilotIds) check(!Object.hasOwn(PRODUCTION_TERMINOLOGY_OVERLAY, conceptId), `${conceptId} M03C research entry must not be active in the production release overlay`);
 check(reviewersDocument.reviewers.length === 0, 'reviewer registry must remain empty');
 check(matrix.summary.sourceVerified === 0 && matrix.summary.medicalReviewed === 0 && matrix.summary.releaseEligible === 0, 'research matrix release coverage must remain zero');
 
@@ -158,12 +161,31 @@ const candidateSearchChecks = [
   ['FMA7148', 'vị'],
   ['FMA7196', 'tỳ'],
 ];
+const noLocalizationCatalog = {};
+let independentlyLocalizedMatches = 0;
 for (const [conceptId, candidate] of candidateSearchChecks) {
   const concept = conceptsById.get(conceptId);
   const entry = entriesById.get(conceptId);
-  check(!matchesTerminologyQuery(concept, candidate, overlay, sourceCatalog, reviewerCatalog), `${conceptId} candidate term '${candidate}' entered production search`);
-  check(!terminologySearchTerms(concept, entry, sourceCatalog, reviewerCatalog).includes(candidate), `${conceptId} candidate term '${candidate}' is present in the production search terms`);
+  const normalizedCandidate = normalizeSearchText(candidate);
+  const researchTerms = terminologySearchTerms(concept, entry, sourceCatalog, reviewerCatalog, noLocalizationCatalog);
+  check(!researchTerms.some(term => normalizeSearchText(term).includes(normalizedCandidate)), `${conceptId} M03C candidate '${candidate}' entered search without an M04B2I localization`);
+  check(!matchesTerminologyQuery(concept, candidate, overlay, sourceCatalog, reviewerCatalog, noLocalizationCatalog), `${conceptId} M03C candidate '${candidate}' matched through candidate claims`);
+
+  const localizedRecord = M04B2I_LOCALIZATION_CATALOG[conceptId];
+  const localizedCatalog = localizedRecord ? {[conceptId]: localizedRecord} : noLocalizationCatalog;
+  const localizationOnlyMatch = matchesTerminologyQuery(concept, candidate, {}, sourceCatalog, reviewerCatalog, localizedCatalog);
+  const productionMatch = matchesTerminologyQuery(concept, candidate, PRODUCTION_TERMINOLOGY_OVERLAY, sourceCatalog, reviewerCatalog, M04B2I_LOCALIZATION_CATALOG);
+  if (productionMatch) {
+    check(localizationOnlyMatch, `${conceptId} production search match must be attributable to its independent M04B2I localization`);
+    check(localizedRecord?.english === concept.name, `${conceptId} M04B2I localization must retain the matching atlas identity`);
+    check(localizedRecord?.evidenceStatus !== 'NO_TRANSLATION_AVAILABLE', `${conceptId} searchable M04B2I localization must not be marked unavailable`);
+    if (localizedRecord?.evidenceStatus === 'VERIFIED' || localizedRecord?.evidenceStatus === 'PROVISIONAL_SOURCED') {
+      check(Boolean(localizedRecord.sourceIds.length) && localizedRecord.sourceIds.every(sourceId => sourceCatalog[sourceId]), `${conceptId} source-backed M04B2I localization must retain registered source identities`);
+    }
+    independentlyLocalizedMatches++;
+  }
 }
+check(!entriesById.get('FMA7196').vietnamese?.preferred, 'the source-backed Tỳ; Lách localization must not become an adjudicated M03C preferred term');
 check(!entriesById.get('FMA51061').vietnamese.aliases.includes('gân Achilles'), 'Achilles candidate must not be stored as a Vietnamese alias');
 check(!entriesById.get('FMA7148').vietnamese.aliases.includes('vị'), 'Vị candidate must not be stored as a Vietnamese alias');
 
@@ -223,6 +245,7 @@ if (failures.length) {
 } else {
   console.log('M03C integration tests passed');
   console.log(`Frozen concepts: ${pilotIds.size}; buckets: ${Object.entries(actualBucketCounts).map(([key, value]) => `${key}=${value}`).join(', ')}`);
-  console.log(`Fast-lane locators: ${Object.keys(fastLane).length}; source-verified: ${coverage.sourceVerifiedEntries}; medically reviewed: ${coverage.medicallyReviewedEntries}; release eligible: ${coverage.releaseEligibleEntries}; searchable: ${coverage.searchableTerminologyEntries}`);
+  console.log(`Fast-lane locators: ${Object.keys(fastLane).length}; source-verified: ${coverage.sourceVerifiedEntries}; medically reviewed: ${coverage.medicallyReviewedEntries}; release eligible: ${coverage.releaseEligibleEntries}; active production overlay entries: ${Object.keys(PRODUCTION_TERMINOLOGY_OVERLAY).length}`);
+  console.log(`M03C candidates excluded without independent localization; independently localized candidate probes: ${independentlyLocalizedMatches}`);
   console.log(`Conflicts awaiting adjudication: ${coverage.conflictsAwaitingAdjudication}; access-copy records: ${accessCopySourceIds.length}; stale-revision guard: active`);
 }

@@ -588,7 +588,6 @@ export default function Home() {
           setFailedChunks(failed);
           const value = atlas.chunks.length ? Math.round(loaded.length / atlas.chunks.length * 100) : 100;
           setProgress(value);
-          if (value === 100) setError('');
         }}
         onError={code => setError(translate(languageRef.current, sceneErrorMessageKeys[code]))}
       />}
