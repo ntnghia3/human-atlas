@@ -29,3 +29,9 @@ export function normalizeSearchVariants(value: string): {accentPreserving: strin
       .replace(/đ/g, 'd'),
   };
 }
+
+export function createSearchMatcher(query: string): (value: string) => boolean {
+  const normalizedQuery = normalizeSearchText(query);
+  if (!normalizedQuery) return () => true;
+  return value => normalizeSearchText(value).includes(normalizedQuery);
+}

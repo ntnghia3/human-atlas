@@ -6,12 +6,29 @@ import {captureFullBodyCameraState,presetViewForDirection,restoreFullBodyCameraS
 import {PointerTap} from '../app/pointer-tap.ts';
 import {nextModelChunk} from '../app/model-download.ts';
 import {atlasTools} from '../app/agent-tools.ts';
+import {createSearchMatcher} from '../app/search-normalization.ts';
+
+const pageSource=await readFile(new URL('../app/page.tsx',import.meta.url),'utf8');
+assert.match(pageSource,/chosen\.elements\.flatMap/,'member browsing must use the selected Concept.elements list');
+assert.match(pageSource,/searchNames: \[englishName, part\.name, vietnameseName\]/,'member filtering must include English and Vietnamese labels');
+assert.match(pageSource,/filteredMemberRows\.slice\(0, memberBrowse\.visibleCount\)/,'member browsing must render a limited list extent');
+assert.match(pageSource,/selected: \[id\]/,'opening a member must select only that individual part');
+assert.match(pageSource,/setMemberBrowse\(\{query: context\.query, visibleCount: context\.visibleCount\}\)/,'returning must restore the filter and displayed list extent');
+assert.match(pageSource,/scrollTop: detailScroll\.current\?\.scrollTop/,'member selection must capture the parent list scroll position');
+assert.match(pageSource,/detailScroll\.current\.scrollTop = context\.scrollTop/,'returning to a concept must restore the list scroll position');
+assert.equal(createSearchMatcher('than trai')('Thận trái'),true,'member search should tolerate missing Vietnamese diacritics');
+assert.equal(createSearchMatcher('left anterior cusp')('Left anterior cusp of pulmonary valve'),true,'member search should match English names');
+assert.equal(createSearchMatcher('liver')('Thận trái'),false,'member search should exclude unrelated names');
 
 for (const file of ['atlas.json']) {
   const atlas=JSON.parse(await readFile(new URL(`../public/models/${file}`,import.meta.url)));
   const chunkByPartId=new Map(atlas.parts.map(part=>[part.id,part.chunk]));
   const heart=atlas.concepts.find(concept=>concept.id==='FMA7088');
   assert.equal(heart?.elements.length,83);
+  assert.equal(atlas.parts.length,2234);
+  assert.equal(atlas.concepts.length,3432);
+  assert.equal(atlas.concepts.filter(concept=>concept.elements.length>50).length,113);
+  assert.equal(Math.max(...atlas.concepts.map(concept=>concept.elements.length)),atlas.parts.length,'the atlas contains a concept with every modeled part');
   assert.equal(nextModelChunk([...atlas.chunks.keys()],heart.elements,chunkByPartId),8);
   assert.equal(nextModelChunk([...atlas.chunks.keys()].filter(chunk=>chunk!==8),heart.elements,chunkByPartId),9);
   const groups=[atlas.parts,...[...new Set(atlas.parts.map(p=>p.system))].map(system=>atlas.parts.filter(p=>p.system===system))];

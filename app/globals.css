@@ -138,3 +138,9 @@ html[lang="vi"] .structure-title{text-transform:none}
  .search-result-english{font-size:11px}
 }
 .loading{pointer-events:none}.loading.error{pointer-events:auto}.loading .chunk-error button{pointer-events:auto}
+.member-list-filter{width:100%;min-height:44px;padding:9px 10px;border:1px solid #18253618;border-radius:4px;background:#18253605;color:#26313c;font-size:13px}
+.member-list-filter:focus-visible{outline:2px solid #538d9a;outline-offset:2px}
+.member-list-empty{margin:0;color:#78838f;font-size:12px;line-height:1.5}
+.member-list-more,.member-list-return{align-self:flex-start;padding:8px 10px;color:#537a89;font-size:12px}
+.member-list-return{white-space:normal;text-align:left}
+@media(max-width:767px){.member-list-filter{font-size:16px}}

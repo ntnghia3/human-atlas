@@ -10,6 +10,7 @@ import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type SceneError} from './scene';
 import {DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type Part, type SceneState, type SystemId, type View} from './anatomy';
+import {createSearchMatcher} from './search-normalization';
 import {
   LANGUAGES,
   readStoredLanguage,
@@ -57,6 +58,8 @@ const sceneErrorMessageKeys: Record<SceneError, MessageKey> = {
 };
 
 type Translator = (key: MessageKey, values?: Record<string, number | string>) => string;
+const MEMBER_PAGE_SIZE = 50;
+type MemberReturnContext = {concept: Concept; query: string; visibleCount: number; scrollTop: number};
 
 function SourceMetadata({source, t}: {source: TerminologySourceDisplay; t: Translator}) {
   return (
@@ -198,6 +201,7 @@ function EvidenceDetails({
 
 export default function Home() {
   const detailTitle = useRef<HTMLHeadingElement>(null);
+  const detailScroll = useRef<HTMLDivElement>(null);
   const [language, setLanguage] = useState<Language>(() => readStoredLanguage());
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [state, setState] = useState(initial);
@@ -211,6 +215,8 @@ export default function Home() {
   const [about, setAbout] = useState(false);
   const [query, setQuery] = useState('');
   const [chosen, setChosen] = useState<Concept | null>(null);
+  const [memberBrowse, setMemberBrowse] = useState({query: '', visibleCount: MEMBER_PAGE_SIZE});
+  const [memberReturnContext, setMemberReturnContext] = useState<MemberReturnContext | null>(null);
   const languageRef = useRef(language);
   languageRef.current = language;
   const t: Translator = (key, values) => translate(language, key, values);
@@ -256,6 +262,7 @@ export default function Home() {
   }, []);
 
   const parts = useMemo(() => new Map(atlas?.parts.map(part => [part.id, part])), [atlas]);
+  const concepts = useMemo(() => new Map(atlas?.concepts.map(concept => [concept.id, concept])), [atlas]);
   const loadedChunkSet = useMemo(() => new Set(loadedChunks), [loadedChunks]);
   const searchIndex = useMemo(() => atlas
     ? createTerminologySearchIndex(atlas.concepts, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)
@@ -272,6 +279,26 @@ export default function Home() {
   const chosenLatin = chosenEntry && hasVerifiedLatin(chosenEntry, TERMINOLOGY_SOURCES) ? chosenEntry.latin?.preferred?.trim() : undefined;
   const chosenSourceIds = terminologySourceIdentifiers(chosenEntry, TERMINOLOGY_SOURCES);
   const chosenEvidence = language === 'vi' && chosenLocalization ? getEvidencePresentation(chosenLocalization, language, TERMINOLOGY_SOURCES) : undefined;
+  const memberRows = useMemo(() => {
+    if (!chosen || state.selected.length <= 1) return [];
+    return chosen.elements.flatMap(id => {
+      const part = parts.get(id);
+      if (!part) return [];
+      const memberConcept = concepts.get(part.conceptId);
+      const englishName = memberConcept?.name ?? part.name;
+      const vietnameseName = memberConcept
+        ? resolveConceptName(memberConcept, 'vi', TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)
+        : part.name;
+      const label = memberConcept
+        ? resolveConceptName(memberConcept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)
+        : part.name;
+      return [{part, label, searchNames: [englishName, part.name, vietnameseName]}];
+    });
+  }, [chosen, concepts, language, parts, state.selected.length]);
+  const filteredMemberRows = useMemo(() => {
+    const matches = createSearchMatcher(memberBrowse.query);
+    return memberRows.filter(row => row.searchNames.some(matches));
+  }, [memberBrowse.query, memberRows]);
   const visibleCount = atlas?.parts.filter(part => state.isolate ? state.selected.includes(part.id) : state.visible.includes(part.system) || state.selected.includes(part.id)).length ?? 0;
 
   const displaySystemName = (item: (typeof SYSTEMS)[number]) => {
@@ -292,7 +319,13 @@ export default function Home() {
     return searchTerminology(searchIndex, term, 80);
   }, [atlas, query, searchIndex]);
 
+  const clearMemberBrowsing = () => {
+    setMemberBrowse({query: '', visibleCount: MEMBER_PAGE_SIZE});
+    setMemberReturnContext(null);
+  };
+
   const choose = (concept: Concept) => {
+    clearMemberBrowsing();
     setChosen(concept);
     setState(current => ({...current, selected: concept.elements, isolate: false, rotate: false}));
     setDetails(true);
@@ -304,20 +337,46 @@ export default function Home() {
     return registerAtlasTools(atlas, concept => flushSync(() => choose(concept)));
   }, [atlas]);
 
-  const choosePart = (id: string) => {
+  const choosePart = (id: string, preserveMemberReturn = false) => {
     const part = parts.get(id);
     if (!part) return;
+    if (!preserveMemberReturn) clearMemberBrowsing();
     const concept = atlas?.concepts.find(item => item.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [id]};
     setChosen(concept);
     setState(current => ({...current, selected: [id], isolate: false, rotate: false}));
     setDetails(true);
     setPanel(null);
   };
+  const openMemberPart = (id: string) => {
+    if (!chosen || !parts.has(id)) return;
+    setMemberReturnContext({
+      concept: chosen,
+      query: memberBrowse.query,
+      visibleCount: memberBrowse.visibleCount,
+      scrollTop: detailScroll.current?.scrollTop ?? 0,
+    });
+    choosePart(id, true);
+  };
+  const returnToMemberConcept = () => {
+    if (!memberReturnContext) return;
+    const context = memberReturnContext;
+    setChosen(context.concept);
+    setState(current => ({...current, selected: context.concept.elements, isolate: false, rotate: false}));
+    setMemberBrowse({query: context.query, visibleCount: context.visibleCount});
+    setMemberReturnContext(null);
+    setDetails(true);
+    setPanel(null);
+    window.requestAnimationFrame(() => {
+      if (detailScroll.current) detailScroll.current.scrollTop = context.scrollTop;
+    });
+  };
   const toggle = (id: SystemId) => {
+    clearMemberBrowsing();
     setDetails(false);
     setState(current => ({...current, selected: [], isolate: false, visible: current.visible.includes(id) ? current.visible.filter(item => item !== id) : [...current.visible, id]}));
   };
   const reset = () => {
+    clearMemberBrowsing();
     setState(current => ({...initial, visible: DEFAULT_VISIBLE, reset: current.reset + 1}));
     setChosen(null);
     setDetails(false);
@@ -420,7 +479,8 @@ export default function Home() {
             {language === 'vi' && chosenEvidence?.showEnglishOriginal && chosen && <span className="context-note original-english">{t('detail.originalEnglish')}: {chosen.name}</span>}
             {language === 'vi' && !chosenLocalization && <span className="context-note">{t('detail.vietnameseUnavailable')}</span>}
           </div>
-          <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`}>
+          <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`} ref={detailScroll}>
+            {memberReturnContext && <Button variant="ghost" className="member-list-return" onClick={returnToMemberConcept}>{t('detail.returnToConcept', {concept: resolveConceptName(memberReturnContext.concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)})}</Button>}
             <SheetDescription className="structure-description">{chosen && selected ? localizedExplanation(chosen.name, selected.system) : ''}</SheetDescription>
             {chosen && !STRUCTURE_DESCRIPTION_KEYS[chosen.name.toLowerCase()] && <span className="context-note">{t('detail.systemOverview')}</span>}
             {language === 'vi' && chosenEvidence && <section className="evidence-panel" aria-label={chosenEvidence.label}>
@@ -439,10 +499,26 @@ export default function Home() {
               {chosenSourceIds.ta2 && <span>TA2<strong>{chosenSourceIds.ta2}</strong></span>}
               {chosenSourceIds.bodyParts3d?.length && <span>BodyParts3D<strong>{chosenSourceIds.bodyParts3d.join(', ')}</strong></span>}
             </div>}
-            {selectedParts.length > 1 && <div className="member-list"><h3>{t('detail.includedStructures')}</h3>{selectedParts.slice(0, 50).map(part => {const memberConcept = atlas?.concepts.find(concept => concept.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [part.id]}; return <Button variant="ghost" key={part.id} onClick={() => choosePart(part.id)}><span>{resolveConceptName(memberConcept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)}</span><ChevronRight size={14}/></Button>;})}{selectedParts.length > 50 && <p>{t('detail.morePieces', {count: selectedParts.length - 50})}</p>}</div>}
+            {selectedParts.length > 1 && chosen && <div className="member-list">
+              <h3>{t('detail.includedStructures')}</h3>
+              <input
+                className="member-list-filter"
+                type="search"
+                aria-label={t('detail.filterMembers')}
+                placeholder={t('detail.filterMembers')}
+                value={memberBrowse.query}
+                onChange={event => setMemberBrowse(current => ({...current, query: event.target.value, visibleCount: MEMBER_PAGE_SIZE}))}
+              />
+              {filteredMemberRows.length === 0
+                ? <p className="member-list-empty" role="status">{t('detail.noMemberMatches')}</p>
+                : <>
+                  {filteredMemberRows.slice(0, memberBrowse.visibleCount).map(({part, label}) => <Button variant="ghost" key={part.id} onClick={() => openMemberPart(part.id)}><span>{label}</span><ChevronRight size={14}/></Button>)}
+                  {filteredMemberRows.length > memberBrowse.visibleCount && <Button variant="ghost" className="member-list-more" onClick={() => setMemberBrowse(current => ({...current, visibleCount: Math.min(current.visibleCount + MEMBER_PAGE_SIZE, filteredMemberRows.length)}))}>{t('detail.showMoreMembers', {count: Math.min(MEMBER_PAGE_SIZE, filteredMemberRows.length - memberBrowse.visibleCount)})}</Button>}
+                </>}
+            </div>}
             <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">{t('detail.viewSource')} <ArrowUpRight size={14}/></a>
           </div>
-          <div className="detail-actions"><Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => setState(current => ({...current, isolate: !current.isolate, explode: 0}))}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><Button variant="ghost" className="secondary-action" onClick={() => {setState(current => ({...current, selected: [], isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
+          <div className="detail-actions"><Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => setState(current => ({...current, isolate: !current.isolate, explode: 0}))}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><Button variant="ghost" className="secondary-action" onClick={() => {clearMemberBrowsing(); setState(current => ({...current, selected: [], isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
         </SheetContent>
       </Sheet>
       <Sheet open={about} onOpenChange={setAbout}>
