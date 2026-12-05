@@ -25,6 +25,7 @@ import {
   createTerminologySearchIndex,
   getEvidencePresentation,
   hasVerifiedLatin,
+  loadTerminologyEvidenceRecord,
   resolveConceptLocalization,
   resolveConceptName,
   resolveSystemName,
@@ -33,6 +34,7 @@ import {
   TERMINOLOGY_OVERLAY,
   TERMINOLOGY_SOURCES,
   type EvidencePresentation,
+  type ResolvedTerminologyLocalization,
   type TerminologySourceDisplay,
 } from './terminology';
 
@@ -129,34 +131,66 @@ function EvidenceDetails({
   presentation,
   t,
   conceptId,
+  language,
+  resolvedRecord,
   latin,
   identifiers,
 }: {
   presentation: EvidencePresentation;
   t: Translator;
   conceptId: string;
+  language: Language;
+  resolvedRecord: ResolvedTerminologyLocalization;
   latin?: string;
   identifiers: {fma?: string; ta2?: string; bodyParts3d?: readonly string[]};
 }) {
-  const hasDetails = presentation.sources.length > 0 || presentation.variants.length > 0 || presentation.translationMethod === 'CONTROLLED_DERIVED';
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [loadedDetails, setLoadedDetails] = useState<{conceptId: string; language: Language; presentation: EvidencePresentation} | null>(null);
+  const [loadState, setLoadState] = useState<{conceptId: string; language: Language; status: 'loading' | 'failed'} | null>(null);
+  const detailedPresentation = loadedDetails?.conceptId === conceptId && loadedDetails.language === language
+    ? loadedDetails.presentation
+    : undefined;
+  const currentLoadState = loadState?.conceptId === conceptId && loadState.language === language ? loadState.status : undefined;
+  const hasDetails = presentation.sourceCount > 0 || presentation.variants.length > 0 || presentation.translationMethod === 'CONTROLLED_DERIVED';
+
+  useEffect(() => {
+    if (!detailsOpen || (loadedDetails?.conceptId === conceptId && loadedDetails.language === language)) return;
+    let current = true;
+    setLoadState({conceptId, language, status: 'loading'});
+    loadTerminologyEvidenceRecord(conceptId, resolvedRecord)
+      .then(record => {
+        if (!current) return;
+        if (!record) {
+          setLoadState({conceptId, language, status: 'failed'});
+          return;
+        }
+        setLoadedDetails({conceptId, language, presentation: getEvidencePresentation(record, language, TERMINOLOGY_SOURCES)});
+      })
+      .catch(() => {
+        if (current) setLoadState({conceptId, language, status: 'failed'});
+      });
+    return () => { current = false; };
+  }, [detailsOpen, conceptId, language, loadedDetails]);
+
   if (!hasDetails) return null;
   return (
-    <details className="evidence-disclosure">
+    <details className="evidence-disclosure" onToggle={event => setDetailsOpen(event.currentTarget.open)}>
       <summary>{t('evidence.showSourceDetails')}</summary>
       <div className="evidence-source-details">
-        {presentation.sources.length > 0
-          ? presentation.sources.map(source => <SourceMetadata key={source.sourceId} source={source} t={t}/>)
-          : <p className="context-note">{t('evidence.sourceUnavailable')}</p>}
-        {presentation.variants.length > 0 && (
+        {!detailedPresentation && <p className="context-note">{currentLoadState === 'failed' ? t('evidence.sourceUnavailable') : currentLoadState === 'loading' ? t('evidence.loading') : ''}</p>}
+        {detailedPresentation && (detailedPresentation.sources.length > 0
+          ? detailedPresentation.sources.map(source => <SourceMetadata key={source.sourceId} source={source} t={t}/> )
+          : <p className="context-note">{t('evidence.sourceUnavailable')}</p>)}
+        {detailedPresentation && detailedPresentation.variants.length > 0 && (
           <div className="source-variants" aria-label={t('detail.evidenceVariantNote')}>
             <h4>{t('evidence.sourceVariants')}</h4>
-            <ul>{presentation.variants.map(variant => <li key={variant}>{variant}</li>)}</ul>
+            <ul>{detailedPresentation.variants.map(variant => <li key={variant}>{variant}</li>)}</ul>
           </div>
         )}
-        {presentation.translationMethod === 'CONTROLLED_DERIVED' && (
-          <p className="derived-explanation"><strong>{t('evidence.derivedExplanation')}</strong>{presentation.description}</p>
+        {detailedPresentation?.translationMethod === 'CONTROLLED_DERIVED' && (
+          <p className="derived-explanation"><strong>{t('evidence.derivedExplanation')}</strong>{detailedPresentation.description}</p>
         )}
-        <TechnicalDetails presentation={presentation} t={t} conceptId={conceptId} latin={latin} identifiers={identifiers}/>
+        {detailedPresentation && <TechnicalDetails presentation={detailedPresentation} t={t} conceptId={conceptId} latin={latin} identifiers={identifiers}/>}
       </div>
     </details>
   );
@@ -392,7 +426,7 @@ export default function Home() {
             {language === 'vi' && chosenEvidence && <section className="evidence-panel" aria-label={chosenEvidence.label}>
               <p className="evidence-description">{chosenEvidence.description}</p>
               {chosenEvidence.sourceSummary && <div className="source-summary"><span>{t('evidence.sourceHeading')}</span><strong>{chosenEvidence.sourceSummary}</strong></div>}
-              <EvidenceDetails presentation={chosenEvidence} t={t} conceptId={chosen?.id ?? ''} latin={chosenLatin} identifiers={chosenSourceIds}/>
+              {chosenLocalization && <EvidenceDetails presentation={chosenEvidence} t={t} conceptId={chosen?.id ?? ''} language={language} resolvedRecord={chosenLocalization} latin={chosenLatin} identifiers={chosenSourceIds}/>}
             </section>}
             <div className="structure-meta">
               {language === 'en' && <span>{t('detail.atlasReference')}<strong>{chosen?.id}</strong></span>}

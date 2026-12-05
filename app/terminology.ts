@@ -340,7 +340,12 @@ export interface TerminologyLocalizationRecord {
   sourceDisposition?: string;
   selectionRule?: string | null;
 }
-export type TerminologyLocalizationCatalog = Readonly<Record<string, TerminologyLocalizationRecord>>;
+export type TerminologyLocalizationSummary = Pick<
+  TerminologyLocalizationRecord,
+  'conceptId' | 'english' | 'vietnamese' | 'evidenceStatus' | 'translationMethod' | 'blockers' | 'variants' | 'sourceDisposition'
+> & {sourceIds: readonly string[]};
+export type ResolvedTerminologyLocalization = TerminologyLocalizationRecord | TerminologyLocalizationSummary;
+export type TerminologyLocalizationCatalog = Readonly<Record<string, ResolvedTerminologyLocalization>>;
 
 export interface TerminologySourceLocatorPresentation {
   page?: number;
@@ -688,7 +693,7 @@ export function resolveConceptLocalization(
   overlay: TerminologyOverlay = TERMINOLOGY_OVERLAY,
   sourceCatalog: TerminologySourceCatalog = TERMINOLOGY_SOURCES,
   reviewers: TerminologyReviewerCatalog = TERMINOLOGY_REVIEWERS,
-): TerminologyLocalizationRecord | undefined {
+): ResolvedTerminologyLocalization | undefined {
   const productionEntry = overlay[concept.id];
   if (productionEntry && hasVerifiedVietnamese(productionEntry, sourceCatalog, reviewers)) {
     return {
@@ -739,9 +744,10 @@ function sourceIdFromReference(reference: string): string {
 }
 
 function localizationSourceIds(
-  record: TerminologyLocalizationRecord,
+  record: TerminologyLocalizationRecord | TerminologyLocalizationSummary,
   sourceCatalog: TerminologySourceCatalog,
 ): string[] {
+  if ('sourceIds' in record) return [...record.sourceIds];
   const ids = [
     ...(record.provenance ?? []).map(item => item.sourceId),
     ...record.sourceRefs.map(sourceIdFromReference),
@@ -825,13 +831,13 @@ function buildSourceDisplay(
   };
 }
 
-function localizationHasConflict(record: TerminologyLocalizationRecord): boolean {
+function localizationHasConflict(record: TerminologyLocalizationRecord | TerminologyLocalizationSummary): boolean {
   const blockers = record.blockers.join(' ').toUpperCase();
   const disposition = record.sourceDisposition?.toUpperCase() ?? '';
   return record.variants.length > 1 || /SOURCE_(CONFLICT|VARIANT)/.test(blockers) || /SOURCE_(CONFLICT|VARIANT)/.test(disposition);
 }
 
-function evidenceCopyKeys(record: TerminologyLocalizationRecord, hasConflict: boolean): {
+function evidenceCopyKeys(record: TerminologyLocalizationRecord | TerminologyLocalizationSummary, hasConflict: boolean): {
   label: MessageKey;
   description: MessageKey;
   qualifier?: MessageKey;
@@ -890,19 +896,26 @@ export function getSourceDisplay(
 }
 
 export function getEvidencePresentation(
-  record: TerminologyLocalizationRecord,
+  record: TerminologyLocalizationRecord | TerminologyLocalizationSummary,
   language: Language = 'vi',
   sourceCatalog: TerminologySourceCatalog = TERMINOLOGY_SOURCES,
 ): EvidencePresentation {
+  const hasDetailedEvidence = !('sourceIds' in record);
   const sourceIds = localizationSourceIds(record, sourceCatalog);
-  const sources = sourceIds.map(sourceId => buildSourceDisplay(sourceId, record, sourceCatalog, language));
+  const sources = hasDetailedEvidence
+    ? sourceIds.map(sourceId => buildSourceDisplay(sourceId, record as TerminologyLocalizationRecord, sourceCatalog, language))
+    : [];
   const hasConflict = localizationHasConflict(record);
   const copyKeys = evidenceCopyKeys(record, hasConflict);
-  const sourceSummary = sources.length > 0
-    ? `${sources.slice(0, 2).map(source => source.shortDisplayName).join(' · ')}${sources.length > 2 ? ` · ${translate(language, 'evidence.moreSources', {count: sources.length - 2})}` : ''}`
+  const sourceNames = hasDetailedEvidence
+    ? sources.map(source => source.shortDisplayName)
+    : sourceIds.map(sourceId => sourceShortDisplayName(sourceId, sourceCatalog[sourceId], language));
+  const sourceSummary = sourceNames.length > 0
+    ? `${sourceNames.slice(0, 2).join(' · ')}${sourceNames.length > 2 ? ` · ${translate(language, 'evidence.moreSources', {count: sourceNames.length - 2})}` : ''}`
     : undefined;
-  const description = record.translationMethod === 'MULTI_AUTHORITY' && sources.length > 1
-    ? translate(language, 'evidence.multiAuthority.description', {count: sources.length})
+  const sourceCount = sourceIds.length;
+  const description = record.translationMethod === 'MULTI_AUTHORITY' && sourceCount > 1
+    ? translate(language, 'evidence.multiAuthority.description', {count: sourceCount})
     : translate(language, copyKeys.description);
   return {
     evidenceStatus: record.evidenceStatus,
@@ -911,7 +924,7 @@ export function getEvidencePresentation(
     qualifier: copyKeys.qualifier ? translate(language, copyKeys.qualifier) : undefined,
     description,
     sourceSummary,
-    sourceCount: sources.length,
+    sourceCount,
     sources,
     variants: [...new Set(record.variants.filter(value => hasText(value)).map(value => value.trim()))],
     hasConflict,
@@ -920,13 +933,23 @@ export function getEvidencePresentation(
       evidenceStatus: record.evidenceStatus,
       translationMethod: record.translationMethod,
       sourceIds,
-      sourceRevisions: [...new Set((record.provenance ?? []).map(item => item.sourceRevision).filter((value): value is string => hasText(value)))],
-      sourceRefs: record.sourceRefs,
-      compositionRuleId: record.compositionRuleId,
+      sourceRevisions: hasDetailedEvidence ? [...new Set((record.provenance ?? []).map(item => item.sourceRevision).filter((value): value is string => hasText(value)))] : [],
+      sourceRefs: hasDetailedEvidence ? record.sourceRefs : [],
+      compositionRuleId: hasDetailedEvidence ? record.compositionRuleId : undefined,
       blockers: record.blockers,
       sourceDisposition: record.sourceDisposition,
     },
   };
+}
+
+export async function loadTerminologyEvidenceRecord(
+  conceptId: string,
+  resolvedRecord?: ResolvedTerminologyLocalization,
+): Promise<TerminologyLocalizationRecord | undefined> {
+  if (resolvedRecord && !('sourceIds' in resolvedRecord)) return resolvedRecord;
+  const {default: localizationDocument} = await import('../data/terminology/research/m04b2i/localization-catalog.json', {with: {type: 'json'}});
+  const records = (localizationDocument as {records?: TerminologyLocalizationRecord[]}).records;
+  return records?.find(record => record.conceptId === conceptId);
 }
 
 function uniqueNonempty(values: readonly (string | undefined)[]): string[] {

@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {getMessage, MESSAGE_KEYS, persistLanguage, readStoredLanguage, translate} from '../app/localization.ts';
 import {normalizeSearchText} from '../app/search-normalization.ts';
 import {
   computeTerminologyRevision,
   TERMINOLOGY_OVERLAY,
+  TERMINOLOGY_RELEASE,
+  TERMINOLOGY_REVIEWERS,
   TERMINOLOGY_SOURCES,
   hasVerifiedLatin,
   hasVerifiedVietnamese,
@@ -14,7 +17,9 @@ import {
   resolveConceptLocalization,
   LOCALIZATION_CATALOG,
   getEvidencePresentation,
+  loadTerminologyEvidenceRecord,
   getSourceDisplay,
+  terminologySearchTerms,
 } from '../app/terminology.ts';
 import {SYSTEMS} from '../app/anatomy.ts';
 
@@ -32,6 +37,8 @@ for (const key of MESSAGE_KEYS) assert.notEqual(translate('vi', key), key);
 assert.deepEqual(SYSTEMS.map(system => system.id), ['skeletal','muscular','cardiac','sensory','arterial','venous','nervous','respiratory','digestive','urinary','lymphatic','endocrine','reproductive','integumentary','connective']);
 const sceneSource = await readFile(new URL('../app/scene.tsx', import.meta.url), 'utf8');
 const pageSource = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
+const terminologyDataSource = await readFile(new URL('../app/terminology-data.ts', import.meta.url), 'utf8');
+const terminologySource = await readFile(new URL('../app/terminology.ts', import.meta.url), 'utf8');
 const comboboxSource = await readFile(new URL('../components/ui/combobox.tsx', import.meta.url), 'utf8');
 const sheetSource = await readFile(new URL('../components/ui/sheet.tsx', import.meta.url), 'utf8');
 assert.match(sceneSource, /\},\[atlas\]\);/);
@@ -45,6 +52,111 @@ assert.equal(getMessage('vi', 'controls.search'), 'Tìm cấu trúc');
 assert.equal(translate('en', 'loading.progress', {progress: 50, count: 12}), '50% · Loading 12 pieces');
 assert.equal(Object.keys(TERMINOLOGY_OVERLAY).length, 0);
 assert.equal(Object.keys(LOCALIZATION_CATALOG).length, 3432);
+const terminologyInputPaths = [
+  '../data/terminology/entries.json',
+  '../data/terminology/release.json',
+  '../data/terminology/reviewers.json',
+  '../data/terminology/sources.json',
+  '../data/terminology/research/m04b2i/localization-catalog.json',
+];
+const terminologyInputBuffers = await Promise.all(terminologyInputPaths.map(file => readFile(new URL(file, import.meta.url))));
+const terminologySourceFingerprint = createHash('sha256');
+for (const [index, file] of terminologyInputPaths.entries()) {
+  terminologySourceFingerprint.update(file.replace(/^\.\.\//, '')).update('\0').update(terminologyInputBuffers[index]).update('\0');
+}
+const [entriesDocument, releaseDocument, reviewersDocument, sourcesDocument, localizationDocument] = terminologyInputBuffers.map(data => JSON.parse(data.toString('utf8')));
+const startupCatalogDocument = JSON.parse(await readFile(new URL('../data/terminology/research/m04b2i/startup-catalog.json', import.meta.url), 'utf8'));
+const fullLocalizationCatalog = Object.fromEntries(localizationDocument.records.map(record => [record.conceptId, record]));
+const atlasDocument = JSON.parse(await readFile(new URL('../public/models/atlas.json', import.meta.url), 'utf8'));
+assert.equal(startupCatalogDocument.schemaVersion, 'HUMAN-ATLAS-STARTUP-TERMINOLOGY-1');
+assert.equal(startupCatalogDocument.sourceFingerprint, terminologySourceFingerprint.digest('hex'), 'generated startup data must match the detailed source catalogs');
+assert.equal(startupCatalogDocument.totalConcepts, localizationDocument.records.length);
+assert.deepEqual(TERMINOLOGY_RELEASE, releaseDocument, 'the runtime release registry must match its canonical file');
+assert.equal(releaseDocument.releaseStatus, 'UNRELEASED');
+assert.equal(Object.keys(TERMINOLOGY_OVERLAY).length, releaseDocument.releaseStatus === 'RELEASED' ? entriesDocument.entries.length : 0, 'release status still gates production terminology');
+assert.equal(Object.keys(TERMINOLOGY_SOURCES).length, sourcesDocument.sources.length);
+assert.equal(Object.keys(TERMINOLOGY_REVIEWERS).length, reviewersDocument.reviewers.length);
+assert.deepEqual(
+  Object.keys(LOCALIZATION_CATALOG).sort(),
+  atlasDocument.concepts.map(concept => concept.id).sort(),
+  'startup localization covers every atlas concept ID',
+);
+assert.deepEqual(
+  startupCatalogDocument.records.map(record => record.conceptId).sort(),
+  Object.keys(LOCALIZATION_CATALOG).sort(),
+  'generated startup records and runtime records contain identical IDs',
+);
+assert.match(terminologyDataSource, /startup-catalog\.json/);
+assert.doesNotMatch(terminologyDataSource, /localization-catalog\.json/, 'detailed localization must not be statically imported at startup');
+assert.match(terminologySource, /await import\('\.\.\/data\/terminology\/research\/m04b2i\/localization-catalog\.json'/, 'detailed localization must load on demand');
+
+const atlasConceptsById = new Map(atlasDocument.concepts.map(concept => [concept.id, concept]));
+const evidenceSummary = presentation => ({
+  evidenceStatus: presentation.evidenceStatus,
+  translationMethod: presentation.translationMethod,
+  label: presentation.label,
+  qualifier: presentation.qualifier,
+  description: presentation.description,
+  sourceSummary: presentation.sourceSummary,
+  sourceCount: presentation.sourceCount,
+  variants: presentation.variants,
+  hasConflict: presentation.hasConflict,
+  sourceIds: presentation.technical.sourceIds,
+});
+
+for (const [conceptId, fullRecord] of Object.entries(fullLocalizationCatalog)) {
+  const concept = atlasConceptsById.get(conceptId);
+  const startupRecord = LOCALIZATION_CATALOG[conceptId];
+  assert.ok(concept, `atlas must contain ${conceptId}`);
+  assert.ok(startupRecord, `startup localization must contain ${conceptId}`);
+  assert.equal(startupRecord.english, concept.name, `${conceptId} English name`);
+  assert.equal(startupRecord.english, fullRecord.english, `${conceptId} source English name`);
+  assert.equal(startupRecord.vietnamese, fullRecord.vietnamese, `${conceptId} Vietnamese name`);
+  assert.equal(startupRecord.evidenceStatus, fullRecord.evidenceStatus, `${conceptId} translation status`);
+  assert.equal(startupRecord.translationMethod, fullRecord.translationMethod, `${conceptId} translation method`);
+  assert.deepEqual(startupRecord.blockers, fullRecord.blockers, `${conceptId} conflict blockers`);
+  assert.deepEqual(startupRecord.variants, fullRecord.variants, `${conceptId} terminology variants`);
+  assert.equal(startupRecord.sourceDisposition, fullRecord.sourceDisposition, `${conceptId} evidence disposition`);
+
+  const compactResolved = resolveConceptLocalization(concept);
+  const fullResolved = resolveConceptLocalization(concept, fullLocalizationCatalog);
+  assert.deepEqual(
+    compactResolved && {conceptId: compactResolved.conceptId, english: compactResolved.english, vietnamese: compactResolved.vietnamese, evidenceStatus: compactResolved.evidenceStatus, translationMethod: compactResolved.translationMethod},
+    fullResolved && {conceptId: fullResolved.conceptId, english: fullResolved.english, vietnamese: fullResolved.vietnamese, evidenceStatus: fullResolved.evidenceStatus, translationMethod: fullResolved.translationMethod},
+    `${conceptId} terminology resolution`,
+  );
+  assert.equal(resolveConceptName(concept, 'en'), resolveConceptName(concept, 'en', TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES, TERMINOLOGY_REVIEWERS, fullLocalizationCatalog), `${conceptId} English resolution`);
+  assert.equal(resolveConceptName(concept, 'vi'), resolveConceptName(concept, 'vi', TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES, TERMINOLOGY_REVIEWERS, fullLocalizationCatalog), `${conceptId} Vietnamese resolution`);
+  assert.deepEqual(
+    terminologySearchTerms(concept, TERMINOLOGY_OVERLAY[conceptId], TERMINOLOGY_SOURCES, TERMINOLOGY_REVIEWERS),
+    terminologySearchTerms(concept, TERMINOLOGY_OVERLAY[conceptId], TERMINOLOGY_SOURCES, TERMINOLOGY_REVIEWERS, fullLocalizationCatalog),
+    `${conceptId} eligible searchable terms`,
+  );
+  assert.deepEqual(
+    evidenceSummary(getEvidencePresentation(compactResolved, 'vi', TERMINOLOGY_SOURCES)),
+    evidenceSummary(getEvidencePresentation(fullResolved, 'vi', TERMINOLOGY_SOURCES)),
+    `${conceptId} evidence label and source summary`,
+  );
+}
+
+const detailedEvidenceExamples = [
+  ['approved variants', record => record.sourceDisposition === 'SOURCE_VARIANT' && record.variants.length > 0],
+  ['conflicting terminology', record => record.sourceDisposition === 'SOURCE_CONFLICT'],
+  ['sourced provisional translation', record => record.evidenceStatus === 'PROVISIONAL_SOURCED'],
+  ['automatically translated provisional term', record => record.translationMethod === 'GENERATED_TRANSLATION'],
+  ['verified terminology', record => record.evidenceStatus === 'VERIFIED'],
+];
+for (const [label, predicate] of detailedEvidenceExamples) {
+  const record = localizationDocument.records.find(predicate);
+  assert.ok(record, `catalog must contain a representative ${label} record`);
+  const loadedRecord = await loadTerminologyEvidenceRecord(record.conceptId, LOCALIZATION_CATALOG[record.conceptId]);
+  assert.deepEqual(loadedRecord, record, `${label} detail loader must return the canonical record`);
+  assert.deepEqual(
+    getEvidencePresentation(loadedRecord, 'vi', TERMINOLOGY_SOURCES),
+    getEvidencePresentation(record, 'vi', TERMINOLOGY_SOURCES),
+    `${label} source and citation presentation`,
+  );
+}
 const localizedConcept = {id: 'FMA3710', name: 'vascular tree', elements: []};
 assert.equal(resolveConceptLocalization(localizedConcept)?.evidenceStatus, 'PROVISIONAL_TRANSLATED');
 assert.notEqual(resolveConceptName(localizedConcept, 'vi'), localizedConcept.name);
@@ -149,6 +261,8 @@ assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', 
 
 assert.match(pageSource, /getEvidencePresentation/);
 assert.match(pageSource, /evidence\.technicalDetails/);
+assert.match(pageSource, /if \(!current\) return;/, 'outdated evidence requests must not update the selected structure');
+assert.match(pageSource, /return \(\) => \{ current = false; \};/, 'selection changes must cancel their previous evidence response');
 assert.doesNotMatch(pageSource, /chosenLocalization\.translationMethod/);
 assert.doesNotMatch(pageSource, /chosenLocalization\.blockers/);
 assert.doesNotMatch(pageSource, /chosenLocalization\.provenance\.map/);
@@ -157,4 +271,4 @@ for (const match of pageSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
   assert.equal(registeredKeys.has(match[1]), true, `rendered UI key must be registered: ${match[1]}`);
 }
 
-console.log('Language persistence, UI fallback, Vietnamese search normalization, claim-level terminology gates, and revision-bound release checks passed.');
+console.log('Localization and evidence parity for all atlas concepts, lazy detail loading, language persistence, and search normalization passed.');
