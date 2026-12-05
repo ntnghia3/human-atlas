@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Camera, ChevronRight, Focus, Info, Layers3, Pause, RotateCcw, RotateCw, Search, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Bookmark, Camera, ChevronRight, Copy, Focus, Info, Layers3, Pause, RotateCcw, RotateCw, Search, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -12,6 +12,8 @@ import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type SceneError} fr
 import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type Part, type SceneState, type SystemId, type View} from './anatomy';
 import type {CameraOrientation} from './camera-state';
 import {createSearchMatcher} from './search-normalization';
+import {addSavedAnatomy, readSavedAnatomy, removeSavedAnatomy, savedAnatomyKey, writeSavedAnatomy, type SavedAnatomyEntry} from './saved-anatomy';
+import {createShareUrl, parseShareHash, shareViewForState} from './share-link';
 import {
   LANGUAGES,
   readStoredLanguage,
@@ -72,6 +74,13 @@ const sceneErrorMessageKeys: Record<SceneError, MessageKey> = {
 type Translator = (key: MessageKey, values?: Record<string, number | string>) => string;
 const MEMBER_PAGE_SIZE = 50;
 type MemberReturnContext = {concept: Concept; query: string; visibleCount: number; scrollTop: number};
+type ShareNotice = 'invalid'|'unavailable'|'copied'|'copyFailed';
+const shareNoticeMessageKeys: Record<ShareNotice, MessageKey> = {
+  invalid: 'share.invalid',
+  unavailable: 'share.unavailable',
+  copied: 'share.copied',
+  copyFailed: 'share.copyFailed',
+};
 
 function SourceMetadata({source, t}: {source: TerminologySourceDisplay; t: Translator}) {
   return (
@@ -217,12 +226,14 @@ export default function Home() {
   const [language, setLanguage] = useState<Language>(() => readStoredLanguage());
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [state, setState] = useState(initial);
+  const [savedStructures, setSavedStructures] = useState<SavedAnatomyEntry[]>([]);
   const [progress, setProgress] = useState(0);
   const [loadedChunks, setLoadedChunks] = useState<number[]>([]);
   const [failedChunks, setFailedChunks] = useState<ChunkFailure[]>([]);
   const [retryRequests, setRetryRequests] = useState<Record<number, number>>({});
   const [error, setError] = useState('');
-  const [panel, setPanel] = useState<'layers' | 'search' | null>(null);
+  const [panel, setPanel] = useState<'layers' | 'search' | 'saved' | null>(null);
+  const [shareNotice, setShareNotice] = useState<ShareNotice | null>(null);
   const [details, setDetails] = useState(false);
   const [cameraMenuOpen, setCameraMenuOpen] = useState(false);
   const [orientation, setOrientation] = useState<CameraOrientation>({leftOnScreenRight: true, viewingFromLeft: false, viewingFromRight: false});
@@ -234,6 +245,7 @@ export default function Home() {
   const cameraTrigger = useRef<HTMLButtonElement>(null);
   const firstViewControl = useRef<HTMLButtonElement>(null);
   const searchTrigger = useRef<HTMLButtonElement>(null);
+  const savedTrigger = useRef<HTMLButtonElement>(null);
   const layersTrigger = useRef<HTMLButtonElement>(null);
   const panelFocusReturn = useRef<HTMLButtonElement | null>(null);
   const detailFocusReturn = useRef<HTMLButtonElement | null>(null);
@@ -247,6 +259,10 @@ export default function Home() {
     persistLanguage(language);
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    if (atlas) writeSavedAnatomy(savedStructures);
+  }, [atlas, savedStructures]);
 
   useEffect(() => {
     if (previousPanel.current !== null && panel === null) {
@@ -296,7 +312,19 @@ export default function Home() {
         if (!response.ok) throw new Error('atlas-load');
         return response.json();
       })
-      .then(data => setAtlas(data as Atlas))
+      .then(data => {
+        const loadedAtlas = data as Atlas;
+        setSavedStructures(readSavedAnatomy(loadedAtlas));
+        const shared = parseShareHash(window.location.hash, loadedAtlas);
+        if (shared.status === 'valid') {
+          setChosen(shared.concept);
+          setDetails(true);
+          setState({...initial, selected: shared.part ? [shared.part.id] : shared.concept.elements, individualSelection: shared.part?.id ?? null, isolate: shared.isolate, view: shared.view});
+        } else if (shared.status === 'invalid' || shared.status === 'unavailable') {
+          setShareNotice(shared.status);
+        }
+        setAtlas(loadedAtlas);
+      })
       .catch(fetchError => {
         if (fetchError.name !== 'AbortError') setError(translate(languageRef.current, 'errors.atlasLoad'));
       });
@@ -332,6 +360,10 @@ export default function Home() {
   const chosenEntry = chosen ? TERMINOLOGY_OVERLAY[chosen.id] : undefined;
   const chosenLocalization = chosen ? resolveConceptLocalization(chosen) : undefined;
   const chosenName = chosen ? resolveConceptName(chosen, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES) : '';
+  const savedTarget: SavedAnatomyEntry | null = chosen
+    ? {conceptId: chosen.id, ...(state.individualSelection ? {partId: state.individualSelection} : {})}
+    : null;
+  const savedTargetIsSaved = savedTarget !== null && savedStructures.some(entry => savedAnatomyKey(entry) === savedAnatomyKey(savedTarget));
   const chosenLatin = chosenEntry && hasVerifiedLatin(chosenEntry, TERMINOLOGY_SOURCES) ? chosenEntry.latin?.preferred?.trim() : undefined;
   const chosenSourceIds = terminologySourceIdentifiers(chosenEntry, TERMINOLOGY_SOURCES);
   const chosenEvidence = language === 'vi' && chosenLocalization ? getEvidencePresentation(chosenLocalization, language, TERMINOLOGY_SOURCES) : undefined;
@@ -381,6 +413,7 @@ export default function Home() {
   };
 
   const choose = (concept: Concept) => {
+    setShareNotice(null);
     panelFocusReturn.current = null;
     detailFocusReturn.current = searchTrigger.current;
     setCameraMenuOpen(false);
@@ -399,6 +432,7 @@ export default function Home() {
   const choosePart = (id: string, preserveMemberReturn = false) => {
     const part = parts.get(id);
     if (!part) return;
+    setShareNotice(null);
     if (!preserveMemberReturn) clearMemberBrowsing();
     panelFocusReturn.current = null;
     detailFocusReturn.current = cameraTrigger.current?.getClientRects().length ? cameraTrigger.current : firstViewControl.current;
@@ -408,6 +442,32 @@ export default function Home() {
     setState(current => ({...current, selected: [id], individualSelection: id, isolate: false, rotate: false}));
     setDetails(true);
     setPanel(null);
+  };
+  const toggleSavedTarget = () => {
+    if (!savedTarget) return;
+    setSavedStructures(current => savedTargetIsSaved
+      ? removeSavedAnatomy(current, savedTarget)
+      : addSavedAnatomy(current, savedTarget));
+  };
+  const removeSavedTarget = (entry: SavedAnatomyEntry) => setSavedStructures(current => removeSavedAnatomy(current, entry));
+  const openSavedStructure = (entry: SavedAnatomyEntry) => {
+    if (entry.partId) {
+      choosePart(entry.partId);
+      return;
+    }
+    const concept = concepts.get(entry.conceptId);
+    if (concept) choose(concept);
+  };
+  const copyShareLink = async () => {
+    if (!chosen) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard-unavailable');
+      const url = createShareUrl(window.location.href, chosen.id, state.individualSelection ?? undefined, shareViewForState(state.view), state.isolate);
+      await navigator.clipboard.writeText(url);
+      setShareNotice('copied');
+    } catch {
+      setShareNotice('copyFailed');
+    }
   };
   const hideSelectedPart = () => {
     const id = state.individualSelection;
@@ -480,11 +540,12 @@ export default function Home() {
     setDetails(false);
     setPanel(null);
   };
-  const openPanel = (next: 'layers' | 'search') => {
+  const openPanel = (next: 'layers' | 'search' | 'saved') => {
+    setShareNotice(null);
     detailFocusReturn.current = null;
     setDetails(false);
     closeCameraMenu(false);
-    panelFocusReturn.current = next === 'search' ? searchTrigger.current : layersTrigger.current;
+    panelFocusReturn.current = next === 'search' ? searchTrigger.current : next === 'saved' ? savedTrigger.current : layersTrigger.current;
     setPanel(current => current === next ? null : next);
   };
   const chooseView = (view: View) => {
@@ -539,6 +600,7 @@ export default function Home() {
       </header>
       <nav className="top-actions" aria-label={t('navigation.explorerPanels')}>
         <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
+        <Button ref={savedTrigger} variant="ghost" className={`icon-button ${panel === 'saved' ? 'active' : ''}`} aria-expanded={panel === 'saved'} onClick={() => openPanel('saved')} aria-label={t('saved.title')} title={t('saved.title')}><Bookmark size={18}/></Button>
         {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
         <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
         <div className="language-switcher" role="group" aria-label={t('language.label')}>
@@ -577,6 +639,22 @@ export default function Home() {
         </Combobox>
         <p className="search-note">{query ? t('search.refineHint') : t('search.emptyHint')}</p>
       </section>}
+      {panel === 'saved' && <section className="search-panel saved-panel glass" aria-label={t('saved.title')}>
+        <div className="panel-heading"><span>{t('saved.title')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closePanel')}><X size={18}/></Button></div>
+        {savedStructures.length === 0
+          ? <p className="saved-empty">{t('saved.empty')}</p>
+          : <div className="saved-structures-list">{savedStructures.map(entry => {
+            const concept = concepts.get(entry.conceptId);
+            if (!concept) return null;
+            const label = resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES);
+            return <div className="saved-structure-row" key={savedAnatomyKey(entry)}>
+              <Button variant="ghost" className="saved-structure-open" aria-label={t('saved.open', {structure: label})} onClick={() => openSavedStructure(entry)}>
+                <span>{label}</span><small>{t(entry.partId ? 'saved.part' : 'saved.concept')}</small>
+              </Button>
+              <Button variant="ghost" className="saved-structure-remove" aria-label={t('saved.removeNamed', {structure: label})} title={t('saved.removeNamed', {structure: label})} onClick={() => removeSavedTarget(entry)}><X size={16}/></Button>
+            </div>;
+          })}</div>}
+      </section>}
       <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
         <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
           <span>{orientation.leftOnScreenRight ? 'R' : 'L'}</span><i/><span>{orientation.leftOnScreenRight ? 'L' : 'R'}</span>
@@ -603,6 +681,7 @@ export default function Home() {
         <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
       </div>
       <footer className="studio-footer"><span>{t(state.explode > .8 ? 'camera.dragPan' : 'camera.dragOrbit')} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>
+      {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')}><X size={16}/></Button></div>}
       {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: atlas?.parts.length.toLocaleString() ?? '2,234'})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
       <Sheet open={details && selectedParts.length > 0} modal={false} disablePointerDismissal onOpenChange={setDetails}>
@@ -654,7 +733,7 @@ export default function Home() {
             </div>}
             <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">{t('detail.viewSource')} <ArrowUpRight size={14}/></a>
           </div>
-          <div className="detail-actions">{state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && <Button variant="ghost" className="secondary-action" onClick={hideSelectedPart}>{t('detail.hidePart')}</Button>}{state.manuallyHidden.length > 0 && <Button variant="ghost" className="secondary-action" onClick={undoLastHide}><Undo2 size={16}/>{t('controls.undoHide')}</Button>}<Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => setState(current => ({...current, isolate: !current.isolate, explode: 0}))}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><Button variant="ghost" className="secondary-action" onClick={() => {clearMemberBrowsing(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
+          <div className="detail-actions">{state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && <Button variant="ghost" className="secondary-action" onClick={hideSelectedPart}>{t('detail.hidePart')}</Button>}{state.manuallyHidden.length > 0 && <Button variant="ghost" className="secondary-action" onClick={undoLastHide}><Undo2 size={16}/>{t('controls.undoHide')}</Button>}<Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => setState(current => ({...current, isolate: !current.isolate, explode: 0}))}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><div className="saved-share-actions"><Button variant="ghost" className="secondary-action" onClick={toggleSavedTarget} aria-pressed={savedTargetIsSaved} title={t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}><Bookmark size={15}/><span>{t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}</span></Button><Button variant="ghost" className="secondary-action" onClick={copyShareLink} title={t('share.copy')}><Copy size={15}/><span>{t('share.copy')}</span></Button></div><Button variant="ghost" className="secondary-action" onClick={() => {clearMemberBrowsing(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
         </SheetContent>
       </Sheet>
       <Sheet open={about} onOpenChange={setAbout}>
