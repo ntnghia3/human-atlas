@@ -8,7 +8,7 @@ import {Slider} from '@/components/ui/slider';
 import {Switch} from '@/components/ui/switch';
 import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
-import AnatomyScene, {type SceneError} from './scene';
+import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type SceneError} from './scene';
 import {DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type Part, type SceneState, type SystemId, type View} from './anatomy';
 import {
   LANGUAGES,
@@ -22,12 +22,13 @@ import {
 } from './localization';
 import {
   evidenceStatusLabelKey,
+  createTerminologySearchIndex,
   getEvidencePresentation,
   hasVerifiedLatin,
-  matchesTerminologyQuery,
   resolveConceptLocalization,
   resolveConceptName,
   resolveSystemName,
+  searchTerminology,
   terminologySourceIdentifiers,
   TERMINOLOGY_OVERLAY,
   TERMINOLOGY_SOURCES,
@@ -167,6 +168,9 @@ export default function Home() {
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [state, setState] = useState(initial);
   const [progress, setProgress] = useState(0);
+  const [loadedChunks, setLoadedChunks] = useState<number[]>([]);
+  const [failedChunks, setFailedChunks] = useState<ChunkFailure[]>([]);
+  const [retryRequests, setRetryRequests] = useState<Record<number, number>>({});
   const [error, setError] = useState('');
   const [panel, setPanel] = useState<'layers' | 'search' | null>(null);
   const [details, setDetails] = useState(false);
@@ -185,6 +189,9 @@ export default function Home() {
   useEffect(() => {
     const abort = new AbortController();
     setProgress(0);
+    setLoadedChunks([]);
+    setFailedChunks([]);
+    setRetryRequests({});
     setError('');
     setAtlas(null);
     setChosen(null);
@@ -215,9 +222,14 @@ export default function Home() {
   }, []);
 
   const parts = useMemo(() => new Map(atlas?.parts.map(part => [part.id, part])), [atlas]);
+  const loadedChunkSet = useMemo(() => new Set(loadedChunks), [loadedChunks]);
+  const searchIndex = useMemo(() => atlas
+    ? createTerminologySearchIndex(atlas.concepts, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)
+    : null, [atlas]);
   const counts = useMemo(() => Object.fromEntries(SYSTEMS.map(system => [system.id, atlas?.parts.filter(part => part.system === system.id).length ?? 0])), [atlas]);
   const activeSystems = SYSTEMS.filter(system => counts[system.id] > 0);
   const selectedParts = state.selected.map(id => parts.get(id)).filter(part => !!part);
+  const loadedSelectedCount = selectedParts.filter(part => loadedChunkSet.has(part.chunk)).length;
   const selected = selectedParts[0];
   const system = SYSTEMS.find(item => item.id === selected?.system);
   const chosenEntry = chosen ? TERMINOLOGY_OVERLAY[chosen.id] : undefined;
@@ -238,16 +250,13 @@ export default function Home() {
   };
 
   const results = useMemo(() => {
-    if (!atlas) return [];
+    if (!atlas || !searchIndex) return [];
     const term = query.trim();
     if (!term) return ['heart', 'brain', 'liver', 'stomach', 'spleen', 'pancreas', 'urinary bladder', 'trachea']
       .map(name => atlas.concepts.find(concept => concept.name.toLowerCase() === name))
       .filter((concept): concept is Concept => !!concept);
-    return atlas.concepts
-      .filter(concept => matchesTerminologyQuery(concept, term, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES))
-      .sort((a, b) => resolveConceptName(a, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES).length - resolveConceptName(b, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES).length)
-      .slice(0, 80);
-  }, [atlas, language, query]);
+    return searchTerminology(searchIndex, term, 80);
+  }, [atlas, query, searchIndex]);
 
   const choose = (concept: Concept) => {
     setChosen(concept);
@@ -296,7 +305,15 @@ export default function Home() {
           return resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES);
         }}
         onSelect={choosePart}
-        onProgress={value => {setProgress(value); if (value === 100) setError('');}}
+        onViewChange={view => flushSync(() => setState(current => current.view === view ? current : {...current, view}))}
+        retryRequests={retryRequests}
+        onChunkState={(loaded, failed) => {
+          setLoadedChunks(loaded);
+          setFailedChunks(failed);
+          const value = atlas.chunks.length ? Math.round(loaded.length / atlas.chunks.length * 100) : 100;
+          setProgress(value);
+          if (value === 100) setError('');
+        }}
         onError={code => setError(translate(languageRef.current, sceneErrorMessageKeys[code]))}
       />}
       <div className="vignette"/>
@@ -357,7 +374,7 @@ export default function Home() {
         <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
       </div>
       <footer className="studio-footer"><span>{t(state.explode > .8 ? 'camera.dragPan' : 'camera.dragOrbit')} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>
-      {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: atlas?.parts.length.toLocaleString() ?? '2,234'})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div></div></div>}
+      {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: atlas?.parts.length.toLocaleString() ?? '2,234'})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
       <Sheet open={details && selectedParts.length > 0} modal={false} disablePointerDismissal onOpenChange={setDetails}>
         <SheetContent initialFocus={detailTitle} closeLabel={t('controls.closePanel')} className={`detail-sheet glass ${state.isolate ? 'is-isolated' : ''}`} showCloseButton>
@@ -381,6 +398,7 @@ export default function Home() {
               {language === 'en' && <span>{t('detail.atlasReference')}<strong>{chosen?.id}</strong></span>}
               <span>{t('detail.selectedPieces')}<strong>{state.selected.length.toLocaleString()}</strong></span>
             </div>
+            {loadedSelectedCount < selectedParts.length && <p className="context-note">{t('detail.loadedPieces', {loaded: loadedSelectedCount, total: selectedParts.length})}</p>}
             {language === 'en' && (chosenLatin || chosenSourceIds.fma || chosenSourceIds.ta2 || chosenSourceIds.bodyParts3d?.length) && <div className="structure-meta detail-terminology-meta">
               {chosenLatin && <span>{t('detail.canonicalLatin')}<strong>{chosenLatin}</strong></span>}
               {chosenSourceIds.fma && <span>FMA<strong>{chosenSourceIds.fma}</strong></span>}

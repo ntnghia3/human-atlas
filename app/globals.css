@@ -137,3 +137,4 @@ html[lang="vi"] .structure-title{text-transform:none}
  .source-locator{padding-left:7px}
  .search-result-english{font-size:11px}
 }
+.loading{pointer-events:none}.loading.error{pointer-events:auto}.loading .chunk-error button{pointer-events:auto}

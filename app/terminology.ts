@@ -1,6 +1,6 @@
 import type {Concept} from './anatomy';
 import {translate, type Language, type MessageKey} from './localization.ts';
-import {normalizeSearchText} from './search-normalization.ts';
+import {normalizeSearchText, normalizeSearchVariants} from './search-normalization.ts';
 import {
   PRODUCTION_TERMINOLOGY_OVERLAY,
   PRODUCTION_TERMINOLOGY_RELEASE,
@@ -980,4 +980,61 @@ export function matchesTerminologyQuery(
   return terminologySearchTerms(concept, overlay[concept.id], sourceCatalog, reviewers, localizationCatalog).some(term =>
     normalizeSearchText(term).includes(normalizedQuery),
   );
+}
+
+type SearchableConcept = Pick<Concept, 'id' | 'name' | 'elements'>;
+type IndexedSearchTerm = {accentPreserving: string; accentInsensitive: string; identifier: boolean};
+
+export interface TerminologySearchIndex<T extends SearchableConcept = Concept> {
+  readonly entries: readonly {concept: T; terms: readonly IndexedSearchTerm[]}[];
+}
+
+function isIdentifierSearchTerm(term: string): boolean {
+  return /\d/.test(term) && /^[a-z][a-z0-9_-]*:?[a-z0-9][a-z0-9:_.-]*$/i.test(term);
+}
+
+export function createTerminologySearchIndex<T extends SearchableConcept>(
+  concepts: readonly T[],
+  overlay: TerminologyOverlay = TERMINOLOGY_OVERLAY,
+  sourceCatalog: TerminologySourceCatalog = TERMINOLOGY_SOURCES,
+  reviewers: TerminologyReviewerCatalog = TERMINOLOGY_REVIEWERS,
+  localizationCatalog: TerminologyLocalizationCatalog = LOCALIZATION_CATALOG,
+): TerminologySearchIndex<T> {
+  return {
+    entries: concepts.map(concept => ({
+      concept,
+      terms: terminologySearchTerms(concept, overlay[concept.id], sourceCatalog, reviewers, localizationCatalog)
+        .map(term => ({...normalizeSearchVariants(term), identifier: isIdentifierSearchTerm(term)})),
+    })),
+  };
+}
+
+export function searchTerminology<T extends SearchableConcept>(
+  index: TerminologySearchIndex<T>,
+  query: string,
+  limit = Number.POSITIVE_INFINITY,
+): T[] {
+  const normalizedQuery = normalizeSearchVariants(query);
+  if (!normalizedQuery.accentPreserving || !normalizedQuery.accentInsensitive) return [];
+
+  const ranked = index.entries.flatMap(({concept, terms}) => {
+    const rank = terms.some(term => term.identifier && term.accentPreserving === normalizedQuery.accentPreserving)
+      ? 0
+      : terms.some(term => !term.identifier && term.accentPreserving === normalizedQuery.accentPreserving)
+        ? 1
+        : terms.some(term => !term.identifier && term.accentInsensitive === normalizedQuery.accentInsensitive)
+          ? 2
+          : terms.some(term => term.accentPreserving.startsWith(normalizedQuery.accentPreserving) || term.accentInsensitive.startsWith(normalizedQuery.accentInsensitive))
+            ? 3
+            : terms.some(term => term.accentPreserving.includes(normalizedQuery.accentPreserving) || term.accentInsensitive.includes(normalizedQuery.accentInsensitive))
+              ? 4
+              : -1;
+    return rank < 0 ? [] : [{concept, rank}];
+  });
+
+  const resultLimit = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : Number.POSITIVE_INFINITY;
+  return ranked
+    .sort((a, b) => a.rank - b.rank || (a.concept.id < b.concept.id ? -1 : a.concept.id > b.concept.id ? 1 : 0))
+    .slice(0, resultLimit)
+    .map(result => result.concept);
 }

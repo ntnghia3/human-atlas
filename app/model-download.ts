@@ -9,3 +9,8 @@ export async function decodeModelResponse(response:Response,expectedBytes:number
  if(buffer.byteLength!==expectedBytes)throw new Error('An anatomy file was incomplete. Please reload the viewer.');
  return buffer;
 }
+
+export function nextModelChunk(pendingChunks:readonly number[],selectedPartIds:readonly string[],chunkByPartId:ReadonlyMap<string,number>):number|undefined{
+ const pending=new Set(pendingChunks),prioritized=selectedPartIds.map(id=>chunkByPartId.get(id)).filter((chunk):chunk is number=>chunk!==undefined&&pending.has(chunk)).sort((a,b)=>a-b);
+ return prioritized[0]??pendingChunks[0];
+}
