@@ -592,20 +592,24 @@ export default function Home() {
         onError={code => setError(translate(languageRef.current, sceneErrorMessageKeys[code]))}
       />}
       <div className="vignette"/>
-      <header className="identity">
-        <div className="eyebrow"><span className="status-dot"/> {t('brand.interactiveAnatomy')}</div>
-        <h1>{t('brand.name')}<Badge variant="outline" className="edition">3D</Badge></h1>
-        <div className="identity-meta">{t('identity.modeledPieces', {count: atlas ? atlas.parts.length.toLocaleString() : '2,234'})} <span>·</span> {t('identity.source')}</div>
-      </header>
-      <nav className="top-actions" aria-label={t('navigation.explorerPanels')}>
-        <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
-        <Button ref={savedTrigger} variant="ghost" className={`icon-button ${panel === 'saved' ? 'active' : ''}`} aria-expanded={panel === 'saved'} onClick={() => openPanel('saved')} aria-label={t('saved.title')} title={t('saved.title')}><Bookmark size={18}/></Button>
-        {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
-        <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
-        <div className="language-switcher" role="group" aria-label={t('language.label')}>
-          {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
+      <div className="studio-header">
+        <header className="identity">
+          <div className="eyebrow"><span className="status-dot"/> {t('brand.interactiveAnatomy')}</div>
+          <h1>{t('brand.name')}<Badge variant="outline" className="edition">3D</Badge></h1>
+          <div className="identity-meta">{t('identity.modeledPieces', {count: atlas ? atlas.parts.length.toLocaleString() : '2,234'})} <span>·</span> {t('identity.source')}</div>
+        </header>
+        <div className="header-controls">
+          <div className="language-switcher" role="group" aria-label={t('language.label')}>
+            {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
+          </div>
+          <nav className="top-actions" aria-label={t('navigation.explorerPanels')}>
+            <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
+            <Button ref={savedTrigger} variant="ghost" className={`icon-button ${panel === 'saved' ? 'active' : ''}`} aria-expanded={panel === 'saved'} onClick={() => openPanel('saved')} aria-label={t('saved.title')} title={t('saved.title')}><Bookmark size={18}/></Button>
+            {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
+            <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
+          </nav>
         </div>
-      </nav>
+      </div>
       <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
           <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{activeSystems.length}</Badge></div>
         <div className="layer-presets">
@@ -621,6 +625,26 @@ export default function Home() {
         </div>
         <div className="panel-foot"><span>{t('controls.piecesVisible', {count: visibleCount.toLocaleString()})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false}))}>{t('controls.hideAll')}</Button></div>
       </section>
+      <div className="compact-controls">
+      <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
+        <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
+          <span>{orientation.leftOnScreenRight ? 'R' : 'L'}</span><i/><span>{orientation.leftOnScreenRight ? 'L' : 'R'}</span>
+        </div>
+        <Button ref={cameraTrigger} variant="ghost" className="mobile-camera-trigger" aria-label={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
+        <div id="camera-control-panel" className="camera-control-panel">
+          <div className="camera-control-section"><span className="camera-control-label">{t('camera.directions')}</span><div className="camera-direction-buttons">
+            {viewChoices.map(({view, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbol}</span></Button>)}
+          </div></div>
+          <i className="camera-control-divider"/>
+          <div className="camera-control-section"><span className="camera-control-label">{t('camera.actions')}</span><div className="camera-action-buttons">
+            <Button variant="ghost" aria-label={t('camera.zoomIn')} title={t('camera.zoomIn')} onClick={() => zoom(1)}><ZoomIn size={18}/></Button>
+            <Button variant="ghost" aria-label={t('camera.zoomOut')} title={t('camera.zoomOut')} onClick={() => zoom(-1)}><ZoomOut size={18}/></Button>
+            <Button variant="ghost" aria-label={t('camera.focusSelection')} title={t('camera.focusSelection')} disabled={!state.selected.length} onClick={focusSelection}><Focus size={18}/></Button>
+            <Button variant="ghost" disabled={state.explode >= .4} aria-label={t(state.rotate ? 'camera.pause' : 'camera.rotate')} title={t('camera.autoRotate')} className={state.rotate ? 'active' : ''} onClick={() => {closeCameraMenu(true); setState(current => ({...current, rotate: !current.rotate}));}}>{state.rotate ? <Pause size={17}/> : <RotateCw size={18}/>}</Button>
+            <Button variant="ghost" aria-label={t('controls.resetViewLayers')} title={t('controls.reset')} onClick={reset}><RotateCcw size={17}/></Button>
+          </div></div>
+        </div>
+      </nav>
       {panel === 'search' && <section className="search-panel glass" aria-label={t('controls.search')}>
         <div className="panel-heading"><span>{t('controls.search')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('search.close')}><X size={18}/></Button></div>
         <Combobox<Concept> items={results} value={null} onValueChange={value => {if (value) choose(value);}} inputValue={query} onInputValueChange={setQuery} itemToStringLabel={concept => resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)} filter={null} open onOpenChange={open => {if (!open) setPanel(null);}}>
@@ -654,25 +678,7 @@ export default function Home() {
             </div>;
           })}</div>}
       </section>}
-      <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
-        <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
-          <span>{orientation.leftOnScreenRight ? 'R' : 'L'}</span><i/><span>{orientation.leftOnScreenRight ? 'L' : 'R'}</span>
-        </div>
-        <Button ref={cameraTrigger} variant="ghost" className="mobile-camera-trigger" aria-label={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
-        <div id="camera-control-panel" className="camera-control-panel">
-          <div className="camera-control-section"><span className="camera-control-label">{t('camera.directions')}</span><div className="camera-direction-buttons">
-            {viewChoices.map(({view, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbol}</span></Button>)}
-          </div></div>
-          <i className="camera-control-divider"/>
-          <div className="camera-control-section"><span className="camera-control-label">{t('camera.actions')}</span><div className="camera-action-buttons">
-            <Button variant="ghost" aria-label={t('camera.zoomIn')} title={t('camera.zoomIn')} onClick={() => zoom(1)}><ZoomIn size={18}/></Button>
-            <Button variant="ghost" aria-label={t('camera.zoomOut')} title={t('camera.zoomOut')} onClick={() => zoom(-1)}><ZoomOut size={18}/></Button>
-            <Button variant="ghost" aria-label={t('camera.focusSelection')} title={t('camera.focusSelection')} disabled={!state.selected.length} onClick={focusSelection}><Focus size={18}/></Button>
-            <Button variant="ghost" disabled={state.explode >= .4} aria-label={t(state.rotate ? 'camera.pause' : 'camera.rotate')} title={t('camera.autoRotate')} className={state.rotate ? 'active' : ''} onClick={() => {closeCameraMenu(true); setState(current => ({...current, rotate: !current.rotate}));}}>{state.rotate ? <Pause size={17}/> : <RotateCw size={18}/>}</Button>
-            <Button variant="ghost" aria-label={t('controls.resetViewLayers')} title={t('controls.reset')} onClick={reset}><RotateCcw size={17}/></Button>
-          </div></div>
-        </div>
-      </nav>
+      </div>
       <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>
       <div className="bottom-dock glass">
         <Button ref={layersTrigger} variant="ghost" className="mobile-only dock-layers" onClick={() => openPanel('layers')} aria-label={t('controls.openSystems')}><Layers3 size={20}/><span>{t('controls.systems')}</span></Button>
