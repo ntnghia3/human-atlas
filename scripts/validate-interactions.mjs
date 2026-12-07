@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {PerspectiveCamera,Vector3} from 'three';
 import {createExplosionLayout} from '../app/explosion-layout.ts';
-import {cameraOrientationForDirection,captureFullBodyCameraState,focusCameraOn,presetViewForDirection,restoreFullBodyCameraState,setPresetCameraDirection,zoomCamera} from '../app/camera-state.ts';
+import {cameraOrientationForDirection,captureFullBodyCameraState,clampCameraTarget,computePanTargetBounds,focusCameraOn,panCameraScreenSpace,presetViewForDirection,resolveControlsMode,restoreFullBodyCameraState,setCameraPose,setPresetCameraDirection,zoomCamera} from '../app/camera-state.ts';
 import {PointerTap} from '../app/pointer-tap.ts';
 import {nextModelChunk} from '../app/model-download.ts';
 import {createPartVisibility} from '../app/anatomy.ts';
@@ -13,6 +13,18 @@ import {createShareHash,createShareUrl,parseShareHash,shareViewForState} from '.
 
 const pageSource=await readFile(new URL('../app/page.tsx',import.meta.url),'utf8');
 const sceneSource=await readFile(new URL('../app/scene.tsx',import.meta.url),'utf8');
+const packageJson=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
+assert.equal(packageJson.scripts?.preview,'vite preview','package.json must include preview script');
+assert.match(sceneSource,/controls\.enablePan=true;\s*controls\.screenSpacePanning=true;/,'OrbitControls must enable screen-space panning at all times');
+assert.match(sceneSource,/controls\.mouseButtons\.MIDDLE=T\.MOUSE\.PAN;\s*controls\.mouseButtons\.RIGHT=T\.MOUSE\.PAN;/,'middle and right mouse buttons must pan');
+assert.match(sceneSource,/controls\.touches\.TWO=T\.TOUCH\.DOLLY_PAN;/,'two-finger touch must dolly and pan');
+assert.match(sceneSource,/addEventListener\('contextmenu',preventContextMenu\)/,'canvas must prevent browser contextmenu on right-drag');
+assert.match(sceneSource,/e\.pointerType==='mouse'&&e\.button!==0\)\{tap\.cancel\(e\.pointerId\);return;\}/,'non-primary mouse buttons must never trigger part picking');
+assert.match(sceneSource,/e\.code==='Space'\|\|e\.key===' '/,'Space key must temporarily toggle pan mode');
+assert.match(sceneSource,/ArrowUp[\s\S]*ArrowDown[\s\S]*ArrowLeft[\s\S]*ArrowRight/,'arrow keys must pan the camera');
+assert.match(sceneSource,/isKeyboardShortcutBlocked/,'keyboard pan shortcuts must ignore focused inputs');
+assert.match(pageSource,/camera\.modeOrbit/,'UI must expose bilingual Orbit label');
+assert.match(pageSource,/camera\.modePan/,'UI must expose bilingual Pan label');
 const chunkStateHandler=pageSource.match(/onChunkState=\{\(loaded, failed\) => \{([\s\S]*?)\n\s*\}\}/)?.[1];
 assert.ok(chunkStateHandler,'the scene chunk-state handler must remain available');
 assert.match(chunkStateHandler,/setProgress\(value\)/,'chunk progress must continue to update');
@@ -200,4 +212,91 @@ const beforeZoom=commandCamera.position.distanceTo(commandControls.target),befor
 zoomCamera(commandCamera,commandControls,.85);
 assert.ok(Math.abs(commandCamera.position.distanceTo(commandControls.target)-beforeZoom*.85)<1e-10,'zoom in must reduce camera distance');
 assert.ok(commandCamera.position.clone().sub(commandControls.target).normalize().distanceTo(beforeZoomDirection)<1e-12,'zoom must preserve the viewing direction');
-console.log('Tap, drag, multitouch, cancellation, and empty-view checks passed.');
+
+// Orbit/Pan mode resolution & exploded > 80% preservation
+const orbitDefault=resolveControlsMode('orbit',0,false);
+assert.equal(orbitDefault.effectiveMode,'orbit');
+assert.equal(orbitDefault.forcedByExplode,false);
+assert.equal(orbitDefault.enableRotate,true);
+assert.equal(orbitDefault.enablePan,true);
+assert.equal(orbitDefault.leftAction,'rotate');
+assert.equal(orbitDefault.middleAction,'pan');
+assert.equal(orbitDefault.rightAction,'pan');
+assert.equal(orbitDefault.oneFingerTouch,'rotate');
+assert.equal(orbitDefault.twoFingerTouch,'dolly-pan');
+
+const userPan=resolveControlsMode('pan',0,false);
+assert.equal(userPan.effectiveMode,'pan');
+assert.equal(userPan.enableRotate,true);
+assert.equal(userPan.leftAction,'pan');
+assert.equal(userPan.oneFingerTouch,'pan');
+
+const spacePan=resolveControlsMode('orbit',0.25,true);
+assert.equal(spacePan.effectiveMode,'pan');
+assert.equal(spacePan.leftAction,'pan');
+
+const atThreshold=resolveControlsMode('orbit',0.8,false);
+assert.equal(atThreshold.forcedByExplode,false);
+assert.equal(atThreshold.effectiveMode,'orbit');
+
+const aboveThreshold=resolveControlsMode('orbit',0.81,false);
+assert.equal(aboveThreshold.forcedByExplode,true);
+assert.equal(aboveThreshold.effectiveMode,'pan');
+assert.equal(aboveThreshold.enableRotate,false);
+assert.equal(aboveThreshold.leftAction,'pan');
+assert.equal(aboveThreshold.oneFingerTouch,'pan');
+
+const backBelowOrbit=resolveControlsMode('orbit',0.75,false);
+assert.equal(backBelowOrbit.effectiveMode,'orbit');
+assert.equal(backBelowOrbit.leftAction,'rotate');
+const backBelowPan=resolveControlsMode('pan',0.75,false);
+assert.equal(backBelowPan.effectiveMode,'pan');
+assert.equal(backBelowPan.leftAction,'pan');
+
+// Target clamping & bounds expansion during explode
+const bodyBounds={min:new Vector3(-0.35,0,-0.15),max:new Vector3(0.35,1.73,0.15)};
+const assembledPanBounds=computePanTargetBounds(bodyBounds,0,4,3);
+const explodedPanBounds=computePanTargetBounds(bodyBounds,1,4,3);
+assert.ok(assembledPanBounds.min.y<0&&assembledPanBounds.max.y>1.73,'assembled bounds must pad head and feet');
+assert.ok(explodedPanBounds.max.x>assembledPanBounds.max.x&&explodedPanBounds.min.x<assembledPanBounds.min.x,'exploded bounds must expand horizontally for packed grid');
+assert.ok(explodedPanBounds.max.y>assembledPanBounds.max.y&&explodedPanBounds.min.y<assembledPanBounds.min.y,'exploded bounds must expand vertically for packed grid');
+
+const clampCamera=new PerspectiveCamera(34,1,.005,100);
+const clampControls={target:new Vector3(0,5,0),minDistance:.07,maxDistance:40,enableDamping:false,autoRotate:false,update(){}};
+clampCamera.position.set(0,5.2,2.5);
+const clampOffset=clampCamera.position.clone().sub(clampControls.target);
+assert.equal(clampCameraTarget(clampCamera,clampControls,assembledPanBounds),true);
+assert.equal(clampControls.target.y,assembledPanBounds.max.y);
+assert.ok(clampCamera.position.clone().sub(clampControls.target).distanceTo(clampOffset)<1e-12,'clamping must preserve camera offset and zoom distance');
+assert.equal(clampCameraTarget(clampCamera,clampControls,assembledPanBounds),false,'already in-bounds target must not be modified');
+
+// Screen-space panning proportionality and clamping
+const panCamera=new PerspectiveCamera(34,1,.005,100);
+const panControls={target:new Vector3(0,.85,0),minDistance:.07,maxDistance:40,enableDamping:false,autoRotate:false,update(){}};
+panCamera.position.set(0,.85,1.2);
+panCamera.lookAt(panControls.target);
+const zoomedInStartY=panControls.target.y;
+assert.equal(panCameraScreenSpace(panCamera,panControls,0,1,assembledPanBounds),true);
+const zoomedInStepY=panControls.target.y-zoomedInStartY;
+assert.ok(zoomedInStepY>0,'upward screen-space pan must raise target Y');
+assert.ok(Math.abs(panCamera.position.y-panControls.target.y)<1e-12,'screen-space vertical pan must shift camera and target together');
+
+panControls.target.set(0,.85,0);
+panCamera.position.set(0,.85,3.6);
+panCamera.lookAt(panControls.target);
+assert.equal(panCameraScreenSpace(panCamera,panControls,0,1,assembledPanBounds),true);
+const zoomedOutStepY=panControls.target.y-.85;
+assert.ok(zoomedOutStepY>zoomedInStepY*2,'pan step must scale proportionally with zoom distance');
+
+// Reset pose clears damping inertia and sets exact target & position
+const poseCamera=new PerspectiveCamera(34,1,.005,100);
+let poseUpdates=0;
+const poseControls={target:new Vector3(0.2,1.6,0),maxDistance:40,enableDamping:true,autoRotate:true,update(){assert.equal(this.enableDamping,false);assert.equal(this.autoRotate,false);poseUpdates++;}};
+setCameraPose(poseCamera,poseControls,new Vector3(0,.85,0),new Vector3(1.4,1.05,3.6));
+assert.deepEqual(poseControls.target.toArray(),[0,.85,0]);
+assert.deepEqual(poseCamera.position.toArray(),[1.4,1.05,3.6]);
+assert.equal(poseUpdates,2);
+assert.equal(poseControls.enableDamping,true);
+assert.equal(poseControls.autoRotate,true);
+
+console.log('Tap, drag, multitouch, pan, clamping, and empty-view checks passed.');

@@ -20,7 +20,8 @@ export interface Part {id:string;name:string;conceptId:string;system:SystemId;ch
 export interface Concept {id:string;name:string;elements:string[]}
 export interface Atlas {version:string;sex?:'male';source?:string;scope?:string;parts:Part[];concepts:Concept[];chunks:{url:string;bytes:number;gzip?:string;gzipBytes?:number}[];triangles:number}
 export type View = 'three-quarter'|'anterior'|'posterior'|'left-lateral'|'right-lateral'|'front'|'back'|'side';
-export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];individualSelection:string|null;manuallyHidden:string[];isolate:boolean;view:View|null;rotate:boolean;reset:number;zoom:number;focus:number}
+export type NavigationMode = 'orbit'|'pan';
+export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];individualSelection:string|null;manuallyHidden:string[];isolate:boolean;view:View|null;navigationMode?:NavigationMode;rotate:boolean;reset:number;zoom:number;focus:number}
 export function createPartVisibility(state:SceneState):(part:Part)=>boolean{
  const visibleSystems=new Set(state.visible),selected=new Set(state.selected),manuallyHidden=new Set(state.manuallyHidden);
  return (part:Part)=>{

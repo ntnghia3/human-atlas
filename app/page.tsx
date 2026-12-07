@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Bookmark, Camera, ChevronRight, Copy, Focus, Info, Layers3, Pause, RotateCcw, RotateCw, Search, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Bookmark, Camera, ChevronRight, Copy, Focus, Hand, Info, Layers3, Pause, RotateCcw, RotateCw, Search, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -9,7 +9,7 @@ import {Switch} from '@/components/ui/switch';
 import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type SceneError} from './scene';
-import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type Part, type SceneState, type SystemId, type View} from './anatomy';
+import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type NavigationMode, type Part, type SceneState, type SystemId, type View} from './anatomy';
 import type {CameraOrientation} from './camera-state';
 import {createSearchMatcher} from './search-normalization';
 import {addSavedAnatomy, readSavedAnatomy, removeSavedAnatomy, savedAnatomyKey, writeSavedAnatomy, type SavedAnatomyEntry} from './saved-anatomy';
@@ -46,7 +46,7 @@ import {
 // rendered Vietnamese status now comes from getEvidencePresentation().
 void evidenceStatusLabelKey;
 
-const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], individualSelection: null, manuallyHidden: [], isolate: false, view: 'three-quarter', rotate: false, reset: 0, zoom: 0, focus: 0};
+const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], individualSelection: null, manuallyHidden: [], isolate: false, view: 'three-quarter', navigationMode: 'orbit', rotate: false, reset: 0, zoom: 0, focus: 0};
 const viewMessageKeys: Record<View, MessageKey> = {
   'three-quarter': 'camera.threeQuarter',
   anterior: 'camera.front',
@@ -236,6 +236,7 @@ export default function Home() {
   const [shareNotice, setShareNotice] = useState<ShareNotice | null>(null);
   const [details, setDetails] = useState(false);
   const [cameraMenuOpen, setCameraMenuOpen] = useState(false);
+  const [spacePanActive, setSpacePanActive] = useState(false);
   const [orientation, setOrientation] = useState<CameraOrientation>({leftOnScreenRight: true, viewingFromLeft: false, viewingFromRight: false});
   const [about, setAbout] = useState(false);
   const [query, setQuery] = useState('');
@@ -561,6 +562,17 @@ export default function Home() {
     closeCameraMenu(true);
     setState(current => ({...current, focus: current.focus + 1}));
   };
+  const forcedExplodePan = state.explode > .8;
+  const userPanMode = state.navigationMode === 'pan';
+  const effectivePan = forcedExplodePan || userPanMode || spacePanActive;
+  const toggleNavigationMode = () => {
+    if (forcedExplodePan) return;
+    closeCameraMenu(true);
+    setState(current => {
+      const nextMode: NavigationMode = current.navigationMode === 'pan' ? 'orbit' : 'pan';
+      return {...current, navigationMode: nextMode, rotate: nextMode === 'pan' ? false : current.rotate};
+    });
+  };
   const orientationLabel = t(orientation.viewingFromLeft
     ? 'camera.viewingLeft'
     : orientation.viewingFromRight
@@ -582,6 +594,7 @@ export default function Home() {
         onSelect={choosePart}
         onViewChange={view => flushSync(() => setState(current => current.view === view ? current : {...current, view}))}
         onOrientationChange={next => setOrientation(current => current.leftOnScreenRight === next.leftOnScreenRight && current.viewingFromLeft === next.viewingFromLeft && current.viewingFromRight === next.viewingFromRight ? current : next)}
+        onTemporaryPanChange={setSpacePanActive}
         retryRequests={retryRequests}
         onChunkState={(loaded, failed) => {
           setLoadedChunks(loaded);
@@ -630,13 +643,14 @@ export default function Home() {
         <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
           <span>{orientation.leftOnScreenRight ? 'R' : 'L'}</span><i/><span>{orientation.leftOnScreenRight ? 'L' : 'R'}</span>
         </div>
-        <Button ref={cameraTrigger} variant="ghost" className="mobile-camera-trigger" aria-label={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
+        <Button ref={cameraTrigger} variant="ghost" className={`mobile-camera-trigger ${effectivePan ? 'pan-active' : ''}`} aria-label={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
         <div id="camera-control-panel" className="camera-control-panel">
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.directions')}</span><div className="camera-direction-buttons">
             {viewChoices.map(({view, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbol}</span></Button>)}
           </div></div>
           <i className="camera-control-divider"/>
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.actions')}</span><div className="camera-action-buttons">
+            <Button variant="ghost" className={`camera-mode-toggle ${effectivePan ? 'active' : ''}`} aria-pressed={effectivePan} disabled={forcedExplodePan} aria-label={t(forcedExplodePan ? 'camera.panForcedExploded' : effectivePan ? 'camera.modePan' : 'camera.modeOrbit')} title={t(forcedExplodePan ? 'camera.panForcedExploded' : effectivePan ? 'camera.switchToOrbit' : 'camera.switchToPan')} onClick={toggleNavigationMode}><Hand size={17}/><span className="camera-mode-label">{t(effectivePan ? 'camera.modePan' : 'camera.modeOrbit')}</span></Button>
             <Button variant="ghost" aria-label={t('camera.zoomIn')} title={t('camera.zoomIn')} onClick={() => zoom(1)}><ZoomIn size={18}/></Button>
             <Button variant="ghost" aria-label={t('camera.zoomOut')} title={t('camera.zoomOut')} onClick={() => zoom(-1)}><ZoomOut size={18}/></Button>
             <Button variant="ghost" aria-label={t('camera.focusSelection')} title={t('camera.focusSelection')} disabled={!state.selected.length} onClick={focusSelection}><Focus size={18}/></Button>
@@ -685,7 +699,7 @@ export default function Home() {
         <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => setState(current => ({...current, explode: (Array.isArray(value) ? value[0] : value) / 100, view: (Array.isArray(value) ? value[0] : value) > 80 ? 'anterior' : current.view, rotate: false}))}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div></div>
         <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
       </div>
-      <footer className="studio-footer"><span>{t(state.explode > .8 ? 'camera.dragPan' : 'camera.dragOrbit')} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>
+      <footer className="studio-footer"><span>{effectivePan ? t('camera.dragPan') : <>{t('camera.dragOrbit')} <b>·</b> {t('camera.rightDragPan')}</>} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>
       {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')}><X size={16}/></Button></div>}
       {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: atlas?.parts.length.toLocaleString() ?? '2,234'})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
