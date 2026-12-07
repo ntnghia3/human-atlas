@@ -3,7 +3,7 @@
   "milestone": "M04B2I-FINAL-QA",
   "git": {
     "branch": "main",
-    "head": "6925303d449660d0e5426d53f487fea47eee6c94"
+    "head": "dc354035a2ab13dca5d7169704469f19e2ba0df6"
   },
   "inputs": {
     "data/terminology/research/m04b2i/localization-catalog.json": "9279bc9d1d0f4057eee8a0a3a3292fbcdfa718cdaa0d148d122bd7e3673a4092",

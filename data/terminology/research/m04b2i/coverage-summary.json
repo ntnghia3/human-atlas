@@ -1,18 +1,18 @@
 {
   "schemaVersion": "M04B2I-COVERAGE-SUMMARY-1",
-  "milestone": "M04B2I",
+  "milestone": "M04B2I-HMU2025-STAGE3",
   "totalConcepts": 3432,
   "processedConcepts": 3432,
   "unclassifiedConcepts": 0,
   "primaryUiLocalizationClass": {
     "VERIFIED": 841,
-    "PROVISIONAL_SOURCED": 86,
-    "PROVISIONAL_TRANSLATED": 2505,
+    "PROVISIONAL_SOURCED": 212,
+    "PROVISIONAL_TRANSLATED": 2379,
     "NO_TRANSLATION_AVAILABLE": 0
   },
   "verified": 841,
-  "provisionalSourced": 86,
-  "provisionalTranslated": 2505,
+  "provisionalSourced": 212,
+  "provisionalTranslated": 2379,
   "noTranslationAvailable": 0,
   "vietnameseUiCoverage": 3432,
   "vietnameseUiCoveragePercentage": 100,
@@ -20,21 +20,19 @@
     "DIRECT_SOURCE": 395,
     "MULTI_AUTHORITY": 14,
     "CONTROLLED_DERIVED": 432,
-    "SOURCE_CANDIDATE": 86,
-    "GENERATED_TRANSLATION": 2505
+    "SOURCE_CANDIDATE": 212,
+    "GENERATED_TRANSLATION": 2379
   },
   "generatedByComponentComposition": 30,
-  "generatedByBestEffortTranslation": 2475,
+  "generatedByBestEffortTranslation": 2349,
   "sourceConflicts": 7,
   "sourceVariants": 2,
+  "hmu2025DirectMatched": 133,
   "englishOnlyFallback": 0,
   "quality": {
-    "generatedRecords": 2505,
-    "flaggedRecords": 271,
-    "findings": {
-      "MALFORMED_VIETNAMESE_WORD_ORDER": 270,
-      "DUPLICATED_ANATOMICAL_HEAD": 3
-    },
+    "generatedRecords": 2379,
+    "flaggedRecords": 0,
+    "findings": {},
     "checks": [
       "UNTRANSLATED_ENGLISH_RESIDUE",
       "MISSING_LATERALITY",
@@ -57,6 +55,7 @@
   },
   "policy": {
     "historicalM04B2GAndM04B2HImmutable": true,
+    "verifiedImmutable": true,
     "generatedSourceRefs": [],
     "generatedVerified": false,
     "conflictSelectionRule": "DETERMINISTIC_SOURCE_COUNT_LENGTH_INPUT_ORDER",

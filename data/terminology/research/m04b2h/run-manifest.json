@@ -8,7 +8,7 @@
   "atlas": {
     "path": "public/models/atlas.json",
     "conceptCount": 3432,
-    "sha256": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee"
+    "sha256": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
   },
   "m04b2gInputs": {
     "translation-claims.jsonl": {

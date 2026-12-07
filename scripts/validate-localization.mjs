@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {getMessage, MESSAGE_KEYS, persistLanguage, readStoredLanguage, translate} from '../app/localization.ts';
+import {getMessage, MESSAGE_KEYS, persistLanguage, readStoredLanguage, translate, TRANSLATION_CATALOGS} from '../app/localization.ts';
 import {normalizeSearchText} from '../app/search-normalization.ts';
 import {
   computeTerminologyRevision,
@@ -38,6 +38,7 @@ assert.deepEqual(SYSTEMS.map(system => system.id), ['skeletal','muscular','cardi
 const sceneSource = await readFile(new URL('../app/scene.tsx', import.meta.url), 'utf8');
 const pageSource = await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8');
 const terminologyDataSource = await readFile(new URL('../app/terminology-data.ts', import.meta.url), 'utf8');
+const terminologyEvidenceDataSource = await readFile(new URL('../app/terminology-evidence-data.ts', import.meta.url), 'utf8');
 const terminologySource = await readFile(new URL('../app/terminology.ts', import.meta.url), 'utf8');
 const comboboxSource = await readFile(new URL('../components/ui/combobox.tsx', import.meta.url), 'utf8');
 const sheetSource = await readFile(new URL('../components/ui/sheet.tsx', import.meta.url), 'utf8');
@@ -111,8 +112,11 @@ assert.deepEqual(
   'generated startup records and runtime records contain identical IDs',
 );
 assert.match(terminologyDataSource, /startup-catalog\.json/);
-assert.doesNotMatch(terminologyDataSource, /localization-catalog\.json/, 'detailed localization must not be statically imported at startup');
-assert.match(terminologySource, /await import\('\.\.\/data\/terminology\/research\/m04b2i\/localization-catalog\.json'/, 'detailed localization must load on demand');
+assert.doesNotMatch(terminologyDataSource, /localization-catalog\.json|terminology-evidence-data/, 'detailed localization must not be statically imported at startup');
+assert.match(terminologySource, /import\('\.\/terminology-evidence-data\.ts'\)/, 'detailed localization must load on demand via terminology-evidence-data');
+assert.doesNotMatch(terminologySource, /import\([^)]*localization-catalog\.json/, 'detailed localization must not use a dynamic JSON import with import attributes');
+assert.match(terminologyEvidenceDataSource, /localization-catalog\.json/);
+assert.match(terminologyEvidenceDataSource, /with\s*\{\s*type:\s*['"]json['"]\s*\}/);
 
 const atlasConceptsById = new Map(atlasDocument.concepts.map(concept => [concept.id, concept]));
 const evidenceSummary = presentation => ({
@@ -237,8 +241,11 @@ const localizationCounts = Object.values(LOCALIZATION_CATALOG).reduce((counts, r
   counts[record.evidenceStatus] = (counts[record.evidenceStatus] ?? 0) + 1;
   return counts;
 }, {});
-assert.deepEqual(localizationCounts, {VERIFIED: 841, PROVISIONAL_SOURCED: 86, PROVISIONAL_TRANSLATED: 2505});
+assert.deepEqual(localizationCounts, {VERIFIED: 841, PROVISIONAL_SOURCED: 212, PROVISIONAL_TRANSLATED: 2379});
 assert.ok(Object.values(LOCALIZATION_CATALOG).every(record => record.vietnamese.trim().length > 0));
+const hmuHeartPresentation = getEvidencePresentation(LOCALIZATION_CATALOG.FMA7088, 'vi', TERMINOLOGY_SOURCES);
+assert.equal(hmuHeartPresentation.evidenceStatus, 'PROVISIONAL_SOURCED');
+assert.ok(hmuHeartPresentation.sourceSummary?.includes('Đại học Y Hà Nội (2025)'));
 
 const presentationFor = predicate => getEvidencePresentation(Object.values(LOCALIZATION_CATALOG).find(predicate), 'vi', TERMINOLOGY_SOURCES);
 const directPresentation = presentationFor(record => record.translationMethod === 'DIRECT_SOURCE' && record.evidenceStatus === 'VERIFIED');
@@ -281,7 +288,27 @@ assert.equal(unknownSourceDisplay.shortDisplayName.includes('TEST_ONLY_UNKNOWN_S
 assert.equal(unknownSourceDisplay.fullDisplayName.includes('TEST_ONLY_UNKNOWN_SOURCE'), false);
 
 assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', elements: []}, 'đoạn động mạch'), true);
+assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', elements: []}, 'doan dong mach'), true);
 assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', elements: []}, 'segment of artery'), true);
+assert.equal(resolveConceptName({id: 'FMA3711', name: 'segment of artery', elements: []}, 'en'), 'segment of artery');
+
+// Full EN/VI dictionary parity, non-empty values, and interpolation placeholder parity
+const enKeys = Object.keys(TRANSLATION_CATALOGS.en).sort();
+const viKeys = Object.keys(TRANSLATION_CATALOGS.vi).sort();
+assert.deepEqual(viKeys, enKeys, 'English and Vietnamese catalogs must contain identical keys');
+const extractPlaceholders = text => [...text.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(match => match[1]).sort();
+for (const key of enKeys) {
+  const enValue = TRANSLATION_CATALOGS.en[key];
+  const viValue = TRANSLATION_CATALOGS.vi[key];
+  assert.ok(typeof enValue === 'string' && enValue.trim().length > 0, `English key must be non-empty: ${key}`);
+  assert.ok(typeof viValue === 'string' && viValue.trim().length > 0, `Vietnamese key must be non-empty: ${key}`);
+  assert.deepEqual(extractPlaceholders(viValue), extractPlaceholders(enValue), `Placeholder variables must match for key: ${key}`);
+}
+
+assert.match(pageSource, /document\.documentElement\.lang = language;/, 'page must sync html lang attribute');
+assert.match(pageSource, /document\.title = translate\(language, 'meta\.title'\);/, 'page must sync localized document.title');
+assert.match(pageSource, /for \(const key of Object\.values\(sceneErrorMessageKeys\)\)/, 'page must re-translate active error banner on language change');
+assert.doesNotMatch(pageSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)="[^"]+"/, 'UI attributes in page.tsx must not use hardcoded literal strings');
 
 assert.match(pageSource, /getEvidencePresentation/);
 assert.match(pageSource, /evidence\.technicalDetails/);

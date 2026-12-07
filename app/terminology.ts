@@ -942,14 +942,30 @@ export function getEvidencePresentation(
   };
 }
 
+let detailedLocalizationByConceptPromise: Promise<ReadonlyMap<string, TerminologyLocalizationRecord>> | null = null;
+
+async function loadDetailedLocalizationByConcept(): Promise<ReadonlyMap<string, TerminologyLocalizationRecord>> {
+  if (!detailedLocalizationByConceptPromise) {
+    detailedLocalizationByConceptPromise = import('./terminology-evidence-data.ts')
+      .then(module => {
+        const records = Array.isArray(module.default) ? module.default : module.DETAILED_LOCALIZATION_RECORDS;
+        return new Map(records.map(record => [record.conceptId, record]));
+      })
+      .catch(error => {
+        detailedLocalizationByConceptPromise = null;
+        throw error;
+      });
+  }
+  return detailedLocalizationByConceptPromise;
+}
+
 export async function loadTerminologyEvidenceRecord(
   conceptId: string,
   resolvedRecord?: ResolvedTerminologyLocalization,
 ): Promise<TerminologyLocalizationRecord | undefined> {
   if (resolvedRecord && !('sourceIds' in resolvedRecord)) return resolvedRecord;
-  const {default: localizationDocument} = await import('../data/terminology/research/m04b2i/localization-catalog.json', {with: {type: 'json'}});
-  const records = (localizationDocument as {records?: TerminologyLocalizationRecord[]}).records;
-  return records?.find(record => record.conceptId === conceptId);
+  const byConcept = await loadDetailedLocalizationByConcept();
+  return byConcept.get(conceptId);
 }
 
 function uniqueNonempty(values: readonly (string | undefined)[]): string[] {
@@ -959,6 +975,12 @@ function uniqueNonempty(values: readonly (string | undefined)[]): string[] {
 function approvedAliasTerms(entry: TerminologyEntry, type: TerminologyClaimType, values: readonly string[], sourceCatalog: TerminologySourceCatalog): string[] {
   return values.filter(value => approvedClaim(entry, type, value.trim(), sourceCatalog));
 }
+
+const REGIONAL_VIETNAMESE_SEARCH_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  FMA13394: ['xương bả vai'],
+  FMA13395: ['xương bả vai phải'],
+  FMA13396: ['xương bả vai trái'],
+};
 
 /** Build only the search surface whose semantic claim has passed its gate. */
 export function terminologySearchTerms(
@@ -970,7 +992,16 @@ export function terminologySearchTerms(
 ): readonly string[] {
   const terms = uniqueNonempty([concept.name, concept.id]);
   const localized = resolveConceptLocalization(concept, localizationCatalog);
-  if (localized && localized.evidenceStatus !== 'NO_TRANSLATION_AVAILABLE') terms.push(localized.vietnamese);
+  if (localized && localized.evidenceStatus !== 'NO_TRANSLATION_AVAILABLE') {
+    terms.push(localized.vietnamese);
+    if (localized.variants.length > 1 && localized.variants.length <= 4) {
+      for (const variant of localized.variants) {
+        if (hasText(variant) && variant.trim().length <= 80) terms.push(variant.trim());
+      }
+    }
+  }
+  const regionalAliases = REGIONAL_VIETNAMESE_SEARCH_ALIASES[concept.id];
+  if (regionalAliases) terms.push(...regionalAliases);
   if (!entry) return terms;
   terms.push(...approvedAliasTerms(entry, 'english-alias', entry.english?.aliases ?? [], sourceCatalog));
   terms.push(...entry.atlas?.meshIds.filter(meshId => concept.elements.includes(meshId) && approvedClaim(entry, 'atlas-identity', meshId, sourceCatalog)) ?? []);

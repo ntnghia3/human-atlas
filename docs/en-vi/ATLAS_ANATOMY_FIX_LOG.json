@@ -1,0 +1,1832 @@
+{
+  "schemaVersion": "HUMAN-ATLAS-ANATOMY-FIX-LOG-1",
+  "atlasSha256Before": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+  "atlasSha256After": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826",
+  "totalParts": 2234,
+  "totalConcepts": 3432,
+  "systemCountsBefore": {
+    "skeletal": 296,
+    "sensory": 45,
+    "nervous": 139,
+    "connective": 40,
+    "muscular": 402,
+    "arterial": 639,
+    "cardiac": 23,
+    "endocrine": 4,
+    "venous": 404,
+    "digestive": 97,
+    "respiratory": 119,
+    "lymphatic": 3,
+    "integumentary": 5,
+    "reproductive": 12,
+    "urinary": 6
+  },
+  "systemCountsAfter": {
+    "digestive": 137,
+    "sensory": 31,
+    "nervous": 146,
+    "connective": 50,
+    "muscular": 413,
+    "arterial": 639,
+    "endocrine": 4,
+    "venous": 395,
+    "cardiac": 23,
+    "respiratory": 127,
+    "lymphatic": 3,
+    "skeletal": 243,
+    "integumentary": 5,
+    "reproductive": 12,
+    "urinary": 6
+  },
+  "summaryCounts": {
+    "totalPartFieldMutations": 136,
+    "criticalSystemChanges": 70,
+    "lateralityPartFieldMutations": 18,
+    "lateralityConceptMutations": 10,
+    "borderlineSystemChanges": 48,
+    "borderlineKept": 73,
+    "bilateralMismatchUntouched": 13
+  },
+  "borderlineKeptGroups": [
+    {
+      "group": "Intervertebral disks (23)",
+      "system": "skeletal",
+      "count": 23,
+      "decision": "Keep in skeletal per approved axial skeleton convention."
+    },
+    {
+      "group": "Costal cartilages (14)",
+      "system": "skeletal",
+      "count": 14,
+      "decision": "Keep in skeletal per approved thoracic cage convention."
+    },
+    {
+      "group": "Tendons / ligaments / membranes / raphes already in connective (30)",
+      "system": "connective",
+      "count": 30,
+      "decision": "Keep in connective per unified connective tissue convention."
+    },
+    {
+      "group": "External anal sphincter (3)",
+      "system": "muscular",
+      "count": 3,
+      "decision": "Keep in muscular (striated perineal/pelvic-floor muscle)."
+    },
+    {
+      "group": "Pancreas & parenchyma of pancreas (2)",
+      "system": "digestive",
+      "count": 2,
+      "decision": "Keep in digestive."
+    },
+    {
+      "group": "Lip (1)",
+      "system": "integumentary",
+      "count": 1,
+      "decision": "Keep in integumentary."
+    }
+  ],
+  "specialMuscularDecisions": [
+    {
+      "part_id": "FJ1450M",
+      "concept_id": "FMA21930",
+      "english_name": "External anal sphincter",
+      "old_system": "muscular",
+      "new_system": "muscular",
+      "decision": "KEEP",
+      "reason": "BORDERLINE_POLICY (Perineum/pelvic floor): External anal sphincter is striated skeletal pelvic-floor/perineal muscle -> keep in muscular."
+    },
+    {
+      "part_id": "FJ2543",
+      "concept_id": "FMA21930",
+      "english_name": "External anal sphincter",
+      "old_system": "muscular",
+      "new_system": "muscular",
+      "decision": "KEEP",
+      "reason": "BORDERLINE_POLICY (Perineum/pelvic floor): External anal sphincter is striated skeletal pelvic-floor/perineal muscle -> keep in muscular."
+    },
+    {
+      "part_id": "FJ2548",
+      "concept_id": "FMA21930",
+      "english_name": "External anal sphincter",
+      "old_system": "muscular",
+      "new_system": "muscular",
+      "decision": "KEEP",
+      "reason": "BORDERLINE_POLICY (Perineum/pelvic floor): External anal sphincter is striated skeletal pelvic-floor/perineal muscle -> keep in muscular."
+    },
+    {
+      "part_id": "FJ2762",
+      "concept_id": "FMA46733",
+      "english_name": "Uvular muscle",
+      "old_system": "muscular",
+      "new_system": "digestive",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Oral/palatal organ): Uvular muscle is an intrinsic soft-palate muscle belonging to digestive oral cavity -> move to digestive."
+    },
+    {
+      "part_id": "FJ2778",
+      "concept_id": "FMA46581",
+      "english_name": "Left lateral crico-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Left lateral crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2780",
+      "concept_id": "FMA46585",
+      "english_name": "Left oblique arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Left oblique arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2782",
+      "concept_id": "FMA46578",
+      "english_name": "Left posterior crico-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Left posterior crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2784",
+      "concept_id": "FMA46590",
+      "english_name": "Left thyro-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Left thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2785",
+      "concept_id": "FMA46590",
+      "english_name": "Left thyro-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Left thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2796",
+      "concept_id": "FMA46580",
+      "english_name": "Right lateral crico-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Right lateral crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2798",
+      "concept_id": "FMA46584",
+      "english_name": "Right oblique arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Right oblique arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2800",
+      "concept_id": "FMA46577",
+      "english_name": "Right posterior crico-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Right posterior crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2802",
+      "concept_id": "FMA46589",
+      "english_name": "Right thyro-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Right thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2803",
+      "concept_id": "FMA46589",
+      "english_name": "Right thyro-arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Right thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2809",
+      "concept_id": "FMA46582",
+      "english_name": "Transverse arytenoid",
+      "old_system": "muscular",
+      "new_system": "respiratory",
+      "decision": "MOVE",
+      "reason": "BORDERLINE_POLICY (Larynx): Transverse arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    }
+  ],
+  "partChanges": [
+    {
+      "part_id": "FJ1730",
+      "concept_id": "FMA78454",
+      "english_name": "Third ventricle",
+      "field": "system",
+      "oldValue": "cardiac",
+      "newValue": "nervous",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Cerebral ventricular system misclassified in cardiac due to \"ventricle\" collision."
+    },
+    {
+      "part_id": "FJ1731",
+      "concept_id": "FMA78469",
+      "english_name": "Fourth ventricle",
+      "field": "system",
+      "oldValue": "cardiac",
+      "newValue": "nervous",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Cerebral ventricular system misclassified in cardiac due to \"ventricle\" collision."
+    },
+    {
+      "part_id": "FJ1752",
+      "concept_id": "FMA75351",
+      "english_name": "Interventricular foramen",
+      "field": "system",
+      "oldValue": "cardiac",
+      "newValue": "nervous",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Cerebral ventricular system misclassified in cardiac due to \"ventricle\" collision."
+    },
+    {
+      "part_id": "FJ1767",
+      "concept_id": "FMA78450",
+      "english_name": "Left lateral ventricle",
+      "field": "system",
+      "oldValue": "cardiac",
+      "newValue": "nervous",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Cerebral ventricular system misclassified in cardiac due to \"ventricle\" collision."
+    },
+    {
+      "part_id": "FJ1814",
+      "concept_id": "FMA78449",
+      "english_name": "Right lateral ventricle",
+      "field": "system",
+      "oldValue": "cardiac",
+      "newValue": "nervous",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Cerebral ventricular system misclassified in cardiac due to \"ventricle\" collision."
+    },
+    {
+      "part_id": "FJ1438",
+      "concept_id": "FMA22425",
+      "english_name": "Right tensor fasciae latae",
+      "field": "system",
+      "oldValue": "connective",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Tensor fasciae latae skeletal muscle misclassified in connective due to \"fascia\" collision."
+    },
+    {
+      "part_id": "FJ1438M",
+      "concept_id": "FMA22426",
+      "english_name": "Left tensor fasciae latae",
+      "field": "system",
+      "oldValue": "connective",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Tensor fasciae latae skeletal muscle misclassified in connective due to \"fascia\" collision."
+    },
+    {
+      "part_id": "FJ2418",
+      "concept_id": "FMA7265",
+      "english_name": "Anterolateral head of lateral papillary muscle of left ventricle",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "cardiac",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Ventricular papillary myocardium belongs to cardiac system."
+    },
+    {
+      "part_id": "FJ2419",
+      "concept_id": "FMA7260",
+      "english_name": "Anterior papillary muscle of right ventricle",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "cardiac",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Ventricular papillary myocardium belongs to cardiac system."
+    },
+    {
+      "part_id": "FJ2429",
+      "concept_id": "FMA7264",
+      "english_name": "Lateral papillary muscle of left ventricle",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "cardiac",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Ventricular papillary myocardium belongs to cardiac system."
+    },
+    {
+      "part_id": "FJ2430",
+      "concept_id": "FMA7261",
+      "english_name": "Posterior papillary muscle of right ventricle",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "cardiac",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Ventricular papillary myocardium belongs to cardiac system."
+    },
+    {
+      "part_id": "FJ2437",
+      "concept_id": "FMA7262",
+      "english_name": "Septal papillary muscle of right ventricle",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "cardiac",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Ventricular papillary myocardium belongs to cardiac system."
+    },
+    {
+      "part_id": "FJ2740",
+      "concept_id": "FMA46636",
+      "english_name": "Left inferior pharyngeal constrictor",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2742",
+      "concept_id": "FMA46633",
+      "english_name": "Right middle pharyngeal constrictor",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2743",
+      "concept_id": "FMA46672",
+      "english_name": "Left palatopharyngeus",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2745",
+      "concept_id": "FMA46670",
+      "english_name": "Left salpingopharyngeus",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2746",
+      "concept_id": "FMA46668",
+      "english_name": "Left stylopharyngeus",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2747",
+      "concept_id": "FMA46632",
+      "english_name": "Left superior pharyngeal constrictor",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2752",
+      "concept_id": "FMA46635",
+      "english_name": "Right inferior pharyngeal constrictor",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2754",
+      "concept_id": "FMA46634",
+      "english_name": "Left middle pharyngeal constrictor",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2755",
+      "concept_id": "FMA46671",
+      "english_name": "Right palatopharyngeus",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2757",
+      "concept_id": "FMA46669",
+      "english_name": "Right salpingopharyngeus",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2758",
+      "concept_id": "FMA46667",
+      "english_name": "Right stylopharyngeus",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ2759",
+      "concept_id": "FMA46631",
+      "english_name": "Right superior pharyngeal constrictor",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Striated pharyngeal muscles misclassified in respiratory due to \"pharyn\" collision."
+    },
+    {
+      "part_id": "FJ3263",
+      "concept_id": "FMA54738",
+      "english_name": "Left inferior nasal concha",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "skeletal",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Inferior nasal concha is an independent facial skull bone."
+    },
+    {
+      "part_id": "FJ3369",
+      "concept_id": "FMA54737",
+      "english_name": "Right inferior nasal concha",
+      "field": "system",
+      "oldValue": "respiratory",
+      "newValue": "skeletal",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Inferior nasal concha is an independent facial skull bone."
+    },
+    {
+      "part_id": "FJ1471",
+      "concept_id": "FMA40120",
+      "english_name": "Flexor retinaculum of right wrist",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Flexor retinaculum of wrist misclassified in sensory due to \"retin\" collision."
+    },
+    {
+      "part_id": "FJ1471M",
+      "concept_id": "FMA40121",
+      "english_name": "Flexor retinaculum of left wrist",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Flexor retinaculum of wrist misclassified in sensory due to \"retin\" collision."
+    },
+    {
+      "part_id": "FJ1755",
+      "concept_id": "FMA61934",
+      "english_name": "Choroid plexus of cerebral hemisphere",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "nervous",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Cerebral choroid plexus misclassified in sensory due to \"choroid\" collision."
+    },
+    {
+      "part_id": "FJ1803",
+      "concept_id": "FMA61934",
+      "english_name": "Choroid plexus of cerebral hemisphere",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "nervous",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Cerebral choroid plexus misclassified in sensory due to \"choroid\" collision."
+    },
+    {
+      "part_id": "FJ3265",
+      "concept_id": "FMA53646",
+      "english_name": "Left lacrimal bone",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "skeletal",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Lacrimal bone is a facial skull bone misclassified in sensory."
+    },
+    {
+      "part_id": "FJ3371",
+      "concept_id": "FMA53645",
+      "english_name": "Right lacrimal bone",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "skeletal",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Lacrimal bone is a facial skull bone misclassified in sensory."
+    },
+    {
+      "part_id": "FJ1252",
+      "concept_id": "FMA59763",
+      "english_name": "Gingiva of upper jaw",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Oral gingiva mucosa belongs to digestive system, not skeletal."
+    },
+    {
+      "part_id": "FJ1253",
+      "concept_id": "FMA59764",
+      "english_name": "Gingiva of lower jaw",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Oral gingiva mucosa belongs to digestive system, not skeletal."
+    },
+    {
+      "part_id": "FJ1409",
+      "concept_id": "FMA22554",
+      "english_name": "Right fibularis brevis",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1409M",
+      "concept_id": "FMA22555",
+      "english_name": "Left fibularis brevis",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1410",
+      "concept_id": "FMA22552",
+      "english_name": "Right fibularis longus",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1410M",
+      "concept_id": "FMA22553",
+      "english_name": "Left fibularis longus",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1411",
+      "concept_id": "FMA22550",
+      "english_name": "Right fibularis tertius",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1411M",
+      "concept_id": "FMA22551",
+      "english_name": "Left fibularis tertius",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1439",
+      "concept_id": "FMA22544",
+      "english_name": "Right tibialis anterior",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1439M",
+      "concept_id": "FMA22545",
+      "english_name": "Left tibialis anterior",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1440",
+      "concept_id": "FMA65018",
+      "english_name": "Right tibialis posterior",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1440M",
+      "concept_id": "FMA65019",
+      "english_name": "Left tibialis posterior",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1504",
+      "concept_id": "FMA13414",
+      "english_name": "Right subscapularis",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1504M",
+      "concept_id": "FMA13415",
+      "english_name": "Left subscapularis",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1532",
+      "concept_id": "FMA32540",
+      "english_name": "Right levator scapulae",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1532M",
+      "concept_id": "FMA32541",
+      "english_name": "Left levator scapulae",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "muscular",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Limb and shoulder skeletal muscles misclassified in skeletal due to bone root collision."
+    },
+    {
+      "part_id": "FJ1423",
+      "concept_id": "FMA58776",
+      "english_name": "Right iliotibial tract",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "connective",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Iliotibial tract is dense fibrous connective tissue (fascia lata thickening), not skeletal."
+    },
+    {
+      "part_id": "FJ1423M",
+      "concept_id": "FMA58777",
+      "english_name": "Left iliotibial tract",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "connective",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Iliotibial tract is dense fibrous connective tissue (fascia lata thickening), not skeletal."
+    },
+    {
+      "part_id": "FJ2440",
+      "concept_id": "FMA9615",
+      "english_name": "Cricoid cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2554",
+      "concept_id": "FMA59505",
+      "english_name": "Right major alar cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2555",
+      "concept_id": "FMA59506",
+      "english_name": "Left major alar cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2769",
+      "concept_id": "FMA9615",
+      "english_name": "Cricoid cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2773",
+      "concept_id": "FMA55118",
+      "english_name": "Left cuneiform cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2775",
+      "concept_id": "FMA55114",
+      "english_name": "Left arytenoid cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2776",
+      "concept_id": "FMA55116",
+      "english_name": "Left corniculate cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2792",
+      "concept_id": "FMA55113",
+      "english_name": "Right arytenoid cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2793",
+      "concept_id": "FMA55115",
+      "english_name": "Right corniculate cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2795",
+      "concept_id": "FMA55117",
+      "english_name": "Right cuneiform cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ2808",
+      "concept_id": "FMA55099",
+      "english_name": "Thyroid cartilage",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "respiratory",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Laryngeal and nasal cartilages belong to respiratory system."
+    },
+    {
+      "part_id": "FJ1858",
+      "concept_id": "FMA15747",
+      "english_name": "Hepatovenous segment IX",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2409",
+      "concept_id": "FMA15745",
+      "english_name": "Hepatovenous segment VII",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2818",
+      "concept_id": "FMA15739",
+      "english_name": "Hepatovenous segment II",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2819",
+      "concept_id": "FMA15741",
+      "english_name": "Hepatovenous segment III",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2820",
+      "concept_id": "FMA15742",
+      "english_name": "Hepatovenous segment IV",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2821",
+      "concept_id": "FMA15743",
+      "english_name": "Hepatovenous segment V",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2822",
+      "concept_id": "FMA15744",
+      "english_name": "Hepatovenous segment VI",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2823",
+      "concept_id": "FMA15746",
+      "english_name": "Hepatovenous segment VIII",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ2824",
+      "concept_id": "FMA15746",
+      "english_name": "Hepatovenous segment VIII",
+      "field": "system",
+      "oldValue": "venous",
+      "newValue": "digestive",
+      "category": "CRITICAL_WRONG_SYSTEM",
+      "reason": "CRITICAL_WRONG_SYSTEM: Couinaud hepatic liver segments misclassified in venous due to \"venous\" substring in \"Hepatovenous\"."
+    },
+    {
+      "part_id": "FJ1469",
+      "concept_id": "FMA37388",
+      "english_name": "Right flexor pollicis brevis",
+      "field": "name",
+      "oldValue": "Left flexor pollicis brevis",
+      "newValue": "Right flexor pollicis brevis",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-278.6mm (anatomical Right), swapped with FJ1469M."
+    },
+    {
+      "part_id": "FJ1469",
+      "concept_id": "FMA37388",
+      "english_name": "Right flexor pollicis brevis",
+      "field": "conceptId",
+      "oldValue": "FMA37389",
+      "newValue": "FMA37388",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-278.6mm (anatomical Right), swapped with FJ1469M."
+    },
+    {
+      "part_id": "FJ1469M",
+      "concept_id": "FMA37389",
+      "english_name": "Left flexor pollicis brevis",
+      "field": "name",
+      "oldValue": "Right flexor pollicis brevis",
+      "newValue": "Left flexor pollicis brevis",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+278.6mm (anatomical Left), swapped with FJ1469."
+    },
+    {
+      "part_id": "FJ1469M",
+      "concept_id": "FMA37389",
+      "english_name": "Left flexor pollicis brevis",
+      "field": "conceptId",
+      "oldValue": "FMA37388",
+      "newValue": "FMA37389",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+278.6mm (anatomical Left), swapped with FJ1469."
+    },
+    {
+      "part_id": "FJ1735",
+      "concept_id": "FMA73461",
+      "english_name": "Brachium of right superior colliculus",
+      "field": "name",
+      "oldValue": "Brachium of left superior colliculus",
+      "newValue": "Brachium of right superior colliculus",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-10.9mm (anatomical Right), swapped with FJ1736."
+    },
+    {
+      "part_id": "FJ1735",
+      "concept_id": "FMA73461",
+      "english_name": "Brachium of right superior colliculus",
+      "field": "conceptId",
+      "oldValue": "FMA73462",
+      "newValue": "FMA73461",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-10.9mm (anatomical Right), swapped with FJ1736."
+    },
+    {
+      "part_id": "FJ1736",
+      "concept_id": "FMA73462",
+      "english_name": "Brachium of left superior colliculus",
+      "field": "name",
+      "oldValue": "Brachium of right superior colliculus",
+      "newValue": "Brachium of left superior colliculus",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+9.5mm (anatomical Left), swapped with FJ1735."
+    },
+    {
+      "part_id": "FJ1736",
+      "concept_id": "FMA73462",
+      "english_name": "Brachium of left superior colliculus",
+      "field": "conceptId",
+      "oldValue": "FMA73461",
+      "newValue": "FMA73462",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+9.5mm (anatomical Left), swapped with FJ1735."
+    },
+    {
+      "part_id": "FJ2742",
+      "concept_id": "FMA46634",
+      "english_name": "Left middle pharyngeal constrictor",
+      "field": "name",
+      "oldValue": "Right middle pharyngeal constrictor",
+      "newValue": "Left middle pharyngeal constrictor",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+8.5mm (anatomical Left), swapped with FJ2754."
+    },
+    {
+      "part_id": "FJ2742",
+      "concept_id": "FMA46634",
+      "english_name": "Left middle pharyngeal constrictor",
+      "field": "conceptId",
+      "oldValue": "FMA46633",
+      "newValue": "FMA46634",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+8.5mm (anatomical Left), swapped with FJ2754."
+    },
+    {
+      "part_id": "FJ2754",
+      "concept_id": "FMA46633",
+      "english_name": "Right middle pharyngeal constrictor",
+      "field": "name",
+      "oldValue": "Left middle pharyngeal constrictor",
+      "newValue": "Right middle pharyngeal constrictor",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-9.8mm (anatomical Right), swapped with FJ2742."
+    },
+    {
+      "part_id": "FJ2754",
+      "concept_id": "FMA46633",
+      "english_name": "Right middle pharyngeal constrictor",
+      "field": "conceptId",
+      "oldValue": "FMA46634",
+      "newValue": "FMA46633",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-9.8mm (anatomical Right), swapped with FJ2742."
+    },
+    {
+      "part_id": "FJ3493",
+      "concept_id": "FMA4843",
+      "english_name": "Right ascending lumbar vein",
+      "field": "name",
+      "oldValue": "Left ascending lumbar vein",
+      "newValue": "Right ascending lumbar vein",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-17.4mm (anatomical Right), swapped with FJ3589."
+    },
+    {
+      "part_id": "FJ3493",
+      "concept_id": "FMA4843",
+      "english_name": "Right ascending lumbar vein",
+      "field": "conceptId",
+      "oldValue": "FMA4950",
+      "newValue": "FMA4843",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=-17.4mm (anatomical Right), swapped with FJ3589."
+    },
+    {
+      "part_id": "FJ3589",
+      "concept_id": "FMA4950",
+      "english_name": "Left ascending lumbar vein",
+      "field": "name",
+      "oldValue": "Right ascending lumbar vein",
+      "newValue": "Left ascending lumbar vein",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+18.5mm (anatomical Left), swapped with FJ3493."
+    },
+    {
+      "part_id": "FJ3589",
+      "concept_id": "FMA4950",
+      "english_name": "Left ascending lumbar vein",
+      "field": "conceptId",
+      "oldValue": "FMA4843",
+      "newValue": "FMA4950",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+18.5mm (anatomical Left), swapped with FJ3493."
+    },
+    {
+      "part_id": "FJ2190",
+      "concept_id": "FMA44886",
+      "english_name": "Left fibular vein",
+      "field": "name",
+      "oldValue": "Right fibular vein",
+      "newValue": "Left fibular vein",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+77.4mm lies in left leg; reassigned from Right fibular vein (FMA44885) to Left fibular vein (FMA44886)."
+    },
+    {
+      "part_id": "FJ2190",
+      "concept_id": "FMA44886",
+      "english_name": "Left fibular vein",
+      "field": "conceptId",
+      "oldValue": "FMA44885",
+      "newValue": "FMA44886",
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Mesh at X=+77.4mm lies in left leg; reassigned from Right fibular vein (FMA44885) to Left fibular vein (FMA44886)."
+    },
+    {
+      "part_id": "FJ1254",
+      "concept_id": "FMA55704",
+      "english_name": "Left lower first secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1255",
+      "concept_id": "FMA55693",
+      "english_name": "Left lower first secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1256",
+      "concept_id": "FMA55703",
+      "english_name": "Left lower second secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1257",
+      "concept_id": "FMA55692",
+      "english_name": "Left lower second secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1258",
+      "concept_id": "FMA57143",
+      "english_name": "Left lower central secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1259",
+      "concept_id": "FMA57141",
+      "english_name": "Left lower lateral secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1260",
+      "concept_id": "FMA55687",
+      "english_name": "Left lower secondary canine tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1261",
+      "concept_id": "FMA55699",
+      "english_name": "Left upper first secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1262",
+      "concept_id": "FMA55690",
+      "english_name": "Left upper first secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1263",
+      "concept_id": "FMA55700",
+      "english_name": "Left upper second secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1264",
+      "concept_id": "FMA55691",
+      "english_name": "Left upper second secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1265",
+      "concept_id": "FMA55682",
+      "english_name": "Left upper central secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1266",
+      "concept_id": "FMA55683",
+      "english_name": "Left upper lateral secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1267",
+      "concept_id": "FMA55799",
+      "english_name": "Left upper secondary canine tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1268",
+      "concept_id": "FMA55705",
+      "english_name": "Right lower first secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1269",
+      "concept_id": "FMA55694",
+      "english_name": "Right lower first secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1270",
+      "concept_id": "FMA55706",
+      "english_name": "Right lower second secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1271",
+      "concept_id": "FMA55695",
+      "english_name": "Right lower second secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1272",
+      "concept_id": "FMA57142",
+      "english_name": "Right lower central secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1273",
+      "concept_id": "FMA57140",
+      "english_name": "Right lower lateral secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1274",
+      "concept_id": "FMA55686",
+      "english_name": "Right lower secondary canine tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1275",
+      "concept_id": "FMA55697",
+      "english_name": "Right upper second secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1276",
+      "concept_id": "FMA55698",
+      "english_name": "Right upper first secondary molar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1277",
+      "concept_id": "FMA55689",
+      "english_name": "Right upper first secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1278",
+      "concept_id": "FMA55688",
+      "english_name": "Right upper second secondary premolar tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1279",
+      "concept_id": "FMA55681",
+      "english_name": "Right upper central secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1280",
+      "concept_id": "FMA55680",
+      "english_name": "Right upper lateral secondary incisor tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1281",
+      "concept_id": "FMA55798",
+      "english_name": "Right upper secondary canine tooth",
+      "field": "system",
+      "oldValue": "skeletal",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Teeth): Permanent dentition moved from skeletal to digestive per approved convention."
+    },
+    {
+      "part_id": "FJ1291",
+      "concept_id": "FMA49073",
+      "english_name": "Left common tendinous ring",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ1320",
+      "concept_id": "FMA58840",
+      "english_name": "Suspensory ligament of left lens",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ1324",
+      "concept_id": "FMA59092",
+      "english_name": "Tarsal plate of left upper eyelid",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ1328",
+      "concept_id": "FMA59090",
+      "english_name": "Tarsal plate of left lower eyelid",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ1342",
+      "concept_id": "FMA49072",
+      "english_name": "Right common tendinous ring",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ1371",
+      "concept_id": "FMA58839",
+      "english_name": "Suspensory ligament of right lens",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ1375",
+      "concept_id": "FMA59091",
+      "english_name": "Tarsal plate of right upper eyelid",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ1379",
+      "concept_id": "FMA59089",
+      "english_name": "Tarsal plate of right lower eyelid",
+      "field": "system",
+      "oldValue": "sensory",
+      "newValue": "connective",
+      "category": "BORDERLINE_POLICY",
+      "reason": "BORDERLINE_POLICY (Connective/Tendon/Ligament): Orbital fibrous structure unified into connective."
+    },
+    {
+      "part_id": "FJ2762",
+      "concept_id": "FMA46733",
+      "english_name": "Uvular muscle",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "digestive",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Oral/palatal organ): Uvular muscle is an intrinsic soft-palate muscle belonging to digestive oral cavity -> move to digestive."
+    },
+    {
+      "part_id": "FJ2778",
+      "concept_id": "FMA46581",
+      "english_name": "Left lateral crico-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Left lateral crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2780",
+      "concept_id": "FMA46585",
+      "english_name": "Left oblique arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Left oblique arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2782",
+      "concept_id": "FMA46578",
+      "english_name": "Left posterior crico-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Left posterior crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2784",
+      "concept_id": "FMA46590",
+      "english_name": "Left thyro-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Left thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2785",
+      "concept_id": "FMA46590",
+      "english_name": "Left thyro-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Left thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2796",
+      "concept_id": "FMA46580",
+      "english_name": "Right lateral crico-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Right lateral crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2798",
+      "concept_id": "FMA46584",
+      "english_name": "Right oblique arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Right oblique arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2800",
+      "concept_id": "FMA46577",
+      "english_name": "Right posterior crico-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Right posterior crico-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2802",
+      "concept_id": "FMA46589",
+      "english_name": "Right thyro-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Right thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2803",
+      "concept_id": "FMA46589",
+      "english_name": "Right thyro-arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Right thyro-arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    },
+    {
+      "part_id": "FJ2809",
+      "concept_id": "FMA46582",
+      "english_name": "Transverse arytenoid",
+      "field": "system",
+      "oldValue": "muscular",
+      "newValue": "respiratory",
+      "category": "BORDERLINE_POLICY_SPECIAL_MUSCULAR",
+      "reason": "BORDERLINE_POLICY (Larynx): Transverse arytenoid is an intrinsic laryngeal muscle -> move to respiratory."
+    }
+  ],
+  "conceptChanges": [
+    {
+      "concept_id": "FMA37388",
+      "concept_name": "right flexor pollicis brevis",
+      "field": "elements",
+      "oldElements": [
+        "FJ1469M"
+      ],
+      "newElements": [
+        "FJ1469"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile right flexor pollicis brevis concept elements after FJ1469<->FJ1469M swap."
+    },
+    {
+      "concept_id": "FMA37389",
+      "concept_name": "left flexor pollicis brevis",
+      "field": "elements",
+      "oldElements": [
+        "FJ1469"
+      ],
+      "newElements": [
+        "FJ1469M"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile left flexor pollicis brevis concept elements after FJ1469<->FJ1469M swap."
+    },
+    {
+      "concept_id": "FMA73461",
+      "concept_name": "brachium of right superior colliculus",
+      "field": "elements",
+      "oldElements": [
+        "FJ1736"
+      ],
+      "newElements": [
+        "FJ1735"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile brachium of right superior colliculus concept elements after FJ1735<->FJ1736 swap."
+    },
+    {
+      "concept_id": "FMA73462",
+      "concept_name": "brachium of left superior colliculus",
+      "field": "elements",
+      "oldElements": [
+        "FJ1735"
+      ],
+      "newElements": [
+        "FJ1736"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile brachium of left superior colliculus concept elements after FJ1735<->FJ1736 swap."
+    },
+    {
+      "concept_id": "FMA46634",
+      "concept_name": "left middle pharyngeal constrictor",
+      "field": "elements",
+      "oldElements": [
+        "FJ2754"
+      ],
+      "newElements": [
+        "FJ2742"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile left middle pharyngeal constrictor concept elements after FJ2742<->FJ2754 swap."
+    },
+    {
+      "concept_id": "FMA46633",
+      "concept_name": "right middle pharyngeal constrictor",
+      "field": "elements",
+      "oldElements": [
+        "FJ2742"
+      ],
+      "newElements": [
+        "FJ2754"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile right middle pharyngeal constrictor concept elements after FJ2742<->FJ2754 swap."
+    },
+    {
+      "concept_id": "FMA4843",
+      "concept_name": "right ascending lumbar vein",
+      "field": "elements",
+      "oldElements": [
+        "FJ3589"
+      ],
+      "newElements": [
+        "FJ3493"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile right ascending lumbar vein concept elements after FJ3493<->FJ3589 swap."
+    },
+    {
+      "concept_id": "FMA4950",
+      "concept_name": "left ascending lumbar vein",
+      "field": "elements",
+      "oldElements": [
+        "FJ3493"
+      ],
+      "newElements": [
+        "FJ3589"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Reconcile left ascending lumbar vein concept elements after FJ3493<->FJ3589 swap."
+    },
+    {
+      "concept_id": "FMA44885",
+      "concept_name": "right fibular vein",
+      "field": "elements",
+      "oldElements": [
+        "FJ2190",
+        "FJ2194",
+        "FJ2200"
+      ],
+      "newElements": [
+        "FJ2194",
+        "FJ2200"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Remove left-sided FJ2190 from Right fibular vein (FMA44885)."
+    },
+    {
+      "concept_id": "FMA44886",
+      "concept_name": "left fibular vein",
+      "field": "elements",
+      "oldElements": [
+        "FJ2184",
+        "FJ2187"
+      ],
+      "newElements": [
+        "FJ2184",
+        "FJ2187",
+        "FJ2190"
+      ],
+      "category": "LATERALITY_3D",
+      "reason": "LATERALITY_3D: Add left-sided FJ2190 to Left fibular vein (FMA44886) without duplication."
+    }
+  ],
+  "manifestHashUpdates": [
+    {
+      "file": "data/terminology/research/m04b2d-targets.json",
+      "updatedFields": [
+        {
+          "field": "sourceInputs.inputSha256.atlas",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    },
+    {
+      "file": "data/terminology/research/m04b2f/baseline.json",
+      "updatedFields": [
+        {
+          "field": "productionHashes.public/models/atlas.json",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        },
+        {
+          "field": "baselineHashDelta.public/models/atlas.json.expected",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        },
+        {
+          "field": "baselineHashDelta.public/models/atlas.json.current",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    },
+    {
+      "file": "data/terminology/research/m04b2f/input-manifest.json",
+      "updatedFields": [
+        {
+          "field": "atlas.sha256",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        },
+        {
+          "field": "productionHashes.public/models/atlas.json",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        },
+        {
+          "field": "baselineHashDelta.public/models/atlas.json.expected",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        },
+        {
+          "field": "baselineHashDelta.public/models/atlas.json.current",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    },
+    {
+      "file": "data/terminology/research/m04b2f/orchestration-report.json",
+      "updatedFields": [
+        {
+          "field": "productionSafety.public/models/atlas.json",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    },
+    {
+      "file": "data/terminology/research/m04b2f/run-manifest.json",
+      "updatedFields": [
+        {
+          "field": "atlasSha256",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    },
+    {
+      "file": "data/terminology/research/m04b2g/run-manifest.json",
+      "updatedFields": [
+        {
+          "field": "atlas.sha256",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    },
+    {
+      "file": "data/terminology/research/m04b2h/run-manifest.json",
+      "updatedFields": [
+        {
+          "field": "atlas.sha256",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    },
+    {
+      "file": "data/terminology/research/m04b2i/run-manifest.json",
+      "updatedFields": [
+        {
+          "field": "atlas.sha256",
+          "oldValue": "c359f4bcd2cba90b7411d66d5e9fc04dc81294d46cd5c1e8b212c824f2e5bbee",
+          "newValue": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
+        }
+      ]
+    }
+  ]
+}

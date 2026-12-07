@@ -169,7 +169,7 @@ const BEST_EFFORT_TOKENS = {
   of: 'của', branch: 'nhánh', segment: 'đoạn', segmental: 'phân đoạn', part: 'phần', subdivision: 'phân khu', set: 'tập hợp', tributary: 'nhánh đổ vào', tree: 'cây', vascular: 'mạch máu', variant: 'biến thể', anastomosis: 'miệng nối', arch: 'cung', conus: 'nón', ventricular: 'thất', interventricular: 'liên thất', septal: 'vách', coronary: 'vành', common: 'chung', anterior: 'trước', posterior: 'sau', superior: 'trên', inferior: 'dưới', lateral: 'bên', medial: 'giữa', internal: 'trong', external: 'ngoài', proximal: 'gần', distal: 'xa', superficial: 'nông', deep: 'sâu',
   artery: 'động mạch', arterial: 'động mạch', arteries: 'động mạch', vein: 'tĩnh mạch', veins: 'tĩnh mạch', venous: 'tĩnh mạch', nerve: 'thần kinh', muscle: 'cơ', musculature: 'cơ', bone: 'xương', ligament: 'dây chằng', tendon: 'gân', cartilage: 'sụn', fascia: 'mạc', membrane: 'màng', gland: 'tuyến', organ: 'cơ quan', component: 'thành phần', tissue: 'mô',
   hepatic: 'gan', liver: 'gan', palmar: 'gan tay', phalanx: 'đốt ngón', cerebral: 'não', cerebellar: 'tiểu não', cerebral: 'não', finger: 'ngón tay', toe: 'ngón chân', digital: 'ngón', secondary: 'thứ cấp', tooth: 'răng', proper: 'chính', bronchial: 'phế quản', bronchopulmonary: 'phế quản-phổi', pulmonary: 'phổi', hemiazygos: 'bán đơn', azygos: 'đơn', accessory: 'phụ',
-  foot: 'bàn chân', hand: 'bàn tay', upper: 'trên', lower: 'dưới', middle: 'giữa', first: 'thứ nhất', second: 'thứ hai', third: 'ba', fourth: 'tư', fifth: 'năm', sixth: 'sáu', seventh: 'bảy', eighth: 'tám', ninth: 'chín', tenth: 'mười', eleventh: 'mười một', twelfth: 'mười hai',
+  foot: 'bàn chân', hand: 'bàn tay', upper: 'trên', lower: 'dưới', middle: 'giữa', first: 'thứ nhất', second: 'thứ hai', third: 'thứ ba', fourth: 'thứ tư', fifth: 'thứ năm', sixth: 'thứ sáu', seventh: 'thứ bảy', eighth: 'thứ tám', ninth: 'thứ chín', tenth: 'thứ mười', eleventh: 'thứ mười một', twelfth: 'thứ mười hai',
   rib: 'xương sườn', vertebra: 'đốt sống', thoracic: 'ngực', lumbar: 'thắt lưng', cervical: 'cổ', zone: 'vùng', region: 'vùng', neuraxis: 'trục thần kinh', symphysis: 'khớp', compartment: 'khoang', acromial: 'mỏm cùng vai', digiti: 'ngón', minimi: 'út', basal: 'đáy', apical: 'đỉnh', lobe: 'thùy', lobar: 'thùy', segmental: 'phân đoạn', subsegmental: 'dưới phân đoạn', portal: 'cửa', renal: 'thận', biliary: 'mật',
   flexor: 'gấp', plantar: 'gan chân', disk: 'đĩa', intervertebral: 'gian đốt sống', lumbar: 'thắt lưng', limb: 'chi', symphysis: 'khớp', deep: 'sâu', proper: 'chính',
   flexor: 'gấp', extensor: 'duỗi', adductor: 'khép', abductor: 'dạng', pronator: 'sấp', supinator: 'ngửa', rotator: 'xoay', constrictor: 'khít',
@@ -235,7 +235,11 @@ function qualityFindings(english, vietnamese) {
   if (/\b(artery|arteries|vein|veins|nerve|muscle|bone|ligament|tendon|cartilage|fascia|gland|arterial|venous)\b/i.test(vi)) findings.push('ENGLISH_VIETNAMESE_MIXTURE');
   if (/\b(left|right)\b/i.test(en) && !/\b(phải|trái)\b/.test(vi)) findings.push('MISSING_LATERALITY');
   if (/\b(superior|inferior)\b/i.test(en) && !/\b(trên|dưới)\b/.test(vi)) findings.push('MISSING_SUPERIOR_INFERIOR');
-  if (/\b(anterior|posterior)\b/i.test(en) && !/\b(trước|sau)\b/.test(vi)) findings.push('MISSING_ANTERIOR_POSTERIOR');
+  if (/\b(anterior|posterior)\b/i.test(en)) {
+    const hasAnteriorChamber = /\banterior chamber\b/i.test(en) && /\btiền phòng\b/iu.test(vi);
+    const hasPosteriorChamber = /\bposterior chamber\b/i.test(en) && /\bhậu phòng\b/iu.test(vi);
+    if (!/\b(trước|sau)\b/.test(vi) && !hasAnteriorChamber && !hasPosteriorChamber) findings.push('MISSING_ANTERIOR_POSTERIOR');
+  }
   const hasLeft = /\bleft\b/i.test(en), hasRight = /\bright\b/i.test(en), hasTrai = /\btrái\b/.test(vi), hasPhai = /\bphải\b/.test(vi);
   if (hasLeft && !hasRight && hasPhai && !hasTrai) findings.push('REVERSED_LEFT_RIGHT');
   if (hasRight && !hasLeft && hasTrai && !hasPhai) findings.push('REVERSED_LEFT_RIGHT');
