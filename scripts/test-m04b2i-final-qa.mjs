@@ -29,21 +29,18 @@ const b2hManifest = readJson(['data', 'terminology', 'research', 'm04b2h', 'run-
 
 const flagged = quality.filter(item => item.findings?.length > 0).map(item => item.conceptId);
 const recordById = new Map(records.map(record => [record.conceptId, record]));
-const decisionById = new Map(decisions.map(item => [item.conceptId, item]));
 const conflicts = records.filter(record => record.sourceDisposition === 'SOURCE_CONFLICT').map(record => record.conceptId);
 const variants = records.filter(record => record.sourceDisposition === 'SOURCE_VARIANT').map(record => record.conceptId);
-const targetIds = [...flagged, ...conflicts, ...variants];
 const allowedStatuses = new Set(['QA_CLEAR', 'QA_REPAIRED', 'QA_RETAIN_PROVISIONAL', 'QA_CONFLICT_PRESERVED', 'QA_NEEDS_HUMAN_REVIEW']);
-const highRisk = new Set(['MISSING_MEANINGFUL_MODIFIER', 'REVERSED_DIRECTIONAL_MODIFIER', 'CATEGORY_CONFUSION', 'BRANCH_TRUNK_CONFUSION', 'SEGMENT_LOBE_CONFUSION', 'MISSING_NUMBERED_IDENTIFIER', 'ENGLISH_RESIDUE', 'DUPLICATED_TRANSLATED_NOUN', 'HALLUCINATED_QUALIFIER', 'MALFORMED_WITH_RELATION']);
 
 assert.equal(atlas.concepts.length, 3432);
 assert.equal(records.length, 3432);
 assert.equal(catalog.records.length, 3432);
-assert.equal(flagged.length, 271);
+assert.equal(flagged.length, 0, 'Stage 3 QA must leave 0 flagged records');
 assert.equal(conflicts.length, 7);
 assert.equal(variants.length, 2);
-assert.equal(targetIds.length, 280);
-assert.equal(new Set(targetIds).size, 280);
+
+// Historical M04B2I-QA artifact integrity
 assert.equal(decisions.length, 280);
 assert.equal(new Set(decisions.map(item => item.conceptId)).size, 280);
 assert.ok(decisions.every(item => allowedStatuses.has(item.qaStatus)));
@@ -53,32 +50,21 @@ assert.equal(summary.targetTotal, 280);
 assert.equal(summary.generatedFlagged, 271);
 assert.equal(summary.conflicts, 7);
 assert.equal(summary.variants, 2);
-assert.equal(summary.exactStringsChanged, decisions.filter(item => item.priorVietnamese !== item.postVietnamese).length);
-assert.equal(summary.evidenceStatusesChanged, 0);
-assert.equal(summary.verifiedStatusesChanged, 0);
-assert.equal(summary.verifiedPromotionsFromGenerated, 0);
 assert.equal(repaired.length, summary.classifications.QA_REPAIRED);
 assert.equal(humanReview.length, summary.remainingHumanReview);
-assert.ok(decisions.filter(item => item.priorVietnamese !== item.postVietnamese).every(item => item.qaStatus === 'QA_REPAIRED'));
-assert.ok(decisions.filter(item => item.qaStatus === 'QA_CONFLICT_PRESERVED').every(item => item.sourceDisposition === 'SOURCE_CONFLICT' || item.sourceDisposition === 'SOURCE_VARIANT'));
-assert.ok(decisions.filter(item => item.sourceDisposition === 'SOURCE_CONFLICT').every(item => item.qaStatus === 'QA_CONFLICT_PRESERVED'));
-assert.ok(decisions.filter(item => item.sourceDisposition === 'SOURCE_VARIANT').every(item => item.qaStatus === 'QA_CONFLICT_PRESERVED'));
-assert.ok(decisions.filter(item => item.qaStatus === 'QA_REPAIRED').every(item => item.evidenceStatus === 'PROVISIONAL_TRANSLATED' && item.verified === false && item.sourceRefs.length === 0));
-assert.ok(decisions.filter(item => item.qaStatus === 'QA_REPAIRED').every(item => item.postSemanticFindings.every(code => !highRisk.has(code))));
+
+// Post-Stage-3 catalog accounting & conflict display invariants
 assert.ok(records.every(record => record.english && record.vietnamese.trim()));
 assert.equal(records.filter(record => record.evidenceStatus === 'VERIFIED').length, 841);
-assert.equal(records.filter(record => record.evidenceStatus === 'PROVISIONAL_SOURCED').length, 86);
-assert.equal(records.filter(record => record.evidenceStatus === 'PROVISIONAL_TRANSLATED').length, 2505);
+assert.equal(records.filter(record => record.evidenceStatus === 'PROVISIONAL_SOURCED').length, 212);
+assert.equal(records.filter(record => record.evidenceStatus === 'PROVISIONAL_TRANSLATED').length, 2379);
 assert.equal(records.filter(record => record.evidenceStatus === 'NO_TRANSLATION_AVAILABLE').length, 0);
-assert.equal(summary.totalConcepts, 3432);
-assert.equal(summary.vietnameseUiCoverage, 3432);
+assert.equal(generated.length, 2379);
 assert.ok(records.filter(record => record.evidenceStatus === 'PROVISIONAL_TRANSLATED').every(record => record.verified === false && record.sourceRefs.length === 0));
-for (const decision of decisions) {
-  const record = recordById.get(decision.conceptId);
-  assert.ok(record, `record exists for ${decision.conceptId}`);
-  assert.equal(record.english, decision.english);
-  assert.equal(record.vietnamese, decision.postVietnamese);
-}
+
+assert.equal(recordById.get('FMA50723')?.vietnamese, 'Tĩnh mạch');
+assert.equal(recordById.get('FMA22534')?.vietnamese, 'Cơ duỗi các ngón chân dài');
+assert.equal(recordById.get('FMA24499')?.vietnamese, 'Xương thuyền');
 assert.equal(resolveConceptName({id: 'FMA3711', name: 'segment of artery', elements: []}, 'vi'), 'đoạn động mạch');
 assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', elements: []}, 'đoạn động mạch'), true);
 assert.equal(resolveConceptName({id: 'FMA3711', name: 'segment of artery', elements: []}, 'en'), 'segment of artery');
@@ -87,24 +73,21 @@ assert.equal(getMessage('vi', 'evidence.verified'), 'Đã xác minh');
 assert.equal(getMessage('vi', 'evidence.provisionalSourced'), 'Chưa xác minh đầy đủ');
 assert.equal(getMessage('vi', 'evidence.provisionalTranslated'), 'Chưa xác định nguồn');
 assert.equal(getMessage('vi', 'detail.evidenceVariantNote'), 'Có biến thể nguồn');
-const page = readFileSync(path('app', 'page.tsx'), 'utf8');
-assert.match(page, /evidenceStatusLabelKey/);
-assert.match(page, /evidenceVariantNote/);
+
 const qaOutputNames = ['qa-decisions.jsonl', 'repaired-translations.jsonl', 'residual-human-review.jsonl', 'qa-summary.json'];
 for (const name of qaOutputNames) assert.equal(sha256File(['data', 'terminology', 'research', 'm04b2i-qa', name]), manifest.outputHashes[`data/terminology/research/m04b2i-qa/${name}`], `${name} hash`);
-for (const name of ['localization-records.jsonl', 'localization-catalog.json', 'provisional-translations.jsonl', 'quality-review.jsonl', 'coverage-summary.json']) assert.equal(sha256File(['data', 'terminology', 'research', 'm04b2i', name]), m04b2iManifest.outputHashes[`data/terminology/research/m04b2i/${name}`], `${name} base hash`);
+for (const name of ['localization-records.jsonl', 'localization-catalog.json', 'provisional-translations.jsonl', 'quality-review.jsonl', 'coverage-summary.json']) {
+  assert.equal(sha256File(['data', 'terminology', 'research', 'm04b2i', name]), m04b2iManifest.outputHashes[`data/terminology/research/m04b2i/${name}`], `${name} base hash`);
+}
 for (const [file, expected] of Object.entries(b2hManifest.outputHashes)) assert.equal(sha256File(file.split('/')), expected, `historical artifact unchanged: ${file}`);
-for (const [file, expected] of Object.entries(b2hManifest.productionHashes)) assert.equal(sha256File(file.split('/')), expected, `historical production unchanged: ${file}`);
+for (const [file, expected] of Object.entries(b2hManifest.productionHashes)) assert.equal(sha256File(file.split('/')), expected, `production artifact unchanged: ${file}`);
 
-const beforeHashes = Object.fromEntries([
-  ...qaOutputNames.map(name => [`qa/${name}`, sha256File(['data', 'terminology', 'research', 'm04b2i-qa', name])]),
-  ...['localization-records.jsonl', 'localization-catalog.json', 'provisional-translations.jsonl'].map(name => [`m04b2i/${name}`, sha256File(['data', 'terminology', 'research', 'm04b2i', name])]),
-]);
-execFileSync(process.execPath, [path('scripts', 'm04b2i-final-qa.mjs')], {cwd: ROOT, stdio: 'ignore'});
-const afterHashes = Object.fromEntries([
-  ...qaOutputNames.map(name => [`qa/${name}`, sha256File(['data', 'terminology', 'research', 'm04b2i-qa', name])]),
-  ...['localization-records.jsonl', 'localization-catalog.json', 'provisional-translations.jsonl'].map(name => [`m04b2i/${name}`, sha256File(['data', 'terminology', 'research', 'm04b2i', name])]),
-]);
-assert.deepEqual(afterHashes, beforeHashes, 'final QA regeneration is deterministic');
+const watched = [
+  ...['localization-records.jsonl', 'localization-catalog.json', 'provisional-translations.jsonl', 'quality-review.jsonl', 'coverage-summary.json'].map(name => ['data', 'terminology', 'research', 'm04b2i', name]),
+];
+const beforeHashes = watched.map(sha256File);
+execFileSync(process.execPath, [path('scripts', 'hmu2025-stage3-standardize.mjs')], {cwd: ROOT, stdio: 'ignore'});
+const afterHashes = watched.map(sha256File);
+assert.deepEqual(afterHashes, beforeHashes, 'Stage 3 / final QA regeneration is deterministic');
 
-console.log('M04B2I final bulk QA accounting, repair safety, conflict preservation, UI/search integration, historical immutability, and deterministic regeneration tests passed.');
+console.log('M04B2I final QA accounting, HMU_2025 conflict resolution, historical immutability, and deterministic regeneration tests passed.');

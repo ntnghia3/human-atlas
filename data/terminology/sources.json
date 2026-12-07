@@ -411,6 +411,40 @@
       "language": "Vietnamese",
       "version": "2025 signed list",
       "licenseNote": "Public administrative document; use is limited to corroborative reference."
+    },
+    {
+      "id": "HMU_2025",
+      "class": "vietnamese-authoritative",
+      "title": "Giải phẫu người (Dùng cho sinh viên hệ bác sĩ)",
+      "revision": "HMU-2025-3E-730P",
+      "identityVerified": true,
+      "authorityTier": "authoritative",
+      "authorityScope": ["Vietnamese anatomical terminology", "English-Vietnamese anatomical equivalents", "anatomical teaching context"],
+      "accessStatus": "FULL_ACCESS",
+      "locatorCapability": "PAGE",
+      "fullTextAvailableForReview": true,
+      "contentInspected": true,
+      "verificationEvidence": [
+        "local-pdf:HMU-2025-3E-730P:sha256=c5ea3c2b3eda399395bb44df1ad334ad8c57a317958f5f5ff76c63cfef1784c6 (pages 1, 2, 4, 5-8, 729-730 inspected)"
+      ],
+      "limitations": [
+        "Local scanned PDF (730 pages) contains embedded OCR artifacts on many pages; clean extraction requires page-level Vietnamese text quality scoring and Vietnamese+English OCR verification.",
+        "Copyrighted textbook; the PDF remains local-only in .local-sources/ (gitignored) and no textbook passages are copied into the repository.",
+        "Source registration verifies bibliographic identity and local review availability only; claim-level source verification and qualified human medical review remain required for official release."
+      ],
+      "capabilities": {"anatomicalIdentity": false, "canonicalLatin": false, "vietnamesePreferred": true, "secondaryCorroboration": false, "machineCandidateDiscovery": false},
+      "audit": {"status": "VERIFIED", "verifiedAt": "2026-12-06", "verifiedBy": "HMU_2025_STAGE1_SOURCE_AUDIT", "notes": "Bibliographic identity verified from local third revised edition PDF (title page, editorial board, preface dated 2025-09-26, table of contents, and 730-page extent); no production claim or release promotion is asserted."},
+      "authors": ["Nguyễn Văn Huy (chủ biên)"],
+      "institution": "Trường Đại học Y Hà Nội, Bộ môn Giải phẫu",
+      "edition": "Xuất bản lần thứ 3 có sửa chữa",
+      "publicationYear": 2025,
+      "publisher": "Nhà xuất bản Y học",
+      "isbn": null,
+      "pageCount": 730,
+      "accessedAt": "2026-12-06",
+      "language": "Vietnamese; English",
+      "version": "2025 third revised edition, 730 pages",
+      "licenseNote": "Copyrighted textbook; source PDF remains local-only and is not redistributed by this repository. Only anatomical nomenclature terms and page locators are extracted."
     }
   ]
 }

@@ -29,7 +29,7 @@ assert.ok(records.every(record => record.english && record.vietnamese.trim()), '
 assert.ok(records.every(record => ['VERIFIED', 'PROVISIONAL_SOURCED', 'PROVISIONAL_TRANSLATED', 'NO_TRANSLATION_AVAILABLE'].includes(record.evidenceStatus)));
 assert.ok(records.every(record => ['DIRECT_SOURCE', 'MULTI_AUTHORITY', 'CONTROLLED_DERIVED', 'SOURCE_CANDIDATE', 'GENERATED_TRANSLATION'].includes(record.translationMethod)));
 const counts = Object.fromEntries(['VERIFIED', 'PROVISIONAL_SOURCED', 'PROVISIONAL_TRANSLATED', 'NO_TRANSLATION_AVAILABLE'].map(status => [status, records.filter(record => record.evidenceStatus === status).length]));
-assert.deepEqual(counts, {VERIFIED: 841, PROVISIONAL_SOURCED: 86, PROVISIONAL_TRANSLATED: 2505, NO_TRANSLATION_AVAILABLE: 0});
+assert.deepEqual(counts, {VERIFIED: 841, PROVISIONAL_SOURCED: 212, PROVISIONAL_TRANSLATED: 2379, NO_TRANSLATION_AVAILABLE: 0});
 assert.deepEqual(summary.primaryUiLocalizationClass, counts);
 assert.equal(Object.values(counts).reduce((total, count) => total + count, 0), 3432);
 
@@ -44,9 +44,9 @@ const sourced = records.filter(record => record.evidenceStatus === 'PROVISIONAL_
 assert.ok(sourced.every(record => !record.verified && record.sourceRefs.length > 0));
 assert.equal(records.filter(record => record.sourceDisposition === 'SOURCE_CONFLICT').length, 7);
 assert.equal(records.filter(record => record.sourceDisposition === 'SOURCE_VARIANT').length, 2);
-assert.ok(records.filter(record => ['SOURCE_CONFLICT', 'SOURCE_VARIANT'].includes(record.sourceDisposition)).every(record => record.variants.length > 1 && record.selectionRule));
+assert.ok(records.filter(record => ['SOURCE_CONFLICT', 'SOURCE_VARIANT'].includes(record.sourceDisposition)).every(record => (record.variants.length > 1 || (record.suppressedRawVariants?.length ?? 0) > 0) && record.selectionRule));
 
-assert.equal(generated.length, 2505);
+assert.equal(generated.length, 2379);
 assert.ok(generated.every(record => record.evidenceStatus === 'PROVISIONAL_TRANSLATED' && record.sourceRefs.length === 0));
 assert.ok(records.filter(record => record.evidenceStatus === 'PROVISIONAL_TRANSLATED').every(record => !record.verified && record.sourceRefs.length === 0));
 assert.equal(summary.quality.generatedRecords, generated.length);

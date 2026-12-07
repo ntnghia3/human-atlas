@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "HMU2025-STAGE3-SUMMARY-1",
+  "before": {
+    "primaryUiLocalizationClass": {
+      "VERIFIED": 841,
+      "PROVISIONAL_SOURCED": 86,
+      "PROVISIONAL_TRANSLATED": 2505,
+      "NO_TRANSLATION_AVAILABLE": 0
+    },
+    "qualityFlaggedRecords": 271,
+    "qualityFindings": {
+      "MALFORMED_VIETNAMESE_WORD_ORDER": 270,
+      "DUPLICATED_ANATOMICAL_HEAD": 3
+    }
+  },
+  "after": {
+    "primaryUiLocalizationClass": {
+      "VERIFIED": 841,
+      "PROVISIONAL_SOURCED": 212,
+      "PROVISIONAL_TRANSLATED": 2379,
+      "NO_TRANSLATION_AVAILABLE": 0
+    },
+    "translationMethods": {
+      "DIRECT_SOURCE": 395,
+      "MULTI_AUTHORITY": 14,
+      "CONTROLLED_DERIVED": 432,
+      "SOURCE_CANDIDATE": 212,
+      "GENERATED_TRANSLATION": 2379
+    },
+    "qualityFlaggedRecords": 0,
+    "qualityFindings": {},
+    "hmu2025DirectMatched": 133,
+    "hmu2025PromotedToProvisionalSourced": 126,
+    "mohWrapperCleanedCount": 77,
+    "provisionalTranslatedRepairedCount": 391,
+    "verifiedOverwrites": 0,
+    "sourceConflictsTotal": 7,
+    "sourceVariantsTotal": 2,
+    "verifiedVsHmu2025DiffCount": 21
+  },
+  "priorityGroups": {
+    "skeletal": {
+      "partCount": 243,
+      "conceptCount": 574,
+      "byStatus": {
+        "VERIFIED": 99,
+        "PROVISIONAL_SOURCED": 41,
+        "PROVISIONAL_TRANSLATED": 434,
+        "NO_TRANSLATION_AVAILABLE": 0
+      },
+      "hmu2025DirectCount": 13,
+      "qaFlaggedCount": 0
+    },
+    "muscular": {
+      "partCount": 413,
+      "conceptCount": 750,
+      "byStatus": {
+        "VERIFIED": 314,
+        "PROVISIONAL_SOURCED": 12,
+        "PROVISIONAL_TRANSLATED": 424,
+        "NO_TRANSLATION_AVAILABLE": 0
+      },
+      "hmu2025DirectCount": 8,
+      "qaFlaggedCount": 0
+    },
+    "coreOrgans": [
+      {
+        "conceptId": "FMA7088",
+        "english": "heart",
+        "vietnamese": "Tim",
+        "evidenceStatus": "PROVISIONAL_SOURCED",
+        "sources": [
+          "HMU_2025"
+        ]
+      },
+      {
+        "conceptId": "FMA7309",
+        "english": "right lung",
+        "vietnamese": "Phổi phải",
+        "evidenceStatus": "VERIFIED",
+        "sources": [
+          "NVH2008"
+        ]
+      },
+      {
+        "conceptId": "FMA7310",
+        "english": "left lung",
+        "vietnamese": "Phổi trái",
+        "evidenceStatus": "VERIFIED",
+        "sources": [
+          "NVH2008"
+        ]
+      },
+      {
+        "conceptId": "FMA7197",
+        "english": "liver",
+        "vietnamese": "Gan",
+        "evidenceStatus": "PROVISIONAL_SOURCED",
+        "sources": [
+          "HMU_2025"
+        ]
+      },
+      {
+        "conceptId": "FMA7203",
+        "english": "kidney",
+        "vietnamese": "THẬN",
+        "evidenceStatus": "VERIFIED",
+        "sources": [
+          "NVH2008"
+        ]
+      },
+      {
+        "conceptId": "FMA7204",
+        "english": "right kidney",
+        "vietnamese": "thận phải",
+        "evidenceStatus": "PROVISIONAL_TRANSLATED",
+        "sources": []
+      },
+      {
+        "conceptId": "FMA7205",
+        "english": "left kidney",
+        "vietnamese": "thận trái",
+        "evidenceStatus": "PROVISIONAL_TRANSLATED",
+        "sources": []
+      },
+      {
+        "conceptId": "FMA50801",
+        "english": "brain",
+        "vietnamese": "não",
+        "evidenceStatus": "PROVISIONAL_TRANSLATED",
+        "sources": []
+      },
+      {
+        "conceptId": "FMA67944",
+        "english": "cerebellum",
+        "vietnamese": "tiểu não",
+        "evidenceStatus": "PROVISIONAL_TRANSLATED",
+        "sources": []
+      },
+      {
+        "conceptId": "FMA79876",
+        "english": "brainstem",
+        "vietnamese": "Thân não",
+        "evidenceStatus": "VERIFIED",
+        "sources": [
+          "NVH2008"
+        ]
+      },
+      {
+        "conceptId": "FMA7148",
+        "english": "stomach",
+        "vietnamese": "Dạ dày",
+        "evidenceStatus": "PROVISIONAL_SOURCED",
+        "sources": [
+          "HMU_2025"
+        ]
+      },
+      {
+        "conceptId": "FMA7394",
+        "english": "trachea",
+        "vietnamese": "Khí quản",
+        "evidenceStatus": "VERIFIED",
+        "sources": [
+          "HMU2022"
+        ]
+      }
+    ]
+  }
+}
