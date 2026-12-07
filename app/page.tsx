@@ -57,12 +57,12 @@ const viewMessageKeys: Record<View, MessageKey> = {
   side: 'camera.side',
   back: 'camera.back',
 };
-const viewChoices: {view: View; symbol: string}[] = [
+const viewChoices: {view: View; symbolKey?: MessageKey; symbol?: string}[] = [
   {view: 'three-quarter', symbol: '¾'},
-  {view: 'anterior', symbol: 'A'},
-  {view: 'posterior', symbol: 'P'},
-  {view: 'left-lateral', symbol: 'L'},
-  {view: 'right-lateral', symbol: 'R'},
+  {view: 'anterior', symbolKey: 'camera.symbolFront'},
+  {view: 'posterior', symbolKey: 'camera.symbolBack'},
+  {view: 'left-lateral', symbolKey: 'camera.symbolLeft'},
+  {view: 'right-lateral', symbolKey: 'camera.symbolRight'},
 ];
 const sceneErrorMessageKeys: Record<SceneError, MessageKey> = {
   webgl: 'errors.webgl',
@@ -255,10 +255,19 @@ export default function Home() {
   const languageRef = useRef(language);
   languageRef.current = language;
   const t: Translator = (key, values) => translate(language, key, values);
+  const formatNumber = (value: number) => value.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US');
 
   useEffect(() => {
     persistLanguage(language);
     document.documentElement.lang = language;
+    document.title = translate(language, 'meta.title');
+    setError(current => {
+      if (!current) return current;
+      for (const key of Object.values(sceneErrorMessageKeys)) {
+        if (LANGUAGES.some(code => translate(code, key) === current)) return translate(language, key);
+      }
+      return current;
+    });
   }, [language]);
 
   useEffect(() => {
@@ -609,22 +618,22 @@ export default function Home() {
         <header className="identity">
           <div className="eyebrow"><span className="status-dot"/> {t('brand.interactiveAnatomy')}</div>
           <h1>{t('brand.name')}<Badge variant="outline" className="edition">3D</Badge></h1>
-          <div className="identity-meta">{t('identity.modeledPieces', {count: atlas ? atlas.parts.length.toLocaleString() : '2,234'})} <span>·</span> {t('identity.source')}</div>
+          <div className="identity-meta">{t('identity.modeledPieces', {count: formatNumber(atlas ? atlas.parts.length : 2234)})} <span>·</span> {t('identity.source')}</div>
         </header>
         <div className="header-controls">
           <div className="language-switcher" role="group" aria-label={t('language.label')}>
-            {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
+            {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} title={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
           </div>
           <nav className="top-actions" aria-label={t('navigation.explorerPanels')}>
-            <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
+            <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')} title={t('controls.searchShortcut')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
             <Button ref={savedTrigger} variant="ghost" className={`icon-button ${panel === 'saved' ? 'active' : ''}`} aria-expanded={panel === 'saved'} onClick={() => openPanel('saved')} aria-label={t('saved.title')} title={t('saved.title')}><Bookmark size={18}/></Button>
             {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
-            <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
+            <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} title={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
           </nav>
         </div>
       </div>
       <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
-          <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{activeSystems.length}</Badge></div>
+          <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')} title={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{formatNumber(activeSystems.length)}</Badge></div>
         <div className="layer-presets">
           <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
           <Button variant="ghost" aria-pressed={state.visible.length === 1 && state.visible[0] === 'skeletal'} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: ['skeletal']}))}>{t('controls.skeleton')}</Button>
@@ -632,21 +641,21 @@ export default function Home() {
         </div>
         <div className="system-list">
           {activeSystems.map(item => <div className={`system-row ${state.visible.includes(item.id) ? 'enabled' : ''}`} key={item.id}>
-            <Button variant="ghost" className="system-name" title={t('controls.showOnlySystem')} onClick={() => setState(current => ({...current, visible: [item.id], isolate: false, selected: [], individualSelection: null}))}><span className="system-dot" style={{background: item.color}}/>{displaySystemName(item)}<span className="system-count">{counts[item.id]}</span></Button>
+            <Button variant="ghost" className="system-name" title={t('controls.showOnlySystem')} onClick={() => setState(current => ({...current, visible: [item.id], isolate: false, selected: [], individualSelection: null}))}><span className="system-dot" style={{background: item.color}}/>{displaySystemName(item)}<span className="system-count">{formatNumber(counts[item.id])}</span></Button>
             <Switch checked={state.visible.includes(item.id)} onCheckedChange={() => toggle(item.id)} aria-label={t('controls.toggleSystem', {system: displaySystemName(item)})}/>
           </div>)}
         </div>
-        <div className="panel-foot"><span>{t('controls.piecesVisible', {count: visibleCount.toLocaleString()})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false}))}>{t('controls.hideAll')}</Button></div>
+        <div className="panel-foot"><span>{t('controls.piecesVisible', {count: formatNumber(visibleCount)})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false}))}>{t('controls.hideAll')}</Button></div>
       </section>
       <div className="compact-controls">
       <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
         <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
-          <span>{orientation.leftOnScreenRight ? 'R' : 'L'}</span><i/><span>{orientation.leftOnScreenRight ? 'L' : 'R'}</span>
+          <span>{t(orientation.leftOnScreenRight ? 'camera.sideRightShort' : 'camera.sideLeftShort')}</span><i/><span>{t(orientation.leftOnScreenRight ? 'camera.sideLeftShort' : 'camera.sideRightShort')}</span>
         </div>
-        <Button ref={cameraTrigger} variant="ghost" className={`mobile-camera-trigger ${effectivePan ? 'pan-active' : ''}`} aria-label={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
+        <Button ref={cameraTrigger} variant="ghost" className={`mobile-camera-trigger ${effectivePan ? 'pan-active' : ''}`} aria-label={t('camera.controls')} title={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
         <div id="camera-control-panel" className="camera-control-panel">
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.directions')}</span><div className="camera-direction-buttons">
-            {viewChoices.map(({view, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbol}</span></Button>)}
+            {viewChoices.map(({view, symbolKey, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={state.explode > .8 && view !== 'anterior' ? t('camera.viewLockedExploded') : t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbolKey ? t(symbolKey) : symbol}</span></Button>)}
           </div></div>
           <i className="camera-control-divider"/>
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.actions')}</span><div className="camera-action-buttons">
@@ -654,13 +663,13 @@ export default function Home() {
             <Button variant="ghost" aria-label={t('camera.zoomIn')} title={t('camera.zoomIn')} onClick={() => zoom(1)}><ZoomIn size={18}/></Button>
             <Button variant="ghost" aria-label={t('camera.zoomOut')} title={t('camera.zoomOut')} onClick={() => zoom(-1)}><ZoomOut size={18}/></Button>
             <Button variant="ghost" aria-label={t('camera.focusSelection')} title={t('camera.focusSelection')} disabled={!state.selected.length} onClick={focusSelection}><Focus size={18}/></Button>
-            <Button variant="ghost" disabled={state.explode >= .4} aria-label={t(state.rotate ? 'camera.pause' : 'camera.rotate')} title={t('camera.autoRotate')} className={state.rotate ? 'active' : ''} onClick={() => {closeCameraMenu(true); setState(current => ({...current, rotate: !current.rotate}));}}>{state.rotate ? <Pause size={17}/> : <RotateCw size={18}/>}</Button>
-            <Button variant="ghost" aria-label={t('controls.resetViewLayers')} title={t('controls.reset')} onClick={reset}><RotateCcw size={17}/></Button>
+            <Button variant="ghost" disabled={state.explode >= .4} aria-label={t(state.rotate ? 'camera.pause' : 'camera.rotate')} title={t(state.rotate ? 'camera.pause' : 'camera.autoRotate')} className={state.rotate ? 'active' : ''} onClick={() => {closeCameraMenu(true); setState(current => ({...current, rotate: !current.rotate}));}}>{state.rotate ? <Pause size={17}/> : <RotateCw size={18}/>}</Button>
+            <Button variant="ghost" aria-label={t('controls.resetViewLayers')} title={t('controls.resetViewLayers')} onClick={reset}><RotateCcw size={17}/></Button>
           </div></div>
         </div>
       </nav>
       {panel === 'search' && <section className="search-panel glass" aria-label={t('controls.search')}>
-        <div className="panel-heading"><span>{t('controls.search')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('search.close')}><X size={18}/></Button></div>
+        <div className="panel-heading"><span>{t('controls.search')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('search.close')} title={t('search.close')}><X size={18}/></Button></div>
         <Combobox<Concept> items={results} value={null} onValueChange={value => {if (value) choose(value);}} inputValue={query} onInputValueChange={setQuery} itemToStringLabel={concept => resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)} filter={null} open onOpenChange={open => {if (!open) setPanel(null);}}>
           <ComboboxInput autoFocus placeholder={t('search.placeholder')} aria-label={t('search.aria')} dismissLabel={t('search.dismiss')} showTrigger={false}/>
           <ComboboxContent className="anatomy-search-results" dismissLabel={t('search.dismiss')}>
@@ -670,14 +679,14 @@ export default function Home() {
                 <span className="search-result-name">{resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)}</span>
                 {language === 'vi' && <span className="search-result-english">{concept.name}</span>}
               </span>
-              <span className="small-number">{concept.elements.length} {concept.elements.length === 1 ? t('search.piece') : t('search.pieces')}</span>
+              <span className="small-number">{formatNumber(concept.elements.length)} {concept.elements.length === 1 ? t('search.piece') : t('search.pieces')}</span>
             </ComboboxItem>}</ComboboxList>
           </ComboboxContent>
         </Combobox>
-        <p className="search-note">{query ? t('search.refineHint') : t('search.emptyHint')}</p>
+        <p className="search-note">{query.trim() ? (results.length >= 80 ? t('search.resultsCountCapped', {count: formatNumber(results.length)}) : t('search.resultsCount', {count: formatNumber(results.length)})) : t('search.emptyHint')}</p>
       </section>}
       {panel === 'saved' && <section className="search-panel saved-panel glass" aria-label={t('saved.title')}>
-        <div className="panel-heading"><span>{t('saved.title')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closePanel')}><X size={18}/></Button></div>
+        <div className="panel-heading"><span>{t('saved.title')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={18}/></Button></div>
         {savedStructures.length === 0
           ? <p className="saved-empty">{t('saved.empty')}</p>
           : <div className="saved-structures-list">{savedStructures.map(entry => {
@@ -696,12 +705,12 @@ export default function Home() {
       <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>
       <div className="bottom-dock glass">
         <Button ref={layersTrigger} variant="ghost" className="mobile-only dock-layers" onClick={() => openPanel('layers')} aria-label={t('controls.openSystems')}><Layers3 size={20}/><span>{t('controls.systems')}</span></Button>
-        <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => setState(current => ({...current, explode: (Array.isArray(value) ? value[0] : value) / 100, view: (Array.isArray(value) ? value[0] : value) > 80 ? 'anterior' : current.view, rotate: false}))}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div></div>
-        <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
+        <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => setState(current => ({...current, explode: (Array.isArray(value) ? value[0] : value) / 100, view: (Array.isArray(value) ? value[0] : value) > 80 ? 'anterior' : current.view, rotate: false}))}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>{forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}</div>
+        <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')} title={t('controls.resetViewLayers')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
       </div>
       <footer className="studio-footer"><span>{effectivePan ? t('camera.dragPan') : <>{t('camera.dragOrbit')} <b>·</b> {t('camera.rightDragPan')}</>} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>
-      {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')}><X size={16}/></Button></div>}
-      {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: atlas?.parts.length.toLocaleString() ?? '2,234'})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
+      {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={16}/></Button></div>}
+      {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: formatNumber(atlas?.parts.length ?? 2234)})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
       <Sheet open={details && selectedParts.length > 0} modal={false} disablePointerDismissal onOpenChange={setDetails}>
         <SheetContent initialFocus={detailTitle} closeLabel={t('controls.closePanel')} className={`detail-sheet glass ${state.isolate ? 'is-isolated' : ''}`} showCloseButton>
@@ -724,17 +733,18 @@ export default function Home() {
             </section>}
             <div className="structure-meta">
               {language === 'en' && <span>{t('detail.atlasReference')}<strong>{chosen?.id}</strong></span>}
-              <span>{t('detail.selectedPieces')}<strong>{state.selected.length.toLocaleString()}</strong></span>
+              <span>{t('detail.selectionType')}<strong>{t(state.individualSelection ? 'saved.part' : 'saved.concept')}</strong></span>
+              <span>{t('detail.selectedPieces')}<strong>{formatNumber(state.selected.length)}</strong></span>
             </div>
-            {loadedSelectedCount < selectedParts.length && <p className="context-note">{t('detail.loadedPieces', {loaded: loadedSelectedCount, total: selectedParts.length})}</p>}
+            {loadedSelectedCount < selectedParts.length && <p className="context-note">{t('detail.loadedPieces', {loaded: formatNumber(loadedSelectedCount), total: formatNumber(selectedParts.length)})}</p>}
             {language === 'en' && (chosenLatin || chosenSourceIds.fma || chosenSourceIds.ta2 || chosenSourceIds.bodyParts3d?.length) && <div className="structure-meta detail-terminology-meta">
               {chosenLatin && <span>{t('detail.canonicalLatin')}<strong>{chosenLatin}</strong></span>}
-              {chosenSourceIds.fma && <span>FMA<strong>{chosenSourceIds.fma}</strong></span>}
-              {chosenSourceIds.ta2 && <span>TA2<strong>{chosenSourceIds.ta2}</strong></span>}
-              {chosenSourceIds.bodyParts3d?.length && <span>BodyParts3D<strong>{chosenSourceIds.bodyParts3d.join(', ')}</strong></span>}
+              {chosenSourceIds.fma && <span>{t('evidence.technicalFma')}<strong>{chosenSourceIds.fma}</strong></span>}
+              {chosenSourceIds.ta2 && <span>{t('evidence.technicalTa2')}<strong>{chosenSourceIds.ta2}</strong></span>}
+              {chosenSourceIds.bodyParts3d?.length && <span>{t('evidence.technicalBodyParts3d')}<strong>{chosenSourceIds.bodyParts3d.join(', ')}</strong></span>}
             </div>}
             {selectedParts.length > 1 && chosen && <div className="member-list">
-              <h3>{t('detail.includedStructures')}</h3>
+              <h3>{t('detail.includedStructures')}<span>({formatNumber(filteredMemberRows.length)})</span></h3>
               <input
                 className="member-list-filter"
                 type="search"
@@ -747,7 +757,7 @@ export default function Home() {
                 ? <p className="member-list-empty" role="status">{t('detail.noMemberMatches')}</p>
                 : <>
                   {filteredMemberRows.slice(0, memberBrowse.visibleCount).map(({part, label}) => <Button variant="ghost" key={part.id} onClick={() => openMemberPart(part.id)}><span>{label}</span><ChevronRight size={14}/></Button>)}
-                  {filteredMemberRows.length > memberBrowse.visibleCount && <Button variant="ghost" className="member-list-more" onClick={() => setMemberBrowse(current => ({...current, visibleCount: Math.min(current.visibleCount + MEMBER_PAGE_SIZE, filteredMemberRows.length)}))}>{t('detail.showMoreMembers', {count: Math.min(MEMBER_PAGE_SIZE, filteredMemberRows.length - memberBrowse.visibleCount)})}</Button>}
+                  {filteredMemberRows.length > memberBrowse.visibleCount && <Button variant="ghost" className="member-list-more" onClick={() => setMemberBrowse(current => ({...current, visibleCount: Math.min(current.visibleCount + MEMBER_PAGE_SIZE, filteredMemberRows.length)}))}>{t('detail.showMoreMembers', {count: formatNumber(Math.min(MEMBER_PAGE_SIZE, filteredMemberRows.length - memberBrowse.visibleCount))})}</Button>}
                 </>}
             </div>}
             <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">{t('detail.viewSource')} <ArrowUpRight size={14}/></a>
@@ -761,7 +771,7 @@ export default function Home() {
           <SheetTitle className="structure-title">{t('about.title')}</SheetTitle>
           <SheetDescription>{t('about.description')}</SheetDescription>
           <div className="about-copy">
-            <p><strong>{t('about.modelIdentity')}</strong><br/>{t('about.modelSummary', {meshes: '2,234', concepts: '3,432'})}</p>
+            <p><strong>{t('about.modelIdentity')}</strong><br/>{t('about.modelSummary', {meshes: formatNumber(atlas ? atlas.parts.length : 2234), concepts: formatNumber(atlas ? atlas.concepts.length : 3432)})}</p>
             <p>{t('about.scope')}</p>
             <p>{t('about.educational')}</p>
             <h3>{t('about.sourceHeading')}</h3>

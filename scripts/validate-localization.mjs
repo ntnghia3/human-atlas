@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {getMessage, MESSAGE_KEYS, persistLanguage, readStoredLanguage, translate} from '../app/localization.ts';
+import {getMessage, MESSAGE_KEYS, persistLanguage, readStoredLanguage, translate, TRANSLATION_CATALOGS} from '../app/localization.ts';
 import {normalizeSearchText} from '../app/search-normalization.ts';
 import {
   computeTerminologyRevision,
@@ -288,7 +288,27 @@ assert.equal(unknownSourceDisplay.shortDisplayName.includes('TEST_ONLY_UNKNOWN_S
 assert.equal(unknownSourceDisplay.fullDisplayName.includes('TEST_ONLY_UNKNOWN_SOURCE'), false);
 
 assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', elements: []}, 'đoạn động mạch'), true);
+assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', elements: []}, 'doan dong mach'), true);
 assert.equal(matchesTerminologyQuery({id: 'FMA3711', name: 'segment of artery', elements: []}, 'segment of artery'), true);
+assert.equal(resolveConceptName({id: 'FMA3711', name: 'segment of artery', elements: []}, 'en'), 'segment of artery');
+
+// Full EN/VI dictionary parity, non-empty values, and interpolation placeholder parity
+const enKeys = Object.keys(TRANSLATION_CATALOGS.en).sort();
+const viKeys = Object.keys(TRANSLATION_CATALOGS.vi).sort();
+assert.deepEqual(viKeys, enKeys, 'English and Vietnamese catalogs must contain identical keys');
+const extractPlaceholders = text => [...text.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map(match => match[1]).sort();
+for (const key of enKeys) {
+  const enValue = TRANSLATION_CATALOGS.en[key];
+  const viValue = TRANSLATION_CATALOGS.vi[key];
+  assert.ok(typeof enValue === 'string' && enValue.trim().length > 0, `English key must be non-empty: ${key}`);
+  assert.ok(typeof viValue === 'string' && viValue.trim().length > 0, `Vietnamese key must be non-empty: ${key}`);
+  assert.deepEqual(extractPlaceholders(viValue), extractPlaceholders(enValue), `Placeholder variables must match for key: ${key}`);
+}
+
+assert.match(pageSource, /document\.documentElement\.lang = language;/, 'page must sync html lang attribute');
+assert.match(pageSource, /document\.title = translate\(language, 'meta\.title'\);/, 'page must sync localized document.title');
+assert.match(pageSource, /for \(const key of Object\.values\(sceneErrorMessageKeys\)\)/, 'page must re-translate active error banner on language change');
+assert.doesNotMatch(pageSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)="[^"]+"/, 'UI attributes in page.tsx must not use hardcoded literal strings');
 
 assert.match(pageSource, /getEvidencePresentation/);
 assert.match(pageSource, /evidence\.technicalDetails/);

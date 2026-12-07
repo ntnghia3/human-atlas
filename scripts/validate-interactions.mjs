@@ -13,7 +13,15 @@ import {createShareHash,createShareUrl,parseShareHash,shareViewForState} from '.
 
 const pageSource=await readFile(new URL('../app/page.tsx',import.meta.url),'utf8');
 const sceneSource=await readFile(new URL('../app/scene.tsx',import.meta.url),'utf8');
+const globalsCssSource=await readFile(new URL('../app/globals.css',import.meta.url),'utf8');
 const packageJson=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
+assert.match(globalsCssSource,/\.studio-header\{z-index:40\}/,'header must sit above right camera rail');
+assert.match(globalsCssSource,/\.orientation-indicator\{pointer-events:none;user-select:none\}/,'orientation indicator must never intercept clicks');
+assert.match(globalsCssSource,/top:88px;bottom:52px;margin-block:auto;height:fit-content;max-height:calc\(100dvh - 140px\);transform:none;overflow-y:auto;scrollbar-width:none;z-index:35/,'desktop camera rail must stay inside header/footer vertical safe-zone');
+assert.match(globalsCssSource,/@media\(min-width:768px\) and \(max-height:760px\) and \(min-height:601px\)/,'compact laptop heights must scale down the camera rail');
+assert.match(globalsCssSource,/\.search-panel,\.saved-panel\{right:95px;top:94px;z-index:38\}/,'Saved and Search panels must clear the right camera rail');
+assert.match(globalsCssSource,/\.studio \.view-controls\{top:auto;bottom:auto;margin-block:0;height:auto;max-height:none;overflow:visible;z-index:35\}/,'mobile camera menu dropdown must not be clipped');
+assert.match(globalsCssSource,/\.saved-structure-remove,\.share-notice \.share-notice-close,\.panel-heading \.icon-button,\.panel-heading \.mobile-only\{min-width:44px;min-height:44px;width:44px;height:44px\}/,'mobile touch buttons must enforce 44px minimum target size');
 assert.equal(packageJson.scripts?.preview,'vite preview','package.json must include preview script');
 assert.match(sceneSource,/controls\.enablePan=true;\s*controls\.screenSpacePanning=true;/,'OrbitControls must enable screen-space panning at all times');
 assert.match(sceneSource,/controls\.mouseButtons\.MIDDLE=T\.MOUSE\.PAN;\s*controls\.mouseButtons\.RIGHT=T\.MOUSE\.PAN;/,'middle and right mouse buttons must pan');
