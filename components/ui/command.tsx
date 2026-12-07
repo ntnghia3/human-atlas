@@ -31,31 +31,36 @@ function Command({
 }
 
 function CommandDialog({
-  title = 'Command Palette',
-  description = 'Search for a command to run...',
+  title,
+  description,
   children,
   className,
   showCloseButton = false,
+  closeLabel,
   ...props
 }: Omit<React.ComponentProps<typeof Dialog>, 'children'> & {
   title?: string;
   description?: string;
   className?: string;
   showCloseButton?: boolean;
+  closeLabel?: string;
   children: React.ReactNode;
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
+      {(title || description) && (
+        <DialogHeader className="sr-only">
+          {title ? <DialogTitle>{title}</DialogTitle> : null}
+          {description ? <DialogDescription>{description}</DialogDescription> : null}
+        </DialogHeader>
+      )}
       <DialogContent
         className={cn(
           'rounded-xl! top-1/3 translate-y-0 overflow-hidden p-0',
           className,
         )}
         showCloseButton={showCloseButton}
+        closeLabel={closeLabel}
       >
         {children}
       </DialogContent>

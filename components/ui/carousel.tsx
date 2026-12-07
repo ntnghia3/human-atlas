@@ -175,8 +175,11 @@ function CarouselPrevious({
   className,
   variant = 'outline',
   size = 'icon-sm',
+  label,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & {
+  label?: string;
+}) {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
 
   return (
@@ -184,6 +187,7 @@ function CarouselPrevious({
       data-slot="carousel-previous"
       variant={variant}
       size={size}
+      aria-label={label}
       className={cn(
         'rounded-full absolute touch-manipulation',
         orientation === 'horizontal'
@@ -196,7 +200,7 @@ function CarouselPrevious({
       {...props}
     >
       <ChevronLeftIcon className="cn-rtl-flip" />
-      <span className="sr-only">Previous slide</span>
+      {label ? <span className="sr-only">{label}</span> : null}
     </Button>
   );
 }
@@ -205,8 +209,11 @@ function CarouselNext({
   className,
   variant = 'outline',
   size = 'icon-sm',
+  label,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & {
+  label?: string;
+}) {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
 
   return (
@@ -214,6 +221,7 @@ function CarouselNext({
       data-slot="carousel-next"
       variant={variant}
       size={size}
+      aria-label={label}
       className={cn(
         'rounded-full absolute touch-manipulation',
         orientation === 'horizontal'
@@ -226,7 +234,7 @@ function CarouselNext({
       {...props}
     >
       <ChevronRightIcon className="cn-rtl-flip" />
-      <span className="sr-only">Next slide</span>
+      {label ? <span className="sr-only">{label}</span> : null}
     </Button>
   );
 }

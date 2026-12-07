@@ -41,7 +41,7 @@ function SheetContent({
   children,
   side = 'right',
   showCloseButton = true,
-  closeLabel = 'Close',
+  closeLabel,
   ...props
 }: SheetPrimitive.Popup.Props & {
   side?: 'top' | 'right' | 'bottom' | 'left';
@@ -64,6 +64,7 @@ function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
+            aria-label={closeLabel}
             render={
               <Button
                 variant="ghost"
@@ -73,7 +74,7 @@ function SheetContent({
             }
           >
             <XIcon />
-            <span className="sr-only">{closeLabel}</span>
+            {closeLabel ? <span className="sr-only">{closeLabel}</span> : null}
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>
