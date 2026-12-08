@@ -190,6 +190,21 @@ export default function DetailInspectPanel({
   return (
     <>
       <div className="pro-pin-overlay" aria-hidden={projectedPins.length === 0}>
+        <svg className="pro-pin-callouts" aria-hidden="true">
+          {projectedPins.map(pin => (
+            pin.anchorX !== undefined && pin.anchorY !== undefined ? (
+              <line
+                key={`line-${pin.detailId}`}
+                x1={pin.anchorX}
+                y1={pin.anchorY}
+                x2={pin.x}
+                y2={pin.y}
+                className={`pro-pin-callout-line ${pin.selected ? 'is-selected' : ''}`}
+                style={{opacity: pin.opacity}}
+              />
+            ) : null
+          ))}
+        </svg>
         {projectedPins.map(pin => (
           <button
             key={pin.detailId}
@@ -261,8 +276,8 @@ export default function DetailInspectPanel({
               )}
               {selectedDetail.ta2Id && (
                 <span
-                  className="pro-badge-pill"
-                  style={{marginLeft: 5, background: '#eef2f4', color: '#475665', borderColor: '#18253618'}}
+                  className="pro-badge-pill pro-badge-pill--muted"
+                  style={{marginLeft: 5}}
                 >
                   {selectedDetail.ta2Id}
                 </span>
@@ -270,10 +285,10 @@ export default function DetailInspectPanel({
             </div>
             <button
               type="button"
+              className="pro-close-btn"
               onClick={() => onSelectDetail(null, false)}
               aria-label={t('controls.closePanel')}
               title={t('controls.closePanel')}
-              style={{padding: 6, borderRadius: 6}}
             >
               <X size={16} />
             </button>
@@ -295,7 +310,7 @@ export default function DetailInspectPanel({
           )}
           {selectedDetail.relatedConceptIds.length > 0 && (
             <div>
-              <div style={{fontSize: 10, color: '#6f7c88', marginBottom: 4}}>
+              <div className="pro-annotation-related-heading">
                 {t('proInspect.relatedLabel')}
               </div>
               <div className="pro-annotation-related">
@@ -324,14 +339,11 @@ export default function DetailInspectPanel({
           <div className="pro-inspect-head-top">
             <div className="pro-detail-tier-row">
               <span className="pro-badge-pill">{archetypeLabel}</span>
-              <span
-                className="pro-badge-pill"
-                style={{background: '#eef2f4', color: '#475665', borderColor: '#18253618'}}
-              >
+              <span className="pro-badge-pill pro-badge-pill--muted">
                 {tierLabel}
               </span>
             </div>
-            <span style={{fontSize: 11, color: '#6b7885', flexShrink: 0}}>
+            <span className="pro-inspect-count">
               {t('proInspect.detailCount', {count: data.details.length})}
             </span>
           </div>

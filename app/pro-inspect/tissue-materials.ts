@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type {SystemId} from '../anatomy';
+import type {StudioThemeConfig} from '../theme';
 import type {DetailCategory} from './types';
 
 export interface TissueMaterialPreset {
@@ -219,6 +220,8 @@ export interface InspectMaterialUniforms {
   uSubMeshState: {value: number}; // 0 = normal, 1 = hovered, 2 = selected, 3 = dimmed sibling
   uHighlightTint: {value: T.Color};
   uBorderColor: {value: T.Color};
+  uBorderStrength: {value: number};
+  uDimColor: {value: T.Color};
   uRegionMetaTex: {value: T.DataTexture};
 }
 
@@ -257,19 +260,36 @@ export function updateRegionMetaTexture(
   tex.needsUpdate = true;
 }
 
+export function applyGhostTheme(
+  material: T.MeshPhysicalMaterial,
+  system: SystemId,
+  theme?: StudioThemeConfig,
+): void {
+  const preset = TISSUE_MATERIAL_PRESETS[system] ?? TISSUE_MATERIAL_PRESETS.skeletal;
+  const visuals = theme?.lighting.inspectVisuals;
+  const tint = visuals?.ghostTint ?? '#dce3e8';
+  const lerpAmount = visuals?.ghostLerp ?? 0.25;
+  material.color.set(preset.color).lerp(new T.Color(tint), lerpAmount);
+  material.opacity = visuals?.ghostOpacity ?? 0.24;
+  material.emissive.setHex(visuals?.ghostEmissive ?? 0x000000);
+  material.emissiveIntensity = visuals?.ghostEmissiveIntensity ?? 0;
+  material.needsUpdate = true;
+}
+
 export function createDetailInspectMaterial(
   system: SystemId,
   options: {
     hasFaceRegions: boolean;
     isGhost?: boolean;
     regionMetaTex?: T.DataTexture;
+    theme?: StudioThemeConfig;
   },
 ): T.MeshPhysicalMaterial {
   const preset = TISSUE_MATERIAL_PRESETS[system] ?? TISSUE_MATERIAL_PRESETS.skeletal;
 
   if (options.isGhost) {
-    return new T.MeshPhysicalMaterial({
-      color: new T.Color(preset.color).lerp(new T.Color('#dce3e8'), 0.25),
+    const ghostMaterial = new T.MeshPhysicalMaterial({
+      color: preset.color,
       roughness: Math.min(0.85, preset.roughness + 0.15),
       metalness: 0.02,
       transparent: true,
@@ -277,6 +297,8 @@ export function createDetailInspectMaterial(
       depthWrite: false,
       side: T.DoubleSide,
     });
+    applyGhostTheme(ghostMaterial, system, options.theme);
+    return ghostMaterial;
   }
 
   const material = new T.MeshPhysicalMaterial({
@@ -292,6 +314,8 @@ export function createDetailInspectMaterial(
   });
 
   const sharedTex = options.regionMetaTex ?? createRegionMetaTexture();
+  const visuals = options.theme?.lighting.inspectVisuals;
+  const dimRgb = visuals?.dimSiblingColor ?? [0.68, 0.71, 0.74];
   const uniforms: InspectMaterialUniforms = {
     uHoveredRegion: {value: 0},
     uSelectedRegion: {value: 0},
@@ -300,11 +324,13 @@ export function createDetailInspectMaterial(
     uSubMeshState: {value: 0},
     uHighlightTint: {value: new T.Color(preset.highlightTint)},
     uBorderColor: {value: new T.Color(preset.borderColor)},
+    uBorderStrength: {value: visuals?.borderStrength ?? 0.45},
+    uDimColor: {value: new T.Color(dimRgb[0], dimRgb[1], dimRgb[2])},
     uRegionMetaTex: {value: sharedTex},
   };
   material.userData.inspectUniforms = uniforms;
   material.customProgramCacheKey = () =>
-    options.hasFaceRegions ? 'detail-inspect-face-v1' : 'detail-inspect-submesh-v1';
+    options.hasFaceRegions ? 'detail-inspect-face-v2' : 'detail-inspect-submesh-v2';
 
   material.onBeforeCompile = shader => {
     shader.uniforms.uHoveredRegion = uniforms.uHoveredRegion;
@@ -314,6 +340,8 @@ export function createDetailInspectMaterial(
     shader.uniforms.uSubMeshState = uniforms.uSubMeshState;
     shader.uniforms.uHighlightTint = uniforms.uHighlightTint;
     shader.uniforms.uBorderColor = uniforms.uBorderColor;
+    shader.uniforms.uBorderStrength = uniforms.uBorderStrength;
+    shader.uniforms.uDimColor = uniforms.uDimColor;
     shader.uniforms.uRegionMetaTex = uniforms.uRegionMetaTex;
 
     if (options.hasFaceRegions) {
@@ -326,7 +354,7 @@ export function createDetailInspectMaterial(
       );
 
       shader.fragmentShader =
-        `uniform float uHoveredRegion;\nuniform float uSelectedRegion;\nuniform float uShowAttachments;\nuniform float uShowStudioRegions;\nuniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\nuniform sampler2D uRegionMetaTex;\nvarying float vRegionId;\nvarying vec3 vBarycentric;\nvarying vec3 vBorderEdges;\n` +
+        `uniform float uHoveredRegion;\nuniform float uSelectedRegion;\nuniform float uShowAttachments;\nuniform float uShowStudioRegions;\nuniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\nuniform float uBorderStrength;\nuniform vec3 uDimColor;\nuniform sampler2D uRegionMetaTex;\nvarying float vRegionId;\nvarying vec3 vBarycentric;\nvarying vec3 vBorderEdges;\n` +
         shader.fragmentShader;
 
       shader.fragmentShader = shader.fragmentShader.replace(
@@ -353,7 +381,7 @@ export function createDetailInspectMaterial(
           diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.38);
         }
         if (uSubMeshState > 2.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.72), 0.42);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uDimColor, 0.42);
         }`,
       );
 
@@ -378,7 +406,7 @@ export function createDetailInspectMaterial(
           #else
           float lineFactor = 1.0 - smoothstep(0.0, 0.06, minEdge);
           #endif
-          totalEmissiveRadiance += uBorderColor * lineFactor * (0.45 * showContour);
+          totalEmissiveRadiance += uBorderColor * lineFactor * (uBorderStrength * showContour);
         }
         float fresnelFace = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.6);
         if (isSelectedE > 0.5 || isHoveredE > 0.5) {
@@ -387,7 +415,7 @@ export function createDetailInspectMaterial(
       );
     } else {
       shader.fragmentShader =
-        `uniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\n` +
+        `uniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\nuniform vec3 uDimColor;\n` +
         shader.fragmentShader;
 
       shader.fragmentShader = shader.fragmentShader.replace(
@@ -398,7 +426,7 @@ export function createDetailInspectMaterial(
         } else if (uSubMeshState > 1.5 && uSubMeshState < 2.5) {
           diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.42);
         } else if (uSubMeshState > 2.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.66, 0.69, 0.72), 0.48);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uDimColor, 0.48);
         }`,
       );
 

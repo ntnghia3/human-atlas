@@ -24,6 +24,7 @@ import {
   terminologySearchTerms,
 } from '../app/terminology.ts';
 import {SYSTEMS} from '../app/anatomy.ts';
+import {STUDIO_THEMES} from '../app/theme.ts';
 
 const values = new Map();
 const storage = {getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value)};
@@ -328,6 +329,17 @@ for (const match of pageSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
 }
 for (const match of detailPanelSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
   assert.equal(registeredKeys.has(match[1]), true, `rendered UI key in DetailInspectPanel must be registered: ${match[1]}`);
+}
+
+for (const theme of STUDIO_THEMES) {
+  assert.equal(registeredKeys.has(theme.labelKey), true, `theme label key must be registered: ${theme.labelKey}`);
+  assert.equal(registeredKeys.has(theme.descriptionKey), true, `theme description key must be registered: ${theme.descriptionKey}`);
+  assert.notEqual(translate('vi', theme.labelKey), translate('en', theme.labelKey), `theme label must be localized in VI: ${theme.labelKey}`);
+  assert.notEqual(translate('vi', theme.descriptionKey), translate('en', theme.descriptionKey), `theme description must be localized in VI: ${theme.descriptionKey}`);
+}
+for (const key of ['theme.triggerTitle', 'theme.triggerAria', 'theme.popoverTitle']) {
+  assert.equal(registeredKeys.has(key), true, `theme UI key must be registered: ${key}`);
+  assert.notEqual(translate('vi', key), translate('en', key), `theme UI key must be localized in VI: ${key}`);
 }
 
 async function listTsxFiles(dir) {

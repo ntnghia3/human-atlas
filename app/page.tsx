@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Bookmark, Camera, ChevronRight, Copy, Focus, Hand, Info, Layers3, Lock, Pause, RotateCcw, RotateCw, Search, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronRight, Copy, Focus, Hand, Info, Layers3, Lock, Pause, RotateCcw, RotateCw, Search, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -48,6 +48,14 @@ import {
   type Language,
   type MessageKey,
 } from './localization';
+import {
+  STUDIO_THEMES,
+  applyThemeToDocument,
+  getStudioTheme,
+  persistTheme,
+  resolveInitialTheme,
+  type StudioThemeId,
+} from './theme';
 import {
   evidenceStatusLabelKey,
   createTerminologySearchIndex,
@@ -248,6 +256,8 @@ export default function Home() {
   const detailTitle = useRef<HTMLHeadingElement>(null);
   const detailScroll = useRef<HTMLDivElement>(null);
   const [language, setLanguage] = useState<Language>(() => readStoredLanguage());
+  const [themeId, setThemeId] = useState<StudioThemeId>(() => resolveInitialTheme());
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [state, setState] = useState(initial);
   const [savedStructures, setSavedStructures] = useState<SavedAnatomyEntry[]>([]);
@@ -296,6 +306,8 @@ export default function Home() {
   const preInspectSnapshotRef = useRef<{isolate: boolean; explode: number; details: boolean} | null>(null);
   const isDevMode = isDevEnvironment();
   const cameraTrigger = useRef<HTMLButtonElement>(null);
+  const themePickerRef = useRef<HTMLDivElement>(null);
+  const themeTriggerRef = useRef<HTMLButtonElement>(null);
   const firstViewControl = useRef<HTMLButtonElement>(null);
   const searchTrigger = useRef<HTMLButtonElement>(null);
   const savedTrigger = useRef<HTMLButtonElement>(null);
@@ -308,6 +320,32 @@ export default function Home() {
   languageRef.current = language;
   const t: Translator = (key, values) => translate(language, key, values);
   const formatNumber = (value: number) => value.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US');
+
+  useEffect(() => {
+    applyThemeToDocument(themeId);
+    persistTheme(themeId);
+  }, [themeId]);
+
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setThemeMenuOpen(false);
+      themeTriggerRef.current?.focus({preventScroll: true});
+    };
+    const closeOnPointerDown = (event: PointerEvent) => {
+      if (!themePickerRef.current?.contains(event.target as Node)) {
+        setThemeMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('pointerdown', closeOnPointerDown);
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('pointerdown', closeOnPointerDown);
+    };
+  }, [themeMenuOpen]);
 
   useEffect(() => {
     setDevProPreview(readDevProPreview());
@@ -859,6 +897,7 @@ export default function Home() {
     setShareNotice(null);
     detailFocusReturn.current = null;
     setDetails(false);
+    setThemeMenuOpen(false);
     closeCameraMenu(false);
     panelFocusReturn.current = next === 'search' ? searchTrigger.current : next === 'saved' ? savedTrigger.current : layersTrigger.current;
     setPanel(current => current === next ? null : next);
@@ -887,6 +926,7 @@ export default function Home() {
       return {...current, navigationMode: nextMode, rotate: nextMode === 'pan' ? false : current.rotate};
     });
   };
+  const activeTheme = getStudioTheme(themeId);
   const orientationLabel = t(orientation.viewingFromLeft
     ? 'camera.viewingLeft'
     : orientation.viewingFromRight
@@ -900,6 +940,7 @@ export default function Home() {
       {atlas && <AnatomyScene
         atlas={atlas}
         state={{...state, inspectorOpen: details && selectedParts.length > 0 && !detailInspectActive && !studioMode}}
+        theme={themeId}
         ariaLabel={t('scene.aria')}
         getPartLabel={(part: Part) => {
           const concept = atlas.concepts.find(item => item.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [part.id]};
@@ -943,11 +984,64 @@ export default function Home() {
           <div className="language-switcher" role="group" aria-label={t('language.label')}>
             {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} title={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
           </div>
+          <div className="theme-picker" ref={themePickerRef}>
+            <Button
+              ref={themeTriggerRef}
+              variant="ghost"
+              className="theme-picker-trigger"
+              aria-expanded={themeMenuOpen}
+              aria-haspopup="menu"
+              aria-label={t('theme.triggerAria', {theme: t(activeTheme.labelKey)})}
+              title={t('theme.triggerTitle')}
+              onClick={() => {
+                setCameraMenuOpen(false);
+                setThemeMenuOpen(open => !open);
+              }}
+            >
+              <span
+                className="theme-swatch-dual"
+                aria-hidden="true"
+                style={{background: `linear-gradient(135deg, ${activeTheme.swatch[0]} 50%, ${activeTheme.swatch[1]} 50%)`}}
+              />
+            </Button>
+            {themeMenuOpen && (
+              <div className="theme-popover" role="menu" aria-label={t('theme.popoverTitle')}>
+                <div className="theme-popover-title">{t('theme.popoverTitle')}</div>
+                {STUDIO_THEMES.map(item => {
+                  const selectedTheme = item.id === themeId;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={selectedTheme}
+                      className={`theme-option ${selectedTheme ? 'is-active' : ''}`}
+                      onClick={() => {
+                        setThemeId(item.id);
+                        setThemeMenuOpen(false);
+                      }}
+                    >
+                      <span
+                        className="theme-swatch-dual"
+                        aria-hidden="true"
+                        style={{background: `linear-gradient(135deg, ${item.swatch[0]} 50%, ${item.swatch[1]} 50%)`}}
+                      />
+                      <span className="theme-option-text">
+                        <span className="theme-option-name">{t(item.labelKey)}</span>
+                        <span className="theme-option-desc">{t(item.descriptionKey)}</span>
+                      </span>
+                      {selectedTheme && <Check size={14} className="theme-option-check" aria-hidden="true"/>}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
           <nav className="top-actions" aria-label={t('navigation.explorerPanels')}>
             <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')} title={t('controls.searchShortcut')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
             <Button ref={savedTrigger} variant="ghost" className={`icon-button ${panel === 'saved' ? 'active' : ''}`} aria-expanded={panel === 'saved'} onClick={() => openPanel('saved')} aria-label={t('saved.title')} title={t('saved.title')}><Bookmark size={18}/></Button>
             {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
-            <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} title={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
+            <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} title={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; setThemeMenuOpen(false); closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
           </nav>
         </div>
       </div>
@@ -971,7 +1065,7 @@ export default function Home() {
         <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
           <span>{t(orientation.leftOnScreenRight ? 'camera.sideRightShort' : 'camera.sideLeftShort')}</span><i/><span>{t(orientation.leftOnScreenRight ? 'camera.sideLeftShort' : 'camera.sideRightShort')}</span>
         </div>
-        <Button ref={cameraTrigger} variant="ghost" className={`mobile-camera-trigger ${effectivePan ? 'pan-active' : ''}`} aria-label={t('camera.controls')} title={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
+        <Button ref={cameraTrigger} variant="ghost" className={`mobile-camera-trigger ${effectivePan ? 'pan-active' : ''}`} aria-label={t('camera.controls')} title={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => {setThemeMenuOpen(false); setCameraMenuOpen(open => !open);}}><Camera size={18}/></Button>
         <div id="camera-control-panel" className="camera-control-panel">
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.directions')}</span><div className="camera-direction-buttons">
             {viewChoices.map(({view, symbolKey, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={state.explode > .8 && view !== 'anterior' ? t('camera.viewLockedExploded') : t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbolKey ? t(symbolKey) : symbol}</span></Button>)}

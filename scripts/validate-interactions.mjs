@@ -10,10 +10,14 @@ import {atlasTools} from '../app/agent-tools.ts';
 import {createSearchMatcher} from '../app/search-normalization.ts';
 import {addSavedAnatomy,readSavedAnatomy,removeSavedAnatomy,savedAnatomyKey,validateSavedAnatomy,writeSavedAnatomy} from '../app/saved-anatomy.ts';
 import {createShareHash,createShareUrl,parseShareHash,shareViewForState} from '../app/share-link.ts';
+import {DEFAULT_THEME_ID,STUDIO_THEMES,STUDIO_THEME_IDS,THEME_STORAGE_KEY,applyThemeToDocument,getStudioTheme,isStudioThemeId,persistTheme,readStoredTheme,readThemeFromSearch,resolveInitialTheme} from '../app/theme.ts';
 
 const pageSource=await readFile(new URL('../app/page.tsx',import.meta.url),'utf8');
 const sceneSource=await readFile(new URL('../app/scene.tsx',import.meta.url),'utf8');
 const globalsCssSource=await readFile(new URL('../app/globals.css',import.meta.url),'utf8');
+const proInspectCssSource=await readFile(new URL('../app/pro-inspect/pro-inspect.css',import.meta.url),'utf8');
+const engineSource=await readFile(new URL('../app/pro-inspect/engine.ts',import.meta.url),'utf8');
+const indexHtmlSource=await readFile(new URL('../web/index.html',import.meta.url),'utf8');
 const packageJson=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
 assert.match(globalsCssSource,/\.studio-header\{z-index:40\}/,'header must sit above right camera rail');
 assert.match(globalsCssSource,/\.orientation-indicator\{pointer-events:none;user-select:none\}/,'orientation indicator must never intercept clicks');
@@ -307,4 +311,61 @@ assert.equal(poseUpdates,2);
 assert.equal(poseControls.enableDamping,true);
 assert.equal(poseControls.autoRotate,true);
 
-console.log('Tap, drag, multitouch, pan, clamping, and empty-view checks passed.');
+// Studio background themes: 5 themes, persistence, URL override, anti-flash, 3D sync, and safe-zone layout
+assert.equal(THEME_STORAGE_KEY,'human-atlas.theme');
+assert.deepEqual([...STUDIO_THEME_IDS],['studio-light','cinematic-dark','neutral-gray','clinical-slate','warm-parchment']);
+assert.equal(STUDIO_THEMES.length,5,'must define exactly 5 studio themes');
+assert.equal(getStudioTheme('studio-light').polarity,'light');
+assert.equal(getStudioTheme('cinematic-dark').polarity,'dark');
+assert.equal(getStudioTheme('neutral-gray').polarity,'dark');
+assert.equal(getStudioTheme('clinical-slate').polarity,'dark');
+assert.equal(getStudioTheme('warm-parchment').polarity,'light');
+assert.equal(isStudioThemeId('clinical-slate'),true);
+assert.equal(isStudioThemeId('invalid-theme'),false);
+
+const themeMap=new Map();
+const themeStorage={getItem:k=>themeMap.get(k)??null,setItem:(k,v)=>themeMap.set(k,v)};
+assert.equal(readStoredTheme(themeStorage),DEFAULT_THEME_ID);
+assert.equal(persistTheme('cinematic-dark',themeStorage),true);
+assert.equal(themeMap.get('human-atlas.theme'),'cinematic-dark');
+assert.equal(readStoredTheme(themeStorage),'cinematic-dark');
+themeMap.set('human-atlas.theme','unknown-theme');
+assert.equal(readStoredTheme(themeStorage),DEFAULT_THEME_ID);
+const blockedStorage={getItem(){throw new Error('blocked');},setItem(){throw new Error('blocked');}};
+assert.equal(readStoredTheme(blockedStorage),DEFAULT_THEME_ID);
+assert.equal(persistTheme('warm-parchment',blockedStorage),false);
+
+assert.equal(readThemeFromSearch('?theme=clinical-slate'),'clinical-slate');
+assert.equal(readThemeFromSearch('?theme=nonexistent'),null);
+themeMap.set('human-atlas.theme','neutral-gray');
+assert.equal(resolveInitialTheme({search:'?theme=warm-parchment',storage:themeStorage}),'warm-parchment','URL ?theme parameter must take precedence');
+assert.equal(resolveInitialTheme({search:'?theme=invalid',storage:themeStorage}),'neutral-gray','invalid URL theme must fall back to stored theme');
+
+const docAttrs=new Map();
+let themeMetaColor='';
+const mockDoc={
+  documentElement:{style:{colorScheme:''},setAttribute:(k,v)=>docAttrs.set(k,v)},
+  querySelector:sel=>sel==='meta[name="theme-color"]'?{setAttribute:(k,v)=>{if(k==='content')themeMetaColor=v;}}:null,
+};
+applyThemeToDocument('clinical-slate',mockDoc);
+assert.equal(docAttrs.get('data-theme'),'clinical-slate');
+assert.equal(docAttrs.get('data-theme-polarity'),'dark');
+assert.equal(mockDoc.documentElement.style.colorScheme,'dark');
+assert.equal(themeMetaColor,'#0F1924');
+
+assert.match(indexHtmlSource,/human-atlas\.theme/,'web/index.html must hydrate theme from localStorage pre-mount');
+assert.match(indexHtmlSource,/data-theme-polarity/,'web/index.html must apply polarity pre-mount to avoid white flash');
+assert.match(sceneSource,/new T\.WebGLRenderer\(\{antialias:true,alpha:true/,'3D canvas must enable alpha transparency for smooth radial backdrop');
+assert.match(sceneSource,/scene\.background=null/,'3D scene background must remain transparent so radial studio backdrop shows cleanly');
+assert.match(sceneSource,/inspectEngine\.setTheme\(cfg\)/,'theme changes must update DetailInspectEngine live without reloading geometry');
+assert.match(engineSource,/public setTheme\(theme: StudioThemeConfig\)/,'DetailInspectEngine must support live theme synchronization');
+assert.match(proInspectCssSource,/--pin-callout-stroke/,'DetailInspect pin callouts must follow theme tokens');
+assert.match(pageSource,/className="theme-picker"/,'header must render theme picker');
+assert.match(pageSource,/className="theme-popover"/,'header must render compact theme popover');
+for (const id of STUDIO_THEME_IDS) {
+  assert.match(globalsCssSource,new RegExp(`\\[data-theme="${id}"\\]`),`globals.css must define CSS tokens for ${id}`);
+}
+assert.match(globalsCssSource,/\.studio-header:has\(\.theme-popover\)\s*\{\s*z-index:\s*70/,'open theme popover header must sit above .view-controls');
+assert.match(globalsCssSource,/\.theme-picker-trigger\s*\{[^}]*width:\s*44px;\s*min-width:\s*44px;\s*height:\s*44px;\s*min-height:\s*44px/,'mobile theme trigger must meet 44x44px minimum touch target');
+
+console.log('Tap, drag, multitouch, pan, clamping, studio theme, and empty-view checks passed.');

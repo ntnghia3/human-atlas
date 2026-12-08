@@ -8,6 +8,7 @@ import {cameraOrientationForDirection,captureFullBodyCameraState,clampCameraTarg
 import {decodeModelResponse,nextModelChunk} from './model-download';
 import {PointerTap} from './pointer-tap';
 import {createPartVisibility,SYSTEMS,type Atlas,type Part,type SceneState,type View} from './anatomy';
+import {getStudioTheme,type StudioThemeId} from './theme';
 import type {DetailInspectCallbacks,DetailInspectEngine} from './pro-inspect/engine';
 import type {DetailInspectEngineHandle,DetailInspectLayers,ProInspectConceptData,ProjectedPin,StudioPinCapture,StudioToolConfig} from './pro-inspect/types';
 export type SceneError = 'webgl'|'atlasLoad'|'chunkLoad'|'contextLost';
@@ -33,10 +34,10 @@ export interface DetailInspectSceneBridge {
  onStudioPinPlace?:(capture:StudioPinCapture)=>void;
  onHandleReady?:(handle:DetailInspectEngineHandle|null)=>void;
 }
-interface Props {atlas:Atlas;state:SceneState;ariaLabel:string;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;onOrientationChange:(orientation:CameraOrientation)=>void;onTemporaryPanChange?:(active:boolean)=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void;detailInspect?:DetailInspectSceneBridge}
-export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelect,onViewChange,onOrientationChange,onTemporaryPanChange,retryRequests,onChunkState,onError,detailInspect}:Props){
- const host=useRef<HTMLDivElement>(null),latest=useRef(state),detailInspectRef=useRef(detailInspect),select=useRef(onSelect),viewChange=useRef(onViewChange),orientationChange=useRef(onOrientationChange),temporaryPanChange=useRef(onTemporaryPanChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
- latest.current=state;detailInspectRef.current=detailInspect;select.current=onSelect;viewChange.current=onViewChange;orientationChange.current=onOrientationChange;temporaryPanChange.current=onTemporaryPanChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
+interface Props {atlas:Atlas;state:SceneState;theme:StudioThemeId;ariaLabel:string;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;onOrientationChange:(orientation:CameraOrientation)=>void;onTemporaryPanChange?:(active:boolean)=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void;detailInspect?:DetailInspectSceneBridge}
+export default function AnatomyScene({atlas,state,theme,ariaLabel,getPartLabel,onSelect,onViewChange,onOrientationChange,onTemporaryPanChange,retryRequests,onChunkState,onError,detailInspect}:Props){
+ const host=useRef<HTMLDivElement>(null),latest=useRef(state),themeRef=useRef<StudioThemeId>(theme),applyThemeRef=useRef<(id:StudioThemeId)=>void>(()=>{}),detailInspectRef=useRef(detailInspect),select=useRef(onSelect),viewChange=useRef(onViewChange),orientationChange=useRef(onOrientationChange),temporaryPanChange=useRef(onTemporaryPanChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
+ latest.current=state;themeRef.current=theme;detailInspectRef.current=detailInspect;select.current=onSelect;viewChange.current=onViewChange;orientationChange.current=onOrientationChange;temporaryPanChange.current=onTemporaryPanChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
  useEffect(()=>{for(const [chunk,value] of Object.entries(retryRequests)){const index=Number(chunk);if(value<=(handledRetryRequests.current[index]??0))continue;handledRetryRequests.current[index]=value;retryChunk.current(index);}},[retryRequests]);
  useEffect(()=>{
    const el=host.current!;let disposed=false,frame=0,dirty=true,lastView:SceneState['view']|''='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,indicatedView=latest.current.view,lastZoom=latest.current.zoom,lastFocus=latest.current.focus;
@@ -44,10 +45,11 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
   let lastState:SceneState|null=null;
   const abort=new AbortController();
   let renderer:T.WebGLRenderer;
-  try{renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch{reportError.current('webgl');return;}
-  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<768?1.5:2));renderer.setClearColor('#f2f3f3');renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;el.appendChild(renderer.domElement);
+  try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch{reportError.current('webgl');return;}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<768?1.5:2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;el.appendChild(renderer.domElement);
   renderer.domElement.setAttribute('aria-label',ariaLabel);
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.005,100),controls=new OrbitControls(camera,renderer.domElement);
+  scene.background=null;
    camera.position.set(1.4,1.05,3.6);controls.target.set(0,.85,0);controls.dampingFactor=.085;controls.minDistance=.07;controls.maxDistance=40;controls.maxPolarAngle=Math.PI*.96;
    controls.enablePan=true;controls.screenSpacePanning=true;
    controls.mouseButtons.LEFT=T.MOUSE.ROTATE;controls.mouseButtons.MIDDLE=T.MOUSE.PAN;controls.mouseButtons.RIGHT=T.MOUSE.PAN;
@@ -60,18 +62,37 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
    let indicatedOrientation:CameraOrientation={leftOnScreenRight:true,viewingFromLeft:false,viewingFromRight:false};
    let spacePanActive=false;
   const pmrem=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pmrem.fromScene(room,.04);scene.environment=env.texture;room.dispose();pmrem.dispose();
-  scene.add(new T.HemisphereLight(0xffffff,0xa7acb2,1.05));
-  const key=new T.DirectionalLight(0xfffaf4,2.3);key.position.set(-2,4,3);scene.add(key);
-  const rim=new T.DirectionalLight(0xe9f0ff,1.8);rim.position.set(2,2,-3);scene.add(rim);
-  const ground=new T.Mesh(new T.CircleGeometry(30,96),new T.MeshStandardMaterial({color:0xd5d9dc,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.019;scene.add(ground);
-  const platform=new T.Mesh(new T.CylinderGeometry(.68,.7,.028,100),new T.MeshStandardMaterial({color:0xeeeeec,metalness:.12,roughness:.67}));platform.position.y=-.016;scene.add(platform);
-  const ring=new T.Mesh(new T.RingGeometry(.63,.632,128),new T.MeshBasicMaterial({color:0x8c969f,transparent:true,opacity:.4,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.001;scene.add(ring);
-  const innerRing=new T.Mesh(new T.RingGeometry(.55,.551,128),new T.MeshBasicMaterial({color:0xa4aeb8,transparent:true,opacity:.16,side:T.DoubleSide}));innerRing.rotation.x=-Math.PI/2;innerRing.position.y=.001;scene.add(innerRing);
+  const hemi=new T.HemisphereLight(0xffffff,0xa7acb2,1.02);scene.add(hemi);
+  const ambient=new T.AmbientLight(0xffffff,.08);scene.add(ambient);
+  const key=new T.DirectionalLight(0xfffaf4,2.25);key.position.set(-2,4,3);scene.add(key);
+  const rim=new T.DirectionalLight(0xe9f0ff,1.75);rim.position.set(2,2,-3);scene.add(rim);
+  const createFloorAlpha=()=>{
+   const c=document.createElement('canvas');c.width=128;c.height=128;
+   const ctx=c.getContext('2d');
+   if(ctx){
+    const grad=ctx.createRadialGradient(64,64,12,64,64,64);
+    grad.addColorStop(0,'rgba(255,255,255,1)');
+    grad.addColorStop(.55,'rgba(255,255,255,.35)');
+    grad.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,128,128);
+   }
+   const tex=new T.CanvasTexture(c);
+   tex.needsUpdate=true;
+   return tex;
+  };
+  const groundAlphaMap=createFloorAlpha();
+  const groundMat=new T.MeshBasicMaterial({color:0x8e99a6,alphaMap:groundAlphaMap,transparent:true,opacity:.22,depthWrite:false});
+  const ground=new T.Mesh(new T.CircleGeometry(2.6,96),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.019;scene.add(ground);
+  const platformMat=new T.MeshStandardMaterial({color:0xedeff2,metalness:.1,roughness:.68});
+  const platform=new T.Mesh(new T.CylinderGeometry(.68,.7,.028,100),platformMat);platform.position.y=-.016;scene.add(platform);
+  const ringMat=new T.MeshBasicMaterial({color:0x6f7c88,transparent:true,opacity:.36,side:T.DoubleSide});
+  const ring=new T.Mesh(new T.RingGeometry(.63,.632,128),ringMat);ring.rotation.x=-Math.PI/2;ring.position.y=.001;scene.add(ring);
+  const innerRingMat=new T.MeshBasicMaterial({color:0x8a97a3,transparent:true,opacity:.18,side:T.DoubleSide});
+  const innerRing=new T.Mesh(new T.RingGeometry(.55,.551,128),innerRingMat);innerRing.rotation.x=-Math.PI/2;innerRing.position.y=.001;scene.add(innerRing);
   const width=T.MathUtils.ceilPowerOfTwo(atlas.parts.length),data=new Float32Array(width*4),partTexture=new T.DataTexture(data,width,1,T.RGBAFormat,T.FloatType);partTexture.needsUpdate=true;
   const selectedData=new Uint8Array(width*4),selectionTexture=new T.DataTexture(selectedData,width,1);selectionTexture.needsUpdate=true;
   const materials:T.Material[]=[],geometries:T.BufferGeometry[]=[],chunkMeshesList:T.Mesh[]=[],pickers:(T.Mesh|undefined)[]=[],centers=atlas.parts.map(p=>new T.Vector3().fromArray(p.bounds[0]).add(new T.Vector3().fromArray(p.bounds[1])).multiplyScalar(.5));
   const partIndexById=new Map(atlas.parts.map((p,i)=>[p.id,i]));
-  let inspectEngine:DetailInspectEngine|null=null,inspectEngineLoading=false,lastInspectSession='',lastInspectMetadata='',lastInspectSelected:string|null=null,lastInspectFocusSeq=-1,lastInspectLayersKey='',lastInspectStudioKey='',lastChunkEpoch=0;
   const offsets:T.Vector3[]=[],bounds=atlas.parts.map(p=>new T.Box3(new T.Vector3().fromArray(p.bounds[0]),new T.Vector3().fromArray(p.bounds[1])));
   const fullBodyBounds=new T.Box3();
   bounds.forEach(b=>fullBodyBounds.union(b));
@@ -99,6 +120,25 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
   const markerMaterial=new T.PointsMaterial({color:0x64748b,size:5,sizeAttenuation:false,transparent:true,opacity:.72,depthTest:false});
   markerMaterial.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif (distance(gl_PointCoord, vec2(0.5)) > 0.5) discard;');};
   const markers=new T.Points(markerGeometry,markerMaterial);markers.frustumCulled=false;markers.renderOrder=10;markers.visible=false;scene.add(markers);
+  let inspectEngine:DetailInspectEngine|null=null,inspectEngineLoading=false,lastInspectSession='',lastInspectMetadata='',lastInspectSelected:string|null=null,lastInspectFocusSeq=-1,lastInspectLayersKey='',lastInspectStudioKey='',lastChunkEpoch=0;
+  const applySceneTheme=(id:StudioThemeId,inspectActiveNow?:boolean)=>{
+   const cfg=getStudioTheme(id),L=cfg.lighting;
+   const dim=(inspectActiveNow??Boolean(detailInspectRef.current?.active))?L.inspectLights.baseLightDimFactor:1;
+   renderer.toneMappingExposure=L.exposure;
+   hemi.color.setHex(L.hemiSky);hemi.groundColor.setHex(L.hemiGround);hemi.intensity=L.hemiIntensity;
+   ambient.color.setHex(L.ambientColor);ambient.intensity=L.ambientIntensity;
+   key.color.setHex(L.keyColor);key.intensity=L.keyIntensity*dim;
+   rim.color.setHex(L.rimColor);rim.intensity=L.rimIntensity*dim;
+   groundMat.color.setHex(L.groundColor);groundMat.opacity=L.groundOpacity;
+   platformMat.color.setHex(L.platformColor);platformMat.metalness=L.platformMetalness;platformMat.roughness=L.platformRoughness;
+   ringMat.color.setHex(L.ringColor);ringMat.opacity=L.ringOpacity;
+   innerRingMat.color.setHex(L.innerRingColor);innerRingMat.opacity=L.innerRingOpacity;
+   markerMaterial.color.setHex(L.markerColor);markerMaterial.opacity=L.markerOpacity;
+   if(inspectEngine)inspectEngine.setTheme(cfg);
+   dirty=true;
+  };
+  applySceneTheme(themeRef.current,false);
+  applyThemeRef.current=id=>applySceneTheme(id);
   const hover=document.createElement('div');hover.className='part-hover';hover.setAttribute('role','tooltip');hover.hidden=true;el.appendChild(hover);
   type Target={index:number;x:number;y:number;left:number;right:number;top:number;bottom:number};let targets:Target[]=[];
   const projected=new T.Vector3();
@@ -289,6 +329,7 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
        layers:di.layers,
        selectedDetailId:di.selectedDetailId,
        detailLabels:di.detailLabels,
+       theme:getStudioTheme(themeRef.current),
       });
       if(di.studioMode)inspectEngine.setStudioTool(di.studioTool);
      }else if(lastInspectSession!==''){
@@ -309,6 +350,7 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
    }else if(lastInspectSession!==''||chunkMeshesList.some(m=>!m.visible)){
     lastInspectSession='';lastInspectMetadata='';lastInspectSelected=null;lastInspectLayersKey='';lastInspectStudioKey='';
     inspectEngine?.dispose();
+    applySceneTheme(themeRef.current,false);
     chunkMeshesList.forEach(m=>{if(!m.visible)m.visible=true;});
     dirty=true;
    }
@@ -317,8 +359,9 @@ export default function AnatomyScene({atlas,state,ariaLabel,getPartLabel,onSelec
 
   };animate();
   const contextLost=(e:Event)=>{e.preventDefault();reportError.current('contextLost');};renderer.domElement.addEventListener('webglcontextlost',contextLost);
-   return()=>{disposed=true;inspectEngine?.dispose();inspectEngine=null;temporaryPanChange.current?.(false);retryChunk.current=()=>{};abort.abort();cancelAnimationFrame(frame);observer.disconnect();motionPreference.removeEventListener('change',updateMotionPreference);window.removeEventListener('keydown',onWindowKeyDown);window.removeEventListener('keyup',onWindowKeyUp);window.removeEventListener('blur',releaseSpacePan);document.removeEventListener('visibilitychange',onVisibilityChange);renderer.domElement.removeEventListener('contextmenu',preventContextMenu);renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('pointercancel',cancel);renderer.domElement.removeEventListener('webglcontextlost',contextLost);controls.dispose();geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene.traverse(o=>{if(o instanceof T.Mesh&&!geometries.includes(o.geometry)){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});env.dispose();partTexture.dispose();selectionTexture.dispose();markerGeometry.dispose();markerMaterial.dispose();hover.remove();renderer.dispose();renderer.domElement.remove();};
+   return()=>{disposed=true;applyThemeRef.current=()=>{};inspectEngine?.dispose();inspectEngine=null;temporaryPanChange.current?.(false);retryChunk.current=()=>{};abort.abort();cancelAnimationFrame(frame);observer.disconnect();motionPreference.removeEventListener('change',updateMotionPreference);window.removeEventListener('keydown',onWindowKeyDown);window.removeEventListener('keyup',onWindowKeyUp);window.removeEventListener('blur',releaseSpacePan);document.removeEventListener('visibilitychange',onVisibilityChange);renderer.domElement.removeEventListener('contextmenu',preventContextMenu);renderer.domElement.removeEventListener('pointerdown',down);renderer.domElement.removeEventListener('pointermove',move);renderer.domElement.removeEventListener('pointerup',up);renderer.domElement.removeEventListener('pointercancel',cancel);renderer.domElement.removeEventListener('webglcontextlost',contextLost);controls.dispose();geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene.traverse(o=>{if(o instanceof T.Mesh&&!geometries.includes(o.geometry)){o.geometry.dispose();const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose());}});groundAlphaMap.dispose();env.dispose();partTexture.dispose();selectionTexture.dispose();markerGeometry.dispose();markerMaterial.dispose();hover.remove();renderer.dispose();renderer.domElement.remove();};
  },[atlas]);
+ useEffect(()=>{applyThemeRef.current(theme);},[theme]);
  useEffect(()=>{const canvas=host.current?.querySelector('canvas');if(canvas)canvas.setAttribute('aria-label',ariaLabel);},[ariaLabel]);
  return <div className="scene" ref={host}/>;
 }

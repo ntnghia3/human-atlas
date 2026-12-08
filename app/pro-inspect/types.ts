@@ -152,6 +152,8 @@ export interface ProjectedPin {
   detailId: string;
   x: number;
   y: number;
+  anchorX?: number;
+  anchorY?: number;
   opacity: number;
   visible: boolean;
   selected: boolean;

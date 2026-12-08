@@ -348,6 +348,19 @@ const englishMessages = {
   'studio.status.pin_placed': 'Pinned',
   'studio.status.subpart_mesh': '3D part',
   'studio.status.unplaced': 'Pending',
+  'theme.triggerTitle': 'Studio background theme',
+  'theme.triggerAria': 'Background theme: {theme}',
+  'theme.popoverTitle': 'Studio background',
+  'theme.studioLight.name': 'Light Studio',
+  'theme.studioLight.description': 'Crisp neutral daylight',
+  'theme.cinematicDark.name': 'Cinematic Dark',
+  'theme.cinematicDark.description': 'Deep black with rim lift',
+  'theme.neutralGray.name': 'Neutral Lab Gray',
+  'theme.neutralGray.description': 'Color-accurate mid-gray',
+  'theme.clinicalSlate.name': 'Clinical Slate',
+  'theme.clinicalSlate.description': 'Deep surgical blue-slate',
+  'theme.warmParchment.name': 'Warm Atlas',
+  'theme.warmParchment.description': 'Soft archival paper tone',
 } as const;
 
 const vietnameseMessages = {
@@ -694,6 +707,19 @@ const vietnameseMessages = {
   'studio.status.pin_placed': 'Đã ghim',
   'studio.status.subpart_mesh': 'Mảnh 3D',
   'studio.status.unplaced': 'Chờ gắn',
+  'theme.triggerTitle': 'Chủ đề nền phòng studio',
+  'theme.triggerAria': 'Chủ đề nền: {theme}',
+  'theme.popoverTitle': 'Nền không gian 3D',
+  'theme.studioLight.name': 'Studio Sáng',
+  'theme.studioLight.description': 'Ánh sáng trung tính sắc nét',
+  'theme.cinematicDark.name': 'Đêm Điện Ảnh',
+  'theme.cinematicDark.description': 'Nền tối sâu nổi khối viền',
+  'theme.neutralGray.name': 'Xám Phòng Lab',
+  'theme.neutralGray.description': 'Xám trung tính chuẩn màu mô',
+  'theme.clinicalSlate.name': 'Lam Giải Phẫu',
+  'theme.clinicalSlate.description': 'Lam thẫm phòng giải phẫu',
+  'theme.warmParchment.name': 'Giấy Atlas Ấm',
+  'theme.warmParchment.description': 'Tông giấy giải phẫu cổ điển',
 } satisfies Record<keyof typeof englishMessages, string>;
 
 const messages = {en: englishMessages, vi: vietnameseMessages};

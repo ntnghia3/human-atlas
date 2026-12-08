@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
-import type {Atlas, Part} from '../anatomy';
+import type {Atlas, Part, SystemId} from '../anatomy';
+import {DEFAULT_THEME_ID, getStudioTheme, type StudioThemeConfig} from '../theme';
 import {
   angleAwareFloodFill,
   buildTriangleAdjacency,
@@ -11,6 +12,7 @@ import {
 import {evaluatePinOcclusion} from './pins';
 import {decodeFaceRegionsRle} from './rle';
 import {
+  applyGhostTheme,
   createDetailInspectMaterial,
   createRegionMetaTexture,
   updateRegionMetaTexture,
@@ -36,6 +38,7 @@ export interface DetailInspectActivation {
   layers: DetailInspectLayers;
   selectedDetailId: string | null;
   detailLabels: Record<string, string>;
+  theme?: StudioThemeConfig;
 }
 
 export interface DetailInspectCallbacks {
@@ -178,6 +181,9 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
   private ghostGroup: T.Group | null = null;
   private pinGroup: T.Group | null = null;
   private lightGroup: T.Group | null = null;
+  private inspectKey: T.DirectionalLight | null = null;
+  private inspectFill: T.DirectionalLight | null = null;
+  private inspectRim: T.DirectionalLight | null = null;
   private highLodRoot: T.Object3D | null = null;
   private regionMetaTex: T.DataTexture | null = null;
 
@@ -185,8 +191,9 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
   private pinVisuals: PinVisual[] = [];
   private disposableGeometries: T.BufferGeometry[] = [];
   private disposableMaterials: T.Material[] = [];
-  private ghostDisposables: {geom: T.BufferGeometry; mat: T.Material}[] = [];
+  private ghostDisposables: {geom: T.BufferGeometry; mat: T.MeshPhysicalMaterial; system: SystemId}[] = [];
 
+  private currentTheme: StudioThemeConfig = getStudioTheme(DEFAULT_THEME_ID);
   private activeConfig: DetailInspectActivation | null = null;
   private layers: DetailInspectLayers = {
     showAllPins: false,
@@ -258,6 +265,9 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
     this.sessionCounter++;
     const sessionToken = this.sessionCounter;
 
+    if (activation.theme) {
+      this.currentTheme = activation.theme;
+    }
     this.activeConfig = activation;
     this.layers = {...activation.layers};
     this.selectedDetailId = activation.selectedDetailId;
@@ -311,6 +321,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
         const mat = createDetailInspectMaterial(part.system, {
           hasFaceRegions: true,
           regionMetaTex: this.regionMetaTex,
+          theme: this.currentTheme,
         });
         const uniforms = mat.userData.inspectUniforms as InspectMaterialUniforms;
         uniforms.uShowStudioRegions.value = activation.studioMode ? 1 : 0;
@@ -340,6 +351,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
         const mat = createDetailInspectMaterial(part.system, {
           hasFaceRegions: false,
           regionMetaTex: this.regionMetaTex,
+          theme: this.currentTheme,
         });
         const uniforms = mat.userData.inspectUniforms as InspectMaterialUniforms;
         const mesh = new T.Mesh(geomClone, mat);
@@ -445,6 +457,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
           const mat = createDetailInspectMaterial(system, {
             hasFaceRegions: false,
             regionMetaTex: this.regionMetaTex ?? undefined,
+            theme: this.currentTheme,
           });
           obj.material = mat;
           this.disposableMaterials.push(mat);
@@ -465,12 +478,13 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
   }
 
   private setupLighting(center: T.Vector3, radius: number): void {
+    const inspectLights = this.currentTheme.lighting.inspectLights;
     // Softly dim base directional lights so 3-point studio lighting sculpts surface relief
     this.savedBaseLights = [];
     this.scene.traverse(obj => {
       if (obj instanceof T.DirectionalLight) {
         this.savedBaseLights.push({light: obj, intensity: obj.intensity});
-        obj.intensity *= 0.28;
+        obj.intensity *= inspectLights.baseLightDimFactor;
       }
     });
 
@@ -478,20 +492,84 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
     this.lightGroup.name = 'DetailInspectLights';
 
     const d = Math.max(0.4, radius * 3.2);
-    const key = new T.DirectionalLight(0xfffaf2, 2.35);
+    const key = new T.DirectionalLight(inspectLights.keyColor, inspectLights.keyIntensity);
     key.position.set(center.x - d * 0.9, center.y + d * 1.1, center.z + d * 1.15);
     key.target.position.copy(center);
 
-    const fill = new T.DirectionalLight(0xeef5ff, 0.95);
+    const fill = new T.DirectionalLight(inspectLights.fillColor, inspectLights.fillIntensity);
     fill.position.set(center.x + d * 1.1, center.y - d * 0.25, center.z + d * 0.85);
     fill.target.position.copy(center);
 
-    const rim = new T.DirectionalLight(0xdeecff, 1.85);
+    const rim = new T.DirectionalLight(inspectLights.rimColor, inspectLights.rimIntensity);
     rim.position.set(center.x + d * 0.75, center.y + d * 0.65, center.z - d * 1.25);
     rim.target.position.copy(center);
 
+    this.inspectKey = key;
+    this.inspectFill = fill;
+    this.inspectRim = rim;
+
     this.lightGroup.add(key, key.target, fill, fill.target, rim, rim.target);
     this.root?.add(this.lightGroup);
+  }
+
+  public setTheme(theme: StudioThemeConfig): void {
+    this.currentTheme = theme;
+    const {inspectLights, inspectVisuals} = theme.lighting;
+
+    if (this.inspectKey) {
+      this.inspectKey.color.setHex(inspectLights.keyColor);
+      this.inspectKey.intensity = inspectLights.keyIntensity;
+    }
+    if (this.inspectFill) {
+      this.inspectFill.color.setHex(inspectLights.fillColor);
+      this.inspectFill.intensity = inspectLights.fillIntensity;
+    }
+    if (this.inspectRim) {
+      this.inspectRim.color.setHex(inspectLights.rimColor);
+      this.inspectRim.intensity = inspectLights.rimIntensity;
+    }
+
+    for (const pv of this.pinVisuals) {
+      pv.stemMat.color.setHex(inspectVisuals.pinStemColor);
+      pv.headMat.color.setHex(
+        pv.detail.category === 'origin'
+          ? inspectVisuals.pinHeadOrigin
+          : pv.detail.category === 'insertion'
+            ? inspectVisuals.pinHeadInsertion
+            : inspectVisuals.pinHeadDefault,
+      );
+    }
+
+    for (const rec of this.records) {
+      rec.uniforms.uBorderStrength.value = inspectVisuals.borderStrength;
+      rec.uniforms.uDimColor.value.setRGB(
+        inspectVisuals.dimSiblingColor[0],
+        inspectVisuals.dimSiblingColor[1],
+        inspectVisuals.dimSiblingColor[2],
+      );
+    }
+
+    if (this.highLodRoot) {
+      this.highLodRoot.traverse(obj => {
+        if (obj instanceof T.Mesh && obj.material instanceof T.MeshPhysicalMaterial) {
+          const uniforms = obj.material.userData.inspectUniforms as InspectMaterialUniforms | undefined;
+          if (uniforms) {
+            uniforms.uBorderStrength.value = inspectVisuals.borderStrength;
+            uniforms.uDimColor.value.setRGB(
+              inspectVisuals.dimSiblingColor[0],
+              inspectVisuals.dimSiblingColor[1],
+              inspectVisuals.dimSiblingColor[2],
+            );
+          }
+        }
+      });
+    }
+
+    for (const ghost of this.ghostDisposables) {
+      applyGhostTheme(ghost.mat, ghost.system, theme);
+    }
+
+    this.onDirty();
   }
 
   private rebuildPins(): void {
@@ -510,6 +588,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
     const stemRadius = Math.max(0.0007, this.inspectRadius * 0.006);
     const headRadius = Math.max(0.0022, this.inspectRadius * 0.018);
 
+    const visuals = this.currentTheme.lighting.inspectVisuals;
     const up = new T.Vector3(0, 1, 0);
     for (const detail of this.activeConfig.data.details) {
       if (!detail.pinLocalPos) continue;
@@ -522,19 +601,19 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
       const stemGeom = new T.CylinderGeometry(stemRadius * 0.65, stemRadius, stemLength, 8);
       const headGeom = new T.SphereGeometry(headRadius, 12, 12);
       const stemMat = new T.MeshBasicMaterial({
-        color: 0x263b48,
+        color: visuals.pinStemColor,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.88,
       });
       const headMat = new T.MeshBasicMaterial({
         color:
           detail.category === 'origin'
-            ? 0xc94b4b
+            ? visuals.pinHeadOrigin
             : detail.category === 'insertion'
-              ? 0x2b7ea1
-              : 0x3b8f9c,
+              ? visuals.pinHeadInsertion
+              : visuals.pinHeadDefault,
         transparent: true,
-        opacity: 0.95,
+        opacity: 0.96,
       });
 
       const stem = new T.Mesh(stemGeom, stemMat);
@@ -601,11 +680,12 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
         const ghostMat = createDetailInspectMaterial(part.system, {
           hasFaceRegions: false,
           isGhost: true,
+          theme: this.currentTheme,
         });
         const ghostMesh = new T.Mesh(ghostGeom, ghostMat);
         ghostMesh.renderOrder = 2;
         this.ghostGroup.add(ghostMesh);
-        this.ghostDisposables.push({geom: ghostGeom, mat: ghostMat});
+        this.ghostDisposables.push({geom: ghostGeom, mat: ghostMat, system: part.system});
       }
     }
 
@@ -1132,10 +1212,15 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
 
       const x = Math.round(((projectedVec.x + 1) * width) / 2);
       const y = Math.round(((1 - projectedVec.y) * height) / 2);
+      projectedVec.copy(pv.pos).project(this.camera);
+      const anchorX = Math.round(((projectedVec.x + 1) * width) / 2);
+      const anchorY = Math.round(((1 - projectedVec.y) * height) / 2);
       out.push({
         detailId: pv.detail.id,
         x,
         y,
+        anchorX,
+        anchorY,
         opacity: Number(finalOpacity.toFixed(2)),
         visible: true,
         selected: isSelected,
@@ -1146,7 +1231,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
     }
 
     const sig = out
-      .map(p => `${p.detailId}:${p.x},${p.y},${p.opacity},${p.selected ? 1 : 0},${p.hovered ? 1 : 0}`)
+      .map(p => `${p.detailId}:${p.x},${p.y},${p.anchorX ?? 0},${p.anchorY ?? 0},${p.opacity},${p.selected ? 1 : 0},${p.hovered ? 1 : 0}`)
       .join('|');
     if (sig !== this.lastProjectedSignature) {
       this.lastProjectedSignature = sig;
@@ -1190,6 +1275,9 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
     this.ghostGroup = null;
     this.pinGroup = null;
     this.lightGroup = null;
+    this.inspectKey = null;
+    this.inspectFill = null;
+    this.inspectRim = null;
 
     for (const g of this.disposableGeometries) g.dispose();
     for (const m of this.disposableMaterials) m.dispose();

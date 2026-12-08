@@ -544,17 +544,8 @@ export default function LandmarkStudio({
         />
         <button
           type="button"
+          className="studio-undo-btn"
           onClick={() => engineHandle?.undoStudioPaint()}
-          style={{
-            alignSelf: 'flex-start',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 5,
-            padding: '4px 8px',
-            borderRadius: 6,
-            border: '1px solid #1825361c',
-            background: '#fff',
-          }}
         >
           <Undo2 size={13} />
           <span>{t('studio.undo')}</span>
@@ -569,18 +560,18 @@ export default function LandmarkStudio({
           <div style={{display: 'flex', gap: 6}}>
             <button
               type="button"
+              className="studio-add-btn"
               onClick={addRegion}
-              style={{display: 'inline-flex', alignItems: 'center', gap: 3, color: '#263b48'}}
             >
               <Plus size={13} /> {t('studio.addRegion')}
             </button>
             {activeDetail && (
               <button
                 type="button"
+                className="studio-delete-btn"
                 onClick={deleteActiveRegion}
                 aria-label={t('studio.deleteRegion')}
                 title={t('studio.deleteRegion')}
-                style={{color: '#a84740'}}
               >
                 <Trash2 size={13} />
               </button>
@@ -589,7 +580,7 @@ export default function LandmarkStudio({
         </div>
 
         <div className="studio-checklist-bar">
-          <span style={{fontSize: 10, color: '#4d5d6b', fontWeight: 500}}>
+          <span className="studio-checklist-progress">
             {t('studio.checklistProgress', {placed: placedCount, total: data.details.length})}
           </span>
           <div className="studio-filter-pills">
@@ -778,7 +769,7 @@ export default function LandmarkStudio({
             </label>
 
             <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6}}>
-              <span style={{fontSize: 10, color: '#5b6875'}}>
+              <span className="studio-pin-status">
                 {activeDetail.pinLocalPos
                   ? t('studio.pinStatusSet')
                   : t('studio.pinStatusUnset')}
@@ -786,16 +777,8 @@ export default function LandmarkStudio({
               {activeDetail.pinLocalPos && (
                 <button
                   type="button"
+                  className="studio-capture-btn"
                   onClick={handleCaptureCamera}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    fontSize: 10,
-                    padding: '4px 8px',
-                    borderRadius: 6,
-                    border: '1px solid #263b482e',
-                  }}
                 >
                   <Camera size={12} /> {t('studio.captureCamera')}
                 </button>
