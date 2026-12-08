@@ -156,11 +156,17 @@ function Sidebar({
   className,
   children,
   dir,
+  mobileTitle,
+  mobileDescription,
+  closeLabel,
   ...props
 }: React.ComponentProps<'div'> & {
   side?: 'left' | 'right';
   variant?: 'sidebar' | 'floating' | 'inset';
   collapsible?: 'offcanvas' | 'icon' | 'none';
+  mobileTitle?: string;
+  mobileDescription?: string;
+  closeLabel?: string;
 }) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
@@ -187,6 +193,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
+          closeLabel={closeLabel}
           className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
           style={
             {
@@ -195,10 +202,12 @@ function Sidebar({
           }
           side={side}
         >
-          <SheetHeader className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
-            <SheetDescription>Displays the mobile sidebar.</SheetDescription>
-          </SheetHeader>
+          {(mobileTitle || mobileDescription) && (
+            <SheetHeader className="sr-only">
+              {mobileTitle ? <SheetTitle>{mobileTitle}</SheetTitle> : null}
+              {mobileDescription ? <SheetDescription>{mobileDescription}</SheetDescription> : null}
+            </SheetHeader>
+          )}
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>
@@ -254,8 +263,11 @@ function Sidebar({
 function SidebarTrigger({
   className,
   onClick,
+  toggleLabel,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof Button> & {
+  toggleLabel?: string;
+}) {
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -264,6 +276,7 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
+      aria-label={props['aria-label'] ?? toggleLabel}
       className={cn(className)}
       onClick={(event) => {
         onClick?.(event);
@@ -272,22 +285,28 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeftIcon className="cn-rtl-flip" />
-      <span className="sr-only">Toggle Sidebar</span>
+      {toggleLabel ? <span className="sr-only">{toggleLabel}</span> : null}
     </Button>
   );
 }
 
-function SidebarRail({ className, ...props }: React.ComponentProps<'button'>) {
+function SidebarRail({
+  className,
+  toggleLabel,
+  ...props
+}: React.ComponentProps<'button'> & {
+  toggleLabel?: string;
+}) {
   const { toggleSidebar } = useSidebar();
 
   return (
     <button
       data-sidebar="rail"
       data-slot="sidebar-rail"
-      aria-label="Toggle Sidebar"
+      aria-label={props['aria-label'] ?? toggleLabel}
       tabIndex={-1}
       onClick={toggleSidebar}
-      title="Toggle Sidebar"
+      title={props.title ?? toggleLabel}
       className={cn(
         'hover:after:bg-sidebar-border absolute inset-y-0 z-20 hidden w-4 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-[2px] sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2',
         'in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize',

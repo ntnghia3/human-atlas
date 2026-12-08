@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
+import {readdir, readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {getMessage, MESSAGE_KEYS, persistLanguage, readStoredLanguage, translate, TRANSLATION_CATALOGS} from '../app/localization.ts';
 import {normalizeSearchText} from '../app/search-normalization.ts';
 import {
@@ -22,6 +24,7 @@ import {
   terminologySearchTerms,
 } from '../app/terminology.ts';
 import {SYSTEMS} from '../app/anatomy.ts';
+import {STUDIO_THEMES} from '../app/theme.ts';
 
 const values = new Map();
 const storage = {getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value)};
@@ -317,9 +320,61 @@ assert.match(pageSource, /return \(\) => \{ current = false; \};/, 'selection ch
 assert.doesNotMatch(pageSource, /chosenLocalization\.translationMethod/);
 assert.doesNotMatch(pageSource, /chosenLocalization\.blockers/);
 assert.doesNotMatch(pageSource, /chosenLocalization\.provenance\.map/);
+const detailPanelSource = await readFile(new URL('../app/pro-inspect/DetailInspectPanel.tsx', import.meta.url), 'utf8');
+assert.doesNotMatch(detailPanelSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)=["'][^"']+["']/, 'UI attributes in DetailInspectPanel.tsx must not use hardcoded literal strings');
+
 const registeredKeys = new Set(MESSAGE_KEYS);
 for (const match of pageSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
   assert.equal(registeredKeys.has(match[1]), true, `rendered UI key must be registered: ${match[1]}`);
+}
+for (const match of detailPanelSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
+  assert.equal(registeredKeys.has(match[1]), true, `rendered UI key in DetailInspectPanel must be registered: ${match[1]}`);
+}
+
+for (const theme of STUDIO_THEMES) {
+  assert.equal(registeredKeys.has(theme.labelKey), true, `theme label key must be registered: ${theme.labelKey}`);
+  assert.equal(registeredKeys.has(theme.descriptionKey), true, `theme description key must be registered: ${theme.descriptionKey}`);
+  assert.notEqual(translate('vi', theme.labelKey), translate('en', theme.labelKey), `theme label must be localized in VI: ${theme.labelKey}`);
+  assert.notEqual(translate('vi', theme.descriptionKey), translate('en', theme.descriptionKey), `theme description must be localized in VI: ${theme.descriptionKey}`);
+}
+for (const key of ['theme.triggerTitle', 'theme.triggerAria', 'theme.popoverTitle']) {
+  assert.equal(registeredKeys.has(key), true, `theme UI key must be registered: ${key}`);
+  assert.notEqual(translate('vi', key), translate('en', key), `theme UI key must be localized in VI: ${key}`);
+}
+
+async function listTsxFiles(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, {withFileTypes: true})) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...await listTsxFiles(full));
+    else if (entry.name.endsWith('.tsx')) out.push(full);
+  }
+  return out.sort();
+}
+
+const componentsDir = fileURLToPath(new URL('../components', import.meta.url));
+for (const filePath of await listTsxFiles(componentsDir)) {
+  const src = await readFile(filePath, 'utf8');
+  for (const m of src.matchAll(/\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)=["']([^"']+)["']/g)) {
+    const before = src.slice(Math.max(0, m.index - 40), m.index);
+    if (/querySelector|\[$/.test(before)) continue;
+    assert.fail(`Hardcoded UI attribute ${m[0]} in ${filePath}`);
+  }
+  assert.doesNotMatch(
+    src,
+    /\b(?:closeLabel|dismissLabel|emptyLabel|noResultsLabel|mobileTitle|mobileDescription|toggleLabel|moreLabel)\s*=\s*['"][^'"]+['"]/,
+    `Hardcoded UI default prop in ${filePath}`,
+  );
+  assert.doesNotMatch(
+    src,
+    /\b(?:title|description|text)\s*=\s*['"](?:Command Palette|Search for a command[^'"]*|Previous|Next|Close|Loading)['"]/,
+    `Hardcoded English default prop in ${filePath}`,
+  );
+  assert.doesNotMatch(
+    src,
+    /<span[^>]*className=['"][^'"]*sr-only[^'"]*['"][^>]*>[^<{]*[A-Za-z]{2,}[^<{]*<\/span>/,
+    `Hardcoded sr-only text in ${filePath}`,
+  );
 }
 
 console.log('Localization and evidence parity for all atlas concepts, lazy detail loading, language persistence, and search normalization passed.');

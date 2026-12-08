@@ -1,14 +1,38 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
-import {useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Bookmark, Camera, ChevronRight, Copy, Focus, Hand, Info, Layers3, Pause, RotateCcw, RotateCw, Search, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react';
+import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronRight, Copy, Focus, Hand, Info, Layers3, Lock, Pause, RotateCcw, RotateCw, Search, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
 import {Switch} from '@/components/ui/switch';
 import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
-import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type SceneError} from './scene';
+import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type DetailInspectSceneBridge, type SceneError} from './scene';
+import {
+  isDevEnvironment,
+  isStudioUrlEnabled,
+  readDevProPreview,
+  writeDevProPreview,
+} from './pro-inspect/pro-access';
+import {
+  loadProInspectConcept,
+  loadProInspectIndex,
+  synthesizeConceptInspectData,
+} from './pro-inspect/data-loader';
+import {encodeFaceRegionsRle} from './pro-inspect/rle';
+import type {
+  DetailInspectEngineHandle,
+  DetailInspectLayers,
+  ProInspectConceptData,
+  ProInspectIndex,
+  ProjectedPin,
+  StudioPinCapture,
+  StudioToolConfig,
+} from './pro-inspect/types';
+
+const DetailInspectPanel = lazy(() => import('./pro-inspect/DetailInspectPanel'));
+const LandmarkStudio = lazy(() => import('./pro-inspect/LandmarkStudio'));
 import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type NavigationMode, type Part, type SceneState, type SystemId, type View} from './anatomy';
 import type {CameraOrientation} from './camera-state';
 import {createSearchMatcher} from './search-normalization';
@@ -24,6 +48,14 @@ import {
   type Language,
   type MessageKey,
 } from './localization';
+import {
+  STUDIO_THEMES,
+  applyThemeToDocument,
+  getStudioTheme,
+  persistTheme,
+  resolveInitialTheme,
+  type StudioThemeId,
+} from './theme';
 import {
   evidenceStatusLabelKey,
   createTerminologySearchIndex,
@@ -224,6 +256,8 @@ export default function Home() {
   const detailTitle = useRef<HTMLHeadingElement>(null);
   const detailScroll = useRef<HTMLDivElement>(null);
   const [language, setLanguage] = useState<Language>(() => readStoredLanguage());
+  const [themeId, setThemeId] = useState<StudioThemeId>(() => resolveInitialTheme());
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [state, setState] = useState(initial);
   const [savedStructures, setSavedStructures] = useState<SavedAnatomyEntry[]>([]);
@@ -243,7 +277,37 @@ export default function Home() {
   const [chosen, setChosen] = useState<Concept | null>(null);
   const [memberBrowse, setMemberBrowse] = useState({query: '', visibleCount: MEMBER_PAGE_SIZE});
   const [memberReturnContext, setMemberReturnContext] = useState<MemberReturnContext | null>(null);
+  const [devProPreview, setDevProPreview] = useState(false);
+  const [proLockNotice, setProLockNotice] = useState(false);
+  const [studioMode, setStudioMode] = useState(false);
+  const [detailInspectActive, setDetailInspectActive] = useState(false);
+  const [detailInspectLoading, setDetailInspectLoading] = useState(false);
+  const [inspectIndex, setInspectIndex] = useState<ProInspectIndex | null>(null);
+  const [detailInspectData, setDetailInspectData] = useState<ProInspectConceptData | null>(null);
+  const [detailInspectLayers, setDetailInspectLayers] = useState<DetailInspectLayers>({
+    showAllPins: false,
+    showAttachments: false,
+    showRelatedGhosts: false,
+  });
+  const [selectedDetailId, setSelectedDetailId] = useState<string | null>(null);
+  const [hoveredDetailId, setHoveredDetailId] = useState<string | null>(null);
+  const [projectedPins, setProjectedPins] = useState<ProjectedPin[]>([]);
+  const [detailFocusSeq, setDetailFocusSeq] = useState(0);
+  const [inspectSessionKey, setInspectSessionKey] = useState('');
+  const [studioTool, setStudioTool] = useState<StudioToolConfig>({
+    mode: 'orbit',
+    activeRegionCode: 1,
+    brushRadius: 0.018,
+    angleThresholdDeg: 28,
+  });
+  const [lastPinCapture, setLastPinCapture] = useState<StudioPinCapture | null>(null);
+  const engineHandleRef = useRef<DetailInspectEngineHandle | null>(null);
+  const [engineHandleState, setEngineHandleState] = useState<DetailInspectEngineHandle | null>(null);
+  const preInspectSnapshotRef = useRef<{isolate: boolean; explode: number; details: boolean} | null>(null);
+  const isDevMode = isDevEnvironment();
   const cameraTrigger = useRef<HTMLButtonElement>(null);
+  const themePickerRef = useRef<HTMLDivElement>(null);
+  const themeTriggerRef = useRef<HTMLButtonElement>(null);
   const firstViewControl = useRef<HTMLButtonElement>(null);
   const searchTrigger = useRef<HTMLButtonElement>(null);
   const savedTrigger = useRef<HTMLButtonElement>(null);
@@ -256,6 +320,54 @@ export default function Home() {
   languageRef.current = language;
   const t: Translator = (key, values) => translate(language, key, values);
   const formatNumber = (value: number) => value.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US');
+
+  useEffect(() => {
+    applyThemeToDocument(themeId);
+    persistTheme(themeId);
+  }, [themeId]);
+
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setThemeMenuOpen(false);
+      themeTriggerRef.current?.focus({preventScroll: true});
+    };
+    const closeOnPointerDown = (event: PointerEvent) => {
+      if (!themePickerRef.current?.contains(event.target as Node)) {
+        setThemeMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('pointerdown', closeOnPointerDown);
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      window.removeEventListener('pointerdown', closeOnPointerDown);
+    };
+  }, [themeMenuOpen]);
+
+  useEffect(() => {
+    setDevProPreview(readDevProPreview());
+    if (isStudioUrlEnabled()) {
+      setStudioMode(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!details || !chosen || inspectIndex) return;
+    let active = true;
+    loadProInspectIndex()
+      .then(idx => {
+        if (active) setInspectIndex(idx);
+      })
+      .catch(() => {
+        // Ignore optional index prefetch failures.
+      });
+    return () => {
+      active = false;
+    };
+  }, [chosen, details, inspectIndex]);
 
   useEffect(() => {
     persistLanguage(language);
@@ -540,7 +652,238 @@ export default function Home() {
       if (trigger?.getClientRects().length) trigger.focus({preventScroll: true});
     });
   };
+  const loadInspectSession = async (
+    targetConcept: Concept,
+    targetPartId: string | null,
+    activateStudio: boolean,
+  ) => {
+    if (!atlas) return;
+    setDetailInspectLoading(true);
+    try {
+      const idx = inspectIndex ?? (await loadProInspectIndex());
+      setInspectIndex(idx);
+      const curated = await loadProInspectConcept(targetConcept.id);
+      const synthesized = synthesizeConceptInspectData(
+        targetConcept,
+        atlas,
+        idx.concepts[targetConcept.id],
+        curated,
+        targetPartId,
+      );
+      setDetailInspectData(synthesized);
+      const initialSelectedId = activateStudio
+        ? (synthesized.details[0]?.id ?? null)
+        : (synthesized.details.find(
+            d => d.placementStatus !== 'unplaced' && (d.pinLocalPos || d.partId),
+          )?.id ?? null);
+      setSelectedDetailId(initialSelectedId);
+      setHoveredDetailId(null);
+      setProjectedPins([]);
+      setDetailInspectLayers({
+        showAllPins: false,
+        showAttachments: synthesized.inspectArchetype === 'muscle_attachment',
+        showRelatedGhosts: false,
+      });
+      setInspectSessionKey(`${targetConcept.id}:${targetPartId ?? 'all'}:${Date.now()}`);
+      if (activateStudio) {
+        setStudioTool(curr => ({
+          ...curr,
+          activeRegionCode: synthesized.details.find(d => d.regionCode > 0)?.regionCode || 1,
+        }));
+        setStudioMode(true);
+      } else {
+        setDetailInspectActive(true);
+      }
+      setProLockNotice(false);
+    } finally {
+      setDetailInspectLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!studioMode || !atlas || detailInspectData) return;
+    const starter =
+      chosen ??
+      atlas.concepts.find(c => c.id === 'FMA24474') ??
+      atlas.concepts[0];
+    if (!starter) return;
+    setChosen(starter);
+    setState(current => ({
+      ...current,
+      selected: starter.elements,
+      individualSelection: starter.elements.length === 1 ? starter.elements[0] : null,
+      isolate: true,
+      explode: 0,
+      rotate: false,
+    }));
+    void loadInspectSession(starter, null, true);
+  }, [atlas, studioMode]);
+
+  const exitDetailInspect = () => {
+    const snap = preInspectSnapshotRef.current;
+    preInspectSnapshotRef.current = null;
+    setDetailInspectActive(false);
+    setStudioMode(false);
+    setDetailInspectData(null);
+    setSelectedDetailId(null);
+    setHoveredDetailId(null);
+    setProjectedPins([]);
+    setProLockNotice(false);
+    if (snap) {
+      setState(current => ({...current, isolate: snap.isolate, explode: snap.explode}));
+      setDetails(snap.details);
+    }
+  };
+
+  const toggleDevProPreview = () => {
+    const next = !devProPreview;
+    setDevProPreview(next);
+    writeDevProPreview(next);
+    if (!next && detailInspectActive) {
+      exitDetailInspect();
+    }
+  };
+
+  const startOneTapDetailInspect = () => {
+    if (!chosen) return;
+    if (!preInspectSnapshotRef.current) {
+      preInspectSnapshotRef.current = {
+        isolate: state.isolate,
+        explode: state.explode,
+        details,
+      };
+    }
+    setState(current => ({
+      ...current,
+      isolate: true,
+      explode: 0,
+      rotate: false,
+    }));
+    void loadInspectSession(chosen, state.individualSelection, false);
+  };
+
+  const handleEnterDetailInspect = () => {
+    if (!chosen) return;
+    if (!devProPreview) {
+      setProLockNotice(open => !open);
+      return;
+    }
+    startOneTapDetailInspect();
+  };
+
+  const handleSelectStudioStructure = (conceptId: string, partId?: string | null) => {
+    const nextConcept = concepts.get(conceptId);
+    if (!nextConcept) return;
+    setChosen(nextConcept);
+    setState(current => ({
+      ...current,
+      selected: partId ? [partId] : nextConcept.elements,
+      individualSelection: partId ?? null,
+      isolate: true,
+      explode: 0,
+      rotate: false,
+    }));
+    void loadInspectSession(nextConcept, partId ?? null, true);
+  };
+
+  const handleSwitchBilateral = (bilateralConceptId: string) => {
+    const opposite = concepts.get(bilateralConceptId);
+    if (!opposite) return;
+    setChosen(opposite);
+    setState(current => ({
+      ...current,
+      selected: opposite.elements,
+      individualSelection: opposite.elements.length === 1 ? opposite.elements[0] : null,
+      isolate: true,
+      explode: 0,
+      rotate: false,
+    }));
+    void loadInspectSession(opposite, null, studioMode);
+  };
+
+  const detailLabelsMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const d of detailInspectData?.details ?? []) {
+      map[d.id] = language === 'vi' ? d.nameVi : d.nameEn;
+    }
+    return map;
+  }, [detailInspectData, language]);
+
+  const detailMetadataKey = useMemo(() => {
+    if (!detailInspectData) return '';
+    return `${language}:${detailInspectData.details.map(d => `${d.id}:${d.regionCode}:${d.category}:${d.nameVi}:${d.nameEn}:${d.pinLocalPos?.join(',') ?? ''}`).join('|')}`;
+  }, [detailInspectData, language]);
+
+  const detailInspectBridge: DetailInspectSceneBridge | undefined = useMemo(() => {
+    const isActive = (detailInspectActive || studioMode) && Boolean(detailInspectData);
+    if (!isActive || !detailInspectData) return undefined;
+    return {
+      active: true,
+      sessionKey: inspectSessionKey,
+      metadataKey: detailMetadataKey,
+      conceptId: detailInspectData.conceptId,
+      partIds: state.selected,
+      data: detailInspectData,
+      studioMode,
+      layers: detailInspectLayers,
+      selectedDetailId,
+      focusSeq: detailFocusSeq,
+      detailLabels: detailLabelsMap,
+      studioTool,
+      onHoverDetail: id => setHoveredDetailId(id),
+      onSelectDetail: id => setSelectedDetailId(id),
+      onPinsProjected: pins => setProjectedPins(pins),
+      onStudioBrushCommit: (faceRegions, _pos, _idx) => {
+        const paintedCodes = new Set<number>();
+        for (let i = 0; i < faceRegions.length; i++) {
+          if (faceRegions[i] > 0) paintedCodes.add(faceRegions[i]);
+        }
+        setDetailInspectData(curr => {
+          if (!curr) return curr;
+          const nextDetails = curr.details.map(d => {
+            if (d.regionCode > 0 && paintedCodes.has(d.regionCode)) {
+              return {...d, placementStatus: 'surface_mapped' as const};
+            }
+            if (d.placementStatus === 'surface_mapped') {
+              return {
+                ...d,
+                placementStatus: d.pinLocalPos ? ('pin_placed' as const) : ('unplaced' as const),
+              };
+            }
+            return d;
+          });
+          return {
+            ...curr,
+            coverageTier: paintedCodes.size > 0 ? 'surface_mapped' : curr.coverageTier,
+            details: nextDetails,
+            faceRegionRle: encodeFaceRegionsRle(faceRegions),
+            triangleCount: faceRegions.length,
+          };
+        });
+      },
+      onStudioPinPlace: cap => setLastPinCapture(cap),
+      onHandleReady: h => {
+        engineHandleRef.current = h;
+        setEngineHandleState(h);
+      },
+    };
+  }, [
+    detailFocusSeq,
+    detailInspectActive,
+    detailInspectData,
+    detailInspectLayers,
+    detailLabelsMap,
+    detailMetadataKey,
+    inspectSessionKey,
+    selectedDetailId,
+    state.selected,
+    studioMode,
+    studioTool,
+  ]);
+
   const reset = () => {
+    preInspectSnapshotRef.current = null;
+    exitDetailInspect();
     panelFocusReturn.current = null;
     detailFocusReturn.current = null;
     closeCameraMenu(true);
@@ -554,6 +897,7 @@ export default function Home() {
     setShareNotice(null);
     detailFocusReturn.current = null;
     setDetails(false);
+    setThemeMenuOpen(false);
     closeCameraMenu(false);
     panelFocusReturn.current = next === 'search' ? searchTrigger.current : next === 'saved' ? savedTrigger.current : layersTrigger.current;
     setPanel(current => current === next ? null : next);
@@ -582,6 +926,7 @@ export default function Home() {
       return {...current, navigationMode: nextMode, rotate: nextMode === 'pan' ? false : current.rotate};
     });
   };
+  const activeTheme = getStudioTheme(themeId);
   const orientationLabel = t(orientation.viewingFromLeft
     ? 'camera.viewingLeft'
     : orientation.viewingFromRight
@@ -594,7 +939,8 @@ export default function Home() {
     <main className="studio">
       {atlas && <AnatomyScene
         atlas={atlas}
-        state={{...state, inspectorOpen: details && selectedParts.length > 0}}
+        state={{...state, inspectorOpen: details && selectedParts.length > 0 && !detailInspectActive && !studioMode}}
+        theme={themeId}
         ariaLabel={t('scene.aria')}
         getPartLabel={(part: Part) => {
           const concept = atlas.concepts.find(item => item.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [part.id]};
@@ -612,6 +958,7 @@ export default function Home() {
           setProgress(value);
         }}
         onError={code => setError(translate(languageRef.current, sceneErrorMessageKeys[code]))}
+        detailInspect={detailInspectBridge}
       />}
       <div className="vignette"/>
       <div className="studio-header">
@@ -621,18 +968,84 @@ export default function Home() {
           <div className="identity-meta">{t('identity.modeledPieces', {count: formatNumber(atlas ? atlas.parts.length : 2234)})} <span>·</span> {t('identity.source')}</div>
         </header>
         <div className="header-controls">
+          {isDevMode && (
+            <Button
+              variant="ghost"
+              className={`dev-pro-toggle ${devProPreview ? 'is-pro' : ''}`}
+              aria-pressed={devProPreview}
+              aria-label={t('proInspect.devModeToggleAria')}
+              title={t('proInspect.devModeToggleAria')}
+              onClick={toggleDevProPreview}
+            >
+              <Sparkles size={13}/>
+              <span>{t(devProPreview ? 'proInspect.devModePro' : 'proInspect.devModeFree')}</span>
+            </Button>
+          )}
           <div className="language-switcher" role="group" aria-label={t('language.label')}>
             {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} title={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
+          </div>
+          <div className="theme-picker" ref={themePickerRef}>
+            <Button
+              ref={themeTriggerRef}
+              variant="ghost"
+              className="theme-picker-trigger"
+              aria-expanded={themeMenuOpen}
+              aria-haspopup="menu"
+              aria-label={t('theme.triggerAria', {theme: t(activeTheme.labelKey)})}
+              title={t('theme.triggerTitle')}
+              onClick={() => {
+                setCameraMenuOpen(false);
+                setThemeMenuOpen(open => !open);
+              }}
+            >
+              <span
+                className="theme-swatch-dual"
+                aria-hidden="true"
+                style={{background: `linear-gradient(135deg, ${activeTheme.swatch[0]} 50%, ${activeTheme.swatch[1]} 50%)`}}
+              />
+            </Button>
+            {themeMenuOpen && (
+              <div className="theme-popover" role="menu" aria-label={t('theme.popoverTitle')}>
+                <div className="theme-popover-title">{t('theme.popoverTitle')}</div>
+                {STUDIO_THEMES.map(item => {
+                  const selectedTheme = item.id === themeId;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={selectedTheme}
+                      className={`theme-option ${selectedTheme ? 'is-active' : ''}`}
+                      onClick={() => {
+                        setThemeId(item.id);
+                        setThemeMenuOpen(false);
+                      }}
+                    >
+                      <span
+                        className="theme-swatch-dual"
+                        aria-hidden="true"
+                        style={{background: `linear-gradient(135deg, ${item.swatch[0]} 50%, ${item.swatch[1]} 50%)`}}
+                      />
+                      <span className="theme-option-text">
+                        <span className="theme-option-name">{t(item.labelKey)}</span>
+                        <span className="theme-option-desc">{t(item.descriptionKey)}</span>
+                      </span>
+                      {selectedTheme && <Check size={14} className="theme-option-check" aria-hidden="true"/>}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
           <nav className="top-actions" aria-label={t('navigation.explorerPanels')}>
             <Button ref={searchTrigger} variant="ghost" className={panel === 'search' ? 'active' : ''} onClick={() => openPanel('search')} aria-label={t('controls.searchAria')} title={t('controls.searchShortcut')}><Search size={18}/><span>{t('controls.search')}</span><kbd>/</kbd></Button>
             <Button ref={savedTrigger} variant="ghost" className={`icon-button ${panel === 'saved' ? 'active' : ''}`} aria-expanded={panel === 'saved'} onClick={() => openPanel('saved')} aria-label={t('saved.title')} title={t('saved.title')}><Bookmark size={18}/></Button>
             {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
-            <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} title={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
+            <Button variant="ghost" className="icon-button" aria-label={t('controls.about')} title={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; setThemeMenuOpen(false); closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
           </nav>
         </div>
       </div>
-      <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
+      {!detailInspectActive && !studioMode && <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
           <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')} title={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{formatNumber(activeSystems.length)}</Badge></div>
         <div className="layer-presets">
           <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
@@ -646,13 +1059,13 @@ export default function Home() {
           </div>)}
         </div>
         <div className="panel-foot"><span>{t('controls.piecesVisible', {count: formatNumber(visibleCount)})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false}))}>{t('controls.hideAll')}</Button></div>
-      </section>
+      </section>}
       <div className="compact-controls">
       <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
         <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
           <span>{t(orientation.leftOnScreenRight ? 'camera.sideRightShort' : 'camera.sideLeftShort')}</span><i/><span>{t(orientation.leftOnScreenRight ? 'camera.sideLeftShort' : 'camera.sideRightShort')}</span>
         </div>
-        <Button ref={cameraTrigger} variant="ghost" className={`mobile-camera-trigger ${effectivePan ? 'pan-active' : ''}`} aria-label={t('camera.controls')} title={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => setCameraMenuOpen(open => !open)}><Camera size={18}/></Button>
+        <Button ref={cameraTrigger} variant="ghost" className={`mobile-camera-trigger ${effectivePan ? 'pan-active' : ''}`} aria-label={t('camera.controls')} title={t('camera.controls')} aria-expanded={cameraMenuOpen} aria-controls="camera-control-panel" onClick={() => {setThemeMenuOpen(false); setCameraMenuOpen(open => !open);}}><Camera size={18}/></Button>
         <div id="camera-control-panel" className="camera-control-panel">
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.directions')}</span><div className="camera-direction-buttons">
             {viewChoices.map(({view, symbolKey, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={state.explode > .8 && view !== 'anterior' ? t('camera.viewLockedExploded') : t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbolKey ? t(symbolKey) : symbol}</span></Button>)}
@@ -702,17 +1115,17 @@ export default function Home() {
           })}</div>}
       </section>}
       </div>
-      <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>
-      <div className="bottom-dock glass">
+      {!detailInspectActive && !studioMode && <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>}
+      {!detailInspectActive && !studioMode && <div className="bottom-dock glass">
         <Button ref={layersTrigger} variant="ghost" className="mobile-only dock-layers" onClick={() => openPanel('layers')} aria-label={t('controls.openSystems')}><Layers3 size={20}/><span>{t('controls.systems')}</span></Button>
         <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => setState(current => ({...current, explode: (Array.isArray(value) ? value[0] : value) / 100, view: (Array.isArray(value) ? value[0] : value) > 80 ? 'anterior' : current.view, rotate: false}))}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>{forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}</div>
         <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')} title={t('controls.resetViewLayers')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
-      </div>
-      <footer className="studio-footer"><span>{effectivePan ? t('camera.dragPan') : <>{t('camera.dragOrbit')} <b>·</b> {t('camera.rightDragPan')}</>} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>
+      </div>}
+      {!detailInspectActive && !studioMode && <footer className="studio-footer"><span>{effectivePan ? t('camera.dragPan') : <>{t('camera.dragOrbit')} <b>·</b> {t('camera.rightDragPan')}</>} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>}
       {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={16}/></Button></div>}
       {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: formatNumber(atlas?.parts.length ?? 2234)})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
-      <Sheet open={details && selectedParts.length > 0} modal={false} disablePointerDismissal onOpenChange={setDetails}>
+      <Sheet open={details && selectedParts.length > 0 && !detailInspectActive && !studioMode} modal={false} disablePointerDismissal onOpenChange={setDetails}>
         <SheetContent initialFocus={detailTitle} closeLabel={t('controls.closePanel')} className={`detail-sheet glass ${state.isolate ? 'is-isolated' : ''}`} showCloseButton>
           <div className="detail-header">
             <div className="detail-accent" style={{background: system?.color}}/>
@@ -762,7 +1175,22 @@ export default function Home() {
             </div>}
             <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">{t('detail.viewSource')} <ArrowUpRight size={14}/></a>
           </div>
-          <div className="detail-actions">{state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && <Button variant="ghost" className="secondary-action" onClick={hideSelectedPart}>{t('detail.hidePart')}</Button>}{state.manuallyHidden.length > 0 && <Button variant="ghost" className="secondary-action" onClick={undoLastHide}><Undo2 size={16}/>{t('controls.undoHide')}</Button>}<Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => setState(current => ({...current, isolate: !current.isolate, explode: 0}))}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><div className="saved-share-actions"><Button variant="ghost" className="secondary-action" onClick={toggleSavedTarget} aria-pressed={savedTargetIsSaved} title={t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}><Bookmark size={15}/><span>{t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}</span></Button><Button variant="ghost" className="secondary-action" onClick={copyShareLink} title={t('share.copy')}><Copy size={15}/><span>{t('share.copy')}</span></Button></div><Button variant="ghost" className="secondary-action" onClick={() => {clearMemberBrowsing(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
+          <div className="detail-actions">{state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && <Button variant="ghost" className="secondary-action" onClick={hideSelectedPart}>{t('detail.hidePart')}</Button>}{state.manuallyHidden.length > 0 && <Button variant="ghost" className="secondary-action" onClick={undoLastHide}><Undo2 size={16}/>{t('controls.undoHide')}</Button>}{chosen && (() => {
+            const idxEntry = inspectIndex?.concepts[chosen.id];
+            const tierKey = idxEntry?.coverageTier
+              ? (`proInspect.tier.${idxEntry.coverageTier}` as MessageKey)
+              : idxEntry?.tierBAutoEnabled
+                ? 'proInspect.tier.subpart_interactive'
+                : null;
+            return (
+              <Button className="primary-action" onClick={handleEnterDetailInspect}>
+                {devProPreview ? <Sparkles size={17}/> : <Lock size={16}/>}
+                {t('proInspect.trigger')}
+                <span className="pro-badge-pill">{tierKey ? t(tierKey) : t('proInspect.proBadge')}</span>
+                <ChevronRight size={16}/>
+              </Button>
+            );
+          })()}{proLockNotice && !devProPreview && <div className="pro-lock-card" role="region" aria-label={t('proInspect.lockTitle')}><strong>{t('proInspect.lockTitle')}</strong><span>{t('proInspect.lockDescription')}</span><div className="pro-lock-card-actions">{isDevMode && <Button variant="ghost" className="secondary-action" onClick={() => {setDevProPreview(true); writeDevProPreview(true); startOneTapDetailInspect();}}>{t('proInspect.lockEnableDev')}</Button>}<Button variant="ghost" className="secondary-action" onClick={() => setProLockNotice(false)}>{t('proInspect.lockClose')}</Button></div></div>}<Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => {setProLockNotice(false); setState(current => ({...current, isolate: !current.isolate, explode: 0}));}}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><div className="saved-share-actions"><Button variant="ghost" className="secondary-action" onClick={toggleSavedTarget} aria-pressed={savedTargetIsSaved} title={t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}><Bookmark size={15}/><span>{t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}</span></Button><Button variant="ghost" className="secondary-action" onClick={copyShareLink} title={t('share.copy')}><Copy size={15}/><span>{t('share.copy')}</span></Button></div><Button variant="ghost" className="secondary-action" onClick={() => {clearMemberBrowsing(); preInspectSnapshotRef.current = null; exitDetailInspect(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button></div>
         </SheetContent>
       </Sheet>
       <Sheet open={about} onOpenChange={setAbout}>
@@ -782,6 +1210,53 @@ export default function Home() {
           </div>
         </SheetContent>
       </Sheet>
+      {detailInspectActive && !studioMode && atlas && chosen && detailInspectData && (
+        <Suspense fallback={null}>
+          <DetailInspectPanel
+            atlas={atlas}
+            concept={chosen}
+            data={detailInspectData}
+            language={language}
+            t={t}
+            layers={detailInspectLayers}
+            selectedDetailId={selectedDetailId}
+            hoveredDetailId={hoveredDetailId}
+            projectedPins={projectedPins}
+            loading={detailInspectLoading}
+            onSelectDetail={(detailId, focusCamera = true) => {
+              setSelectedDetailId(detailId);
+              if (detailId && focusCamera) setDetailFocusSeq(seq => seq + 1);
+            }}
+            onChangeLayers={setDetailInspectLayers}
+            onSwitchBilateral={handleSwitchBilateral}
+            onExit={exitDetailInspect}
+          />
+        </Suspense>
+      )}
+      {studioMode && atlas && chosen && detailInspectData && (
+        <Suspense fallback={null}>
+          <LandmarkStudio
+            atlas={atlas}
+            inspectIndex={inspectIndex}
+            concept={chosen}
+            data={detailInspectData}
+            language={language}
+            t={t}
+            studioTool={studioTool}
+            selectedDetailId={selectedDetailId}
+            engineHandle={engineHandleState}
+            lastPinCapture={lastPinCapture}
+            onChangeTool={setStudioTool}
+            onUpdateData={setDetailInspectData}
+            onSelectDetail={(detailId, focusCamera = false) => {
+              setSelectedDetailId(detailId);
+              if (detailId && focusCamera) setDetailFocusSeq(seq => seq + 1);
+            }}
+            onSelectStructure={handleSelectStudioStructure}
+            onExit={exitDetailInspect}
+          />
+        </Suspense>
+      )}
     </main>
   );
 }

@@ -36,6 +36,7 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+/public/pro-inspect/
 /.local-sources/
 /local-sources/
 /.local/terminology-source-inbox/

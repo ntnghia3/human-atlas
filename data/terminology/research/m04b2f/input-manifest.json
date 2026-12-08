@@ -116,7 +116,7 @@
     "data/terminology/entries.json": "b21a8741b3522644bf021470a27fa843464b10eb99d10bca9b05441b5351d28a",
     "data/terminology/reviewers.json": "3015971a9083a4be10471597c79d7cf1f382a0255bccba7d6be679185930dbd2",
     "data/terminology/release.json": "ad805ff4153e735d3bd3167a421d8c388f4a0b5b797f2eb04b2f30ead9d6ad21",
-    "data/terminology/sources.json": "6c4a6195b285cee1a5325d8ac45fb479851f2ad8d933085c97e8bfd4e26cef73",
+    "data/terminology/sources.json": "25de1329bd3ad4c016928f2e21806766589759f5a6b667c8546436b087902343",
     "public/models/atlas.json": "dc5c2fa7dd8472ebbc9c248b54869ebf923c66d4070b137a552ce4862e3f9826"
   },
   "gitBaseline": {
@@ -147,8 +147,8 @@
       "status": "MATCH"
     },
     "data/terminology/sources.json": {
-      "expected": "6c4a6195b285cee1a5325d8ac45fb479851f2ad8d933085c97e8bfd4e26cef73",
-      "current": "6c4a6195b285cee1a5325d8ac45fb479851f2ad8d933085c97e8bfd4e26cef73",
+      "expected": "25de1329bd3ad4c016928f2e21806766589759f5a6b667c8546436b087902343",
+      "current": "25de1329bd3ad4c016928f2e21806766589759f5a6b667c8546436b087902343",
       "status": "MATCH"
     },
     "data/terminology/research/corpora/m04b2e2r-moh2025-body-structure.jsonl": {
