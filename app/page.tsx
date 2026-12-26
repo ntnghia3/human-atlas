@@ -731,11 +731,14 @@ export default function Home() {
     try {
       const idx = inspectIndex ?? (await loadProInspectIndex());
       setInspectIndex(idx);
-      const curated = await loadProInspectConcept(targetConcept.id);
+      const idxEntry = idx.concepts[targetConcept.id];
+      const curated = idxEntry?.hasDetailedJson
+        ? await loadProInspectConcept(targetConcept.id)
+        : null;
       const synthesized = synthesizeConceptInspectData(
         targetConcept,
         atlas,
-        idx.concepts[targetConcept.id],
+        idxEntry,
         curated,
         targetPartId,
       );
@@ -1429,7 +1432,7 @@ export default function Home() {
       {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={16}/></Button></div>}
       {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{t('loading.progress', {progress, count: formatNumber(atlas?.parts.length ?? 2234)})}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
-      <Sheet open={detailSheetOpen} modal={false} disablePointerDismissal onOpenChange={setDetails}>
+      {!detailInspectActive && !studioMode && <Sheet open={detailSheetOpen} modal={false} disablePointerDismissal onOpenChange={setDetails}>
         <SheetContent
           initialFocus={detailTitle}
           closeLabel={t('controls.closePanel')}
@@ -1646,7 +1649,7 @@ export default function Home() {
             </div>
           </div>
         </SheetContent>
-      </Sheet>
+      </Sheet>}
       <Sheet open={about} onOpenChange={setAbout}>
         <SheetContent closeLabel={t('controls.closePanel')} className="about-sheet glass">
           <div className="eyebrow">{t('about.eyebrow')}</div>

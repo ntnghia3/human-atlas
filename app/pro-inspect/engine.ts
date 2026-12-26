@@ -399,13 +399,13 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
     }
     bounds.getCenter(this.inspectCenter);
     const sphere = bounds.getBoundingSphere(new T.Sphere());
-    this.inspectRadius = Math.max(0.03, sphere.radius);
+    this.inspectRadius = Math.max(0.004, sphere.radius);
 
-    // Adjust zoom floor for close-up micro-landmark inspection
+    // Adjust zoom floor for close-up micro-landmark inspection (including inner ear ossicles & cochlea)
     if (this.savedMinDistance === null) {
       this.savedMinDistance = this.controls.minDistance;
     }
-    this.controls.minDistance = Math.max(0.015, this.inspectRadius * 0.42);
+    this.controls.minDistance = Math.max(0.003, this.inspectRadius * 0.42);
 
     this.setupLighting(this.inspectCenter, this.inspectRadius);
     this.rebuildPins();

@@ -161,6 +161,14 @@ export function applyTransformToPositions(xf, positions) {
  * so every vertebral level hugs the BodyParts3D spine with sub-millimeter centerline fidelity.
  */
 export function applyPiecewiseSpineAlignment(positions, samples) {
+  return applyPiecewiseAxisAlignment(positions, samples);
+}
+
+/**
+ * Piecewise vertical (Y) affine offset alignment for any elongated anatomical chain
+ * (spine C1-S1, upper limb clavicle-hand, lower limb hip-foot).
+ */
+export function applyPiecewiseAxisAlignment(positions, samples) {
   // samples: sorted by srcY: [{ srcY, srcX, srcZ, dstY, dstX, dstZ }]
   const sorted = [...samples].sort((a, b) => a.srcY - b.srcY);
   const out = new Float32Array(positions.length);

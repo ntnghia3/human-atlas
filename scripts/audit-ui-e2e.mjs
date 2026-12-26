@@ -698,8 +698,12 @@ async function main() {
     cdp.on('Log.entryAdded', p => {
       if (p.entry?.level === 'error') report.errors.logErrors.push({phase: currentPhase, source: p.entry.source, text: p.entry.text, url: p.entry.url});
     });
+    const glbResponses = [];
     cdp.on('Network.responseReceived', p => {
       if (p.response?.status >= 400) report.errors.httpErrors.push({phase: currentPhase, status: p.response.status, url: p.response.url});
+      if (/\/models\/high-lod\/.*\.glb/i.test(p.response?.url || '')) {
+        glbResponses.push({phase: currentPhase, status: p.response.status, url: p.response.url});
+      }
     });
     cdp.on('Network.loadingFailed', p => {
       if (p.errorText === 'net::ERR_ABORTED' || p.canceled) return;
@@ -1229,6 +1233,191 @@ async function main() {
       requestAnimationFrame(step);
     })`);
     recordInteraction('1440x900: RAF loop responsive (10 frames)', rafCheck.frames === 10 && rafCheck.maxMs < 2000, rafCheck);
+
+    // =======================================================================
+    // 4C. BATCH 2B DEEP VERIFICATION: Search (VI/EN), Save/Unsave, Layers 15,
+    //     Long Vietnamese Names, Miniature Isolate, High-LOD GLB Pro Inspect,
+    //     Theme/Language Live Switch & 6 Dedicated 3D Context Screenshots
+    // =======================================================================
+    const b2bSearches = [
+      {lang: 'vi', query: 'dây thần kinh lang thang', expectMatch: /lang thang|vagus/i},
+      {lang: 'en', query: 'vagus nerve', expectMatch: /vagus/i},
+      {lang: 'vi', query: 'ốc tai', expectMatch: /ốc tai|cochlea/i},
+      {lang: 'en', query: 'cochlea', expectMatch: /cochlea/i},
+      {lang: 'vi', query: 'tuyến giáp', expectMatch: /tuyến giáp|thyroid/i},
+      {lang: 'en', query: 'thyroid gland', expectMatch: /thyroid/i},
+      {lang: 'vi', query: 'phế quản', expectMatch: /phế quản|bronch/i},
+      {lang: 'en', query: 'bronchus', expectMatch: /bronch/i},
+      {lang: 'vi', query: 'hạch bạch huyết', expectMatch: /hạch|lymph/i},
+      {lang: 'en', query: 'lymph node', expectMatch: /lymph/i},
+      {lang: 'vi', query: 'van hai lá', expectMatch: /van hai lá|mitral/i},
+      {lang: 'en', query: 'mitral valve', expectMatch: /mitral/i},
+    ];
+    currentPhase = 'b2b-search-vi-en';
+    await setViewport(cdp, 390, 844, true, true, 2);
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearSaved: true, clearPro: true});
+    for (const s of b2bSearches.filter(x => x.lang === 'vi')) {
+      const picked = await searchAndSelect(cdp, s.query, true);
+      const hasRawLeak = /\b(ZA|ZB)_?[A-Z0-9_]{2,}|undefined|NaN\b/.test(picked.text);
+      recordInteraction(`B2B Search VI "${s.query}"`, s.expectMatch.test(picked.text) && !hasRawLeak, picked);
+      await checkState(`390x844: B2B Search picked (${s.query})`, null, {checkClear3D: true});
+    }
+    // Save & Unsave badge check on last picked structure
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Lưu cấu trúc"]', true);
+    await sleep(200);
+    const savedBadge1 = await cdp.eval(`document.querySelector('button[aria-label="Cấu trúc đã lưu"] .action-badge')?.textContent?.trim() || ''`);
+    await clickEl(cdp, 'button[aria-label="Cấu trúc đã lưu"]', true);
+    await sleep(220);
+    await clickEl(cdp, '.saved-structure-row:first-of-type .saved-structure-remove', true);
+    await sleep(200);
+    const savedBadgeAfter = await cdp.eval(`document.querySelector('button[aria-label="Cấu trúc đã lưu"] .action-badge')?.textContent?.trim() || ''`);
+    recordInteraction('B2B Saved badge increments and removes cleanly', savedBadge1 === '1' && savedBadgeAfter === '', {savedBadge1, savedBadgeAfter});
+    await clickEl(cdp, 'button[aria-label="Đóng bảng"]', true);
+    await sleep(180);
+
+    // Switch to EN and run EN searches
+    await loadApp(cdp, PREVIEW_URL, {language: 'en', theme: 'studio-light', clearSaved: true, clearPro: true});
+    for (const s of b2bSearches.filter(x => x.lang === 'en')) {
+      const picked = await searchAndSelect(cdp, s.query, true);
+      const hasRawLeak = /\b(ZA|ZB)_?[A-Z0-9_]{2,}|undefined|NaN\b/.test(picked.text);
+      recordInteraction(`B2B Search EN "${s.query}"`, s.expectMatch.test(picked.text) && !hasRawLeak, picked);
+    }
+
+    // Long Vietnamese names + Peek/Expanded + Miniature Isolate on 390x844 & 844x390
+    const b2bLongMobile = [
+      {id: 'ZB_CN8_R', label: 'cn8-right'},
+      {id: 'ZB_BRONCH_RU', label: 'bronch-ru'},
+      {id: 'ZB_MALLEUS_L', label: 'malleus-left'},
+    ];
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    for (const item of b2bLongMobile) {
+      currentPhase = `b2b-390-${item.label}`;
+      await openShareConcept(cdp, item.id, {keepStorage: true, waitMs: 750});
+      await checkState(`390x844: B2B Peek (${item.id} ${item.label})`, `b2b-m390-peek-${item.label}.png`, {checkClear3D: true});
+      await clickEl(cdp, '.detail-peek-bar button[aria-label="Mở rộng"]', true);
+      await sleep(300);
+      await checkState(`390x844: B2B Expanded (${item.id} ${item.label})`, null);
+      await clickEl(cdp, '.detail-primary-isolate', true);
+      await sleep(650);
+      const isoPng = await capturePng(cdp, `b2b-m390-iso-${item.label}.png`);
+      const isoStats = analyzeIsolatedTissueColor(isoPng, {left: 40, top: 80, right: 350, bottom: 320, vw: 390, vh: 844});
+      recordInteraction(`390x844: B2B Isolate miniature ${item.id} visible in viewport`, isoStats.fgCount > 80, isoStats);
+      await clickEl(cdp, '.detail-primary-isolate', true);
+      await sleep(200);
+    }
+
+    // Live theme + language switch while isolating tiny cranial nerve on 390x844
+    currentPhase = 'b2b-390-live-switch';
+    await openShareConcept(cdp, 'ZB_CN8_R', {keepStorage: true, waitMs: 650});
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Cô lập cấu trúc"]', true);
+    await sleep(500);
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+    await clickEl(cdp, '.mobile-options-popover .theme-option:nth-of-type(2)', true); // cinematic-dark
+    await sleep(350);
+    await clickEl(cdp, '.mobile-options-popover button[aria-label="English"]', true);
+    await sleep(250);
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await checkState('390x844: B2B Isolated CN VIII live dark + EN', 'b2b-m390-cn8-dark-en.png', {checkClear3D: true});
+
+    // Landscape 844x390 check with long Vietnamese name
+    await setViewport(cdp, 844, 390, true, true, 2);
+    currentPhase = 'b2b-844-cn8';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await openShareConcept(cdp, 'ZB_CN8_R', {keepStorage: true, waitMs: 650});
+    await checkState('844x390: B2B Detail drawer (ZB_CN8_R)', 'b2b-m844-cn8.png');
+
+    // Layers Sheet counts & visual toggle test for the 6 Batch 2B upgraded systems (on 1440x900)
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    currentPhase = 'b2b-layers-15';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await sleep(1000);
+    const layerCounts = await cdp.eval(`(() => [...document.querySelectorAll('.layers-panel .system-row')].map(r => r.textContent.replace(/\\s+/g, ' ').trim()))()`);
+    const expectedCounts = ['20', '146', '47', '188', '9', '23'];
+    const allCountsMatch = expectedCounts.every(cnt => layerCounts.some(t => t.endsWith(' ' + cnt) || t.includes(cnt)));
+    recordInteraction('1440x900: Layers Sheet shows updated Batch 2B system counts', allCountsMatch, {expectedCounts, countRows: layerCounts.length});
+    const baseLayersPng = await capturePng(cdp);
+    // Toggle muscular & skeletal off then check respiratory/nervous toggle changes render visibly
+    const switchRows = await cdp.eval(`[...document.querySelectorAll('.layers-panel .system-row')].map((r,i)=>({i, txt:r.textContent.trim()}))`);
+    const nervRow = switchRows.find(r => /Thần kinh|Nervous/i.test(r.txt));
+    if (nervRow) {
+      await clickEl(cdp, `.layers-panel .system-row:nth-of-type(${nervRow.i + 1}) [data-slot="switch"]`, false);
+      await sleep(350);
+      const afterNervPng = await capturePng(cdp);
+      const nervDiff = diffPngRegion(baseLayersPng, afterNervPng, {left: 340, top: 80, right: 1120, bottom: 820, vw: 1440, vh: 900});
+      recordInteraction('1440x900: Toggle Nervous system updates WebGL render', nervDiff > 0.001, {nervDiff});
+      await clickEl(cdp, `.layers-panel .system-row:nth-of-type(${nervRow.i + 1}) [data-slot="switch"]`, false);
+      await sleep(250);
+    }
+
+    // High-LOD GLB Pro Inspect tests on 3 Batch 2B concepts (Mobile 390x844 + Desktop 1440x900)
+    const highLodTargets = [
+      {id: 'FMA9603', file: 'FMA9603.glb', label: 'thyroid'},
+      {id: 'FMA52748', file: 'FMA52748.glb', label: 'mandible'},
+      {id: 'ZB_COCHLEA_L', file: 'ZB_COCHLEA_L.glb', label: 'cochlea'},
+    ];
+    // 1440x900 Desktop Pro Inspect High-LOD
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
+    for (const t of highLodTargets) {
+      currentPhase = `b2b-glb-1440-${t.label}`;
+      await openShareConcept(cdp, t.id, {keepStorage: true, waitMs: 750});
+      await clickEl(cdp, '.detail-primary-inspect', false);
+      await sleep(1600);
+      const hit = glbResponses.find(g => g.url.endsWith('/' + t.file));
+      recordInteraction(`1440x900: Pro Inspect loads ${t.file} (200 OK)`, Boolean(hit && hit.status === 200), hit ?? 'MISSING');
+      const shot = t.id === 'FMA9603' ? 'b2b-06-pro-inspect-highlod-glb.png' : t.id === 'ZB_COCHLEA_L' ? 'b2b-06b-pro-inspect-cochlea-glb.png' : null;
+      await checkState(`1440x900: Pro Inspect High-LOD (${t.id} ${t.label})`, shot);
+      // Toggle Pins / Related / Orientation buttons cleanly inside toolbar
+      const toolbarBtns = await cdp.eval(`[...document.querySelectorAll('.pro-inspect-toolbar button:not(.exit-btn)')].map((_, i) => i)`);
+      for (const bi of toolbarBtns) {
+        await clickEl(cdp, `.pro-inspect-toolbar button:not(.exit-btn):nth-of-type(${bi + 2})`, false);
+        await sleep(160);
+      }
+      await clickEl(cdp, '.pro-inspect-toolbar .exit-btn', false);
+      await sleep(300);
+    }
+    // 390x844 Mobile Pro Inspect High-LOD
+    await setViewport(cdp, 390, 844, true, true, 2);
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
+    for (const t of highLodTargets) {
+      currentPhase = `b2b-glb-390-${t.label}`;
+      await openShareConcept(cdp, t.id, {keepStorage: true, waitMs: 700});
+      await clickEl(cdp, '.detail-peek-primary', true);
+      await sleep(1300);
+      await checkState(`390x844: Pro Inspect High-LOD Peek (${t.id} ${t.label})`, null, {checkClear3D: true});
+      await clickEl(cdp, '.pro-mobile-exit-btn', true);
+      await sleep(300);
+    }
+
+    // 6 Dedicated Batch 2B 3D Context Screenshots (1440x900)
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    const contextShots = [
+      {file: 'b2b-01-respiratory-bronchi-larynx.png', concept: 'FMA7394', view: 'anterior', isolate: false, presetIdx: 3, zooms: 6, theme: 'studio-light'},
+      {file: 'b2b-02-cranial-nerves-skull.png', concept: 'ZB_CN10_L', view: 'three-quarter', isolate: true, presetIdx: null, zooms: 0, theme: 'cinematic-dark'},
+      {file: 'b2b-03-ear-inner-middle-orbit.png', concept: 'ZB_VESTIBULE_L', view: 'left-lateral', isolate: true, presetIdx: null, zooms: 0, theme: 'studio-light'},
+      {file: 'b2b-04-lymphatic-nodes.png', concept: 'ZB_LN_MEDIASTINAL', view: 'anterior', isolate: false, presetIdx: 3, zooms: 4, theme: 'cinematic-dark'},
+      {file: 'b2b-05-thyroid-cardiac-neck.png', concept: 'FMA9603', view: 'anterior', isolate: false, presetIdx: 3, zooms: 6, theme: 'studio-light'},
+    ];
+    for (const sc of contextShots) {
+      currentPhase = `b2b-ctx-${sc.file}`;
+      await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: sc.theme, clearPro: true});
+      await cdp.send('Page.navigate', {url: 'about:blank'});
+      await sleep(80);
+      await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=${sc.concept}&view=${sc.view}&i=${sc.isolate ? 1 : 0}`});
+      await waitForAtlasLoaded(cdp);
+      await sleep(600);
+      if (sc.presetIdx) {
+        await clickEl(cdp, `.layers-panel .layer-presets button:nth-of-type(${sc.presetIdx})`, false);
+        await sleep(250);
+        await clickEl(cdp, 'button[aria-label="Đưa phần đang chọn vào giữa khung nhìn"]', false);
+        await sleep(250);
+        for (let k = 0; k < sc.zooms; k++) { await clickEl(cdp, 'button[aria-label="Phóng to"]', false); await sleep(60); }
+        await sleep(450);
+      } else {
+        await sleep(600);
+      }
+      await capturePng(cdp, sc.file);
+    }
 
     // LandmarkStudio (?studio=1) on short-lived dev server
     currentPhase = '1440-landmark-studio';

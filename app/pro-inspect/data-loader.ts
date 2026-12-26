@@ -178,6 +178,9 @@ export function synthesizeConceptInspectData(
         coverageTier:
           curated.coverageTier ??
           (curated.faceRegionRle ? 'surface_mapped' : 'subpart_interactive'),
+        ...(indexEntry?.highLodGlbUrl && !curated.highLodGlbUrl
+          ? {highLodGlbUrl: indexEntry.highLodGlbUrl}
+          : {}),
         ...(indexEntry?.bilateralPairId && !curated.bilateralPairId
           ? {bilateralPairId: indexEntry.bilateralPairId}
           : {}),
@@ -199,6 +202,9 @@ export function synthesizeConceptInspectData(
           : curated.details.some(d => d.partId && d.placementStatus !== 'unplaced')
             ? 'subpart_interactive'
             : 'textbook_structured'),
+      ...(indexEntry?.highLodGlbUrl && !curated.highLodGlbUrl
+        ? {highLodGlbUrl: indexEntry.highLodGlbUrl}
+        : {}),
       ...(indexEntry?.bilateralPairId && !curated.bilateralPairId
         ? {bilateralPairId: indexEntry.bilateralPairId}
         : {}),

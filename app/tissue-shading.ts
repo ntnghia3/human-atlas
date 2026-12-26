@@ -33,6 +33,10 @@ const TENDON_LIGAMENT_RE =
 
 const CARDIAC_VALVE_RE = /\b(cusp|leaflet|valve)\b/i;
 
+const SENSORY_OSSICLE_RE = /\b(malleus|incus|stapes)\b/i;
+
+const SENSORY_CARTILAGE_RE = /\b(auricle|cartilage|tarsal plate)\b/i;
+
 const BRAIN_RE =
   /\b(cerebr|brain|cerebell|cortex|gyrus|sulcus|lobe of|pons|medulla oblongata|midbrain|mesencephalon|diencephalon|telencephalon|rhombencephalon|thalamus|hypothalamus|epithalamus|subthalamus|hippocampus|amygdala|corpus callosum|fornix|commissure|colliculus|ventricle|basal|putamen|caudate|globus pallidus|lentiform|internal capsule|external capsule|insula|cuneus|precuneus|uncus|peduncle|olive|pyramid|stria terminalis|septum pellucidum|pineal|geniculate|interpeduncular|chiasm)\b/i;
 
@@ -70,7 +74,8 @@ export function classifyTissueKind(partName: string, system: SystemId): TissueKi
     return TISSUE_KIND.VISCERA;
   }
   if (system === 'sensory') {
-    if (CARTILAGE_RE.test(name)) return TISSUE_KIND.CARTILAGE;
+    if (SENSORY_OSSICLE_RE.test(name)) return TISSUE_KIND.BONE;
+    if (CARTILAGE_RE.test(name) || SENSORY_CARTILAGE_RE.test(name)) return TISSUE_KIND.CARTILAGE;
     if (TENDON_LIGAMENT_RE.test(name)) return TISSUE_KIND.TENDON_LIGAMENT;
     return TISSUE_KIND.SENSORY;
   }
@@ -458,23 +463,44 @@ float tsRimAmt = mix(mix(0.05, 0.19, uTissueThemeDark), mix(0.07, 0.22, uTissueT
 totalEmissiveRadiance += tsOrgRimCol * tsRim * tsRimAmt * (1.0 - tsPartSelectedMask * 0.7);
 `;
 
-// Sensory: moist glossy cornea/ocular & labyrinth tissue
+// Sensory: glossy ocular/labyrinth tissue vs ivory ear ossicles (kind==1), cartilage auricle (kind==2), pearlescent tympanic membrane (kind==3)
 const SENSORY_COLOR = `
 float tsNdotV = clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0);
 float tsCurv = tsDerivNorm(vNormal);
+float tsIsBone = step(0.5, vTissueKind) * step(vTissueKind, 1.5);
 float tsIsCartilage = step(1.5, vTissueKind) * step(vTissueKind, 2.5);
-diffuseColor.rgb *= (0.96 + vTissueSeed * 0.08) * mix(0.86, 1.04, smoothstep(0.0, 0.55, tsNdotV));
-diffuseColor.rgb *= 1.0 - clamp(tsCurv * 0.85, 0.0, 0.14);
+float tsIsMembrane = step(2.5, vTissueKind) * step(vTissueKind, 3.5);
+vec3 tsSensBase = mix(diffuseColor.rgb, vec3(0.46, 0.67, 0.74), 0.32) * (0.95 + vTissueSeed * 0.09);
+vec3 tsOssicle = vec3(0.46, 0.39, 0.27) * (0.96 + vTissueSeed * 0.06);
+vec3 tsAurCart = mix(vec3(0.74, 0.65, 0.60), vec3(0.58, 0.74, 0.78), 0.45) * (0.96 + vTissueSeed * 0.06);
+vec3 tsTymp = vec3(0.72, 0.74, 0.71) * (0.96 + vTissueSeed * 0.06);
+vec3 tsCol = tsSensBase;
+tsCol = mix(tsCol, tsOssicle, tsIsBone);
+tsCol = mix(tsCol, tsAurCart, tsIsCartilage);
+tsCol = mix(tsCol, tsTymp, tsIsMembrane);
+// Edge readability on both light (studio-light/warm-parchment) and dark backdrops
+float tsEdgeShade = mix(mix(0.76, 0.66, tsIsBone), 1.02, smoothstep(0.0, 0.58, tsNdotV));
+tsCol *= tsEdgeShade * (1.0 - clamp(tsCurv * mix(0.95, 1.5, tsIsBone), 0.0, mix(0.18, 0.26, tsIsBone)));
+diffuseColor.rgb = tsCol;
 `;
 
 const SENSORY_ROUGHNESS = `
-roughnessFactor = clamp(mix(roughnessFactor - 0.06, 0.26, tsIsCartilage), 0.16, 0.36);
+float tsBaseR = clamp(roughnessFactor - 0.06, 0.16, 0.36);
+float tsOssR = 0.58;
+float tsCartR = 0.30;
+float tsMembR = 0.28;
+float tsR = tsBaseR;
+tsR = mix(tsR, tsOssR, tsIsBone);
+tsR = mix(tsR, tsCartR, tsIsCartilage);
+tsR = mix(tsR, tsMembR, tsIsMembrane);
+roughnessFactor = tsR;
 `;
 
 const SENSORY_EMISSIVE = `
-float tsRim = pow(1.0 - tsNdotV, 2.6);
-vec3 tsRimCol = mix(vec3(0.55, 0.72, 0.78), vec3(0.78, 0.92, 0.96), uTissueThemeDark);
-totalEmissiveRadiance += tsRimCol * tsRim * mix(0.06, 0.20, uTissueThemeDark) * (1.0 - tsPartSelectedMask * 0.7);
+float tsRim = pow(1.0 - tsNdotV, 2.45);
+vec3 tsRimCol = mix(vec3(0.42, 0.62, 0.68), vec3(0.80, 0.94, 0.98), uTissueThemeDark);
+tsRimCol = mix(tsRimCol, mix(vec3(0.60, 0.54, 0.44), vec3(0.92, 0.86, 0.74), uTissueThemeDark), tsIsBone);
+totalEmissiveRadiance += tsRimCol * tsRim * mix(0.07, 0.24, uTissueThemeDark) * (1.0 - tsPartSelectedMask * 0.7);
 `;
 
 /**
