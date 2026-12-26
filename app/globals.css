@@ -1079,7 +1079,6 @@ h1 .edition { color: var(--text-muted); border-color: var(--border-strong); }
 .mobile-dock-bar,
 .dock-popover,
 .detail-peek-bar,
-.mobile-options-wrap,
 .detail-collapse-btn {
  display: none;
 }
@@ -1150,7 +1149,7 @@ h1 .edition { color: var(--text-muted); border-color: var(--border-strong); }
 
 /* Mobile Options Popover */
 .studio-header:has(.mobile-options-popover) { z-index: 70; }
-.mobile-options-wrap { position: relative; }
+.mobile-options-wrap { position: relative; display: flex; align-items: center; }
 .mobile-options-popover {
  position: fixed;
  top: calc(max(8px, env(safe-area-inset-top)) + 54px);
@@ -1495,6 +1494,35 @@ h1 .edition { color: var(--text-muted); border-color: var(--border-strong); }
   color: var(--action-fg);
  }
  .studio-header .top-actions .mobile-options-popover .mobile-options-action > span {
+  display: inline !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+ }
+ .studio-header .top-actions .mobile-options-popover .pwa-status-dot {
+  display: inline-block !important;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+ }
+ .studio-header .top-actions .mobile-options-popover .pwa-install-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 44px;
+  padding: 8px 10px !important;
+  border-radius: 9px;
+  border: 1px solid var(--action-bg);
+  background: var(--action-bg);
+  color: var(--action-fg);
+  font-size: 12px;
+  font-weight: 600;
+ }
+ .studio-header .top-actions .mobile-options-popover .pwa-install-btn > span {
   display: inline !important;
   white-space: nowrap;
   overflow: hidden;
@@ -3256,5 +3284,161 @@ h1 .edition { color: var(--text-muted); border-color: var(--border-strong); }
  background: var(--action-bg);
  color: var(--action-fg);
  font-size: 11.5px;
+ font-weight: 600;
+}
+
+/* =========================================================================
+   Batch 4B: PWA Offline Status, Offline Banner & Desktop Settings Popover
+   ========================================================================= */
+.pwa-status-box {
+ display: flex;
+ flex-direction: column;
+ gap: 7px;
+ padding: 9px 10px;
+ border-radius: 11px;
+ border: 1px solid var(--border-subtle);
+ background: var(--surface-subtle);
+}
+.pwa-status-row {
+ display: flex;
+ align-items: center;
+ gap: 9px;
+}
+.pwa-status-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background: #c59b32;
+ flex-shrink: 0;
+}
+.pwa-status-dot.is-ready {
+ background: #1e875c;
+ box-shadow: 0 0 0 3px rgba(30, 135, 92, 0.18);
+}
+.pwa-status-text {
+ display: flex;
+ flex-direction: column;
+ gap: 1px;
+ min-width: 0;
+}
+.pwa-status-text strong {
+ font-size: 12px;
+ font-weight: 600;
+ color: var(--text-primary);
+}
+.pwa-status-text small {
+ font-size: 10.5px;
+ color: var(--text-muted);
+ font-variant-numeric: tabular-nums;
+}
+.mobile-options-popover .pwa-install-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ width: 100%;
+ min-height: 38px;
+ padding: 0 10px;
+ border-radius: 9px;
+ border: 1px solid var(--action-bg);
+ background: var(--action-bg);
+ color: var(--action-fg);
+ font-size: 12px;
+ font-weight: 600;
+}
+.studio-header .top-actions .mobile-options-popover .mobile-options-action {
+ display: flex;
+ align-items: center;
+ justify-content: flex-start;
+ gap: 9px;
+ width: 100%;
+ min-width: 0;
+ min-height: 40px;
+ padding: 8px 10px;
+ font-size: 12px;
+ font-weight: 500;
+ border-radius: 10px;
+}
+.studio-header .top-actions .mobile-options-popover .pwa-install-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ width: 100%;
+ min-width: 0;
+ min-height: 38px;
+ padding: 7px 10px;
+ font-size: 12px;
+ font-weight: 600;
+ border-radius: 9px;
+}
+.mobile-options-action.pro-settings-action.has-pro {
+ border-color: var(--action-soft-border);
+ background: var(--action-soft-bg);
+ color: var(--action-soft-fg);
+}
+.offline-banner {
+ position: fixed;
+ top: calc(max(8px, env(safe-area-inset-top)) + 52px);
+ left: 50%;
+ transform: translateX(-50%);
+ z-index: 62;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ max-width: calc(100vw - 24px);
+ padding: 5px 12px;
+ border-radius: 999px;
+ background: var(--surface-glass-strong);
+ border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-elevated);
+ color: var(--text-primary);
+ font-size: 11px;
+ font-weight: 600;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ pointer-events: none;
+}
+@media (min-width: 768px) and (min-height: 601px) {
+ .mobile-options-popover {
+  top: 82px;
+  right: 95px;
+  width: 268px;
+  max-height: calc(100dvh - 110px);
+ }
+ .mobile-options-popover .mobile-only {
+  display: none !important;
+ }
+ .mobile-options-popover .mobile-options-links {
+  padding-top: 0;
+  border-top: none;
+ }
+ .offline-banner {
+  top: 22px;
+ }
+}
+@media (max-width: 767px) {
+ .mobile-options-popover .pwa-install-btn {
+  min-height: 44px;
+ }
+ .offline-banner {
+  top: calc(max(8px, env(safe-area-inset-top)) + 50px);
+  font-size: 10.5px;
+  padding: 4px 10px;
+ }
+}
+.pro-lock-card .pro-lock-enter-key {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ padding: 7px 12px;
+ min-height: 36px;
+ border-radius: 9px;
+ border: 1px solid var(--action-bg);
+ background: var(--action-bg);
+ color: var(--action-fg);
+ font-size: 12px;
  font-weight: 600;
 }

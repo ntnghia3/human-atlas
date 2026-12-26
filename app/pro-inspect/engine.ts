@@ -2,6 +2,7 @@ import * as T from 'three';
 import type {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import type {Atlas, Part, SystemId} from '../anatomy';
 import {DEFAULT_THEME_ID, getStudioTheme, type StudioThemeConfig} from '../theme';
+import {resolveModelAssetUrl} from '../asset-url';
 import {computeMuscleFiberFrame, muscleThemeDarkFactor} from '../muscle-fiber';
 import {classifyTissueKind, deterministicTissueSeed, usesFiberFrameForSystem} from '../tissue-shading';
 import {
@@ -455,7 +456,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
       const {GLTFLoader} = await import('three/examples/jsm/loaders/GLTFLoader.js');
       if (sessionToken !== this.sessionCounter || !this.root) return;
       const loader = new GLTFLoader();
-      const gltf = await loader.loadAsync(url);
+      const gltf = await loader.loadAsync(resolveModelAssetUrl(url));
       if (sessionToken !== this.sessionCounter || !this.root) {
         this.disposeObjectTree(gltf.scene);
         return;

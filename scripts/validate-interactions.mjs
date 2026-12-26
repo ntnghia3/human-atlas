@@ -15,6 +15,8 @@ import {
   buildOspeCatalog,
   cleanStructuredFactText,
   clearOspeMistake,
+  createMulberry32,
+  generateOspeQuestions,
   generateSpotterQuestions,
   generateTheoryQuestions,
   OSPE_MISTAKES_STORAGE_KEY,
@@ -25,6 +27,24 @@ import {
   stepOspeTimer,
   writeOspeMistakes,
 } from '../app/ospe/engine.ts';
+import {
+  buildChallengePayloadFromConfig,
+  createOspeChallengeHash,
+  createOspeChallengeUrl,
+  isShareableOspeSource,
+  parseOspeChallengeHash,
+} from '../app/ospe/challenge-link.ts';
+import {resolveModelAssetUrl} from '../app/asset-url.ts';
+import {
+  activateProLicenseKey,
+  BETA_PRO_KEYS,
+  createOfflineProKey,
+  deactivateProLicense,
+  isOspeConfigProOnly,
+  PRO_LICENSE_STORAGE_KEY,
+  readStoredProLicense,
+  validateOfflineProKey,
+} from '../app/pro-inspect/pro-access.ts';
 import {atlasTools} from '../app/agent-tools.ts';
 import {createSearchMatcher} from '../app/search-normalization.ts';
 import {addSavedAnatomy,readSavedAnatomy,removeSavedAnatomy,savedAnatomyKey,validateSavedAnatomy,writeSavedAnatomy} from '../app/saved-anatomy.ts';
@@ -701,6 +721,111 @@ assert.match(proInspectCssSource,/\.pro-inspect-panel\[data-detent="expanded"\]\
   }
 
   console.log('Batch 4A unit contracts passed (clipping, flip180, 8 decks, study notes, OSPE timer/bilingual/chunks).');
+}
+
+// Batch 4B unit contracts: mulberry32 determinism, #ospe=1 challenge links, asset base URL, offline Pro keys & gating
+{
+  // 1) mulberry32 PRNG determinism
+  const r1 = createMulberry32(12345678);
+  const r2 = createMulberry32(12345678);
+  const r3 = createMulberry32(87654321);
+  const seq1 = Array.from({length: 8}, () => r1());
+  const seq2 = Array.from({length: 8}, () => r2());
+  const seq3 = Array.from({length: 8}, () => r3());
+  assert.deepEqual(seq1, seq2, 'mulberry32 must produce identical sequences for identical seeds');
+  assert.notDeepEqual(seq1, seq3, 'mulberry32 must produce different sequences for different seeds');
+
+  // 2) generateOspeQuestions determinism (100% identical questions + option order across calls)
+  const atlas4b = JSON.parse(await readFile(new URL('../public/models/atlas.json', import.meta.url), 'utf8'));
+  const inspectIdx4b = JSON.parse(await readFile(new URL('../public/pro-inspect/index.json', import.meta.url), 'utf8'));
+  const regIdx4b = buildAtlasRegionIndex(atlas4b);
+  const catalog4b = buildOspeCatalog(atlas4b, regIdx4b, inspectIdx4b);
+  const chCfg = {sourceType: 'region', regionId: 'head-neck', systemId: 'skeletal', deckId: 'heart-coronaries', mode: 'mcq', questionCount: 5, timerSeconds: 0};
+  const runA = await generateOspeQuestions({config: chCfg, catalog: catalog4b, atlas: atlas4b, regionIndex: regIdx4b, language: 'vi', savedStructures: [], mistakes: [], inspectIndex: inspectIdx4b, seed: 24681357});
+  const runB = await generateOspeQuestions({config: chCfg, catalog: catalog4b, atlas: atlas4b, regionIndex: regIdx4b, language: 'vi', savedStructures: [], mistakes: [], inspectIndex: inspectIdx4b, seed: 24681357});
+  const runC = await generateOspeQuestions({config: chCfg, catalog: catalog4b, atlas: atlas4b, regionIndex: regIdx4b, language: 'vi', savedStructures: [], mistakes: [], inspectIndex: inspectIdx4b, seed: 13572468});
+  assert.equal(runA.seed, 24681357);
+  assert.equal(runA.questions.length, 5);
+  assert.deepEqual(runA.questions, runB.questions, 'identical seed must produce 100% identical questions and 4 option orders');
+  assert.notDeepEqual(runA.questions.map(q => q.conceptId), runC.questions.map(q => q.conceptId), 'different seeds must produce different question sets');
+
+  // 3) #ospe=1&... challenge link encode/decode
+  assert.equal(isShareableOspeSource('region'), true);
+  assert.equal(isShareableOspeSource('system'), true);
+  assert.equal(isShareableOspeSource('deck'), true);
+  assert.equal(isShareableOspeSource('saved'), false);
+  assert.equal(isShareableOspeSource('mistakes'), false);
+  assert.equal(buildChallengePayloadFromConfig({...chCfg, sourceType: 'saved'}, 123456), null, 'private saved source must not be shareable');
+  assert.equal(buildChallengePayloadFromConfig({...chCfg, sourceType: 'mistakes'}, 123456), null, 'private mistakes source must not be shareable');
+
+  const payload = buildChallengePayloadFromConfig(chCfg, 24681357, {score: 4, total: 5});
+  assert.ok(payload);
+  const hash = createOspeChallengeHash(payload);
+  assert.match(hash, /^#ospe=1&/);
+  const parsed = parseOspeChallengeHash(hash);
+  assert.equal(parsed.status, 'valid');
+  if (parsed.status === 'valid') {
+    assert.equal(parsed.challenge.seed, 24681357);
+    assert.equal(parsed.challenge.regionId, 'head-neck');
+    assert.equal(parsed.challenge.refScore, 4);
+    assert.equal(parsed.challenge.refTotal, 5);
+  }
+  const deckHash = createOspeChallengeHash({mode: 'theory', sourceType: 'deck', regionId: 'all', systemId: 'cardiac', deckId: 'heart-coronaries', questionCount: 10, timerSeconds: 30, seed: 9876543, refScore: 8, refTotal: 10});
+  const parsedDeck = parseOspeChallengeHash(deckHash);
+  assert.equal(parsedDeck.status, 'valid');
+  if (parsedDeck.status === 'valid') {
+    assert.equal(parsedDeck.challenge.deckId, 'heart-coronaries');
+    assert.equal(parsedDeck.challenge.mode, 'theory');
+    assert.equal(parsedDeck.challenge.questionCount, 10);
+  }
+  const shareUrlNoPro = createOspeChallengeUrl('https://atlas.example/?pro=1#ha=1&c=FMA7088&view=anterior&i=0', payload);
+  assert.doesNotMatch(shareUrlNoPro, /pro=/i, 'challenge share URL must strip ?pro=1');
+  assert.match(shareUrlNoPro, /#ospe=1&/);
+  assert.equal(parseOspeChallengeHash('#ha=1&c=FMA7088&view=anterior&i=0').status, 'none');
+  assert.equal(parseOspeChallengeHash('#ospe=2&m=mcq&s=region&f=all&n=5&t=0&seed=123').status, 'invalid');
+  assert.equal(parseOspeChallengeHash('#ospe=1&m=mcq&s=saved&f=all&n=5&t=0&seed=123').status, 'invalid');
+  assert.equal(parseOspeChallengeHash('#ospe=1&m=mcq&s=region&f=all&n=5&t=0&seed=123&rs=9').status, 'invalid', 'refScore > total must be rejected');
+
+  // 4) resolveModelAssetUrl with and without VITE_ASSET_BASE_URL
+  assert.equal(resolveModelAssetUrl('/models/high-lod/FMA9603.glb', ''), '/models/high-lod/FMA9603.glb');
+  assert.equal(resolveModelAssetUrl('models/high-lod/FMA9603.glb', ''), '/models/high-lod/FMA9603.glb');
+  assert.equal(resolveModelAssetUrl('/models/high-lod/FMA9603.glb', 'https://cdn.example.com/'), 'https://cdn.example.com/models/high-lod/FMA9603.glb');
+  assert.equal(resolveModelAssetUrl('/models/atlas.json', 'https://r2.example.com/v1'), 'https://r2.example.com/v1/models/atlas.json');
+  assert.equal(resolveModelAssetUrl('https://other.example.com/x.glb', 'https://cdn.example.com'), 'https://other.example.com/x.glb');
+
+  // 5) Pro license key generation, validation, persistence, and OSPE Free/Pro gating
+  assert.ok(BETA_PRO_KEYS.length >= 1, 'must expose valid Beta keys');
+  const betaKey = BETA_PRO_KEYS[0];
+  const validBeta = validateOfflineProKey(betaKey);
+  assert.equal(validBeta.valid, true);
+  assert.equal(validBeta.valid && validBeta.kind, 'beta');
+  const customKey = createOfflineProKey('TEST');
+  assert.equal(validateOfflineProKey(customKey.toLowerCase()).valid, true, 'lowercase input must normalize and validate');
+  assert.equal(validateOfflineProKey('').errorCode, 'empty');
+  assert.equal(validateOfflineProKey('WRONG-FORMAT').errorCode, 'format');
+  assert.equal(validateOfflineProKey('HA-PRO-TEST-ZZZZ').errorCode, 'invalid');
+
+  const licMap = new Map();
+  const licStore = {getItem: k => licMap.get(k) ?? null, setItem: (k, v) => licMap.set(k, v), removeItem: k => licMap.delete(k)};
+  const badAct = await activateProLicenseKey('HA-PRO-TEST-ZZZZ', {verifyUrl: '', storage: licStore});
+  assert.equal(badAct.ok, false);
+  const okAct = await activateProLicenseKey(betaKey, {verifyUrl: '', storage: licStore});
+  assert.equal(okAct.ok, true);
+  assert.equal(readStoredProLicense(licStore)?.key, betaKey);
+  licMap.set(PRO_LICENSE_STORAGE_KEY, JSON.stringify({version: 1, key: 'HA-PRO-TEST-ZZZZ', mode: 'offline', activatedAt: Date.now()}));
+  assert.equal(readStoredProLicense(licStore), null, 'tampered offline key in storage must be rejected');
+  deactivateProLicense(licStore);
+  assert.equal(readStoredProLicense(licStore), null);
+
+  assert.equal(isOspeConfigProOnly({mode: 'mcq', sourceType: 'region', questionCount: 5}), false);
+  assert.equal(isOspeConfigProOnly({mode: 'recall', sourceType: 'deck', questionCount: 5}), false);
+  assert.equal(isOspeConfigProOnly({mode: 'mcq', sourceType: 'region', questionCount: 10}), true);
+  assert.equal(isOspeConfigProOnly({mode: 'mcq', sourceType: 'region', questionCount: 20}), true);
+  assert.equal(isOspeConfigProOnly({mode: 'theory', sourceType: 'region', questionCount: 5}), true);
+  assert.equal(isOspeConfigProOnly({mode: 'mcq', sourceType: 'saved', questionCount: 5}), true);
+  assert.equal(isOspeConfigProOnly({mode: 'mcq', sourceType: 'mistakes', questionCount: 5}), true);
+
+  console.log(`Batch 4B unit contracts passed (mulberry32, challenge links, asset URL, Pro keys, beta=${betaKey}).`);
 }
 
 console.log('Tap, drag, multitouch, pan, clamping, studio theme, and empty-view checks passed.');

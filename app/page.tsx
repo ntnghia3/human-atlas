@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, EyeOff, Flag, Focus, GraduationCap, Hand, Info, Layers2, Layers3, Lock, NotebookPen, Pause, Pencil, RotateCcw, RotateCw, ScanEye, Scissors, Search, Settings, SlidersHorizontal, Sparkles, Trash2, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Download, Eye, EyeOff, Flag, Focus, GraduationCap, Hand, Info, KeyRound, Layers2, Layers3, Lock, NotebookPen, Pause, Pencil, RotateCcw, RotateCw, ScanEye, Scissors, Search, Settings, SlidersHorizontal, Sparkles, Trash2, Undo2, WifiOff, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -9,13 +9,30 @@ import {Switch} from '@/components/ui/switch';
 import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui/sheet';
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type DetailInspectSceneBridge, type SceneError} from './scene';
+import {resolveModelAssetUrl} from './asset-url';
+import {
+  formatCompactBytes,
+  isStandaloneDisplayMode,
+  readPwaCacheStats,
+  registerPwaServiceWorker,
+  shouldRegisterServiceWorker,
+  type BeforeInstallPromptEvent,
+  type PwaCacheStats,
+} from './pwa';
 import {
   clearProQueryParam,
+  deactivateProLicense,
   isDevEnvironment,
+  isOspeConfigProOnly,
   isStudioUrlEnabled,
   readDevProPreview,
+  readProVerifyUrl,
+  readStoredProLicense,
   writeDevProPreview,
+  type ProAccessState,
+  type StoredProLicense,
 } from './pro-inspect/pro-access';
+import ProActivationModal from './pro-inspect/ProActivationModal';
 import {
   loadProInspectConcept,
   loadProInspectIndex,
@@ -41,13 +58,20 @@ import {
   clearOspeMistake,
   countEligibleStructures,
   DEFAULT_OSPE_CONFIG,
-  generateSpotterQuestions,
-  generateTheoryQuestions,
+  generateOspeQuestions,
   readOspeMistakes,
   recordOspeMistake,
   stepOspeTimer,
   writeOspeMistakes,
 } from './ospe/engine';
+import {
+  buildChallengePayloadFromConfig,
+  buildOspeChallengeShareText,
+  challengePayloadToConfig,
+  createOspeChallengeUrl,
+  parseOspeChallengeHash,
+  type OspeChallengePayload,
+} from './ospe/challenge-link';
 import type {
   OspeAnswerRecord,
   OspeConfig,
@@ -368,7 +392,14 @@ export default function Home() {
   const [memberBrowse, setMemberBrowse] = useState({query: '', visibleCount: MEMBER_PAGE_SIZE});
   const [memberReturnContext, setMemberReturnContext] = useState<MemberReturnContext | null>(null);
   const [devProPreview, setDevProPreview] = useState(false);
+  const [proLicense, setProLicense] = useState<StoredProLicense | null>(null);
+  const [proActivationOpen, setProActivationOpen] = useState(false);
   const [proLockNotice, setProLockNotice] = useState(false);
+  const [isOffline, setIsOffline] = useState(() => (typeof navigator !== 'undefined' ? !navigator.onLine : false));
+  const [swActive, setSwActive] = useState(false);
+  const [pwaCacheStats, setPwaCacheStats] = useState<PwaCacheStats>({cachedChunks: 0, totalChunks: 17, cachedHighLod: 0, estimatedBytes: 0});
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [pwaInstalled, setPwaInstalled] = useState(() => isStandaloneDisplayMode());
   const [studioMode, setStudioMode] = useState(false);
   const [detailInspectActive, setDetailInspectActive] = useState(false);
   const [detailInspectLoading, setDetailInspectLoading] = useState(false);
@@ -393,6 +424,10 @@ export default function Home() {
   const [lastPinCapture, setLastPinCapture] = useState<StudioPinCapture | null>(null);
   const [ospePhase, setOspePhase] = useState<OspePhase>('idle');
   const [ospeConfig, setOspeConfig] = useState<OspeConfig>(DEFAULT_OSPE_CONFIG);
+  const [ospeSessionSeed, setOspeSessionSeed] = useState<number | null>(null);
+  const [incomingChallenge, setIncomingChallenge] = useState<OspeChallengePayload | null>(null);
+  const [activeChallengeRef, setActiveChallengeRef] = useState<{score: number; total: number} | null>(null);
+  const [ospeShareStatus, setOspeShareStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [ospeMistakes, setOspeMistakes] = useState<OspeMistakeEntry[]>([]);
   const [ospeQuestions, setOspeQuestions] = useState<OspeQuestion[]>([]);
   const [ospeIndex, setOspeIndex] = useState(0);
@@ -515,10 +550,76 @@ export default function Home() {
 
   useEffect(() => {
     setDevProPreview(readDevProPreview());
+    setProLicense(readStoredProLicense());
     if (isStudioUrlEnabled()) {
       setStudioMode(true);
     }
   }, []);
+
+  useEffect(() => {
+    const syncOnline = () => setIsOffline(!navigator.onLine);
+    const onBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      setDeferredInstallPrompt(event as BeforeInstallPromptEvent);
+    };
+    const onAppInstalled = () => {
+      setPwaInstalled(true);
+      setDeferredInstallPrompt(null);
+    };
+    syncOnline();
+    window.addEventListener('online', syncOnline);
+    window.addEventListener('offline', syncOnline);
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+
+    let active = true;
+    if (shouldRegisterServiceWorker()) {
+      void registerPwaServiceWorker().then(reg => {
+        if (!active || !reg) return;
+        if (reg.active || navigator.serviceWorker.controller) {
+          setSwActive(true);
+        }
+        return navigator.serviceWorker.ready.then(() => {
+          if (active) setSwActive(true);
+        });
+      });
+    }
+    return () => {
+      active = false;
+      window.removeEventListener('online', syncOnline);
+      window.removeEventListener('offline', syncOnline);
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!optionsMenuOpen && !swActive) return;
+    let active = true;
+    void readPwaCacheStats(atlas?.chunks.length ?? 17).then(stats => {
+      if (active) setPwaCacheStats(stats);
+    });
+    return () => { active = false; };
+  }, [atlas?.chunks.length, loadedChunks.length, optionsMenuOpen, swActive]);
+
+  const proAccessState: ProAccessState = useMemo(() => {
+    if (proLicense) {
+      return {
+        isPro: true,
+        source: proLicense.mode === 'online' ? 'online-key' : 'offline-key',
+        license: proLicense,
+        previewEnabled: devProPreview,
+      };
+    }
+    return {
+      isPro: devProPreview,
+      source: devProPreview ? 'preview' : 'none',
+      license: null,
+      previewEnabled: devProPreview,
+    };
+  }, [devProPreview, proLicense]);
+  const isPro = proAccessState.isPro;
+  const onlineProEndpointConfigured = Boolean(readProVerifyUrl());
 
   useEffect(() => {
     if (!details || !chosen || inspectIndex) return;
@@ -633,7 +734,7 @@ export default function Home() {
     setChosen(null);
     setDetails(false);
     setState({...initial, visible: DEFAULT_VISIBLE});
-    fetch('/models/atlas.json', {signal: abort.signal})
+    fetch(resolveModelAssetUrl('/models/atlas.json'), {signal: abort.signal})
       .then(response => {
         if (!response.ok) throw new Error('atlas-load');
         return response.json();
@@ -642,14 +743,21 @@ export default function Home() {
         const loadedAtlas = data as Atlas;
         setSavedStructures(readSavedAnatomy(loadedAtlas));
         setOspeMistakes(readOspeMistakes(loadedAtlas));
-        const shared = parseShareHash(window.location.hash, loadedAtlas);
-        if (shared.status === 'valid') {
-          setChosen(shared.concept);
-          setDetailDetent('peek');
-          setDetails(true);
-          setState({...initial, selected: shared.part ? [shared.part.id] : shared.concept.elements, individualSelection: shared.part?.id ?? null, isolate: shared.isolate, xray: shared.xray, view: shared.view});
-        } else if (shared.status === 'invalid' || shared.status === 'unavailable') {
-          setShareNotice(shared.status);
+        const challenge = parseOspeChallengeHash(window.location.hash);
+        if (challenge.status === 'valid') {
+          setIncomingChallenge(challenge.challenge);
+          setOspeConfig(challengePayloadToConfig(challenge.challenge));
+          setOspePhase('challenge');
+        } else {
+          const shared = parseShareHash(window.location.hash, loadedAtlas);
+          if (shared.status === 'valid') {
+            setChosen(shared.concept);
+            setDetailDetent('peek');
+            setDetails(true);
+            setState({...initial, selected: shared.part ? [shared.part.id] : shared.concept.elements, individualSelection: shared.part?.id ?? null, isolate: shared.isolate, xray: shared.xray, view: shared.view});
+          } else if (shared.status === 'invalid' || shared.status === 'unavailable' || challenge.status === 'invalid') {
+            setShareNotice('invalid');
+          }
         }
         setAtlas(loadedAtlas);
       })
@@ -658,6 +766,25 @@ export default function Home() {
       });
     return () => abort.abort();
   }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      if (!atlas) return;
+      const challenge = parseOspeChallengeHash(window.location.hash);
+      if (challenge.status === 'valid') {
+        setPanel(null);
+        setDetails(false);
+        setAbout(false);
+        setOptionsMenuOpen(false);
+        setDockPopover(null);
+        setIncomingChallenge(challenge.challenge);
+        setOspeConfig(challengePayloadToConfig(challenge.challenge));
+        setOspePhase('challenge');
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [atlas]);
 
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -1153,13 +1280,36 @@ export default function Home() {
     }
   };
 
+  const deactivateAllPro = () => {
+    deactivateProLicense();
+    setProLicense(null);
+    setDevProPreview(false);
+    writeDevProPreview(false);
+    clearProQueryParam();
+    if (detailInspectActive) exitDetailInspect();
+    setProActivationOpen(false);
+  };
+
+  const handleInstallPwa = async () => {
+    if (!deferredInstallPrompt) return;
+    try {
+      await deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') setPwaInstalled(true);
+    } catch {
+      // Ignore canceled or blocked install prompts.
+    } finally {
+      setDeferredInstallPrompt(null);
+    }
+  };
+
   const toggleDevProPreview = () => {
     const next = !devProPreview;
     setDevProPreview(next);
     writeDevProPreview(next);
     if (!next) {
       clearProQueryParam();
-      if (detailInspectActive) exitDetailInspect();
+      if (detailInspectActive && !proLicense) exitDetailInspect();
     }
   };
 
@@ -1185,7 +1335,7 @@ export default function Home() {
 
   const handleEnterDetailInspect = () => {
     if (!chosen) return;
-    if (!devProPreview) {
+    if (!isPro) {
       setProLockNotice(open => {
         const next = !open;
         if (next) {
@@ -1399,6 +1549,18 @@ export default function Home() {
 
   type OsPeFocusInput = Pick<OspeQuestion, 'partIds' | 'preferredView'>;
 
+  const clearOspeHashParam = () => {
+    if (typeof window === 'undefined') return;
+    try {
+      const source = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.hash;
+      if (source.startsWith('ospe=')) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      }
+    } catch {
+      // Ignore history API errors.
+    }
+  };
+
   const openOspeSetup = (patch?: Partial<OspeConfig>) => {
     if (ospePhase === 'idle' && !preOspeSnapshotRef.current) {
       preOspeSnapshotRef.current = {state, chosen, details, peelMode};
@@ -1406,6 +1568,9 @@ export default function Home() {
     setPeelMode(false);
     setActiveDeckId(null);
     setOspeSetupError(null);
+    setOspeShareStatus('idle');
+    setIncomingChallenge(null);
+    setActiveChallengeRef(null);
     setPanel(null);
     setDetails(false);
     setAbout(false);
@@ -1414,17 +1579,26 @@ export default function Home() {
     setDockPopover(null);
     closeCameraMenu(false);
     setShareNotice(null);
-    if (patch) setOspeConfig(curr => ({...curr, ...patch}));
+    if (patch) {
+      setOspeConfig(curr => ({...curr, ...patch}));
+    } else if (!isPro) {
+      setOspeConfig(curr => (isOspeConfigProOnly(curr) ? {...curr, mode: 'mcq', sourceType: 'region', questionCount: 5} : curr));
+    }
     setOspePhase('setup');
   };
 
   const exitOspeSession = () => {
+    clearOspeHashParam();
     const snap = preOspeSnapshotRef.current;
     preOspeSnapshotRef.current = null;
     setOspePhase('idle');
     setOspeQuestions([]);
     setOspeIndex(0);
     setOspeAnswers([]);
+    setOspeSessionSeed(null);
+    setIncomingChallenge(null);
+    setActiveChallengeRef(null);
+    setOspeShareStatus('idle');
     setOspeTimerRemaining(null);
     setOspeRecallRevealed(false);
     setOspeRecallInput('');
@@ -1440,7 +1614,7 @@ export default function Home() {
 
   const initialOspeTimer = (seconds: number) => (seconds > 0 ? (isOspeQuickTimerEnabled() ? 2 : seconds) : null);
 
-  const beginOspeWithQuestions = (questions: OspeQuestion[], cfg: OspeConfig) => {
+  const beginOspeWithQuestions = (questions: OspeQuestion[], cfg: OspeConfig, seed: number) => {
     if (!questions.length) {
       setOspeSetupError(cfg.mode === 'theory' ? t('ospe.theoryBuildFailed') : null);
       setOspePhase('setup');
@@ -1450,6 +1624,8 @@ export default function Home() {
       preOspeSnapshotRef.current = {state, chosen, details, peelMode};
     }
     setOspeSetupError(null);
+    setOspeShareStatus('idle');
+    setOspeSessionSeed(seed);
     setOspeConfig(cfg);
     setOspeQuestions(questions);
     setOspeIndex(0);
@@ -1465,38 +1641,34 @@ export default function Home() {
     applyOspeQuestionToScene(questions[0], 'xray');
   };
 
-  const startOspeQuiz = async (override?: Partial<OspeConfig>, customTargets?: readonly OspeTargetRef[] | null) => {
+  const startOspeQuiz = async (
+    override?: Partial<OspeConfig>,
+    customTargets?: readonly OspeTargetRef[] | null,
+    explicitSeed?: number,
+    challengeRef?: {score: number; total: number} | null,
+  ) => {
     if (!atlas || !regionIndex) return;
     const cfg: OspeConfig = {...ospeConfig, ...override};
+    if (!customTargets && !isPro && isOspeConfigProOnly(cfg)) {
+      setOspeConfig(cfg);
+      setProActivationOpen(true);
+      return;
+    }
     setOspeConfig(cfg);
     setOspeSetupError(null);
+    setActiveChallengeRef(challengeRef ?? null);
     setOspePhase('loading');
     try {
       const idx = inspectIndex ?? (await loadProInspectIndex().catch(() => null));
       if (idx && !inspectIndex) setInspectIndex(idx);
       const catalog = buildOspeCatalog(atlas, regionIndex, idx);
 
-      if (cfg.mode === 'theory' && !customTargets) {
-        if (!idx) {
-          setOspePhase('setup');
-          return;
-        }
-        const questions = await generateTheoryQuestions({
-          config: cfg,
-          catalog,
-          atlas,
-          regionIndex,
-          language,
-          savedStructures,
-          mistakes: ospeMistakes,
-          inspectIndex: idx,
-          fetchConcept: loadProInspectConcept,
-        });
-        beginOspeWithQuestions(questions, cfg);
+      if (cfg.mode === 'theory' && !customTargets && !idx) {
+        setOspePhase('setup');
         return;
       }
 
-      const questions = generateSpotterQuestions({
+      const {seed, questions} = await generateOspeQuestions({
         config: cfg,
         catalog,
         atlas,
@@ -1506,10 +1678,65 @@ export default function Home() {
         mistakes: ospeMistakes,
         inspectIndex: idx,
         customTargets,
+        fetchConcept: loadProInspectConcept,
+        seed: explicitSeed,
       });
-      beginOspeWithQuestions(questions, cfg);
+      beginOspeWithQuestions(questions, cfg, seed);
     } catch {
       setOspePhase('setup');
+    }
+  };
+
+  const handleStartIncomingChallenge = () => {
+    if (!incomingChallenge) return;
+    const cfg = challengePayloadToConfig(incomingChallenge);
+    if (!isPro && isOspeConfigProOnly(cfg)) {
+      setProActivationOpen(true);
+      return;
+    }
+    const ref =
+      incomingChallenge.refScore !== undefined
+        ? {
+            score: incomingChallenge.refScore,
+            total: incomingChallenge.refTotal ?? incomingChallenge.questionCount,
+          }
+        : null;
+    setIncomingChallenge(null);
+    clearOspeHashParam();
+    void startOspeQuiz(cfg, null, incomingChallenge.seed, ref);
+  };
+
+  const ospeCorrectCount = useMemo(
+    () => ospeAnswers.filter(a => a.status === 'correct').length,
+    [ospeAnswers],
+  );
+
+  const ospeShareChallengeUrl = useMemo(() => {
+    if (ospePhase !== 'summary' || ospeSessionSeed === null || typeof window === 'undefined') return null;
+    const payload = buildChallengePayloadFromConfig(ospeConfig, ospeSessionSeed, {
+      score: ospeCorrectCount,
+      total: ospeQuestions.length,
+    });
+    if (!payload) return null;
+    return createOspeChallengeUrl(window.location.href, payload);
+  }, [ospeConfig, ospeCorrectCount, ospePhase, ospeQuestions.length, ospeSessionSeed]);
+
+  const handleShareOspeChallenge = async () => {
+    if (!ospeShareChallengeUrl) return;
+    const inviteText = buildOspeChallengeShareText(
+      ospeShareChallengeUrl,
+      ospeCorrectCount,
+      ospeQuestions.length,
+      language,
+    );
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard-unavailable');
+      await navigator.clipboard.writeText(inviteText);
+      setOspeShareStatus('copied');
+      window.setTimeout(() => setOspeShareStatus('idle'), 2600);
+    } catch {
+      setOspeShareStatus('failed');
+      window.setTimeout(() => setOspeShareStatus('idle'), 2600);
     }
   };
 
@@ -1663,7 +1890,7 @@ export default function Home() {
         : 'camera.leftScreenLeft');
 
   return (
-    <main className={`studio ${mobileOverlayOpen || ospeOpen ? 'has-mobile-overlay' : ''}`}>
+    <main className={`studio ${mobileOverlayOpen || ospeOpen || proActivationOpen ? 'has-mobile-overlay' : ''}`}>
       {atlas && <AnatomyScene
         atlas={atlas}
         state={{...state, regionPartIds: ospeStageActive ? null : activeRegionPartIds, inspectorOpen: !ospeStageActive && details && selectedParts.length > 0 && !detailInspectActive && !studioMode, cameraFrameInset: ospeStageActive ? ospeCameraInset : null}}
@@ -1794,7 +2021,7 @@ export default function Home() {
             </Button>
             {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button desktop-only" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
             <Button variant="ghost" className="icon-button desktop-only" aria-label={t('controls.about')} title={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; setThemeMenuOpen(false); setOptionsMenuOpen(false); setDockPopover(null); closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
-            <div className="mobile-options-wrap mobile-only" ref={optionsMenuRef}>
+            <div className="mobile-options-wrap" ref={optionsMenuRef}>
               <Button
                 ref={optionsTriggerRef}
                 variant="ghost"
@@ -1814,13 +2041,13 @@ export default function Home() {
               </Button>
               {optionsMenuOpen && (
                 <div className="mobile-options-popover" role="dialog" aria-label={t('controls.options')}>
-                  <div className="mobile-options-row">
+                  <div className="mobile-options-row mobile-only">
                     <span className="mobile-options-label">{t('language.label')}</span>
                     <div className="language-switcher" role="group" aria-label={t('language.label')}>
                       {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} title={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
                     </div>
                   </div>
-                  <div className="mobile-options-section">
+                  <div className="mobile-options-section mobile-only">
                     <div className="theme-popover-title">{t('theme.popoverTitle')}</div>
                     {STUDIO_THEMES.map(item => {
                       const selectedTheme = item.id === themeId;
@@ -1846,11 +2073,43 @@ export default function Home() {
                       );
                     })}
                   </div>
+                  <div className="pwa-status-box">
+                    <div className="pwa-status-row">
+                      <span className={`pwa-status-dot ${swActive ? 'is-ready' : ''}`} aria-hidden="true"/>
+                      <div className="pwa-status-text">
+                        <strong>{t(swActive ? 'pwa.offlineReady' : 'pwa.offlineSyncing')}</strong>
+                        <small>
+                          {pwaCacheStats.estimatedBytes > 0
+                            ? t('pwa.cachedChunksWithSize', {
+                                cached: pwaCacheStats.cachedChunks || loadedChunks.length,
+                                total: pwaCacheStats.totalChunks,
+                                size: formatCompactBytes(pwaCacheStats.estimatedBytes),
+                              })
+                            : t('pwa.cachedChunks', {
+                                cached: pwaCacheStats.cachedChunks || loadedChunks.length,
+                                total: pwaCacheStats.totalChunks,
+                              })}
+                        </small>
+                      </div>
+                    </div>
+                    {deferredInstallPrompt && !pwaInstalled && (
+                      <button
+                        type="button"
+                        className="pwa-install-btn"
+                        onClick={() => {
+                          void handleInstallPwa();
+                        }}
+                      >
+                        <Download size={14} aria-hidden="true"/>
+                        <span>{t('pwa.installApp')}</span>
+                      </button>
+                    )}
+                  </div>
                   <div className="mobile-options-links">
                     {state.manuallyHidden.length > 0 && (
                       <button
                         type="button"
-                        className="mobile-options-action"
+                        className="mobile-options-action mobile-only"
                         onClick={() => {
                           undoLastHide();
                           setOptionsMenuOpen(false);
@@ -1862,7 +2121,7 @@ export default function Home() {
                     )}
                     <button
                       type="button"
-                      className="mobile-options-action"
+                      className="mobile-options-action mobile-only"
                       onClick={() => {
                         panelFocusReturn.current = null;
                         detailFocusReturn.current = null;
@@ -1875,6 +2134,17 @@ export default function Home() {
                     >
                       <Info size={16}/>
                       <span>{t('controls.sourceCredits')}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`mobile-options-action pro-settings-action ${isPro ? 'has-pro' : ''}`}
+                      onClick={() => {
+                        setOptionsMenuOpen(false);
+                        setProActivationOpen(true);
+                      }}
+                    >
+                      <KeyRound size={16}/>
+                      <span>{t(isPro ? 'proGate.settingsActive' : 'proGate.settingsTrigger')}</span>
                     </button>
                     {isDevMode ? (
                       <button
@@ -2164,7 +2434,7 @@ export default function Home() {
           </div>
         </div>
       )}
-      {!detailInspectActive && !studioMode && !ospeStageActive && <div ref={mobileDockRef} className={`bottom-dock glass ${mobileOverlayOpen ? 'is-mobile-hidden' : ''}`}>
+      {!detailInspectActive && !studioMode && !ospeStageActive && <div ref={mobileDockRef} className={`bottom-dock glass ${mobileOverlayOpen || proActivationOpen ? 'is-mobile-hidden' : ''}`}>
         <div className="desktop-dock-content">
           <div className="desktop-dock-main">
             <div className="explode-clip-tabs" role="tablist" aria-label={t('controls.explode')}>
@@ -2363,6 +2633,12 @@ export default function Home() {
         </div>
       </div>}
       {!detailInspectActive && !studioMode && !ospeStageActive && <footer className="studio-footer"><span>{effectivePan ? t('camera.dragPan') : <>{t('camera.dragOrbit')} <b>·</b> {t('camera.rightDragPan')}</>} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>}
+      {isOffline && (
+        <div className="offline-banner glass" role="status" aria-live="polite">
+          <WifiOff size={13} aria-hidden="true"/>
+          <span>{t('pwa.offlineBanner')}</span>
+        </div>
+      )}
       {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={16}/></Button></div>}
       {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{atlas ? t('loading.progress', {progress, count: formatNumber(atlas.parts.length)}) : `${progress}%`}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
@@ -2460,11 +2736,19 @@ export default function Home() {
             </div>
           )}
           <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`} ref={detailScroll}>
-            {proLockNotice && !devProPreview && (
+            {proLockNotice && !isPro && (
               <div className="pro-lock-card" role="region" aria-label={t('proInspect.lockTitle')}>
                 <strong>{t('proInspect.lockTitle')}</strong>
                 <span>{t('proInspect.lockDescription')}</span>
                 <div className="pro-lock-card-actions">
+                  <Button
+                    variant="ghost"
+                    className="primary-action pro-lock-enter-key"
+                    onClick={() => setProActivationOpen(true)}
+                  >
+                    <KeyRound size={14}/>
+                    <span>{t('proGate.enterKeyBtn')}</span>
+                  </Button>
                   {isDevMode && (
                     <Button
                       variant="ghost"
@@ -2627,7 +2911,7 @@ export default function Home() {
                     : null;
                 return (
                   <Button className="primary-action detail-primary-inspect" onClick={handleEnterDetailInspect}>
-                    {devProPreview ? <Sparkles size={16}/> : <Lock size={15}/>}
+                    {isPro ? <Sparkles size={16}/> : <Lock size={15}/>}
                     <span className="detail-action-label-full">{t('proInspect.trigger')}</span>
                     <span className="pro-badge-pill">{tierKey ? t(tierKey) : t('proInspect.proBadge')}</span>
                     <ChevronRight size={15} className="detail-action-chevron"/>
@@ -2776,6 +3060,12 @@ export default function Home() {
             language={language}
             t={t}
             config={ospeConfig}
+            isPro={isPro}
+            sessionSeed={ospeSessionSeed}
+            incomingChallenge={incomingChallenge}
+            activeChallengeRef={activeChallengeRef}
+            shareStatus={ospeShareStatus}
+            shareChallengeUrl={ospeShareChallengeUrl}
             availableCount={ospeAvailableCount}
             deckCounts={highYieldDeckCounts}
             savedCount={savedStructures.length}
@@ -2794,6 +3084,9 @@ export default function Home() {
             onChangeConfig={patch => { setOspeSetupError(null); setOspeConfig(curr => ({...curr, ...patch})); }}
             onToggleLanguage={() => setLanguage(curr => curr === 'vi' ? 'en' : 'vi')}
             onStartQuiz={override => { void startOspeQuiz(override); }}
+            onStartChallenge={handleStartIncomingChallenge}
+            onShareChallenge={() => { void handleShareOspeChallenge(); }}
+            onOpenProActivation={() => setProActivationOpen(true)}
             onCloseSetup={exitOspeSession}
             onAnswerOption={handleOspeAnswerOption}
             onRevealRecall={() => setOspeRecallRevealed(true)}
@@ -2809,6 +3102,18 @@ export default function Home() {
           />
         </Suspense>
       )}
+      <ProActivationModal
+        open={proActivationOpen}
+        t={t}
+        accessState={proAccessState}
+        onlineEndpointConfigured={onlineProEndpointConfigured}
+        onActivated={license => {
+          setProLicense(license);
+          setProLockNotice(false);
+        }}
+        onDeactivate={deactivateAllPro}
+        onClose={() => setProActivationOpen(false)}
+      />
     </main>
   );
 }

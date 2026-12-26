@@ -11,10 +11,13 @@ import {
   Focus,
   GraduationCap,
   Layers2,
+  Lock,
   RotateCcw,
   ScanEye,
+  Share2,
   Sparkles,
   Timer,
+  Trophy,
   X,
   XCircle,
 } from 'lucide-react';
@@ -22,6 +25,12 @@ import {SYSTEMS, type SystemId} from '../anatomy';
 import {HIGH_YIELD_DECKS, type HighYieldDeckId} from '../high-yield-decks';
 import {ANATOMICAL_REGIONS} from '../regions';
 import {SYSTEM_MESSAGE_KEYS, type Language, type MessageKey} from '../localization';
+import {isOspeConfigProOnly} from '../pro-inspect/pro-access';
+import {
+  challengePayloadToConfig,
+  isShareableOspeSource,
+  type OspeChallengePayload,
+} from './challenge-link';
 import {OSPE_SYSTEM_ORDER, resolveOspeOptionLabel} from './engine';
 import type {
   OspeAnswerRecord,
@@ -42,6 +51,12 @@ export interface OspePanelProps {
   language: Language;
   t: Translator;
   config: OspeConfig;
+  isPro: boolean;
+  sessionSeed: number | null;
+  incomingChallenge: OspeChallengePayload | null;
+  activeChallengeRef: {score: number; total: number} | null;
+  shareStatus: 'idle' | 'copied' | 'failed';
+  shareChallengeUrl: string | null;
   availableCount: number;
   deckCounts: Record<HighYieldDeckId, number>;
   savedCount: number;
@@ -60,6 +75,9 @@ export interface OspePanelProps {
   onChangeConfig: (patch: Partial<OspeConfig>) => void;
   onToggleLanguage: () => void;
   onStartQuiz: (overrideConfig?: Partial<OspeConfig>) => void;
+  onStartChallenge: () => void;
+  onShareChallenge: () => void;
+  onOpenProActivation: () => void;
   onCloseSetup: () => void;
   onAnswerOption: (optionId: string) => void;
   onRevealRecall: () => void;
@@ -89,6 +107,12 @@ export default function OspePanel(props: OspePanelProps) {
     language,
     t,
     config,
+    isPro,
+    sessionSeed,
+    incomingChallenge,
+    activeChallengeRef,
+    shareStatus,
+    shareChallengeUrl,
     availableCount,
     deckCounts,
     savedCount,
@@ -107,6 +131,9 @@ export default function OspePanel(props: OspePanelProps) {
     onChangeConfig,
     onToggleLanguage,
     onStartQuiz,
+    onStartChallenge,
+    onShareChallenge,
+    onOpenProActivation,
     onCloseSetup,
     onAnswerOption,
     onRevealRecall,
@@ -165,9 +192,9 @@ export default function OspePanel(props: OspePanelProps) {
     setExitConfirmOpen(false);
   }, [phase, currentIndex]);
 
-  // Close setup on Escape
+  // Close setup or challenge landing on Escape
   useEffect(() => {
-    if (phase !== 'setup') return;
+    if (phase !== 'setup' && phase !== 'challenge') return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -228,13 +255,148 @@ export default function OspePanel(props: OspePanelProps) {
   if (phase === 'idle') return null;
 
   // -------------------------------------------------------------------------
+  // CHALLENGE LANDING SHEET (opened from #ospe=1&... share link)
+  // -------------------------------------------------------------------------
+  if (phase === 'challenge' && incomingChallenge) {
+    const chCfg = challengePayloadToConfig(incomingChallenge);
+    const chRequiresPro = !isPro && isOspeConfigProOnly(chCfg);
+    const topicLabel =
+      incomingChallenge.sourceType === 'region'
+        ? incomingChallenge.regionId === 'all'
+          ? t('ospe.regionAll')
+          : t(ANATOMICAL_REGIONS.find(r => r.id === incomingChallenge.regionId)?.labelKey ?? 'ospe.regionAll')
+        : incomingChallenge.sourceType === 'system'
+          ? systemLabel(incomingChallenge.systemId)
+          : t(HIGH_YIELD_DECKS.find(d => d.id === incomingChallenge.deckId)?.titleKey ?? 'ospe.source.deck');
+    const modeLabel = t(
+      incomingChallenge.mode === 'theory'
+        ? 'ospe.mode.theory'
+        : incomingChallenge.mode === 'recall'
+          ? 'ospe.mode.recall'
+          : 'ospe.mode.mcq',
+    );
+    const timerLabel =
+      incomingChallenge.timerSeconds === 0
+        ? t('ospe.timerUnlimited')
+        : t('ospe.timerSeconds', {seconds: incomingChallenge.timerSeconds});
+
+    return (
+      <div className="ospe-setup-backdrop" role="presentation" onClick={e => { if (e.target === e.currentTarget) onCloseSetup(); }}>
+        <section
+          className="ospe-setup-card ospe-challenge-card glass"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('ospe.challengeTitle')}
+        >
+          <div className="ospe-setup-header">
+            <div className="ospe-setup-title-wrap">
+              <div className="ospe-setup-title-row">
+                <Trophy size={18} aria-hidden="true"/>
+                <h2>{t('ospe.challengeTitle')}</h2>
+              </div>
+              <p>{t('ospe.challengeSubtitle')}</p>
+            </div>
+            <div className="ospe-setup-header-actions">
+              <button
+                type="button"
+                className="ospe-lang-toggle"
+                onClick={onToggleLanguage}
+                aria-label={t('ospe.toggleLanguage')}
+                title={t('ospe.toggleLanguage')}
+              >
+                {language.toUpperCase()}
+              </button>
+              <button
+                type="button"
+                className="ospe-icon-close"
+                onClick={onCloseSetup}
+                aria-label={t('controls.closePanel')}
+                title={t('controls.closePanel')}
+              >
+                <X size={18}/>
+              </button>
+            </div>
+          </div>
+
+          <div className="ospe-setup-body">
+            {incomingChallenge.refScore !== undefined && (
+              <div className="ospe-challenge-target-card">
+                <Trophy size={17} aria-hidden="true"/>
+                <span>
+                  {t('ospe.challengeTarget', {
+                    score: incomingChallenge.refScore,
+                    total: incomingChallenge.refTotal ?? incomingChallenge.questionCount,
+                  })}
+                </span>
+              </div>
+            )}
+
+            <dl className="ospe-challenge-meta">
+              <div className="ospe-challenge-meta-row">
+                <dt>{t('ospe.challengeTopic')}</dt>
+                <dd>{topicLabel}</dd>
+              </div>
+              <div className="ospe-challenge-meta-row">
+                <dt>{t('ospe.challengeFormat')}</dt>
+                <dd>{modeLabel}</dd>
+              </div>
+              <div className="ospe-challenge-meta-row">
+                <dt>{t('ospe.challengeLength')}</dt>
+                <dd>{t('ospe.countOption', {count: incomingChallenge.questionCount})} · {timerLabel}</dd>
+              </div>
+              <div className="ospe-challenge-meta-row">
+                <dt>{t('ospe.challengeSeed')}</dt>
+                <dd><code>#{incomingChallenge.seed}</code></dd>
+              </div>
+            </dl>
+
+            {chRequiresPro && (
+              <div className="ospe-pro-lock-card" role="region" aria-label={t('ospe.proLockTitle')}>
+                <div className="ospe-pro-lock-head">
+                  <Lock size={14} aria-hidden="true"/>
+                  <strong>{t('ospe.proLockTitle')}</strong>
+                </div>
+                <p>{t('ospe.proLockDesc')}</p>
+                <button type="button" className="ospe-pro-lock-btn" onClick={onOpenProActivation}>
+                  {t('proGate.enterKeyBtn')}
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="ospe-setup-footer ospe-challenge-footer">
+            <button
+              type="button"
+              className="ospe-start-btn ospe-challenge-start-btn"
+              onClick={chRequiresPro ? onOpenProActivation : onStartChallenge}
+            >
+              {chRequiresPro && <Lock size={15} aria-hidden="true"/>}
+              <span>{t(chRequiresPro ? 'proGate.enterKeyBtn' : 'ospe.challengeStart')}</span>
+              <ChevronRight size={16} aria-hidden="true"/>
+            </button>
+            <button
+              type="button"
+              className="ospe-challenge-atlas-btn"
+              onClick={onExitSession}
+            >
+              {t('ospe.backToAtlas')}
+            </button>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  // -------------------------------------------------------------------------
   // SETUP / LOADING SHEET
   // -------------------------------------------------------------------------
   if (phase === 'setup' || phase === 'loading') {
     const isLoading = phase === 'loading';
     const clampedCount = Math.min(config.questionCount, availableCount);
+    const requiresPro = !isPro && isOspeConfigProOnly(config);
     const showEmptyMessage =
-      availableCount === 0
+      !requiresPro
+      && availableCount === 0
       && (config.sourceType === 'saved' || config.sourceType === 'mistakes' || (config.mode === 'theory' && inspectIndexLoaded));
 
     return (
@@ -282,9 +444,15 @@ export default function OspePanel(props: OspePanelProps) {
                 type="button"
                 className="ospe-mistakes-banner"
                 disabled={isLoading}
-                onClick={() => onStartQuiz({sourceType: 'mistakes', mode: 'mcq'})}
+                onClick={() => {
+                  if (!isPro) {
+                    onChangeConfig({sourceType: 'mistakes', mode: 'mcq'});
+                  } else {
+                    onStartQuiz({sourceType: 'mistakes', mode: 'mcq'});
+                  }
+                }}
               >
-                <AlertCircle size={17} aria-hidden="true"/>
+                {isPro ? <AlertCircle size={17} aria-hidden="true"/> : <Lock size={16} aria-hidden="true"/>}
                 <span className="ospe-mistakes-banner-text">
                   <strong>{t('ospe.mistakesShortcut', {count: mistakesCount})}</strong>
                   <small>{t('ospe.mistakesShortcutHint')}</small>
@@ -298,20 +466,24 @@ export default function OspePanel(props: OspePanelProps) {
               <div className="ospe-mode-grid" role="radiogroup" aria-label={t('ospe.modeHeading')}>
                 {MODE_OPTIONS.map(opt => {
                   const active = config.mode === opt.id;
+                  const locked = !isPro && opt.id === 'theory';
                   return (
                     <button
                       key={opt.id}
                       type="button"
                       role="radio"
                       aria-checked={active}
-                      className={`ospe-mode-card ${active ? 'is-active' : ''}`}
+                      className={`ospe-mode-card ${active ? 'is-active' : ''} ${locked ? 'is-locked' : ''}`}
                       onClick={() => onChangeConfig({mode: opt.id})}
                     >
                       <span className="ospe-mode-icon" aria-hidden="true">
                         {opt.id === 'mcq' ? <Crosshair size={15}/> : opt.id === 'recall' ? <Eye size={15}/> : <Sparkles size={15}/>}
                       </span>
                       <span className="ospe-mode-text">
-                        <strong>{t(opt.titleKey)}</strong>
+                        <strong>
+                          {t(opt.titleKey)}
+                          {locked && <Lock size={12} className="ospe-inline-lock" aria-hidden="true"/>}
+                        </strong>
                         <small>{t(opt.descKey)}</small>
                       </span>
                     </button>
@@ -324,12 +496,12 @@ export default function OspePanel(props: OspePanelProps) {
               <span className="ospe-section-label">{t('ospe.sourceHeading')}</span>
               <div className="ospe-source-tabs" role="tablist" aria-label={t('ospe.sourceHeading')}>
                 {([
-                  {id: 'region', key: 'ospe.source.region' as MessageKey, badge: null},
-                  {id: 'system', key: 'ospe.source.system' as MessageKey, badge: null},
-                  {id: 'deck', key: 'ospe.source.deck' as MessageKey, badge: null},
-                  {id: 'saved', key: 'ospe.source.saved' as MessageKey, badge: savedCount},
-                  {id: 'mistakes', key: 'ospe.source.mistakes' as MessageKey, badge: mistakesCount},
-                ] as {id: OspeSourceType; key: MessageKey; badge: number | null}[]).map(tab => (
+                  {id: 'region', key: 'ospe.source.region' as MessageKey, badge: null, pro: false},
+                  {id: 'system', key: 'ospe.source.system' as MessageKey, badge: null, pro: false},
+                  {id: 'deck', key: 'ospe.source.deck' as MessageKey, badge: null, pro: false},
+                  {id: 'saved', key: 'ospe.source.saved' as MessageKey, badge: savedCount, pro: true},
+                  {id: 'mistakes', key: 'ospe.source.mistakes' as MessageKey, badge: mistakesCount, pro: true},
+                ] as {id: OspeSourceType; key: MessageKey; badge: number | null; pro: boolean}[]).map(tab => (
                   <button
                     key={tab.id}
                     type="button"
@@ -338,6 +510,7 @@ export default function OspePanel(props: OspePanelProps) {
                     className={`ospe-source-tab ${config.sourceType === tab.id ? 'is-active' : ''}`}
                     onClick={() => onChangeConfig({sourceType: tab.id})}
                   >
+                    {!isPro && tab.pro && <Lock size={11} aria-hidden="true"/>}
                     <span>{t(tab.key)}</span>
                     {tab.badge !== null && tab.badge > 0 && (
                       <span className="ospe-tab-badge">{tab.badge}</span>
@@ -444,17 +617,21 @@ export default function OspePanel(props: OspePanelProps) {
               <div className="ospe-section">
                 <span className="ospe-section-label">{t('ospe.countHeading')}</span>
                 <div className="ospe-pill-group">
-                  {COUNT_OPTIONS.map(cnt => (
-                    <button
-                      key={cnt}
-                      type="button"
-                      className={`ospe-pill-btn ${config.questionCount === cnt ? 'is-active' : ''}`}
-                      aria-pressed={config.questionCount === cnt}
-                      onClick={() => onChangeConfig({questionCount: cnt})}
-                    >
-                      {t('ospe.countOption', {count: cnt})}
-                    </button>
-                  ))}
+                  {COUNT_OPTIONS.map(cnt => {
+                    const locked = !isPro && cnt > 5;
+                    return (
+                      <button
+                        key={cnt}
+                        type="button"
+                        className={`ospe-pill-btn ${config.questionCount === cnt ? 'is-active' : ''}`}
+                        aria-pressed={config.questionCount === cnt}
+                        onClick={() => onChangeConfig({questionCount: cnt})}
+                      >
+                        {locked && <Lock size={11} aria-hidden="true"/>}
+                        <span>{t('ospe.countOption', {count: cnt})}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -475,11 +652,26 @@ export default function OspePanel(props: OspePanelProps) {
                 </div>
               </div>
             </div>
+
+            {requiresPro && (
+              <div className="ospe-pro-lock-card" role="region" aria-label={t('ospe.proLockTitle')}>
+                <div className="ospe-pro-lock-head">
+                  <Lock size={14} aria-hidden="true"/>
+                  <strong>{t('ospe.proLockTitle')}</strong>
+                </div>
+                <p>{t('ospe.proLockDesc')}</p>
+                <button type="button" className="ospe-pro-lock-btn" onClick={onOpenProActivation}>
+                  {t('proGate.enterKeyBtn')}
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="ospe-setup-footer">
             <div className="ospe-footer-meta">
-              {showEmptyMessage ? (
+              {requiresPro ? (
+                <span>{t('ospe.proLockTitle')}</span>
+              ) : showEmptyMessage ? (
                 <span className="ospe-meta-warn">
                   {config.mode === 'theory'
                     ? t('ospe.emptyTheory')
@@ -496,15 +688,18 @@ export default function OspePanel(props: OspePanelProps) {
             <button
               type="button"
               className="ospe-start-btn"
-              disabled={isLoading || (availableCount === 0 && !(config.mode === 'theory' && !inspectIndexLoaded))}
-              onClick={() => onStartQuiz()}
+              disabled={!requiresPro && (isLoading || (availableCount === 0 && !(config.mode === 'theory' && !inspectIndexLoaded)))}
+              onClick={() => (requiresPro ? onOpenProActivation() : onStartQuiz())}
             >
+              {requiresPro && <Lock size={15} aria-hidden="true"/>}
               <span>
-                {isLoading
-                  ? t('ospe.building')
-                  : availableCount > 0 && clampedCount < config.questionCount
-                    ? t('ospe.startCount', {count: clampedCount})
-                    : t('ospe.start')}
+                {requiresPro
+                  ? t('proGate.enterKeyBtn')
+                  : isLoading
+                    ? t('ospe.building')
+                    : availableCount > 0 && clampedCount < config.questionCount
+                      ? t('ospe.startCount', {count: clampedCount})
+                      : t('ospe.start')}
               </span>
               <ChevronRight size={16} aria-hidden="true"/>
             </button>
@@ -780,6 +975,29 @@ export default function OspePanel(props: OspePanelProps) {
                 <span>{t('ospe.summaryAvgTime', {seconds: avgSeconds})}</span>
               </span>
             </div>
+            {activeChallengeRef && (
+              <div
+                className={`ospe-challenge-outcome ${
+                  correctCount > activeChallengeRef.score
+                    ? 'is-beat'
+                    : correctCount === activeChallengeRef.score
+                      ? 'is-tied'
+                      : 'is-missed'
+                }`}
+              >
+                <Trophy size={13} aria-hidden="true"/>
+                <span>
+                  {t(
+                    correctCount > activeChallengeRef.score
+                      ? 'ospe.challengeBeat'
+                      : correctCount === activeChallengeRef.score
+                        ? 'ospe.challengeTied'
+                        : 'ospe.challengeMissedTarget',
+                    {score: activeChallengeRef.score, total: activeChallengeRef.total},
+                  )}
+                </span>
+              </div>
+            )}
             <p className="ospe-summary-hint">{t('ospe.summaryReviewHint')}</p>
           </div>
 
@@ -812,6 +1030,25 @@ export default function OspePanel(props: OspePanelProps) {
           </div>
 
           <div className="ospe-summary-actions">
+            {isShareableOspeSource(config.sourceType) && sessionSeed !== null && (
+              <button
+                type="button"
+                className={`ospe-summary-btn ospe-summary-btn--share ${shareStatus === 'copied' ? 'is-copied' : ''}`}
+                data-challenge-url={shareChallengeUrl ?? ''}
+                onClick={onShareChallenge}
+              >
+                {shareStatus === 'copied' ? <Check size={15} aria-hidden="true"/> : <Share2 size={15} aria-hidden="true"/>}
+                <span>
+                  {t(
+                    shareStatus === 'copied'
+                      ? 'ospe.shareChallengeCopied'
+                      : shareStatus === 'failed'
+                        ? 'ospe.shareChallengeFailed'
+                        : 'ospe.shareChallenge',
+                  )}
+                </span>
+              </button>
+            )}
             {missedCount > 0 && (
               <button type="button" className="ospe-summary-btn ospe-summary-btn--retry" onClick={onRetryMissed}>
                 <RotateCcw size={15} aria-hidden="true"/>
