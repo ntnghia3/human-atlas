@@ -2,6 +2,8 @@ import * as T from 'three';
 import type {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import type {Atlas, Part, SystemId} from '../anatomy';
 import {DEFAULT_THEME_ID, getStudioTheme, type StudioThemeConfig} from '../theme';
+import {computeMuscleFiberFrame, muscleThemeDarkFactor} from '../muscle-fiber';
+import {classifyTissueKind, deterministicTissueSeed, usesFiberFrameForSystem} from '../tissue-shading';
 import {
   angleAwareFloodFill,
   buildTriangleAdjacency,
@@ -309,6 +311,18 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
       const matchingDetail =
         activation.data.details.find(d => d.partId === part.id) ?? null;
 
+      const srcPosAttr = srcGeom.getAttribute('position') as T.BufferAttribute | undefined;
+      const muscleFiber =
+        usesFiberFrameForSystem(part.system) && srcPosAttr
+          ? computeMuscleFiberFrame(
+              srcPosAttr.array as ArrayLike<number>,
+              srcPosAttr.count,
+              pIdx,
+            )
+          : undefined;
+      const tissueKind = classifyTissueKind(part.name, part.system);
+      const tissueSeed = deterministicTissueSeed(pIdx);
+
       if (useFacePainting) {
         const triCount = srcGeom.getIndex()
           ? Math.floor(srcGeom.getIndex()!.count / 3)
@@ -322,6 +336,10 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
           hasFaceRegions: true,
           regionMetaTex: this.regionMetaTex,
           theme: this.currentTheme,
+          muscleFiber,
+          partName: part.name,
+          tissueKind,
+          tissueSeed,
         });
         const uniforms = mat.userData.inspectUniforms as InspectMaterialUniforms;
         uniforms.uShowStudioRegions.value = activation.studioMode ? 1 : 0;
@@ -352,6 +370,10 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
           hasFaceRegions: false,
           regionMetaTex: this.regionMetaTex,
           theme: this.currentTheme,
+          muscleFiber,
+          partName: part.name,
+          tissueKind,
+          tissueSeed,
         });
         const uniforms = mat.userData.inspectUniforms as InspectMaterialUniforms;
         const mesh = new T.Mesh(geomClone, mat);
@@ -454,10 +476,22 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
       const system = this.activeConfig?.data.system ?? 'skeletal';
       gltf.scene.traverse(obj => {
         if (obj instanceof T.Mesh) {
+          const posAttr = obj.geometry.getAttribute('position') as T.BufferAttribute | undefined;
+          const muscleFiber =
+            usesFiberFrameForSystem(system) && posAttr
+              ? computeMuscleFiberFrame(
+                  posAttr.array as ArrayLike<number>,
+                  posAttr.count,
+                  obj.name || obj.uuid,
+                )
+              : undefined;
           const mat = createDetailInspectMaterial(system, {
             hasFaceRegions: false,
             regionMetaTex: this.regionMetaTex ?? undefined,
             theme: this.currentTheme,
+            muscleFiber,
+            partName: obj.name || this.activeConfig?.conceptId || system,
+            tissueSeed: deterministicTissueSeed(obj.name || obj.uuid),
           });
           obj.material = mat;
           this.disposableMaterials.push(mat);
@@ -540,6 +574,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
       );
     }
 
+    const darkFactor = muscleThemeDarkFactor(theme.polarity, theme.id);
     for (const rec of this.records) {
       rec.uniforms.uBorderStrength.value = inspectVisuals.borderStrength;
       rec.uniforms.uDimColor.value.setRGB(
@@ -547,6 +582,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
         inspectVisuals.dimSiblingColor[1],
         inspectVisuals.dimSiblingColor[2],
       );
+      rec.uniforms.uMuscleThemeDark.value = darkFactor;
     }
 
     if (this.highLodRoot) {
@@ -560,6 +596,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
               inspectVisuals.dimSiblingColor[1],
               inspectVisuals.dimSiblingColor[2],
             );
+            uniforms.uMuscleThemeDark.value = darkFactor;
           }
         }
       });
