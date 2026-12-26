@@ -1285,3 +1285,64 @@
     max-height: none;
   }
 }
+
+/* Subtle non-shifting High-LOD HD mesh loading pill */
+.pro-hd-loading-pill {
+  position: fixed;
+  left: 30px;
+  top: 148px;
+  z-index: 36;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-glass);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pro-hd-spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--action-soft-fg);
+  animation: proHdSpin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes proHdSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 767px) {
+  .pro-hd-loading-pill {
+    left: 12px;
+    top: calc(max(8px, env(safe-area-inset-top)) + 54px);
+    padding: 5px 10px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .pro-hd-loading-pill {
+    left: 12px;
+    top: calc(max(6px, env(safe-area-inset-top)) + 50px);
+    padding: 4px 10px;
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pro-hd-spinner {
+    animation: none;
+  }
+}

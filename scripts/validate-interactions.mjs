@@ -6,6 +6,7 @@ import {cameraOrientationForDirection,captureFullBodyCameraState,clampCameraTarg
 import {PointerTap} from '../app/pointer-tap.ts';
 import {nextModelChunk} from '../app/model-download.ts';
 import {createPartVisibility} from '../app/anatomy.ts';
+import {buildAtlasRegionIndex, classifyPartRegion, REGION_IDS} from '../app/regions.ts';
 import {atlasTools} from '../app/agent-tools.ts';
 import {createSearchMatcher} from '../app/search-normalization.ts';
 import {addSavedAnatomy,readSavedAnatomy,removeSavedAnatomy,savedAnatomyKey,validateSavedAnatomy,writeSavedAnatomy} from '../app/saved-anatomy.ts';
@@ -398,5 +399,67 @@ assert.match(detailInspectPanelSource,/pro-mobile-quick-bar/,'DetailInspectPanel
 assert.match(proInspectCssSource,/\.pro-inspect-panel\[data-detent="peek"\]\s*\{\s*max-height:\s*185px;\s*\}/,'DetailInspectPanel peek height must stay compact <= 185px');
 assert.match(proInspectCssSource,/\.pro-inspect-panel\[data-detent="expanded"\]\s*\{\s*max-height:\s*68dvh;\s*\}/,'DetailInspectPanel expanded height must cap at 68dvh');
 assert.match(proInspectCssSource,/\.pro-inspect-panel\[data-detent="expanded"\]\s*\{\s*top:\s*54px;[\s\S]*?width:\s*300px;/,'DetailInspectPanel must use 300px right side drawer in mobile landscape');
+
+// Batch 3A unit contracts: 6 anatomical regions, regional visibility, X-Ray share hash
+{
+  const atlas3a = JSON.parse(await readFile(new URL('../public/models/atlas.json', import.meta.url), 'utf8'));
+  const regIndex = buildAtlasRegionIndex(atlas3a);
+  assert.deepEqual([...REGION_IDS], ['head-neck', 'thorax', 'abdomen-pelvis', 'back-spine', 'upper-limb', 'lower-limb']);
+  const totalAssigned = REGION_IDS.reduce((sum, id) => sum + regIndex.countsByRegion[id], 0);
+  assert.equal(totalAssigned, atlas3a.parts.length, 'every atlas part must map to exactly one of the 6 regions');
+  for (const rid of REGION_IDS) {
+    assert.ok(regIndex.countsByRegion[rid] > 20, `region ${rid} must contain anatomical structures`);
+  }
+  const byName = re => atlas3a.parts.find(p => re.test(p.name));
+  const checkRegion = (re, expected) => {
+    const p = byName(re);
+    assert.ok(p, `expected atlas part matching ${re}`);
+    assert.equal(classifyPartRegion(p), expected, `${p.name} should classify as ${expected}`);
+  };
+  checkRegion(/\bright internal carotid artery\b/i, 'head-neck');
+  checkRegion(/\bleft vagus nerve\b/i, 'head-neck');
+  checkRegion(/\bleft anterior cruciate ligament\b/i, 'lower-limb');
+  checkRegion(/\bleft femur\b/i, 'lower-limb');
+  checkRegion(/\bacromial part of right deltoid\b/i, 'upper-limb');
+  checkRegion(/\bascending part of right trapezius\b/i, 'back-spine');
+  checkRegion(/\bdiaphragm\b/i, 'thorax');
+  const heartPart = atlas3a.parts.find(p => p.system === 'cardiac');
+  assert.ok(heartPart, 'atlas must include a cardiac part');
+  assert.equal(classifyPartRegion(heartPart), 'thorax', 'cardiac structures must classify as thorax');
+
+  const thoraxOnlyVis = createPartVisibility({
+    explode: 0,
+    visible: ['skeletal', 'cardiac', 'muscular', 'connective', 'arterial', 'nervous'],
+    selected: [],
+    individualSelection: null,
+    manuallyHidden: [],
+    isolate: false,
+    activeRegion: 'thorax',
+    regionPartIds: regIndex.partIdSetsByRegion.thorax,
+    view: 'three-quarter',
+    rotate: false,
+    reset: 0,
+    zoom: 0,
+    focus: 0,
+  });
+  const femurPart = byName(/\bleft femur\b/i);
+  assert.equal(thoraxOnlyVis(heartPart), true, 'thorax filter must keep cardiac part visible');
+  assert.equal(thoraxOnlyVis(femurPart), false, 'thorax filter must hide femur');
+
+  const xrayHash = createShareHash('FMA7088', undefined, 'three-quarter', false, true);
+  assert.match(xrayHash, /#ha=1&c=FMA7088&view=three-quarter&i=0&x=1/);
+  const parsedXray = parseShareHash(xrayHash, atlas3a);
+  assert.equal(parsedXray.status, 'valid');
+  assert.equal(parsedXray.status === 'valid' && parsedXray.xray, true);
+  const plainHash = createShareHash('FMA7088', undefined, 'three-quarter', false, false);
+  assert.doesNotMatch(plainHash, /[&?]x=/, 'plain share hash must stay backwards compatible when xray is false');
+  assert.equal(parseShareHash('#ha=1&c=FMA7088&view=anterior&i=0&x=9', atlas3a).status, 'invalid', 'invalid x flag must be rejected');
+  assert.match(pageSource, /detail\.xray/, 'UI must expose X-Ray action');
+  assert.match(pageSource, /peel-pill/, 'UI must render floating Quick Peel pill');
+  assert.match(pageSource, /search-filter-chips/, 'UI must render Search system filter chips');
+  assert.match(pageSource, /region-chip-grid/, 'UI must render 6 anatomical region chips');
+  assert.match(engineSource, /onHighLodLoadingChange/, 'DetailInspectEngine must report High-LOD GLB loading state');
+  console.log('Batch 3A region counts:', regIndex.countsByRegion);
+}
 
 console.log('Tap, drag, multitouch, pan, clamping, studio theme, and empty-view checks passed.');

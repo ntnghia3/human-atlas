@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, EyeOff, Focus, Hand, Info, Layers3, Lock, Pause, RotateCcw, RotateCw, Search, Settings, SlidersHorizontal, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, EyeOff, Focus, Hand, Info, Layers2, Layers3, Lock, Pause, RotateCcw, RotateCw, ScanEye, Search, Settings, SlidersHorizontal, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -35,6 +35,7 @@ import type {
 const DetailInspectPanel = lazy(() => import('./pro-inspect/DetailInspectPanel'));
 const LandmarkStudio = lazy(() => import('./pro-inspect/LandmarkStudio'));
 import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type NavigationMode, type Part, type SceneState, type SystemId, type View} from './anatomy';
+import {ANATOMICAL_REGIONS, buildAtlasRegionIndex, type RegionId} from './regions';
 import type {CameraOrientation} from './camera-state';
 import {createSearchMatcher} from './search-normalization';
 import {addSavedAnatomy, readSavedAnatomy, removeSavedAnatomy, savedAnatomyKey, writeSavedAnatomy, type SavedAnatomyEntry} from './saved-anatomy';
@@ -79,7 +80,19 @@ import {
 // rendered Vietnamese status now comes from getEvidencePresentation().
 void evidenceStatusLabelKey;
 
-const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], individualSelection: null, manuallyHidden: [], isolate: false, view: 'three-quarter', navigationMode: 'orbit', rotate: false, reset: 0, zoom: 0, focus: 0};
+const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], individualSelection: null, manuallyHidden: [], isolate: false, xray: false, activeRegion: null, view: 'three-quarter', navigationMode: 'orbit', rotate: false, reset: 0, zoom: 0, focus: 0};
+
+type SearchSystemGroupId = 'all' | 'skeletal' | 'muscular' | 'connective' | 'vascular' | 'nervous' | 'viscera' | 'sensory';
+const SEARCH_SYSTEM_GROUPS: readonly {id: SearchSystemGroupId; labelKey: MessageKey; systems: readonly SystemId[]}[] = [
+  {id: 'all', labelKey: 'search.filter.all', systems: []},
+  {id: 'skeletal', labelKey: 'search.filter.skeletal', systems: ['skeletal']},
+  {id: 'muscular', labelKey: 'search.filter.muscular', systems: ['muscular']},
+  {id: 'connective', labelKey: 'search.filter.connective', systems: ['connective']},
+  {id: 'vascular', labelKey: 'search.filter.vascular', systems: ['arterial', 'venous', 'lymphatic']},
+  {id: 'nervous', labelKey: 'search.filter.nervous', systems: ['nervous']},
+  {id: 'viscera', labelKey: 'search.filter.viscera', systems: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive']},
+  {id: 'sensory', labelKey: 'search.filter.sensory', systems: ['sensory']},
+];
 const viewMessageKeys: Record<View, MessageKey> = {
   'three-quarter': 'camera.threeQuarter',
   anterior: 'camera.front',
@@ -262,6 +275,9 @@ export default function Home() {
   const [optionsMenuOpen, setOptionsMenuOpen] = useState(false);
   const [dockPopover, setDockPopover] = useState<'explode' | 'view' | null>(null);
   const [detailDetent, setDetailDetent] = useState<'peek' | 'expanded'>('peek');
+  const [peelMode, setPeelMode] = useState(false);
+  const [searchSystemFilter, setSearchSystemFilter] = useState<SearchSystemGroupId>('all');
+  const [highLodLoading, setHighLodLoading] = useState(false);
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [state, setState] = useState(initial);
   const [savedStructures, setSavedStructures] = useState<SavedAnatomyEntry[]>([]);
@@ -315,6 +331,8 @@ export default function Home() {
   const optionsMenuRef = useRef<HTMLDivElement>(null);
   const optionsTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileDockRef = useRef<HTMLDivElement>(null);
+  const searchPanelRef = useRef<HTMLElement>(null);
+  const searchChipsAnchorRef = useRef<HTMLDivElement>(null);
   const detailSwipeRef = useRef<{startY: number} | null>(null);
   const firstViewControl = useRef<HTMLButtonElement>(null);
   const searchTrigger = useRef<HTMLButtonElement>(null);
@@ -502,7 +520,7 @@ export default function Home() {
           setChosen(shared.concept);
           setDetailDetent('peek');
           setDetails(true);
-          setState({...initial, selected: shared.part ? [shared.part.id] : shared.concept.elements, individualSelection: shared.part?.id ?? null, isolate: shared.isolate, view: shared.view});
+          setState({...initial, selected: shared.part ? [shared.part.id] : shared.concept.elements, individualSelection: shared.part?.id ?? null, isolate: shared.isolate, xray: shared.xray, view: shared.view});
         } else if (shared.status === 'invalid' || shared.status === 'unavailable') {
           setShareNotice(shared.status);
         }
@@ -528,8 +546,36 @@ export default function Home() {
     return () => window.removeEventListener('keydown', key);
   }, []);
 
+  useEffect(() => {
+    const onUndoKey = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'z') return;
+      if (detailInspectActive || studioMode) return;
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || (target instanceof HTMLElement && target.isContentEditable)) return;
+      if (state.manuallyHidden.length === 0) return;
+      event.preventDefault();
+      setState(current => current.manuallyHidden.length ? {...current, manuallyHidden: current.manuallyHidden.slice(0, -1)} : current);
+    };
+    window.addEventListener('keydown', onUndoKey);
+    return () => window.removeEventListener('keydown', onUndoKey);
+  }, [detailInspectActive, state.manuallyHidden.length, studioMode]);
+
   const parts = useMemo(() => new Map(atlas?.parts.map(part => [part.id, part])), [atlas]);
   const concepts = useMemo(() => new Map(atlas?.concepts.map(concept => [concept.id, concept])), [atlas]);
+  const regionIndex = useMemo(() => atlas ? buildAtlasRegionIndex(atlas) : null, [atlas]);
+  const conceptSystemsMap = useMemo(() => {
+    const map = new Map<string, Set<SystemId>>();
+    if (!atlas) return map;
+    for (const concept of atlas.concepts) {
+      const set = new Set<SystemId>();
+      for (const pid of concept.elements) {
+        const part = parts.get(pid);
+        if (part) set.add(part.system);
+      }
+      map.set(concept.id, set);
+    }
+    return map;
+  }, [atlas, parts]);
   const loadedChunkSet = useMemo(() => new Set(loadedChunks), [loadedChunks]);
   const searchIndex = useMemo(() => atlas
     ? createTerminologySearchIndex(atlas.concepts, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)
@@ -570,7 +616,7 @@ export default function Home() {
     const matches = createSearchMatcher(memberBrowse.query);
     return memberRows.filter(row => row.searchNames.some(matches));
   }, [memberBrowse.query, memberRows]);
-  const visibleCount = useMemo(() => atlas?.parts.filter(createPartVisibility(state)).length ?? 0, [atlas, state.isolate, state.manuallyHidden, state.selected, state.visible]);
+  const visibleCount = useMemo(() => atlas?.parts.filter(createPartVisibility(state)).length ?? 0, [atlas, state.activeRegion, state.isolate, state.manuallyHidden, state.selected, state.visible]);
 
   const displaySystemName = (item: (typeof SYSTEMS)[number]) => {
     const terminologyName = resolveSystemName(item, language, undefined, TERMINOLOGY_SOURCES);
@@ -583,12 +629,29 @@ export default function Home() {
 
   const results = useMemo(() => {
     if (!atlas || !searchIndex) return [];
+    const group = SEARCH_SYSTEM_GROUPS.find(g => g.id === searchSystemFilter);
+    const allowedSystems = group && group.systems.length > 0 ? new Set<SystemId>(group.systems) : null;
+    const matchesSystem = (concept: Concept) => {
+      if (!allowedSystems) return true;
+      const sysSet = conceptSystemsMap.get(concept.id);
+      if (!sysSet) return false;
+      for (const sys of sysSet) {
+        if (allowedSystems.has(sys)) return true;
+      }
+      return false;
+    };
     const term = query.trim();
-    if (!term) return ['heart', 'brain', 'liver', 'stomach', 'spleen', 'pancreas', 'urinary bladder', 'trachea']
-      .map(name => atlas.concepts.find(concept => concept.name.toLowerCase() === name))
-      .filter((concept): concept is Concept => !!concept);
-    return searchTerminology(searchIndex, term, 80);
-  }, [atlas, query, searchIndex]);
+    if (!term) {
+      if (allowedSystems) {
+        return atlas.concepts.filter(c => c.elements.length > 0 && c.elements.length <= 120 && matchesSystem(c)).slice(0, 40);
+      }
+      return ['heart', 'brain', 'liver', 'stomach', 'spleen', 'pancreas', 'urinary bladder', 'trachea']
+        .map(name => atlas.concepts.find(concept => concept.name.toLowerCase() === name))
+        .filter((concept): concept is Concept => !!concept);
+    }
+    const rawMatches = searchTerminology(searchIndex, term, allowedSystems ? 600 : 80);
+    return allowedSystems ? rawMatches.filter(matchesSystem).slice(0, 80) : rawMatches;
+  }, [atlas, conceptSystemsMap, query, searchIndex, searchSystemFilter]);
 
   const clearMemberBrowsing = () => {
     setMemberBrowse({query: '', visibleCount: MEMBER_PAGE_SIZE});
@@ -597,6 +660,7 @@ export default function Home() {
 
   const choose = (concept: Concept) => {
     setShareNotice(null);
+    setPeelMode(false);
     panelFocusReturn.current = null;
     detailFocusReturn.current = searchTrigger.current;
     setCameraMenuOpen(false);
@@ -604,7 +668,7 @@ export default function Home() {
     setDockPopover(null);
     clearMemberBrowsing();
     setChosen(concept);
-    setState(current => ({...current, selected: concept.elements, individualSelection: null, isolate: false, rotate: false}));
+    setState(current => ({...current, selected: concept.elements, individualSelection: null, isolate: false, xray: false, rotate: false}));
     setDetailDetent('peek');
     setDetails(true);
     setPanel(null);
@@ -630,9 +694,49 @@ export default function Home() {
     setDockPopover(null);
     const concept = atlas?.concepts.find(item => item.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [id]};
     setChosen(concept);
-    setState(current => ({...current, selected: [id], individualSelection: id, isolate: false, rotate: false}));
+    setState(current => ({...current, selected: [id], individualSelection: id, isolate: false, xray: current.xray && !current.isolate ? current.xray : false, rotate: false}));
     setDetails(true);
     setPanel(null);
+  };
+  const peelPart = (id: string) => {
+    if (!parts.has(id)) return;
+    setShareNotice(null);
+    setState(current => current.manuallyHidden.includes(id)
+      ? current
+      : {...current, manuallyHidden: [...current.manuallyHidden, id], selected: current.selected.filter(item => item !== id), individualSelection: current.individualSelection === id ? null : current.individualSelection});
+  };
+  const showAllHiddenParts = () => setState(current => current.manuallyHidden.length
+    ? {...current, manuallyHidden: []}
+    : current);
+  const togglePeelMode = () => {
+    setPeelMode(current => {
+      const next = !current;
+      if (next) {
+        setPanel(null);
+        setDetails(false);
+        setOptionsMenuOpen(false);
+        setDockPopover(null);
+        setThemeMenuOpen(false);
+        closeCameraMenu(false);
+        setState(s => ({...s, isolate: false, xray: false, rotate: false}));
+      }
+      return next;
+    });
+  };
+  const toggleXray = () => {
+    setProLockNotice(false);
+    setPeelMode(false);
+    setState(current => ({...current, xray: !current.xray, isolate: false, explode: 0, rotate: false}));
+  };
+  const selectRegion = (regionId: RegionId | null) => {
+    clearMemberBrowsing();
+    setPeelMode(false);
+    setDetails(false);
+    setChosen(null);
+    setState(current => {
+      const nextRegion = regionId && current.activeRegion === regionId ? null : regionId;
+      return {...current, activeRegion: nextRegion, selected: [], individualSelection: null, isolate: false, xray: false, explode: 0, rotate: false};
+    });
   };
   const toggleSavedTarget = () => {
     if (!savedTarget) return;
@@ -653,7 +757,7 @@ export default function Home() {
     if (!chosen) return;
     try {
       if (!navigator.clipboard?.writeText) throw new Error('clipboard-unavailable');
-      const url = createShareUrl(window.location.href, chosen.id, state.individualSelection ?? undefined, shareViewForState(state.view), state.isolate);
+      const url = createShareUrl(window.location.href, chosen.id, state.individualSelection ?? undefined, shareViewForState(state.view), state.isolate, Boolean(state.xray));
       await navigator.clipboard.writeText(url);
       setShareNotice('copied');
     } catch {
@@ -800,9 +904,10 @@ export default function Home() {
     setSelectedDetailId(null);
     setHoveredDetailId(null);
     setProjectedPins([]);
+    setHighLodLoading(false);
     setProLockNotice(false);
     if (snap) {
-      setState(current => ({...current, isolate: snap.isolate, explode: snap.explode}));
+      setState(current => ({...current, isolate: snap.isolate, explode: snap.explode, xray: false}));
       setDetails(snap.details);
     }
   };
@@ -819,6 +924,7 @@ export default function Home() {
 
   const startOneTapDetailInspect = () => {
     if (!chosen) return;
+    setPeelMode(false);
     if (!preInspectSnapshotRef.current) {
       preInspectSnapshotRef.current = {
         isolate: state.isolate,
@@ -829,6 +935,7 @@ export default function Home() {
     setState(current => ({
       ...current,
       isolate: true,
+      xray: false,
       explode: 0,
       rotate: false,
     }));
@@ -946,6 +1053,7 @@ export default function Home() {
         engineHandleRef.current = h;
         setEngineHandleState(h);
       },
+      onHighLodLoadingChange: loading => setHighLodLoading(loading),
     };
   }, [
     detailFocusSeq,
@@ -964,6 +1072,9 @@ export default function Home() {
   const reset = () => {
     preInspectSnapshotRef.current = null;
     exitDetailInspect();
+    setPeelMode(false);
+    setSearchSystemFilter('all');
+    setHighLodLoading(false);
     panelFocusReturn.current = null;
     detailFocusReturn.current = null;
     setOptionsMenuOpen(false);
@@ -1013,6 +1124,9 @@ export default function Home() {
   };
   const detailSheetOpen = details && selectedParts.length > 0 && !detailInspectActive && !studioMode;
   const mobileOverlayOpen = panel !== null || detailSheetOpen || detailInspectActive || studioMode || about;
+  const peelPillVisible = (peelMode || state.manuallyHidden.length > 0) && !panel && !detailSheetOpen && !detailInspectActive && !studioMode && !about && !optionsMenuOpen && !dockPopover && !themeMenuOpen && !cameraMenuOpen;
+  const activeRegionConfig = state.activeRegion ? ANATOMICAL_REGIONS.find(r => r.id === state.activeRegion) ?? null : null;
+  const activeRegionPartIds = state.activeRegion ? regionIndex?.partIdSetsByRegion[state.activeRegion] ?? null : null;
   const handleDetailGrabTouchStart = (event: React.TouchEvent) => {
     if (event.touches.length !== 1) return;
     detailSwipeRef.current = {startY: event.touches[0].clientY};
@@ -1043,14 +1157,15 @@ export default function Home() {
     <main className={`studio ${mobileOverlayOpen ? 'has-mobile-overlay' : ''}`}>
       {atlas && <AnatomyScene
         atlas={atlas}
-        state={{...state, inspectorOpen: details && selectedParts.length > 0 && !detailInspectActive && !studioMode}}
+        state={{...state, regionPartIds: activeRegionPartIds, inspectorOpen: details && selectedParts.length > 0 && !detailInspectActive && !studioMode}}
         theme={themeId}
         ariaLabel={t('scene.aria')}
+        peelMode={peelMode}
         getPartLabel={(part: Part) => {
           const concept = atlas.concepts.find(item => item.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [part.id]};
           return resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES);
         }}
-        onSelect={choosePart}
+        onSelect={peelMode ? peelPart : choosePart}
         onViewChange={view => flushSync(() => setState(current => current.view === view ? current : {...current, view}))}
         onOrientationChange={next => setOrientation(current => current.leftOnScreenRight === next.leftOnScreenRight && current.viewingFromLeft === next.viewingFromLeft && current.viewingFromRight === next.viewingFromRight ? current : next)}
         onTemporaryPanChange={setSpacePanActive}
@@ -1278,9 +1393,56 @@ export default function Home() {
       {!detailInspectActive && !studioMode && <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
           <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')} title={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{formatNumber(activeSystems.length)}</Badge></div>
         <div className="layer-presets">
-          <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
-          <Button variant="ghost" aria-pressed={state.visible.length === 1 && state.visible[0] === 'skeletal'} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: ['skeletal']}))}>{t('controls.skeleton')}</Button>
-          <Button variant="ghost" aria-pressed={state.visible.length === 6 && ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'].every(id => state.visible.includes(id as SystemId))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive']}))}>{t('controls.organs')}</Button>
+          <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id)) && !state.activeRegion} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, activeRegion: null, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
+          <Button variant="ghost" aria-pressed={state.visible.length === 1 && state.visible[0] === 'skeletal'} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, visible: ['skeletal']}))}>{t('controls.skeleton')}</Button>
+          <Button variant="ghost" aria-pressed={state.visible.length === 6 && ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'].every(id => state.visible.includes(id as SystemId))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive']}))}>{t('controls.organs')}</Button>
+        </div>
+        <div className="region-study-section" role="group" aria-label={t('regions.heading')}>
+          <div className="region-study-head">
+            <span>{t('regions.heading')}</span>
+            {state.activeRegion && (
+              <button type="button" className="region-clear-btn" onClick={() => selectRegion(null)}>
+                {t('regions.clear')}
+              </button>
+            )}
+          </div>
+          <div className="region-chip-grid">
+            {ANATOMICAL_REGIONS.map(region => (
+              <button
+                key={region.id}
+                type="button"
+                className={`region-chip ${state.activeRegion === region.id ? 'active' : ''}`}
+                aria-pressed={state.activeRegion === region.id}
+                onClick={() => selectRegion(region.id)}
+              >
+                {t(region.labelKey)}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="peel-mode-bar">
+          <button
+            type="button"
+            className={`peel-toggle-btn ${peelMode ? 'active' : ''}`}
+            aria-pressed={peelMode}
+            aria-label={t('peel.toggleAria')}
+            onClick={togglePeelMode}
+          >
+            <Layers2 size={14}/>
+            <span>{t('peel.toggle')}</span>
+          </button>
+          {state.manuallyHidden.length > 0 && (
+            <div className="peel-mode-actions">
+              <button type="button" className="peel-mini-btn" aria-label={t('controls.undoHide')} title={t('controls.undoHide')} onClick={undoLastHide}>
+                <Undo2 size={13}/>
+                <span>{formatNumber(state.manuallyHidden.length)}</span>
+              </button>
+              <button type="button" className="peel-mini-btn" aria-label={t('peel.showAllAria')} title={t('peel.showAll')} onClick={showAllHiddenParts}>
+                <Eye size={13}/>
+                <span>{t('peel.showAll')}</span>
+              </button>
+            </div>
+          )}
         </div>
         <div className="system-list">
           {activeSystems.map(item => <div className={`system-row ${state.visible.includes(item.id) ? 'enabled' : ''}`} key={item.id}>
@@ -1311,11 +1473,43 @@ export default function Home() {
           </div></div>
         </div>
       </nav>
-      {panel === 'search' && <section className="search-panel glass" aria-label={t('controls.search')}>
+      {panel === 'search' && <section ref={searchPanelRef} className="search-panel glass" aria-label={t('controls.search')}>
         <div className="panel-heading"><span>{t('controls.search')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('search.close')} title={t('search.close')}><X size={18}/></Button></div>
-        <Combobox<Concept> items={results} value={null} onValueChange={value => {if (value) choose(value);}} inputValue={query} onInputValueChange={setQuery} itemToStringLabel={concept => resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)} filter={null} open onOpenChange={open => {if (!open) setPanel(null);}}>
-          <ComboboxInput autoFocus placeholder={t('search.placeholder')} aria-label={t('search.aria')} dismissLabel={t('search.dismiss')} showTrigger={false}/>
-          <ComboboxContent className="anatomy-search-results" dismissLabel={t('search.dismiss')}>
+        <Combobox<Concept>
+          items={results}
+          value={null}
+          onValueChange={value => {if (value) choose(value);}}
+          inputValue={query}
+          onInputValueChange={setQuery}
+          itemToStringLabel={concept => resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)}
+          filter={null}
+          open
+          onOpenChange={(open, details) => {
+            if (!open) {
+              const target = details?.event?.target;
+              if (target instanceof Node && searchPanelRef.current?.contains(target)) return;
+              setPanel(null);
+            }
+          }}
+        >
+          <div ref={searchChipsAnchorRef} className="search-input-block">
+            <ComboboxInput autoFocus placeholder={t('search.placeholder')} aria-label={t('search.aria')} dismissLabel={t('search.dismiss')} showTrigger={false}/>
+            <div className="search-filter-chips" role="group" aria-label={t('search.filterAria')}>
+              {SEARCH_SYSTEM_GROUPS.map(group => (
+                <button
+                  key={group.id}
+                  type="button"
+                  className={`search-filter-chip ${searchSystemFilter === group.id ? 'active' : ''}`}
+                  aria-pressed={searchSystemFilter === group.id}
+                  onMouseDown={event => event.preventDefault()}
+                  onClick={() => setSearchSystemFilter(group.id)}
+                >
+                  {t(group.labelKey)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <ComboboxContent anchor={searchChipsAnchorRef} className="anatomy-search-results" dismissLabel={t('search.dismiss')}>
             <ComboboxEmpty>{t('search.noMatches')}</ComboboxEmpty>
             <ComboboxList>{(concept: Concept) => <ComboboxItem key={concept.id} value={concept}>
               <span className="search-result-label">
@@ -1345,10 +1539,39 @@ export default function Home() {
           })}</div>}
       </section>}
       </div>
-      {!detailInspectActive && !studioMode && <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>}
+      {!detailInspectActive && !studioMode && !peelPillVisible && <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.xray ? (chosenName ? `${t('scene.xrayContext')} · ${chosenName}` : t('scene.xrayContext')) : activeRegionConfig ? t('regions.caption', {region: t(activeRegionConfig.labelKey)}) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>}
+      {peelPillVisible && (
+        <div className={`peel-pill glass ${peelMode ? 'is-peeling' : ''}`} role="region" aria-label={peelMode ? t('peel.toggle') : t('peel.hiddenStatus', {count: formatNumber(state.manuallyHidden.length)})}>
+          <span className="peel-pill-status">
+            <Layers2 size={14} aria-hidden="true"/>
+            <span>{peelMode ? t('peel.activeStatus', {count: formatNumber(state.manuallyHidden.length)}) : t('peel.hiddenStatus', {count: formatNumber(state.manuallyHidden.length)})}</span>
+          </span>
+          <div className="peel-pill-actions">
+            {!peelMode && (
+              <button type="button" className="peel-pill-btn" onClick={togglePeelMode} aria-label={t('peel.toggleAria')}>
+                <Layers2 size={13}/>
+                <span>{t('peel.resume')}</span>
+              </button>
+            )}
+            <button type="button" className="peel-pill-btn" disabled={state.manuallyHidden.length === 0} onClick={undoLastHide} aria-label={t('controls.undoHide')}>
+              <Undo2 size={13}/>
+              <span>{t('controls.undoShort')}</span>
+            </button>
+            <button type="button" className="peel-pill-btn" disabled={state.manuallyHidden.length === 0} onClick={showAllHiddenParts} aria-label={t('peel.showAllAria')}>
+              <Eye size={13}/>
+              <span>{t('peel.showAll')}</span>
+            </button>
+            {peelMode && (
+              <button type="button" className="peel-pill-btn peel-pill-done" onClick={togglePeelMode}>
+                <span>{t('peel.done')}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
       {!detailInspectActive && !studioMode && <div ref={mobileDockRef} className={`bottom-dock glass ${mobileOverlayOpen ? 'is-mobile-hidden' : ''}`}>
         <div className="desktop-dock-content">
-          <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => setState(current => ({...current, explode: (Array.isArray(value) ? value[0] : value) / 100, view: (Array.isArray(value) ? value[0] : value) > 80 ? 'anterior' : current.view, rotate: false}))}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>{forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}</div>
+          <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; setState(current => ({...current, explode: v / 100, xray: v > 2 ? false : current.xray, view: v > 80 ? 'anterior' : current.view, rotate: false})); }}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>{forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}</div>
           <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')} title={t('controls.resetViewLayers')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
         </div>
         {dockPopover === 'explode' && (
@@ -1361,7 +1584,7 @@ export default function Home() {
               <Button variant="ghost" className="icon-button dock-popover-close" onClick={() => setDockPopover(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={16}/></Button>
             </div>
             <div className="explode-control">
-              <Slider aria-labelledby="mobile-explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => setState(current => ({...current, explode: (Array.isArray(value) ? value[0] : value) / 100, view: (Array.isArray(value) ? value[0] : value) > 80 ? 'anterior' : current.view, rotate: false}))}/>
+              <Slider aria-labelledby="mobile-explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; setState(current => ({...current, explode: v / 100, xray: v > 2 ? false : current.xray, view: v > 80 ? 'anterior' : current.view, rotate: false})); }}/>
               <div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>
               {forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}
             </div>
@@ -1410,7 +1633,7 @@ export default function Home() {
           </div>
         )}
         <div className="mobile-dock-bar">
-          <Button ref={layersTrigger} variant="ghost" className={`dock-tab-btn ${panel === 'layers' ? 'active' : ''}`} onClick={() => openPanel('layers')} aria-label={t('controls.openSystems')}>
+          <Button ref={layersTrigger} variant="ghost" className={`dock-tab-btn ${panel === 'layers' || state.activeRegion ? 'active' : ''}`} onClick={() => openPanel('layers')} aria-label={t('controls.openSystems')}>
             <Layers3 size={18}/>
             <span>{t('controls.systemsShort')}</span>
           </Button>
@@ -1469,11 +1692,22 @@ export default function Home() {
               </Button>
               <Button
                 variant="ghost"
+                className={`detail-peek-icon-btn detail-peek-xray ${state.xray ? 'active' : ''}`}
+                aria-pressed={Boolean(state.xray)}
+                aria-label={t(state.xray ? 'detail.xrayOff' : 'detail.xray')}
+                title={t(state.xray ? 'detail.xrayOff' : 'detail.xray')}
+                onClick={toggleXray}
+              >
+                <ScanEye size={15}/>
+                <span>{t('controls.xrayShort')}</span>
+              </Button>
+              <Button
+                variant="ghost"
                 className={`detail-peek-icon-btn ${state.isolate ? 'active' : ''}`}
                 aria-pressed={state.isolate}
                 aria-label={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
                 title={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
-                onClick={() => { setProLockNotice(false); setState(current => ({...current, isolate: !current.isolate, explode: 0})); }}
+                onClick={() => { setProLockNotice(false); setState(current => ({...current, isolate: !current.isolate, xray: false, explode: 0})); }}
               >
                 <Focus size={15}/>
                 <span>{t(state.isolate ? 'controls.surroundingShort' : 'controls.isolateShort')}</span>
@@ -1596,17 +1830,30 @@ export default function Home() {
                   </Button>
                 );
               })()}
-              <Button
-                className={`primary-action detail-primary-isolate ${state.isolate ? 'active' : ''}`}
-                aria-label={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
-                title={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
-                onClick={() => {setProLockNotice(false); setState(current => ({...current, isolate: !current.isolate, explode: 0}));}}
-              >
-                <Focus size={16}/>
-                <span className="detail-action-label-full">{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}</span>
-                <span className="detail-action-label-short">{t(state.isolate ? 'controls.surroundingShort' : 'controls.isolateShort')}</span>
-                <ChevronRight size={15} className="detail-action-chevron"/>
-              </Button>
+              <div className="detail-focus-mode-row">
+                <Button
+                  className={`primary-action detail-primary-xray ${state.xray ? 'active' : ''}`}
+                  aria-pressed={Boolean(state.xray)}
+                  aria-label={t(state.xray ? 'detail.xrayOff' : 'detail.xray')}
+                  title={t(state.xray ? 'detail.xrayOff' : 'detail.xray')}
+                  onClick={toggleXray}
+                >
+                  <ScanEye size={15}/>
+                  <span className="detail-action-label-full">{t(state.xray ? 'detail.xrayOff' : 'detail.xray')}</span>
+                  <span className="detail-action-label-short">{t('controls.xrayShort')}</span>
+                </Button>
+                <Button
+                  className={`primary-action detail-primary-isolate ${state.isolate ? 'active' : ''}`}
+                  aria-label={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
+                  title={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
+                  onClick={() => {setProLockNotice(false); setState(current => ({...current, isolate: !current.isolate, xray: false, explode: 0}));}}
+                >
+                  <Focus size={16}/>
+                  <span className="detail-action-label-full">{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}</span>
+                  <span className="detail-action-label-short">{t(state.isolate ? 'controls.surroundingShort' : 'controls.isolateShort')}</span>
+                  <ChevronRight size={15} className="detail-action-chevron"/>
+                </Button>
+              </div>
             </div>
             <div className="detail-actions-utility-row">
               {state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && (
@@ -1636,7 +1883,7 @@ export default function Home() {
                 </Button>
               </div>
               <div className="detail-actions-footer-row">
-                <Button variant="ghost" className="secondary-action detail-clear-btn detail-utility-btn" aria-label={t('detail.clearSelection')} title={t('detail.clearSelection')} onClick={() => {clearMemberBrowsing(); preInspectSnapshotRef.current = null; exitDetailInspect(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>
+                <Button variant="ghost" className="secondary-action detail-clear-btn detail-utility-btn" aria-label={t('detail.clearSelection')} title={t('detail.clearSelection')} onClick={() => {clearMemberBrowsing(); preInspectSnapshotRef.current = null; exitDetailInspect(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false})); setDetails(false);}}>
                   <X size={15} className="detail-clear-icon"/>
                   <span className="detail-action-label-full">{t('detail.clearSelection')}</span>
                   <span className="detail-action-label-short">{t('controls.clearShort')}</span>
@@ -1683,6 +1930,7 @@ export default function Home() {
             hoveredDetailId={hoveredDetailId}
             projectedPins={projectedPins}
             loading={detailInspectLoading}
+            highLodLoading={highLodLoading}
             onSelectDetail={(detailId, focusCamera = true) => {
               setSelectedDetailId(detailId);
               if (detailId && focusCamera) setDetailFocusSeq(seq => seq + 1);

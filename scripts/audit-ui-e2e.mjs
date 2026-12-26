@@ -470,7 +470,7 @@ async function runInvariants(cdp, stateName, opts = {}) {
       '.mobile-options-popover', '.theme-popover', '.dock-popover',
       '.detail-sheet', '.about-sheet', '.layers-panel.mobile-open',
       '.search-panel', '.saved-panel', '.anatomy-search-results',
-      '.pro-inspect-panel', '.pro-inspect-toolbar',
+      '.pro-inspect-panel', '.pro-inspect-toolbar', '.peel-pill',
     ];
     for (const csel of checkBtnContainers) {
       for (const container of document.querySelectorAll(csel)) {
@@ -572,7 +572,7 @@ async function runInvariants(cdp, stateName, opts = {}) {
 
     // 6. Pairwise non-overlap across independent visible panels
     const indepPanels = [];
-    const indepSels = ['.layers-panel', '.detail-sheet', '.pro-inspect-panel', '.landmark-studio-panel', '.search-panel:not(.saved-panel)', '.saved-panel', '.about-sheet', '.mobile-options-popover', '.theme-popover', '.view-controls'];
+    const indepSels = ['.layers-panel', '.detail-sheet', '.pro-inspect-panel', '.landmark-studio-panel', '.search-panel:not(.saved-panel)', '.saved-panel', '.about-sheet', '.mobile-options-popover', '.theme-popover', '.view-controls', '.peel-pill', '.pro-hd-loading-pill'];
     for (const sel of indepSels) {
       if (sel === '.layers-panel' && (isMobilePortrait || isMobileLandscape)) {
         const el = document.querySelector('.layers-panel.mobile-open');
@@ -1637,6 +1637,284 @@ async function main() {
       studioPhEn.includes('3,686') && studioPhEn.includes('2,455') && !/(3,432|2,234)/.test(studioPhEn),
       {placeholder: studioPhEn},
     );
+
+    // =======================================================================
+    // 5. BATCH 3A DEEP E2E: X-Ray, Quick Peel + Undo, 6 Regions, Search Chips
+    // =======================================================================
+
+    // 5.1 X-Ray / Ghost Context on Desktop 1440x900 (Light + Dark: Heart & Thyroid)
+    const g3aSampleRect = {left: 340, top: 100, right: 1020, bottom: 720, vw: 1440, vh: 900};
+    await setViewport(cdp, 1440, 900, false, false, 1);
+
+    for (const cfg of [
+      {id: 'FMA7088', theme: 'studio-light', label: 'heart-light'},
+      {id: 'FMA7088', theme: 'cinematic-dark', label: 'heart-dark'},
+      {id: 'FMA9603', theme: 'studio-light', label: 'thyroid-light'},
+    ]) {
+      currentPhase = `g3a-xray-1440-${cfg.label}`;
+      await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: cfg.theme, clearPro: true});
+      await openShareConcept(cdp, cfg.id, {keepStorage: true, view: 'three-quarter', isolate: false, waitMs: 550});
+      const normalPng = await capturePng(cdp);
+
+      await clickEl(cdp, '.detail-primary-xray', false);
+      await sleep(750);
+      await waitForRafs(cdp, 3);
+      const xrayPng = await capturePng(cdp, `g3a-xray-${cfg.label}-1440.png`);
+      const xrayPressed = await cdp.eval(`document.querySelector('.detail-primary-xray')?.getAttribute('aria-pressed') === 'true'`);
+
+      await clickEl(cdp, '.detail-primary-isolate', false);
+      await sleep(650);
+      await waitForRafs(cdp, 3);
+      const isoPng = await capturePng(cdp);
+
+      const diffNormalXray = diffPngRegion(normalPng, xrayPng, g3aSampleRect);
+      const diffXrayIso = diffPngRegion(xrayPng, isoPng, g3aSampleRect);
+      recordInteraction(
+        `G3A X-Ray 1440x900 (${cfg.label}): distinct from Normal & Isolate`,
+        xrayPressed && diffNormalXray > 0.03 && diffXrayIso > 0.01,
+        {xrayPressed, diffNormalXray, diffXrayIso},
+      );
+
+      // Re-enter X-Ray and measure RAF smoothness on 10 frames
+      if (cfg.label === 'heart-dark') {
+        await clickEl(cdp, '.detail-primary-xray', false);
+        await sleep(350);
+        const xrayRaf = await cdp.eval(`new Promise(resolve => {
+          const ts = [];
+          const step = now => { ts.push(now); if (ts.length >= 11) { const d = ts.slice(1).map((t, i) => t - ts[i]); resolve({frames: d.length, avgMs: +(d.reduce((a,b)=>a+b,0)/d.length).toFixed(1), maxMs: +Math.max(...d).toFixed(1)}); } else requestAnimationFrame(step); };
+          requestAnimationFrame(step);
+        })`);
+        recordInteraction('G3A X-Ray 1440x900 (heart-dark): RAF frames responsive', xrayRaf.frames === 10 && xrayRaf.maxMs < 2000, xrayRaf);
+      }
+      await checkState(`1440x900: G3A X-Ray (${cfg.label})`, null, {waitMs: 120});
+    }
+
+    // 5.2 X-Ray on Mobile 390x844 (Peek <= 185px & Expanded actions <= 115px)
+    await setViewport(cdp, 390, 844, true, true, 2);
+    currentPhase = 'g3a-xray-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await openShareConcept(cdp, 'FMA7088', {keepStorage: true, view: 'three-quarter', isolate: false, waitMs: 550});
+    await clickEl(cdp, '.detail-peek-xray', true);
+    await sleep(650);
+    await waitForRafs(cdp, 3);
+    const peekMetrics = await cdp.eval(`(() => {
+      const sh = document.querySelector('.detail-sheet')?.getBoundingClientRect();
+      const bar = document.querySelector('.detail-peek-bar');
+      return {h: sh ? +sh.height.toFixed(1) : 0, overflowX: bar ? bar.scrollWidth > bar.clientWidth + 1 : true};
+    })()`);
+    recordInteraction('G3A X-Ray 390x844: Peek <= 185px & no button overflow', peekMetrics.h > 0 && peekMetrics.h <= 185.5 && !peekMetrics.overflowX, peekMetrics);
+    await checkState('390x844: G3A X-Ray Heart Peek', 'g3a-xray-heart-390-peek.png', {checkClear3D: true});
+
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Mở rộng"]', true);
+    await sleep(320);
+    await checkState('390x844: G3A X-Ray Heart Expanded', 'g3a-xray-heart-390-expanded.png');
+    await clickEl(cdp, '.detail-primary-xray', true); // exit X-Ray
+    await sleep(250);
+
+    // 5.3 Quick Peel + LIFO Undo Stack on Mobile 390x844
+    currentPhase = 'g3a-peel-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await sleep(300);
+    await clickEl(cdp, '.peel-toggle-btn', true);
+    await sleep(400);
+    const peelPillInfo = await cdp.eval(`(() => ({text: document.querySelector('.peel-pill')?.textContent?.trim() || '', layersOpen: !!document.querySelector('.layers-panel.mobile-open')}))()`);
+    recordInteraction('G3A Quick Peel 390x844: pill visible & Layers closed', peelPillInfo.text.includes('Đang bóc lớp') && !peelPillInfo.layersOpen, peelPillInfo);
+
+    // Tap 3 distinct torso/chest/abdomen positions directly on the 3D body
+    const peelPoints = [
+      {x: 195, y: 290},
+      {x: 195, y: 315},
+      {x: 195, y: 345},
+    ];
+    let peelPrevPng = await capturePng(cdp);
+    let peelDiffs = [];
+    for (const pt of peelPoints) {
+      await touchTap(cdp, pt.x, pt.y);
+      await sleep(320);
+      await waitForRafs(cdp, 2);
+      const nextPng = await capturePng(cdp);
+      peelDiffs.push(diffPngRegion(peelPrevPng, nextPng, {left: 80, top: 150, right: 310, bottom: 520, vw: 390, vh: 844}));
+      peelPrevPng = nextPng;
+    }
+    const after3Peel = await cdp.eval(`(() => ({
+      pillText: document.querySelector('.peel-pill')?.textContent?.trim() || '',
+      hasDetailSheet: !!document.querySelector('.detail-sheet'),
+      pillBottom: +(document.querySelector('.peel-pill')?.getBoundingClientRect().bottom ?? 0).toFixed(1),
+      dockTop: +(document.querySelector('.bottom-dock')?.getBoundingClientRect().top ?? 999).toFixed(1),
+    }))()`);
+    const peelMatch3 = after3Peel.pillText.match(/\d+/);
+    const peeledCount3 = peelMatch3 ? Number(peelMatch3[0]) : 0;
+    recordInteraction(
+      'G3A Quick Peel 390x844: taps hide without Detail Sheet & pill clears Dock',
+      !after3Peel.hasDetailSheet && peeledCount3 >= 1 && after3Peel.pillBottom <= after3Peel.dockTop,
+      {peeledCount3, peelDiffs, ...after3Peel},
+    );
+    await checkState('390x844: G3A Quick Peel active pill', 'g3a-peel-390.png');
+
+    // Open Layers while Quick Peel active -> pill must hide cleanly (0 overlap)
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await sleep(250);
+    const pillHiddenWhenLayers = await cdp.eval(`!document.querySelector('.peel-pill')`);
+    recordInteraction('G3A Quick Peel 390x844: pill hides when Layers sheet opens', pillHiddenWhenLayers, {pillHiddenWhenLayers});
+    await checkState('390x844: G3A Layers open while Peel active (no overlap)', null);
+    await clickEl(cdp, 'button[aria-label="Đóng các hệ cơ quan"]', true);
+    await sleep(250);
+
+    // Undo 1 -> Show all -> Done -> normal tap opens Detail Sheet
+    const beforeUndoCount = await cdp.eval(`Number((document.querySelector('.peel-pill')?.textContent || '').match(/\\d+/)?.[0] || 0)`);
+    if (beforeUndoCount > 0) {
+      await clickEl(cdp, '.peel-pill button[aria-label="Hoàn tác ẩn"]', true);
+      await sleep(260);
+      const afterUndoCount = await cdp.eval(`Number((document.querySelector('.peel-pill')?.textContent || '').match(/\\d+/)?.[0] || 0)`);
+      recordInteraction('G3A Quick Peel Undo decrements hidden count by 1', afterUndoCount === beforeUndoCount - 1, {beforeUndoCount, afterUndoCount});
+    }
+    const beforeShowAll = await cdp.eval(`Number((document.querySelector('.peel-pill')?.textContent || '').match(/\\d+/)?.[0] || 0)`);
+    if (beforeShowAll > 0) {
+      await clickEl(cdp, '.peel-pill button[aria-label="Hiện lại tất cả các mảnh đã ẩn"]', true);
+      await sleep(260);
+    }
+    const afterShowAll = await cdp.eval(`Number((document.querySelector('.peel-pill')?.textContent || '').match(/\\d+/)?.[0] || 0)`);
+    recordInteraction('G3A Quick Peel Show all resets hidden count to 0', afterShowAll === 0, {afterShowAll});
+
+    await clickEl(cdp, '.peel-pill-done', true);
+    await sleep(250);
+    await touchTap(cdp, 195, 290);
+    await sleep(500);
+    const sheetAfterDone = await cdp.eval(`!!document.querySelector('.detail-sheet')`);
+    recordInteraction('G3A Quick Peel Done restores normal tap-to-inspect', sheetAfterDone, {sheetAfterDone});
+
+    // Quick Peel on Mobile Landscape 844x390
+    await setViewport(cdp, 844, 390, true, true, 2);
+    currentPhase = 'g3a-peel-844';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await sleep(250);
+    await clickEl(cdp, '.peel-toggle-btn', true);
+    await sleep(300);
+    await checkState('844x390: G3A Quick Peel pill (cinematic-dark)', 'g3a-peel-844.png');
+
+    // Quick Peel + Ctrl+Z on Desktop 1440x900
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    currentPhase = 'g3a-peel-1440';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.peel-toggle-btn', false);
+    await sleep(250);
+    for (const y of [320, 355, 390]) {
+      await mouseClick(cdp, 720, y);
+      await sleep(260);
+    }
+    const deskPeelBefore = await cdp.eval(`Number((document.querySelector('.peel-pill')?.textContent || '').match(/\\d+/)?.[0] || 0)`);
+    await checkState('1440x900: G3A Quick Peel pill', 'g3a-peel-1440.png');
+    if (deskPeelBefore > 0) {
+      await cdp.send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'z', code: 'KeyZ', modifiers: 2});
+      await cdp.send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'z', code: 'KeyZ', modifiers: 2});
+      await sleep(250);
+      const deskPeelAfterCtrlZ = await cdp.eval(`Number((document.querySelector('.peel-pill')?.textContent || '').match(/\\d+/)?.[0] || 0)`);
+      recordInteraction('G3A Quick Peel 1440x900: Ctrl+Z undoes last hidden part', deskPeelAfterCtrlZ === deskPeelBefore - 1, {deskPeelBefore, deskPeelAfterCtrlZ});
+    }
+    await clickEl(cdp, '.peel-pill-done', false);
+    await sleep(200);
+
+    // 5.4 6 Anatomical Regions (`Regional Study`) on 390x844, 1042x654 & 1440x900
+    await setViewport(cdp, 390, 844, true, true, 2);
+    currentPhase = 'g3a-regions-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await sleep(320);
+    const regionChipCount = await cdp.eval(`document.querySelectorAll('.region-chip').length`);
+    recordInteraction('G3A Regions 390x844: 6 region chips rendered inside Layers sheet', regionChipCount === 6, {regionChipCount});
+    await checkState('390x844: G3A Layers sheet with 6 Regions + Peel bar', 'g3a-layers-regions-390.png');
+    await clickEl(cdp, 'button[aria-label="Đóng các hệ cơ quan"]', true);
+    await sleep(200);
+
+    await setViewport(cdp, 1042, 654, false, false, 1);
+    currentPhase = 'g3a-regions-1042';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await checkState('1042x654: G3A Default with 6 Regions in Layers panel', 'g3a-layers-regions-1042.png');
+
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    currentPhase = 'g3a-regions-1440';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await sleep(400);
+    const fullBodyRegionPng = await capturePng(cdp);
+    const regionShots = [
+      {idx: 1, file: 'g3a-region-headneck-1440.png', label: 'Head & Neck'},
+      {idx: 2, file: 'g3a-region-thorax-1440.png', label: 'Thorax'},
+      {idx: 6, file: 'g3a-region-lowerlimb-1440.png', label: 'Lower Limb'},
+    ];
+    for (const rs of regionShots) {
+      await clickEl(cdp, `.region-chip:nth-of-type(${rs.idx})`, false);
+      await sleep(650);
+      await waitForRafs(cdp, 3);
+      const rPng = await capturePng(cdp, rs.file);
+      const rDiff = diffPngRegion(fullBodyRegionPng, rPng, g3aSampleRect);
+      const pieceText = await cdp.eval(`document.querySelector('.panel-foot span')?.textContent?.trim() || ''`);
+      recordInteraction(`G3A Regions 1440x900 (${rs.label}): filters & reframes 3D`, rDiff > 0.04, {rDiff, pieceText});
+      await checkState(`1440x900: G3A Region (${rs.label})`, null);
+    }
+    await clickEl(cdp, '.layers-panel .layer-presets button:nth-of-type(1)', false); // All resets region
+    await sleep(550);
+    const regionCleared = await cdp.eval(`!document.querySelector('.region-chip.active')`);
+    recordInteraction('G3A Regions 1440x900: All preset clears active region', regionCleared, {regionCleared});
+
+    // 5.5 Search System Filter Chips (390x844 VI & EN + 1440x900)
+    await setViewport(cdp, 390, 844, true, true, 2);
+    currentPhase = 'g3a-search-chips-390-vi';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, 'button[aria-label="Tìm kiếm giải phẫu"]', true);
+    await sleep(250);
+    await clickEl(cdp, '.search-panel input', true);
+    await cdp.send('Input.insertText', {text: 'cảnh'});
+    await sleep(420);
+    const chipCountAllVi = await cdp.eval(`document.querySelectorAll('.anatomy-search-results [data-slot="combobox-item"]').length`);
+    await checkState('390x844: G3A Search chips VI ("cảnh" - All)', 'g3a-search-chips-390-vi.png');
+    await clickEl(cdp, '.search-filter-chip:nth-of-type(5)', true); // Mạch
+    await sleep(300);
+    const chipCountVesselVi = await cdp.eval(`document.querySelectorAll('.anatomy-search-results [data-slot="combobox-item"]').length`);
+    await clickEl(cdp, '.search-filter-chip:nth-of-type(6)', true); // Thần kinh
+    await sleep(300);
+    const chipCountNerveVi = await cdp.eval(`document.querySelectorAll('.anatomy-search-results [data-slot="combobox-item"]').length`);
+    recordInteraction(
+      'G3A Search Chips 390x844 VI ("cảnh"): All > Vascular > Nerves (diacritic-insensitive includes "cánh")',
+      chipCountAllVi >= 10 && chipCountVesselVi > 0 && chipCountVesselVi < chipCountAllVi && chipCountNerveVi < chipCountVesselVi,
+      {chipCountAllVi, chipCountVesselVi, chipCountNerveVi},
+    );
+    await clickEl(cdp, 'button[aria-label="Đóng tìm kiếm"]', true);
+    await sleep(200);
+
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    currentPhase = 'g3a-search-chips-1440-en';
+    await loadApp(cdp, PREVIEW_URL, {language: 'en', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, 'button[aria-label="Search anatomy"]', false);
+    await sleep(250);
+    await clickEl(cdp, '.search-panel input', false);
+    await cdp.send('Input.insertText', {text: 'carotid'});
+    await sleep(400);
+    const chipEnAll = await cdp.eval(`document.querySelectorAll('.anatomy-search-results [data-slot="combobox-item"]').length`);
+    await clickEl(cdp, '.search-filter-chip:nth-of-type(5)', false); // Vessels
+    await sleep(280);
+    const chipEnVessel = await cdp.eval(`document.querySelectorAll('.anatomy-search-results [data-slot="combobox-item"]').length`);
+    await checkState('1440x900: G3A Search chips EN ("carotid" - Vessels)', 'g3a-search-chips-1440.png', {skipViLeakCheck: true});
+    await clickEl(cdp, '.search-filter-chip:nth-of-type(2)', false); // Bones
+    await sleep(250);
+    const chipEnBone = await cdp.eval(`document.querySelectorAll('.anatomy-search-results [data-slot="combobox-item"]').length`);
+    recordInteraction(
+      'G3A Search Chips 1440x900 EN ("carotid"): All/Vessels match arteries, Bones empty',
+      chipEnAll >= 8 && chipEnVessel >= 8 && chipEnBone <= 2,
+      {chipEnAll, chipEnVessel, chipEnBone},
+    );
+
+    // 5.6 High-LOD Loading Pill clears cleanly once GLB completes
+    currentPhase = 'g3a-hd-pill';
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await openShareConcept(cdp, 'FMA9603', {keepStorage: true, waitMs: 300});
+    const hdGlbStart = glbResponses.length;
+    await clickEl(cdp, '.detail-primary-inspect', false);
+    await waitForGlbResponse('FMA9603.glb', 15000, hdGlbStart);
+    await sleep(350);
+    const hdPillCleared = await cdp.eval(`!document.querySelector('.pro-hd-loading-pill')`);
+    recordInteraction('G3A High-LOD Pill: disappears cleanly after FMA9603.glb loads', hdPillCleared, {hdPillCleared});
 
     // Final error tally
     const totalErrors =

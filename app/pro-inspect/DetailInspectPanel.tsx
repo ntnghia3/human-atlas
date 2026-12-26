@@ -54,6 +54,7 @@ interface Props {
   hoveredDetailId: string | null;
   projectedPins: readonly ProjectedPin[];
   loading: boolean;
+  highLodLoading?: boolean;
   onSelectDetail: (detailId: string | null, focusCamera?: boolean) => void;
   onChangeLayers: (next: DetailInspectLayers) => void;
   onSwitchBilateral: (bilateralConceptId: string) => void;
@@ -71,6 +72,7 @@ export default function DetailInspectPanel({
   hoveredDetailId,
   projectedPins,
   loading,
+  highLodLoading = false,
   onSelectDetail,
   onChangeLayers,
   onSwitchBilateral,
@@ -673,6 +675,13 @@ export default function DetailInspectPanel({
         </div>
         </div>
       </aside>
+
+      {highLodLoading && (
+        <div className="pro-hd-loading-pill glass" role="status" aria-live="polite">
+          <span className="pro-hd-spinner" aria-hidden="true" />
+          <span>{t('proInspect.loadingHighLod')}</span>
+        </div>
+      )}
 
       <nav className="pro-inspect-toolbar glass" aria-label={t('proInspect.panelTitle')}>
         <button

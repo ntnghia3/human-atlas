@@ -1,3 +1,4 @@
+import {classifyPartRegion, type RegionId} from './regions.ts';
 export type SystemId = 'skeletal'|'muscular'|'arterial'|'venous'|'nervous'|'digestive'|'respiratory'|'urinary'|'reproductive'|'lymphatic'|'endocrine'|'integumentary'|'connective'|'sensory'|'cardiac';
 export const SYSTEMS: {id:SystemId;name:string;color:string;description:string}[] = [
  {id:'skeletal',name:'Skeleton',color:'#e2d9ba',description:'Bones form the supporting framework of the body, protect organs, and provide attachment points for muscles. Their internal tissue also stores minerals and produces blood cells.'},
@@ -21,12 +22,17 @@ export interface Concept {id:string;name:string;elements:string[]}
 export interface Atlas {version:string;sex?:'male';source?:string;scope?:string;parts:Part[];concepts:Concept[];chunks:{url:string;bytes:number;gzip?:string;gzipBytes?:number}[];triangles:number}
 export type View = 'three-quarter'|'anterior'|'posterior'|'left-lateral'|'right-lateral'|'front'|'back'|'side';
 export type NavigationMode = 'orbit'|'pan';
-export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];individualSelection:string|null;manuallyHidden:string[];isolate:boolean;view:View|null;navigationMode?:NavigationMode;rotate:boolean;reset:number;zoom:number;focus:number}
+export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];individualSelection:string|null;manuallyHidden:string[];isolate:boolean;xray?:boolean;activeRegion?:RegionId|null;regionPartIds?:ReadonlySet<string>|null;view:View|null;navigationMode?:NavigationMode;rotate:boolean;reset:number;zoom:number;focus:number}
 export function createPartVisibility(state:SceneState):(part:Part)=>boolean{
  const visibleSystems=new Set(state.visible),selected=new Set(state.selected),manuallyHidden=new Set(state.manuallyHidden);
+ const activeRegion=state.activeRegion??null,regionPartIds=state.regionPartIds??null;
  return (part:Part)=>{
   if(state.isolate)return selected.has(part.id);
   if(manuallyHidden.has(part.id))return false;
+  if(activeRegion){
+   const inRegion=regionPartIds?regionPartIds.has(part.id):classifyPartRegion(part)===activeRegion;
+   if(!inRegion&&!selected.has(part.id))return false;
+  }
   return visibleSystems.has(part.system)||selected.has(part.id);
  };
 }
