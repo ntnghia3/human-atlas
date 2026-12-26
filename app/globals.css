@@ -2182,3 +2182,440 @@ h1 .edition { color: var(--text-muted); border-color: var(--border-strong); }
   display: contents;
  }
 }
+
+/* =========================================================================
+   Batch 3A: X-Ray Focus, Quick Peel + Undo Pill, 6 Regions, Search Chips
+   ========================================================================= */
+
+.scene canvas[data-peel-mode="true"] {
+ cursor: crosshair;
+}
+
+/* Focus Mode Row (X-Ray + Isolate) */
+.detail-focus-mode-row {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 5px;
+ width: 100%;
+}
+.detail-primary-xray,
+.detail-primary-isolate {
+ min-width: 0;
+ justify-content: center;
+}
+.detail-focus-mode-row .detail-action-label-full,
+.detail-focus-mode-row .detail-action-chevron {
+ display: none;
+}
+.detail-focus-mode-row .detail-action-label-short {
+ display: inline;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+}
+.detail-primary-xray,
+.detail-primary-isolate:not(.active) {
+ background: var(--surface-subtle) !important;
+ color: var(--text-primary) !important;
+ border-color: var(--border-strong) !important;
+}
+.detail-primary-xray:hover,
+.detail-primary-isolate:not(.active):hover {
+ background: var(--surface-subtle-hover) !important;
+}
+.detail-primary-xray.active,
+.detail-primary-isolate.active {
+ background: var(--action-bg) !important;
+ color: var(--action-fg) !important;
+ border-color: var(--action-bg) !important;
+}
+.detail-peek-icon-btn.detail-peek-xray.active {
+ background: var(--action-bg);
+ border-color: var(--action-bg);
+ color: var(--action-fg);
+}
+
+/* Mobile Portrait Detail Sheet tuning for X-Ray + Peek <= 185px & Actions <= 115px */
+@media(max-width:767px) and (min-height:601px), (max-width:767px) and (orientation:portrait) {
+ .detail-sheet[data-detent="peek"] .detail-peek-bar {
+  gap: 4px;
+ }
+ .detail-sheet[data-detent="peek"] .detail-peek-primary {
+  padding: 0 7px !important;
+  font-size: 11px;
+  gap: 4px;
+ }
+ .detail-sheet[data-detent="peek"] .detail-peek-icon-btn {
+  min-width: 44px;
+  padding: 2px 3px;
+  font-size: 8.5px;
+ }
+ .detail-sheet[data-detent="expanded"] .detail-focus-mode-row {
+  display: contents;
+ }
+ .detail-sheet[data-detent="expanded"] .detail-primary-xray,
+ .detail-sheet[data-detent="expanded"] .detail-primary-isolate {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 9px !important;
+  border-radius: 11px;
+  font-size: 11.5px;
+  gap: 4px;
+  white-space: nowrap;
+ }
+ .detail-sheet[data-detent="expanded"] .detail-primary-xray .detail-action-label-full,
+ .detail-sheet[data-detent="expanded"] .detail-primary-isolate .detail-action-label-full {
+  display: none;
+ }
+ .detail-sheet[data-detent="expanded"] .detail-primary-xray .detail-action-label-short,
+ .detail-sheet[data-detent="expanded"] .detail-primary-isolate .detail-action-label-short {
+  display: inline-flex;
+ }
+ .layers-panel.mobile-open {
+  max-height: 72dvh;
+ }
+}
+
+/* Regional Study (6 Anatomical Regions) in Layers Panel */
+.region-study-section {
+ display: flex;
+ flex-direction: column;
+ gap: 5px;
+ padding: 0 0 8px;
+ border-bottom: 1px solid var(--border-subtle);
+ flex-shrink: 0;
+}
+.region-study-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+ font-size: 10.5px;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ color: var(--text-muted);
+ padding: 0 2px;
+}
+.region-clear-btn {
+ font-size: 10px;
+ font-weight: 500;
+ color: var(--text-link);
+ padding: 1px 5px;
+ border-radius: 5px;
+}
+.region-clear-btn:hover {
+ background: var(--surface-subtle);
+}
+.region-chip-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 4px;
+}
+.region-chip-grid .region-chip {
+ min-width: 0;
+ min-height: 28px;
+ height: auto;
+ padding: 3px 5px;
+ border-radius: 7px;
+ border: 1px solid var(--border-subtle);
+ background: var(--surface-subtle);
+ color: var(--text-secondary);
+ font-size: 10px;
+ font-weight: 500;
+ line-height: 1.15;
+ text-align: center;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+.region-chip-grid .region-chip:hover {
+ background: var(--surface-subtle-hover);
+ border-color: var(--border-strong);
+ color: var(--text-primary);
+}
+.region-chip-grid .region-chip.active {
+ background: var(--action-bg);
+ border-color: var(--action-bg);
+ color: var(--action-fg);
+}
+
+/* Quick Peel Toggle Bar in Layers Panel */
+.peel-mode-bar {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 5px;
+ padding: 7px 0;
+ border-bottom: 1px solid var(--border-subtle);
+ flex-shrink: 0;
+}
+.peel-mode-bar .peel-toggle-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 5px;
+ flex: 1 1 auto;
+ min-width: 0;
+ min-height: 30px;
+ height: 30px;
+ padding: 0 9px;
+ border-radius: 8px;
+ border: 1px solid var(--border-strong);
+ background: var(--surface-subtle);
+ color: var(--text-primary);
+ font-size: 11px;
+ font-weight: 500;
+ white-space: nowrap;
+}
+.peel-mode-bar .peel-toggle-btn.active {
+ background: var(--action-bg);
+ border-color: var(--action-bg);
+ color: var(--action-fg);
+}
+.peel-mode-actions {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ flex-shrink: 0;
+}
+.peel-mode-bar .peel-mini-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 3px;
+ min-height: 30px;
+ height: 30px;
+ padding: 0 7px;
+ border-radius: 7px;
+ border: 1px solid var(--border-subtle);
+ background: var(--surface-subtle);
+ color: var(--text-secondary);
+ font-size: 10.5px;
+ font-weight: 500;
+ white-space: nowrap;
+}
+.peel-mode-bar .peel-mini-btn:hover {
+ background: var(--surface-subtle-hover);
+ color: var(--text-primary);
+}
+
+@media(max-width:767px) {
+ .region-chip-grid .region-chip {
+  min-height: 34px;
+  font-size: 10.5px;
+  padding: 4px 6px;
+ }
+ .peel-mode-bar .peel-toggle-btn,
+ .peel-mode-bar .peel-mini-btn {
+  min-height: 38px;
+  height: 38px;
+  font-size: 11.5px;
+ }
+ .region-study-section {
+  gap: 6px;
+  padding-bottom: 8px;
+ }
+ .layers-panel.mobile-open .layer-presets {
+  margin: 8px 0 8px;
+  padding: 3px;
+ }
+ .layers-panel.mobile-open .layer-presets button {
+  min-height: 36px;
+  height: 36px;
+ }
+}
+
+@media(min-width:768px) and (max-height:760px) and (min-height:601px) {
+ .layers-panel {
+  top: 106px;
+  bottom: 48px;
+  padding-top: 12px;
+ }
+ .layers-panel .layer-presets {
+  margin: 8px 0 6px;
+  padding: 2px;
+ }
+ .layers-panel .layer-presets button {
+  height: 26px;
+  min-height: 26px;
+ }
+ .region-chip-grid .region-chip {
+  min-height: 24px;
+  padding: 2px 4px;
+  font-size: 9.5px;
+ }
+ .peel-mode-bar {
+  padding: 5px 0;
+ }
+ .peel-mode-bar .peel-toggle-btn,
+ .peel-mode-bar .peel-mini-btn {
+  min-height: 26px;
+  height: 26px;
+ }
+}
+
+/* Floating Quick Peel Context Pill (Zero Overlap above Bottom Dock) */
+@media(min-width:768px) and (min-height:601px) {
+ .scene-caption {
+  bottom: 186px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+ }
+}
+.peel-pill {
+ position: fixed;
+ left: 50%;
+ bottom: 182px;
+ transform: translateX(-50%);
+ z-index: 41;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ max-width: calc(100vw - 24px);
+ padding: 6px 8px 6px 12px;
+ border-radius: 999px;
+ background: var(--surface-glass-strong);
+ border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-elevated);
+ color: var(--text-primary);
+ font-size: 11.5px;
+ white-space: nowrap;
+}
+.peel-pill.is-peeling {
+ border-color: var(--action-soft-border);
+}
+.peel-pill-status {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ font-weight: 600;
+ color: var(--text-primary);
+ font-variant-numeric: tabular-nums;
+ min-width: 0;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+.peel-pill.is-peeling .peel-pill-status svg {
+ color: var(--action-soft-fg);
+}
+.peel-pill-actions {
+ display: inline-flex;
+ align-items: center;
+ gap: 4px;
+ flex-shrink: 0;
+}
+.peel-pill .peel-pill-btn {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 4px;
+ min-height: 30px;
+ height: 30px;
+ padding: 0 9px;
+ border-radius: 999px;
+ border: 1px solid var(--border-subtle);
+ background: var(--surface-subtle);
+ color: var(--text-primary);
+ font-size: 11px;
+ font-weight: 500;
+ white-space: nowrap;
+}
+.peel-pill .peel-pill-btn:hover:not(:disabled) {
+ background: var(--surface-subtle-hover);
+}
+.peel-pill .peel-pill-btn:disabled {
+ opacity: 0.42;
+ cursor: default;
+}
+.peel-pill .peel-pill-btn.peel-pill-done {
+ background: var(--action-bg);
+ border-color: var(--action-bg);
+ color: var(--action-fg);
+}
+
+@media(max-width:767px) {
+ .peel-pill {
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  gap: 5px;
+  padding: 5px 6px 5px 10px;
+  font-size: 10.5px;
+ }
+ .peel-pill .peel-pill-btn {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 8px;
+  font-size: 10.5px;
+ }
+}
+@media(max-height:600px) and (orientation:landscape) {
+ .peel-pill {
+  bottom: calc(60px + env(safe-area-inset-bottom));
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  font-size: 10.5px;
+ }
+ .peel-pill .peel-pill-btn {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 10.5px;
+ }
+}
+
+/* Search System Filter Chips Strip */
+.search-input-block {
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
+ width: 100%;
+}
+.search-filter-chips {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ height: 32px;
+ min-height: 32px;
+ overflow-x: auto;
+ overflow-y: hidden;
+ scrollbar-width: none;
+ -webkit-overflow-scrolling: touch;
+ padding: 1px 0;
+}
+.search-filter-chips::-webkit-scrollbar {
+ display: none;
+}
+.search-filter-chips .search-filter-chip {
+ flex: 0 0 auto;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ height: 27px;
+ min-height: 27px;
+ padding: 0 8px;
+ border-radius: 999px;
+ border: 1px solid var(--border-subtle);
+ background: var(--surface-subtle);
+ color: var(--text-secondary);
+ font-size: 10.5px;
+ font-weight: 500;
+ white-space: nowrap;
+}
+.search-filter-chips .search-filter-chip:hover {
+ background: var(--surface-subtle-hover);
+ border-color: var(--border-strong);
+ color: var(--text-primary);
+}
+.search-filter-chips .search-filter-chip.active {
+ background: var(--action-bg);
+ border-color: var(--action-bg);
+ color: var(--action-fg);
+}
+@media(max-width:767px) {
+ body .anatomy-search-results {
+  max-height: min(320px, calc(100dvh - 235px)) !important;
+ }
+}

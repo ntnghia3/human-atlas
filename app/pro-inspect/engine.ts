@@ -54,6 +54,7 @@ export interface DetailInspectCallbacks {
   ) => void;
   onStudioPinPlace?: (capture: StudioPinCapture) => void;
   onHandleReady?: (handle: DetailInspectEngineHandle | null) => void;
+  onHighLodLoadingChange?: (loading: boolean) => void;
 }
 
 interface SubMeshRecord {
@@ -413,11 +414,14 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
     this.setLayers(this.layers);
 
     if (activation.data.highLodGlbUrl) {
+      this.callbacks.onHighLodLoadingChange?.(true);
       void this.tryLoadHighLodGlb(
         activation.data.highLodGlbUrl,
         bounds.clone(),
         sessionToken,
       );
+    } else {
+      this.callbacks.onHighLodLoadingChange?.(false);
     }
 
     this.callbacks.onHandleReady?.(this);
@@ -508,6 +512,10 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
       this.onDirty();
     } catch {
       // High-LOD asset is optional; fallback to atlas.json mesh seamlessly.
+    } finally {
+      if (sessionToken === this.sessionCounter) {
+        this.callbacks.onHighLodLoadingChange?.(false);
+      }
     }
   }
 
@@ -1343,6 +1351,7 @@ export class DetailInspectEngine implements DetailInspectEngineHandle {
       this.callbacks.onPinsProjected?.([]);
     }
     this.callbacks.onHandleReady?.(null);
+    this.callbacks.onHighLodLoadingChange?.(false);
     this.onDirty();
   }
 

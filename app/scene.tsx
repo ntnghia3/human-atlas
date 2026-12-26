@@ -8,6 +8,7 @@ import {cameraOrientationForDirection,captureFullBodyCameraState,clampCameraTarg
 import {decodeModelResponse,nextModelChunk} from './model-download';
 import {PointerTap} from './pointer-tap';
 import {createPartVisibility,SYSTEMS,type Atlas,type Part,type SceneState,type View} from './anatomy';
+import {isFullBodySurfacePart,type RegionId} from './regions';
 import {getStudioTheme,type StudioThemeId} from './theme';
 import {computeMuscleFiberFrame} from './muscle-fiber';
 import {classifyTissueKind,deterministicTissueSeed,getSystemBaseMaterialParams,getTissueShaderSnippets,tissueThemeDarkFactor,usesFiberFrameForSystem} from './tissue-shading';
@@ -36,14 +37,15 @@ export interface DetailInspectSceneBridge {
  onStudioBrushCommit?:(faceRegions:Uint16Array,positions:Float32Array,indices:Uint32Array|null)=>void;
  onStudioPinPlace?:(capture:StudioPinCapture)=>void;
  onHandleReady?:(handle:DetailInspectEngineHandle|null)=>void;
+ onHighLodLoadingChange?:(loading:boolean)=>void;
 }
-interface Props {atlas:Atlas;state:SceneState;theme:StudioThemeId;ariaLabel:string;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;onOrientationChange:(orientation:CameraOrientation)=>void;onTemporaryPanChange?:(active:boolean)=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void;detailInspect?:DetailInspectSceneBridge}
-export default function AnatomyScene({atlas,state,theme,ariaLabel,getPartLabel,onSelect,onViewChange,onOrientationChange,onTemporaryPanChange,retryRequests,onChunkState,onError,detailInspect}:Props){
- const host=useRef<HTMLDivElement>(null),latest=useRef(state),themeRef=useRef<StudioThemeId>(theme),applyThemeRef=useRef<(id:StudioThemeId)=>void>(()=>{}),detailInspectRef=useRef(detailInspect),select=useRef(onSelect),viewChange=useRef(onViewChange),orientationChange=useRef(onOrientationChange),temporaryPanChange=useRef(onTemporaryPanChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
- latest.current=state;themeRef.current=theme;detailInspectRef.current=detailInspect;select.current=onSelect;viewChange.current=onViewChange;orientationChange.current=onOrientationChange;temporaryPanChange.current=onTemporaryPanChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
+interface Props {atlas:Atlas;state:SceneState;theme:StudioThemeId;ariaLabel:string;peelMode?:boolean;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;onOrientationChange:(orientation:CameraOrientation)=>void;onTemporaryPanChange?:(active:boolean)=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void;detailInspect?:DetailInspectSceneBridge}
+export default function AnatomyScene({atlas,state,theme,ariaLabel,peelMode=false,getPartLabel,onSelect,onViewChange,onOrientationChange,onTemporaryPanChange,retryRequests,onChunkState,onError,detailInspect}:Props){
+ const host=useRef<HTMLDivElement>(null),latest=useRef(state),themeRef=useRef<StudioThemeId>(theme),peelModeRef=useRef(peelMode),applyThemeRef=useRef<(id:StudioThemeId)=>void>(()=>{}),detailInspectRef=useRef(detailInspect),select=useRef(onSelect),viewChange=useRef(onViewChange),orientationChange=useRef(onOrientationChange),temporaryPanChange=useRef(onTemporaryPanChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
+ latest.current=state;themeRef.current=theme;peelModeRef.current=peelMode;detailInspectRef.current=detailInspect;select.current=onSelect;viewChange.current=onViewChange;orientationChange.current=onOrientationChange;temporaryPanChange.current=onTemporaryPanChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
  useEffect(()=>{for(const [chunk,value] of Object.entries(retryRequests)){const index=Number(chunk);if(value<=(handledRetryRequests.current[index]??0))continue;handledRetryRequests.current[index]=value;retryChunk.current(index);}},[retryRequests]);
  useEffect(()=>{
-   const el=host.current!;let disposed=false,frame=0,dirty=true,lastView:SceneState['view']|''='',lastReset=-1,lastIsolate='',layoutKey='',amount=0,indicatedView=latest.current.view,lastZoom=latest.current.zoom,lastFocus=latest.current.focus;
+   const el=host.current!;let disposed=false,frame=0,dirty=true,lastView:SceneState['view']|''='',lastReset=-1,lastIsolate='',lastXray='',lastRegion:RegionId|null=null,layoutKey='',amount=0,indicatedView=latest.current.view,lastZoom=latest.current.zoom,lastFocus=latest.current.focus;
   const syncViewIndicator=(view:SceneState['view'])=>{if(indicatedView===view)return;indicatedView=view;lastView=view;viewChange.current(view);};
   let lastState:SceneState|null=null;
   const abort=new AbortController();
@@ -101,7 +103,66 @@ export default function AnatomyScene({atlas,state,theme,ariaLabel,getPartLabel,o
   const fiberOriginTexture=new T.DataTexture(fiberOriginData,width,1,T.RGBAFormat,T.FloatType);fiberOriginTexture.needsUpdate=true;
   const fiberWideTexture=new T.DataTexture(fiberWideData,width,1,T.RGBAFormat,T.FloatType);fiberWideTexture.needsUpdate=true;
   const muscleThemeDarkUniform={value:tissueThemeDarkFactor(getStudioTheme(themeRef.current).polarity,themeRef.current)};
-  const materials:T.Material[]=[],geometries:T.BufferGeometry[]=[],chunkMeshesList:T.Mesh[]=[],pickers:(T.Mesh|undefined)[]=[],centers=atlas.parts.map(p=>new T.Vector3().fromArray(p.bounds[0]).add(new T.Vector3().fromArray(p.bounds[1])).multiplyScalar(.5));
+  const xrayModeUniform={value:0};
+  const materials:T.Material[]=[],geometries:T.BufferGeometry[]=[],chunkMeshesList:T.Mesh[]=[],ghostMeshesList:T.Mesh[]=[],pickers:(T.Mesh|undefined)[]=[],centers=atlas.parts.map(p=>new T.Vector3().fromArray(p.bounds[0]).add(new T.Vector3().fromArray(p.bounds[1])).multiplyScalar(.5));
+  const ghostMaterial=new T.ShaderMaterial({
+   transparent:true,
+   depthWrite:false,
+   depthTest:true,
+   side:T.FrontSide,
+   uniforms:{
+    partState:{value:partTexture},
+    selectionState:{value:selectionTexture},
+    stateWidth:{value:width},
+    uXrayThemeDark:muscleThemeDarkUniform,
+   },
+   vertexShader:`
+    attribute float partIndex;
+    uniform sampler2D partState;
+    uniform sampler2D selectionState;
+    uniform float stateWidth;
+    varying float vGhostVisible;
+    varying float vGhostFocused;
+    varying float vGhostTissue;
+    varying vec3 vGhostNormal;
+    varying vec3 vGhostViewDir;
+    void main() {
+      vec2 stateUv = vec2((partIndex + 0.5) / stateWidth, 0.5);
+      vec4 st = texture2D(partState, stateUv);
+      vec4 sel = texture2D(selectionState, stateUv);
+      vGhostVisible = st.w;
+      vGhostFocused = step(0.2, sel.g);
+      vGhostTissue = floor(sel.b * 255.0 + 0.5);
+      vec3 displaced = position + st.xyz;
+      vec4 mvPos = modelViewMatrix * vec4(displaced, 1.0);
+      vGhostNormal = normalize(normalMatrix * normal);
+      vGhostViewDir = normalize(-mvPos.xyz);
+      gl_Position = (vGhostVisible < 0.5 || vGhostFocused > 0.5) ? vec4(2.0, 2.0, 2.0, 1.0) : (projectionMatrix * mvPos);
+    }
+   `,
+   fragmentShader:`
+    uniform float uXrayThemeDark;
+    varying float vGhostVisible;
+    varying float vGhostFocused;
+    varying float vGhostTissue;
+    varying vec3 vGhostNormal;
+    varying vec3 vGhostViewDir;
+    void main() {
+      if (vGhostVisible < 0.5 || vGhostFocused > 0.5) discard;
+      float ndotv = clamp(abs(dot(normalize(vGhostNormal), normalize(vGhostViewDir))), 0.0, 1.0);
+      float rim = pow(1.0 - ndotv, 2.15);
+      float isBone = step(0.5, vGhostTissue) * step(vGhostTissue, 2.5);
+      vec3 lightCol = mix(vec3(0.45, 0.53, 0.62), vec3(0.18, 0.28, 0.39), rim);
+      vec3 darkCol = mix(vec3(0.52, 0.72, 0.88), vec3(0.86, 0.95, 1.0), rim);
+      vec3 col = mix(lightCol, darkCol, uXrayThemeDark);
+      float baseAlpha = mix(0.032, 0.038, uXrayThemeDark);
+      float rimAlpha = mix(0.165, 0.20, uXrayThemeDark);
+      float alpha = mix(baseAlpha, rimAlpha, rim) * mix(0.88, 1.42, isBone);
+      gl_FragColor = vec4(col, clamp(alpha, 0.025, 0.28));
+    }
+   `,
+  });
+  materials.push(ghostMaterial);
   const partIndexById=new Map(atlas.parts.map((p,i)=>[p.id,i]));
   const offsets:T.Vector3[]=[],bounds=atlas.parts.map(p=>new T.Box3(new T.Vector3().fromArray(p.bounds[0]),new T.Vector3().fromArray(p.bounds[1])));
   const fullBodyBounds=new T.Box3();
@@ -166,21 +227,22 @@ export default function AnatomyScene({atlas,state,theme,ariaLabel,getPartLabel,o
    const snippets=getTissueShaderSnippets(sysId);
    const needsFiber=usesFiberFrameForSystem(sysId);
    const m=new T.MeshStandardMaterial({color:SYSTEMS.find(s=>s.id===system)?.color??'#aebbb8',metalness:basePbr.metalness,roughness:basePbr.roughness,side:T.DoubleSide,transparent:isInteg,opacity:isInteg?.1:1,depthWrite:!isInteg});
-   m.customProgramCacheKey=()=>isMuscle?'atlas-muscular-fiber-v1':isInteg?'atlas-integumentary-v2':`atlas-tissue-${sysId}-v2`;
+   m.customProgramCacheKey=()=>isMuscle?'atlas-muscular-fiber-v4':isInteg?'atlas-integumentary-v4':`atlas-tissue-${sysId}-v4`;
    m.onBeforeCompile=shader=>{
-    shader.uniforms.partState={value:partTexture};shader.uniforms.selectionState={value:selectionTexture};shader.uniforms.stateWidth={value:width};
+    shader.uniforms.partState={value:partTexture};shader.uniforms.selectionState={value:selectionTexture};shader.uniforms.stateWidth={value:width};shader.uniforms.uXrayMode=xrayModeUniform;
     if(isInteg){
-     shader.vertexShader='attribute float partIndex; uniform sampler2D partState; uniform sampler2D selectionState; uniform float stateWidth; varying float partVisible; varying float partSelected; varying float partSubHighlight;\n'+shader.vertexShader;
-     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec2 stateUv = vec2((partIndex + 0.5) / stateWidth, 0.5); vec4 state = texture2D(partState, stateUv); vec4 selState = texture2D(selectionState, stateUv); transformed += state.xyz; partVisible = state.w; partSelected = selState.r; partSubHighlight = selState.g;');
-     shader.fragmentShader='varying float partVisible; varying float partSelected; varying float partSubHighlight;\n'+shader.fragmentShader;
-     shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif (partVisible < 0.5) discard;');
+     shader.vertexShader='attribute float partIndex; uniform sampler2D partState; uniform sampler2D selectionState; uniform float stateWidth; uniform float uXrayMode; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying float partXrayFocus;\n'+shader.vertexShader;
+     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec2 stateUv = vec2((partIndex + 0.5) / stateWidth, 0.5); vec4 state = texture2D(partState, stateUv); vec4 selState = texture2D(selectionState, stateUv); transformed += state.xyz; partVisible = state.w; partSelected = selState.r; partSubHighlight = selState.g; partXrayFocus = step(0.2, selState.g);');
+     shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif (partVisible < 0.5 || (uXrayMode > 0.5 && partXrayFocus < 0.5)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }');
+     shader.fragmentShader='uniform float uXrayMode; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying float partXrayFocus;\n'+shader.fragmentShader;
+     shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif (partVisible < 0.5 || (uXrayMode > 0.5 && partXrayFocus < 0.5)) discard;');
      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.85, 0.78), partSelected * 0.75);');
      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\nif (partSubHighlight > 0.5) {\n float subRim = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.2);\n totalEmissiveRadiance += diffuseColor.rgb * 0.14 + vec3(0.96, 0.90, 0.72) * subRim * 0.34;\n}`);
      return;
     }
     if(isMuscle){
      shader.uniforms.uFiberAxisTex={value:fiberAxisTexture};shader.uniforms.uFiberOriginTex={value:fiberOriginTexture};shader.uniforms.uFiberWideTex={value:fiberWideTexture};shader.uniforms.uMuscleThemeDark=muscleThemeDarkUniform;
-     shader.vertexShader='attribute float partIndex; uniform sampler2D partState; uniform sampler2D selectionState; uniform sampler2D uFiberAxisTex; uniform sampler2D uFiberOriginTex; uniform sampler2D uFiberWideTex; uniform float stateWidth; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying vec3 vFiberCoord; varying vec3 vFiberMeta; varying vec3 vFiberAcrossView;\n'+shader.vertexShader;
+     shader.vertexShader='attribute float partIndex; uniform sampler2D partState; uniform sampler2D selectionState; uniform sampler2D uFiberAxisTex; uniform sampler2D uFiberOriginTex; uniform sampler2D uFiberWideTex; uniform float stateWidth; uniform float uXrayMode; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying float partXrayFocus; varying vec3 vFiberCoord; varying vec3 vFiberMeta; varying vec3 vFiberAcrossView;\n'+shader.vertexShader;
      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 vec2 stateUv = vec2((partIndex + 0.5) / stateWidth, 0.5);
 vec4 state = texture2D(partState, stateUv);
@@ -203,9 +265,11 @@ vFiberAcrossView = normalMatrix * mfAcrossObj;
 transformed += state.xyz;
 partVisible = state.w;
 partSelected = selState.r;
-partSubHighlight = selState.g;`);
-     shader.fragmentShader='varying float partVisible; varying float partSelected; varying float partSubHighlight;\n'+snippets.fragPars+'\n'+shader.fragmentShader;
-     shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif (partVisible < 0.5) discard;');
+partSubHighlight = selState.g;
+partXrayFocus = step(0.2, selState.g);`);
+     shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif (partVisible < 0.5 || (uXrayMode > 0.5 && partXrayFocus < 0.5)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }');
+     shader.fragmentShader='uniform float uXrayMode; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying float partXrayFocus;\n'+snippets.fragPars+'\n'+shader.fragmentShader;
+     shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif (partVisible < 0.5 || (uXrayMode > 0.5 && partXrayFocus < 0.5)) discard;');
      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n${snippets.colorSnippet}\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.85, 0.78), partSelected * 0.75);`);
      shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>\n${snippets.roughnessSnippet}`);
      shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>\n${snippets.normalSnippet}`);
@@ -232,7 +296,7 @@ float mfBlendWV = smoothstep(0.18, 0.82, mfNt / max(mfNw + mfNt, 1e-4));
 vFiberMeta = vec3(mfBlendWV, mfAxisTex.w, mfWideTex.w);
 vec3 mfAcrossObj = normalize(mix(mfThin, mfWide, mfBlendWV));
 vFiberAcrossView = normalMatrix * mfAcrossObj;`:'';
-     shader.vertexShader=`attribute float partIndex; uniform sampler2D partState; uniform sampler2D selectionState; uniform float stateWidth; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying float vTissueKind; varying float vTissueSeed; varying vec3 vTissueObjPos; ${fiberVertPars}\n`+shader.vertexShader;
+     shader.vertexShader=`attribute float partIndex; uniform sampler2D partState; uniform sampler2D selectionState; uniform float stateWidth; uniform float uXrayMode; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying float partXrayFocus; varying float vTissueKind; varying float vTissueSeed; varying vec3 vTissueObjPos; ${fiberVertPars}\n`+shader.vertexShader;
      shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 vec2 stateUv = vec2((partIndex + 0.5) / stateWidth, 0.5);
 vec4 state = texture2D(partState, stateUv);
@@ -243,9 +307,11 @@ vTissueObjPos = position;${fiberVertBody}
 transformed += state.xyz;
 partVisible = state.w;
 partSelected = selState.r;
-partSubHighlight = selState.g;`);
-     shader.fragmentShader='varying float partVisible; varying float partSelected; varying float partSubHighlight;\n'+snippets.fragPars+'\n'+shader.fragmentShader;
-     shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif (partVisible < 0.5) discard;');
+partSubHighlight = selState.g;
+partXrayFocus = step(0.2, selState.g);`);
+     shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nif (partVisible < 0.5 || (uXrayMode > 0.5 && partXrayFocus < 0.5)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }');
+     shader.fragmentShader='uniform float uXrayMode; varying float partVisible; varying float partSelected; varying float partSubHighlight; varying float partXrayFocus;\n'+snippets.fragPars+'\n'+shader.fragmentShader;
+     shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif (partVisible < 0.5 || (uXrayMode > 0.5 && partXrayFocus < 0.5)) discard;');
      shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n${snippets.colorSnippet}\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.85, 0.78), partSelected * 0.75);`);
      if(snippets.roughnessSnippet){
       shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>\n${snippets.roughnessSnippet}`);
@@ -289,7 +355,10 @@ partSubHighlight = selState.g;`);
     if(disposed){partGeometries.forEach(g=>g.dispose());mergedGeometries.forEach(g=>g.dispose());return;}
     chunkPickers.forEach(({index,mesh})=>{pickers[index]=mesh;});partGeometries.forEach(g=>geometries.push(g));
     const hideBase=Boolean(detailInspectRef.current?.active);
-    chunkMeshes.forEach(mesh=>{mesh.visible=!hideBase;chunkMeshesList.push(mesh);geometries.push(mesh.geometry);scene.add(mesh);});
+    chunkMeshes.forEach(mesh=>{
+     mesh.visible=!hideBase;chunkMeshesList.push(mesh);geometries.push(mesh.geometry);scene.add(mesh);
+     const ghostMesh=new T.Mesh(mesh.geometry,ghostMaterial);ghostMesh.frustumCulled=false;ghostMesh.renderOrder=2;ghostMesh.visible=false;ghostMeshesList.push(ghostMesh);scene.add(ghostMesh);
+    });
     lastChunkEpoch++;lastState=null;dirty=true;
    }catch(error){partGeometries.forEach(g=>g.dispose());mergedGeometries.forEach(g=>g.dispose());throw error;}
   };
@@ -325,7 +394,16 @@ partSubHighlight = selState.g;`);
    if(e.pointerType==='mouse'&&e.button!==0){tap.cancel(e.pointerId);return;}
    const validTap=tap.up(e.pointerId,e.clientX,e.clientY);if(detailInspectRef.current?.active&&inspectEngine){inspectEngine.handlePointerUp(e.clientX,e.clientY,validTap);return;}if(!validTap)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);
    let nearest=Infinity,found=-1;const hasSolid=atlas.parts.some((p,i)=>p.system!=='integumentary'&&data[i*4+3]>.5);
-   pickers.forEach((mesh,i)=>{if(!mesh||data[i*4+3]<.5||(hasSolid&&atlas.parts[i].system==='integumentary'))return;worldBox.copy(bounds[i]).translate(mesh.position);if(!raycaster.ray.intersectBox(worldBox,hitPoint))return;const hits=raycaster.intersectObject(mesh,false);if(hits[0]&&hits[0].distance<nearest){nearest=hits[0].distance;found=i;}});
+   const sNow=latest.current;
+   if(sNow.xray&&!sNow.isolate&&sNow.selected.length>0&&!peelModeRef.current){
+    const selectedSet=new Set(sNow.selected);
+    let selNearest=Infinity,selFound=-1;
+    pickers.forEach((mesh,i)=>{if(!mesh||data[i*4+3]<.5||!selectedSet.has(atlas.parts[i].id))return;worldBox.copy(bounds[i]).translate(mesh.position);if(!raycaster.ray.intersectBox(worldBox,hitPoint))return;const hits=raycaster.intersectObject(mesh,false);if(hits[0]&&hits[0].distance<selNearest){selNearest=hits[0].distance;selFound=i;}});
+    found=selFound;
+   }
+   if(found<0){
+    pickers.forEach((mesh,i)=>{if(!mesh||data[i*4+3]<.5||(hasSolid&&atlas.parts[i].system==='integumentary'))return;worldBox.copy(bounds[i]).translate(mesh.position);if(!raycaster.ray.intersectBox(worldBox,hitPoint))return;const hits=raycaster.intersectObject(mesh,false);if(hits[0]&&hits[0].distance<nearest){nearest=hits[0].distance;found=i;}});
+   }
    if(found<0&&amount>.45)found=findTarget(e.clientX-rect.left,e.clientY-rect.top,e.pointerType==='touch'?24:16);if(found>=0){hover.hidden=true;select.current(atlas.parts[found].id);}
   };
   renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointermove',move);renderer.domElement.addEventListener('pointerup',up);renderer.domElement.addEventListener('pointercancel',cancel);
@@ -362,23 +440,25 @@ partSubHighlight = selState.g;`);
   const clock=new T.Clock();let lastExtent=-1;
   const animate=()=>{
    if(disposed)return;frame=requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),s=latest.current;
-   const changed=lastState?.visible!==s.visible||lastState?.selected!==s.selected||lastState?.individualSelection!==s.individualSelection||lastState?.manuallyHidden!==s.manuallyHidden||lastState?.isolate!==s.isolate;
+   const changed=lastState?.visible!==s.visible||lastState?.selected!==s.selected||lastState?.individualSelection!==s.individualSelection||lastState?.manuallyHidden!==s.manuallyHidden||lastState?.isolate!==s.isolate||lastState?.xray!==s.xray||lastState?.activeRegion!==s.activeRegion;
    const manuallyHiddenChanged=lastState?.manuallyHidden!==s.manuallyHidden;
    const moving=Math.abs(amount-s.explode)>.0001;
    if(moving){amount=T.MathUtils.damp(amount,s.explode,8,dt);if(Math.abs(amount-s.explode)<=.0001)amount=s.explode;dirty=true;}
+   const xrayActive=Boolean(s.xray&&s.selected.length>0&&!s.isolate&&amount<.05);
    if(changed||moving||lastExtent<0){
     const isVisible=createPartVisibility(s);
     const visibleParts=atlas.parts.filter(isVisible);
     const nextLayoutKey=visibleParts.map(p=>p.id).join(',')+':'+camera.aspect.toFixed(3);
     if(nextLayoutKey!==layoutKey){const layout=createExplosionLayout(visibleParts,camera.aspect);packingWidth=layout.width;packingHeight=layout.height;atlas.parts.forEach((p,i)=>{const cell=layout.cells.get(p.id);offsets[i]=cell?new T.Vector3(cell.x,cell.y+.85,0):centers[i].clone();});layoutKey=nextLayoutKey;if(amount>.05&&!s.isolate&&!manuallyHiddenChanged)fit(Math.max(0,(amount-.3)/.7));}
 
+    xrayModeUniform.value=xrayActive?1:0;
     atlas.parts.forEach((p,i)=>{
      const c=centers[i],destination=offsets[i];let dx=0,dy=0,dz=0;
      if(amount<=.45){const t=amount/.45;const group=SYSTEMS.findIndex(sys=>sys.id===p.system);const angle=group/SYSTEMS.length*Math.PI*2;dx=Math.sin(angle)*t*.48;dy=(c.y-.85)*t*.28;dz=Math.cos(angle)*t*.48;}
      else {const t=(amount-.45)/.55,group=SYSTEMS.findIndex(sys=>sys.id===p.system),angle=group/SYSTEMS.length*Math.PI*2;dx=T.MathUtils.lerp(Math.sin(angle)*.48,destination.x-c.x,t);dy=T.MathUtils.lerp((c.y-.85)*.28,destination.y-c.y,t);dz=T.MathUtils.lerp(Math.cos(angle)*.48,-c.z,t);}
      const selected=s.selected.includes(p.id);
      const subHighlight=s.isolate&&s.selected.length>1&&s.individualSelection===p.id;
-     data.set([dx,dy,dz,isVisible(p)?1:0],i*4);selectedData[i*4]=selected&&!s.isolate?255:0;selectedData[i*4+1]=subHighlight?255:0;
+     data.set([dx,dy,dz,isVisible(p)?1:0],i*4);selectedData[i*4]=selected&&!s.isolate&&!xrayActive?255:0;selectedData[i*4+1]=subHighlight?255:(xrayActive&&selected?85:0);
      markerPositions.set(data[i*4+3]>.5?[c.x+dx,c.y+dy,c.z+dz]:[10000,10000,10000],i*3);const mesh=pickers[i];if(mesh){mesh.position.set(dx,dy,dz);mesh.updateMatrix();mesh.updateMatrixWorld(true);}
     });partTexture.needsUpdate=true;selectionTexture.needsUpdate=true;markerGeometry.attributes.position.needsUpdate=true;lastState=s;lastExtent=amount;dirty=true;
    }
@@ -387,10 +467,50 @@ partSubHighlight = selState.g;`);
     if(moving&&!s.isolate){if(amount>.5)setViewDirection('anterior');else if(s.view!==null)setViewDirection(s.view);fit(Math.max(0,(amount-.3)/.7));}
    const isolateKey=s.isolate?s.selected.join(',')+':'+s.reset+':'+s.inspectorOpen+':'+camera.aspect:'';
    if(isolateKey!==lastIsolate||(s.isolate&&moving)){
-    if(s.isolate){if(!lastIsolate)fullBodyCameraState=captureFullBodyCameraState(camera,controls,s.view);const box=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))box.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
+    if(s.isolate){if(!lastIsolate&&!lastXray)fullBodyCameraState=captureFullBodyCameraState(camera,controls,s.view);const box=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))box.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
      if(!box.isEmpty()){const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());const maxDim=Math.max(size.x,size.y,size.z,.003),minIsoDist=Math.max(.012,maxDim*1.15);const w=el.clientWidth,h=el.clientHeight,mobile=w<768,landscape=w>h&&h<=600;let left=20,right=w-20,top=mobile?175:110,bottom=h-170;if(s.inspectorOpen){if(landscape){right=w-335;top=100;bottom=h-125;}else if(mobile){const sheet=document.querySelector('.detail-sheet')?.getBoundingClientRect(),header=document.querySelector('.identity')?.getBoundingClientRect();top=(header?.bottom??94)+16;bottom=(sheet?.top??h*.58-139)-16;}else{right=w-370;left=w>1100?285:25;}}const availableWidth=Math.max(150,right-left),availableHeight=Math.max(40,bottom-top);camera.setViewOffset(w,h,w/2-(left+right)/2,h/2-(top+bottom)/2,w,h);const distance=Math.max(minIsoDist,Math.max(size.y*h/availableHeight,size.x*w/availableWidth/camera.aspect,size.z)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*1.35);controls.minDistance=Math.min(.07,Math.max(.004,maxDim*.45));controls.maxDistance=Math.max(40,distance*2);setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;}
-    }else if(lastIsolate){camera.clearViewOffset();controls.minDistance=.07;if(fullBodyCameraState&&!resetChanged){const restoredView=restoreFullBodyCameraState(camera,controls,cameraDirection,fullBodyCameraState);syncViewIndicator(restoredView);dirty=true;}else if(!presetChanged)fit(amount);fullBodyCameraState=null;}
+    }else if(lastIsolate){camera.clearViewOffset();controls.minDistance=.07;if(!xrayActive){if(fullBodyCameraState&&!resetChanged){const restoredView=restoreFullBodyCameraState(camera,controls,cameraDirection,fullBodyCameraState);syncViewIndicator(restoredView);dirty=true;}else if(!presetChanged)fit(amount);fullBodyCameraState=null;}}
     lastIsolate=isolateKey;
+   }
+   const xrayKey=xrayActive?s.selected.join(',')+':'+s.reset+':'+camera.aspect:'';
+   if(xrayKey!==lastXray){
+    if(xrayActive){
+     if(!fullBodyCameraState&&!lastXray)fullBodyCameraState=captureFullBodyCameraState(camera,controls,s.view);
+     const box=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))box.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
+     if(!box.isEmpty()){
+      const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),maxDim=Math.max(size.x,size.y,size.z,.03),mobile=el.clientWidth<768;
+      const distance=T.MathUtils.clamp(maxDim*7.2,.95,2.25)*(mobile?1.15:1);
+      camera.clearViewOffset();controls.minDistance=.07;
+      setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;
+     }
+    }else if(lastXray&&!s.isolate){
+     camera.clearViewOffset();controls.minDistance=.07;
+     if(fullBodyCameraState&&!resetChanged&&!s.activeRegion){const restoredView=restoreFullBodyCameraState(camera,controls,cameraDirection,fullBodyCameraState);syncViewIndicator(restoredView);dirty=true;}
+     else if(!presetChanged&&!s.activeRegion)fit(amount);
+     fullBodyCameraState=null;
+    }
+    lastXray=xrayKey;
+   }
+   const nextRegion=s.activeRegion??null;
+   if(nextRegion!==lastRegion){
+    lastRegion=nextRegion;
+    if(nextRegion&&!s.isolate&&!xrayActive){
+     const regionBox=new T.Box3();
+     atlas.parts.forEach((p,i)=>{if(data[i*4+3]>.5&&!isFullBodySurfacePart(p))regionBox.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
+     if(!regionBox.isEmpty()){
+      const targetView:View=nextRegion==='back-spine'?'posterior':'three-quarter';
+      setViewDirection(targetView);syncViewIndicator(targetView);
+      const center=regionBox.getCenter(new T.Vector3()),size=regionBox.getSize(new T.Vector3());
+      const w=el.clientWidth,h=el.clientHeight,mobile=w<768,left=w>1100?285:20,right=w-(mobile?16:80),top=mobile?80:90,bottom=h-(mobile?120:140);
+      const availW=Math.max(160,right-left),availH=Math.max(140,bottom-top);
+      const maxDim=Math.max(size.x,size.y,size.z,.05);
+      const distance=Math.max(maxDim*1.25,Math.max(size.y*h/availH,size.x*w/availW/camera.aspect,size.z)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*1.32);
+      camera.clearViewOffset();
+      setCameraPose(camera,controls,center,fitPosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;
+     }
+    }else if(!nextRegion&&!s.isolate&&!xrayActive&&!resetChanged){
+     fit(amount);
+    }
    }
     if(s.zoom!==lastZoom){const delta=s.zoom-lastZoom;lastZoom=s.zoom;if(delta!==0){zoomCamera(camera,controls,Math.pow(.85,delta));dirty=true;}}
     if(s.focus!==lastFocus){lastFocus=s.focus;if(s.selected.length){const selectedBounds=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))selectedBounds.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});if(!selectedBounds.isEmpty()){focusCameraOn(camera,controls,selectedBounds.getCenter(new T.Vector3()));dirty=true;}}}
@@ -398,6 +518,7 @@ partSubHighlight = selState.g;`);
    const inspectActive=Boolean(di?.active&&di.data);
    if(inspectActive&&di?.data){
     chunkMeshesList.forEach(m=>{if(m.visible)m.visible=false;});
+    ghostMeshesList.forEach(m=>{if(m.visible)m.visible=false;});
     const inspectCallbacks:DetailInspectCallbacks={
      onHoverDetail:id=>detailInspectRef.current?.onHoverDetail?.(id),
      onSelectDetail:id=>detailInspectRef.current?.onSelectDetail?.(id),
@@ -405,6 +526,7 @@ partSubHighlight = selState.g;`);
      onStudioBrushCommit:(r,pos,idx)=>detailInspectRef.current?.onStudioBrushCommit?.(r,pos,idx),
      onStudioPinPlace:cap=>detailInspectRef.current?.onStudioPinPlace?.(cap),
      onHandleReady:h=>detailInspectRef.current?.onHandleReady?.(h),
+     onHighLodLoadingChange:loading=>detailInspectRef.current?.onHighLodLoadingChange?.(loading),
     };
     if(!inspectEngine&&!inspectEngineLoading){
      inspectEngineLoading=true;
@@ -466,7 +588,10 @@ partSubHighlight = selState.g;`);
     chunkMeshesList.forEach(m=>{if(!m.visible)m.visible=true;});
     lastState=null;dirty=true;
    }
-   applyNavigationControls();ground.visible=platform.visible=ring.visible=innerRing.visible=amount<.5&&!s.isolate&&!inspectActive;markers.visible=amount>.75&&!inspectActive;controls.autoRotate=s.rotate&&!s.isolate&&amount<.4&&!inspectActive;controls.autoRotateSpeed=.65;if(controls.update()||controls.autoRotate)dirty=true;
+   const showGhost=xrayActive&&!inspectActive;
+   ghostMeshesList.forEach(m=>{if(m.visible!==showGhost)m.visible=showGhost;});
+   renderer.domElement.dataset.peelMode=peelModeRef.current?'true':'false';
+   applyNavigationControls();ground.visible=platform.visible=ring.visible=innerRing.visible=amount<.5&&!s.isolate&&!inspectActive;markers.visible=amount>.75&&!inspectActive;controls.autoRotate=s.rotate&&!s.isolate&&!xrayActive&&amount<.4&&!inspectActive;controls.autoRotateSpeed=.65;if(controls.update()||controls.autoRotate)dirty=true;
    if(dirty){renderer.render(scene,camera);targets=[];if(amount>.45){const hasSolid=atlas.parts.some((p,i)=>p.system!=='integumentary'&&data[i*4+3]>.5);atlas.parts.forEach((p,i)=>{if(!pickers[i]||data[i*4+3]<.5||(hasSolid&&p.system==='integumentary'))return;let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;for(let corner=0;corner<8;corner++){projected.set(p.bounds[(corner&1)?1:0][0]+data[i*4],p.bounds[(corner&2)?1:0][1]+data[i*4+1],p.bounds[(corner&4)?1:0][2]+data[i*4+2]).project(camera);const x=(projected.x+1)*el.clientWidth/2,y=(1-projected.y)*el.clientHeight/2;left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);}projected.copy(centers[i]).add(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])).project(camera);if(projected.z< -1||projected.z>1)return;targets.push({index:i,x:(projected.x+1)*el.clientWidth/2,y:(1-projected.y)*el.clientHeight/2,left,right,top,bottom});});}dirty=false;}
 
   };animate();

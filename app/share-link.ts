@@ -7,28 +7,29 @@ export type ShareLinkResult =
   | {status: 'none'}
   | {status: 'invalid'}
   | {status: 'unavailable'}
-  | {status: 'valid'; concept: Concept; part: Part | null; view: ShareView; isolate: boolean};
+  | {status: 'valid'; concept: Concept; part: Part | null; view: ShareView; isolate: boolean; xray: boolean};
 
-const SHARE_PARAMETERS = new Set(['ha', 'c', 'p', 'view', 'i']);
+const SHARE_PARAMETERS = new Set(['ha', 'c', 'p', 'view', 'i', 'x']);
 
 export function shareViewForState(view: View | null): ShareView {
   // Free rotation has no matching preset; shared links predictably fall back to three-quarter.
   return SHARE_VIEWS.includes(view as ShareView) ? view as ShareView : 'three-quarter';
 }
 
-export function createShareHash(conceptId: string, partId: string | undefined, view: ShareView, isolate: boolean): string {
+export function createShareHash(conceptId: string, partId: string | undefined, view: ShareView, isolate: boolean, xray = false): string {
   const parameters = new URLSearchParams();
   parameters.set('ha', '1');
   parameters.set('c', conceptId);
   if (partId) parameters.set('p', partId);
   parameters.set('view', view);
   parameters.set('i', isolate ? '1' : '0');
+  if (xray && !isolate) parameters.set('x', '1');
   return `#${parameters.toString()}`;
 }
 
-export function createShareUrl(currentUrl: string, conceptId: string, partId: string | undefined, view: ShareView, isolate: boolean): string {
+export function createShareUrl(currentUrl: string, conceptId: string, partId: string | undefined, view: ShareView, isolate: boolean, xray = false): string {
   const url = new URL(currentUrl);
-  url.hash = createShareHash(conceptId, partId, view, isolate);
+  url.hash = createShareHash(conceptId, partId, view, isolate, xray);
   return url.toString();
 }
 
@@ -47,7 +48,8 @@ export function parseShareHash(hash: string, atlas: Atlas): ShareLinkResult {
   const partId = parameters.get('p');
   const view = parameters.get('view');
   const isolateValue = parameters.get('i');
-  if (!conceptId || (parameters.has('p') && !partId) || !view || !SHARE_VIEWS.includes(view as ShareView) || (isolateValue !== '0' && isolateValue !== '1')) {
+  const xrayValue = parameters.get('x');
+  if (!conceptId || (parameters.has('p') && !partId) || !view || !SHARE_VIEWS.includes(view as ShareView) || (isolateValue !== '0' && isolateValue !== '1') || (parameters.has('x') && xrayValue !== '0' && xrayValue !== '1')) {
     return {status: 'invalid'};
   }
 
@@ -63,5 +65,5 @@ export function parseShareHash(hash: string, atlas: Atlas): ShareLinkResult {
     if (!part || part.conceptId !== concept.id || !concept.elements.includes(part.id)) return {status: 'unavailable'};
   }
 
-  return {status: 'valid', concept, part, view: view as ShareView, isolate: isolateValue === '1'};
+  return {status: 'valid', concept, part, view: view as ShareView, isolate: isolateValue === '1', xray: isolateValue !== '1' && xrayValue === '1'};
 }
