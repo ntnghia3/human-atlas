@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_CN8_R",
+  "partId": "ZB0008",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh tiền đình – ốc tai phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right vestibulocochlear nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Hợp từ phần ốc tai (hạch xoắn) và phần tiền đình (hạch Scarpa); vào thân não tại rãnh hành–cầu.",
+      "en": "Formed by cochlear (spiral ganglion) and vestibular (Scarpa ganglion) divisions; enters brainstem at pontomedullary junction."
+    },
+    "course": {
+      "vi": "Đi từ mê đạo tai trong qua ống tai trong cùng dây thần kinh mặt (CN VII) vào góc cầu–tiểu não.",
+      "en": "Runs from the inner ear labyrinth through the internal acoustic meatus alongside CN VII to the cerebellopontine angle."
+    },
+    "branches": {
+      "vi": "Thần kinh ốc tai (thính giác) và thần kinh tiền đình (nhánh trên và nhánh dưới cho thăng bằng).",
+      "en": "Cochlear nerve (hearing) and superior/inferior vestibular divisions (balance and angular/linear acceleration)."
+    },
+    "territory": {
+      "vi": "Cơ quan Corti trong ốc tai, soan nang, cầu nang và mào bóng 3 ống bán khuyên.",
+      "en": "Organ of Corti in cochlea, utricle, saccule, and cristae ampullares of semicircular canals."
+    },
+    "functionSummary": {
+      "vi": "Dẫn truyền cảm giác thính giác (nghe) và cảm giác thăng bằng, định hướng tư thế đầu.",
+      "en": "Special sensory nerve for hearing and vestibular equilibrium."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_COCHLEA_L",
+    "ZB_COCHLEA_R",
+    "ZB_VESTIBULE_L",
+    "ZB_VESTIBULE_R"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_CN8_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6307",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus vestibulocochlearis",
+      "category": "origin",
+      "summaryVi": "Hợp từ phần ốc tai (hạch xoắn) và phần tiền đình (hạch Scarpa); vào thân não tại rãnh hành–cầu.",
+      "summaryEn": "Formed by cochlear (spiral ganglion) and vestibular (Scarpa ganglion) divisions; enters brainstem at pontomedullary junction.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN8_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Đi từ mê đạo tai trong qua ống tai trong cùng dây thần kinh mặt (CN VII) vào góc cầu–tiểu não.",
+      "summaryEn": "Runs from the inner ear labyrinth through the internal acoustic meatus alongside CN VII to the cerebellopontine angle.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "U bao dây thần kinh tiền đình (schwannoma) ở góc cầu–tiểu não gây ù tai, nghe kém một bên và chóng mặt.",
+      "clinicalPearlEn": "Vestibular schwannoma at the cerebellopontine angle classically presents with unilateral tinnitus, sensorineural hearing loss, and vertigo.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN8_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Thần kinh ốc tai (thính giác) và thần kinh tiền đình (nhánh trên và nhánh dưới cho thăng bằng).",
+      "summaryEn": "Cochlear nerve (hearing) and superior/inferior vestibular divisions (balance and angular/linear acceleration).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

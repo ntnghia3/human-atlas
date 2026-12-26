@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA15569",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "subpart_interactive",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Cơ vuông thắt lưng thuộc hệ cơ (vùng đường giữa). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.175.",
+    "summaryEn": "Quadratus lumborum (midline region). Attachment data aligned with HMU 2025 p.175."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Dây chằng chậu-thắt lưng và 1/3 sau mép trong mào chậu.",
+      "en": "Iliolumbar ligament and posterior internal lip of iliac crest.",
+      "sourcePage": 175
+    },
+    "insertion": {
+      "vi": "Bờ dưới xương sườn XII và mỏm ngang các đốt sống thắt lưng L1–L4.",
+      "en": "Inferior border of rib XII and transverse processes of L1–L4 vertebrae.",
+      "sourcePage": 175
+    },
+    "action": {
+      "vi": "Cố định xương sườn XII khi hít vào và nghiêng cột sống thắt lưng sang bên.",
+      "en": "Fixes rib XII during inspiration; laterally flexes lumbar spine ipsilaterally.",
+      "sourcePage": 175
+    },
+    "innervation": {
+      "vi": "Nhánh trước thần kinh dưới sườn (T12) và L1–L4.",
+      "en": "Anterior rami of T12 and L1–L4 spinal nerves.",
+      "sourcePage": 175
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 5: Bụng và phúc mạc",
+    "sectionHeading": "Các cơ thành bụng sau",
+    "pages": [
+      175
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:FMA15569:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Dây chằng chậu-thắt lưng và 1/3 sau mép trong mào chậu.",
+      "summaryEn": "Iliolumbar ligament and posterior internal lip of iliac crest.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.175"
+    },
+    {
+      "id": "tx:FMA15569:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Bờ dưới xương sườn XII và mỏm ngang các đốt sống thắt lưng L1–L4.",
+      "summaryEn": "Inferior border of rib XII and transverse processes of L1–L4 vertebrae.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.175"
+    },
+    {
+      "id": "tx:FMA15569:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Cố định xương sườn XII khi hít vào và nghiêng cột sống thắt lưng sang bên. Chi phối: Nhánh trước thần kinh dưới sườn (T12) và L1–L4.",
+      "summaryEn": "Fixes rib XII during inspiration; laterally flexes lumbar spine ipsilaterally. Innervation: Anterior rami of T12 and L1–L4 spinal nerves.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.175"
+    }
+  ]
+}

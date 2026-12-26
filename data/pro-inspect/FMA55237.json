@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA55237",
+  "partId": "FJ2789",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng nhẫn – giáp giữa nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Median cricothyroid ligament within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Dải đàn hồi ở đường giữa cổ trước nối bờ dưới sụn giáp và bờ trên cung sụn nhẫn.",
+      "en": "Thickened midline elastic band between inferior thyroid notch and cricoid arch."
+    },
+    "relations": {
+      "vi": "Liên tiếp với nón đàn hồi hai bên ở mặt sâu.",
+      "en": "Continuous laterally with the conus elasticus."
+    },
+    "functionSummary": {
+      "vi": "Neo chắc phía trước sụn giáp và sụn nhẫn.",
+      "en": "Anchors the anterior thyroid and cricoid cartilages."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA55099",
+    "FMA9615"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA55237:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1662",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Ligamentum cricothyreoideum medianum",
+      "category": "landmark",
+      "summaryVi": "Dải đàn hồi ở đường giữa cổ trước nối bờ dưới sụn giáp và bờ trên cung sụn nhẫn.",
+      "summaryEn": "Thickened midline elastic band between inferior thyroid notch and cricoid arch.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA55237:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Liên tiếp với nón đàn hồi hai bên ở mặt sâu.",
+      "summaryEn": "Continuous laterally with the conus elasticus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Vị trí rạch mở màng nhẫn–giáp cấp cứu.",
+      "clinicalPearlEn": "Emergency surgical airway entry landmark.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

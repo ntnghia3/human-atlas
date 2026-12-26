@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_CERV_DEEP_R",
+  "partId": "ZB0302",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Chuỗi hạch bạch huyết cổ sâu phải thuộc hệ bạch huyết vùng (phải −X).",
+    "summaryEn": "Right deep cervical lymph nodes regional lymphatic station (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Chạy dọc tĩnh mạch cảnh trong dưới cơ ức–đòn–chũm, từ nền sọ tới góc tĩnh mạch.",
+      "en": "Along the internal jugular vein deep to sternocleidomastoid from skull base to venous angle."
+    },
+    "territory": {
+      "vi": "Nhận dẫn lưu chung của hầu hết vùng đầu–mặt–cổ (trực tiếp hoặc qua nhóm hạch nông) trước khi vào thân cảnh.",
+      "en": "Final common drainage pathway for head and neck lymphatics emptying into the jugular trunk."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_CERV_DEEP_R:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Nhận dẫn lưu chung của hầu hết vùng đầu–mặt–cổ (trực tiếp hoặc qua nhóm hạch nông) trước khi vào thân cảnh.",
+      "summaryEn": "Final common drainage pathway for head and neck lymphatics emptying into the jugular trunk.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Hạch cảnh–hai thân bụng (amidan) và hạch cảnh–vai móng (lưỡi) là mốc tầm soát di căn ung thư đầu cổ.",
+      "clinicalPearlEn": "Jugulodigastric and juguloomohyoid nodes are critical sentinel stations for oral and pharyngeal cancers.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

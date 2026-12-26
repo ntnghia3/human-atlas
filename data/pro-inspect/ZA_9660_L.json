@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_9660_L",
+  "partId": "ZA0145",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Dây chằng bên mác trái — cấu trúc dây chằng/sụn chêm giữ vững khớp (bên trái (+X)).",
+    "summaryEn": "Left fibular collateral ligament stabilizing ligament/meniscus (left side (+X))."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Dải tròn chắc ở mặt ngoài khớp gối, tách biệt với bao khớp và sụn chêm ngoài.",
+      "en": "Cord-like band on lateral knee, distinct from joint capsule and lateral meniscus."
+    },
+    "origin": {
+      "vi": "Mỏm trên lồi cầu ngoài xương đùi.",
+      "en": "Lateral epicondyle of femur."
+    },
+    "insertion": {
+      "vi": "Mặt ngoài chỏm xương mác.",
+      "en": "Lateral surface of the head of fibula."
+    },
+    "functionSummary": {
+      "vi": "Giữ vững khớp gối chống lực vẹo trong (varus).",
+      "en": "Primary restraint against varus stress at the knee joint."
+    },
+    "relations": {
+      "vi": "Khám bằng nghiệm pháp kéo vẹo trong (varus stress) ở tư thế gối hơi gấp 20–30°.",
+      "en": "Evaluated with varus stress test at 20–30° of knee flexion."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA44631"
+  ],
+  "details": [
+    {
+      "id": "tx:ZA_9660_L:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1895",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Ligamentum collaterale fibulare",
+      "category": "origin",
+      "summaryVi": "Mỏm trên lồi cầu ngoài xương đùi.",
+      "summaryEn": "Lateral epicondyle of femur.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_9660_L:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Mặt ngoài chỏm xương mác.",
+      "summaryEn": "Lateral surface of the head of fibula.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_9660_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Giữ vững khớp gối chống lực vẹo trong (varus).",
+      "summaryEn": "Primary restraint against varus stress at the knee joint.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Khám bằng nghiệm pháp kéo vẹo trong (varus stress) ở tư thế gối hơi gấp 20–30°.",
+      "clinicalPearlEn": "Evaluated with varus stress test at 20–30° of knee flexion.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

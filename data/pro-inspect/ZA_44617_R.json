@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_44617_R",
+  "partId": "ZA0140",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây chằng chéo sau phải — cấu trúc dây chằng/sụn chêm giữ vững khớp (bên phải (−X)).",
+    "summaryEn": "Right posterior cruciate ligament stabilizing ligament/meniscus (right side (−X))."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Trong khớp gối, dày và khỏe hơn dây chằng chéo trước, chạy chếch ra trước–trong.",
+      "en": "Intracapsular knee ligament, stronger and thicker than ACL, passing anteromedially."
+    },
+    "origin": {
+      "vi": "Mặt ngoài lồi cầu trong xương đùi.",
+      "en": "Lateral aspect of the medial femoral condyle."
+    },
+    "insertion": {
+      "vi": "Vùng gian lồi cầu sau mâm chày.",
+      "en": "Posterior intercondylar area of the tibia."
+    },
+    "functionSummary": {
+      "vi": "Ngăn xương chày trượt ra sau so với xương đùi; giữ vững chính khi gấp gối.",
+      "en": "Primary restraint against posterior tibial translation relative to femur."
+    },
+    "relations": {
+      "vi": "Thường rách do chấn thương lực trực tiếp vào mặt trước đầu trên cẳng chân khi gối gấp (va táp-lô).",
+      "en": "Classically injured by dashboard trauma pushing the flexed tibia posteriorly; tested with posterior drawer."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA44614",
+    "FMA24474"
+  ],
+  "details": [
+    {
+      "id": "tx:ZA_44617_R:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1891",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Ligamentum cruciatum posterius",
+      "category": "origin",
+      "summaryVi": "Mặt ngoài lồi cầu trong xương đùi.",
+      "summaryEn": "Lateral aspect of the medial femoral condyle.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44617_R:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Vùng gian lồi cầu sau mâm chày.",
+      "summaryEn": "Posterior intercondylar area of the tibia.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44617_R:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Ngăn xương chày trượt ra sau so với xương đùi; giữ vững chính khi gấp gối.",
+      "summaryEn": "Primary restraint against posterior tibial translation relative to femur.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Thường rách do chấn thương lực trực tiếp vào mặt trước đầu trên cẳng chân khi gối gấp (va táp-lô).",
+      "clinicalPearlEn": "Classically injured by dashboard trauma pushing the flexed tibia posteriorly; tested with posterior drawer.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

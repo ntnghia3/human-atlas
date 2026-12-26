@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_44614_L",
+  "partId": "ZA0137",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Dây chằng chéo trước trái — cấu trúc dây chằng/sụn chêm giữ vững khớp (bên trái (+X)).",
+    "summaryEn": "Left anterior cruciate ligament stabilizing ligament/meniscus (left side (+X))."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Trong bao khớp gối (ngoài bao hoạt dịch), chạy chếch từ sau–ngoài ra trước–trong.",
+      "en": "Intracapsular, extrasynovial knee ligament running obliquely anteromedially."
+    },
+    "origin": {
+      "vi": "Mặt trong lồi cầu ngoài xương đùi (phần sau–trên).",
+      "en": "Posteromedial aspect of the lateral femoral condyle."
+    },
+    "insertion": {
+      "vi": "Vùng gian lồi cầu trước mâm chày.",
+      "en": "Anterior intercondylar area of the tibial plateau."
+    },
+    "functionSummary": {
+      "vi": "Ngăn xương chày trượt ra trước so với xương đùi và hạn chế xoay trong quá mức.",
+      "en": "Prevents anterior tibial translation relative to femur and limits rotational instability."
+    },
+    "relations": {
+      "vi": "Chấn thương thể thao hay gặp (đổi hướng đột ngột); khám bằng nghiệm pháp Lachman và ngăn kéo trước.",
+      "en": "Common pivoting sports injury; diagnosed clinically via Lachman and anterior drawer tests."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA24474",
+    "FMA24475",
+    "FMA44617",
+    "FMA44620"
+  ],
+  "details": [
+    {
+      "id": "tx:ZA_44614_L:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1890",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Ligamentum cruciatum anterius",
+      "category": "origin",
+      "summaryVi": "Mặt trong lồi cầu ngoài xương đùi (phần sau–trên).",
+      "summaryEn": "Posteromedial aspect of the lateral femoral condyle.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44614_L:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Vùng gian lồi cầu trước mâm chày.",
+      "summaryEn": "Anterior intercondylar area of the tibial plateau.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44614_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Ngăn xương chày trượt ra trước so với xương đùi và hạn chế xoay trong quá mức.",
+      "summaryEn": "Prevents anterior tibial translation relative to femur and limits rotational instability.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Chấn thương thể thao hay gặp (đổi hướng đột ngột); khám bằng nghiệm pháp Lachman và ngăn kéo trước.",
+      "clinicalPearlEn": "Common pivoting sports injury; diagnosed clinically via Lachman and anterior drawer tests.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_AUD_TUBE_R",
+  "partId": "ZB0214",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Vòi nhĩ phải thuộc cơ quan thính giác – thăng bằng bên phải (−X).",
+    "summaryEn": "Right auditory tube of the right auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nối thành trước hòm nhĩ (tai giữa) thông xuống thành bên tỵ hầu (hầu mũi).",
+      "en": "Connects anterior wall of tympanic cavity downward and medially to lateral nasopharynx."
+    },
+    "morphology": {
+      "vi": "Dài khoảng 3,5 cm gồm 1/3 sau–ngoài bằng xương và 2/3 trước–trong bằng sụn–màng.",
+      "en": "~3.5 cm long: posterolateral one-third bony and anteromedial two-thirds cartilaginous."
+    },
+    "functionSummary": {
+      "vi": "Cân bằng áp suất không khí hai bên màng nhĩ và dẫn lưu dịch tiết tai giữa ra hầu.",
+      "en": "Equalizes middle ear pressure with atmospheric pressure and drains secretions to nasopharynx."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_NASOPHARYNX",
+    "ZB_TYMP_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_AUD_TUBE_R:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6926",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Tuba auditiva",
+      "category": "landmark",
+      "summaryVi": "Dài khoảng 3,5 cm gồm 1/3 sau–ngoài bằng xương và 2/3 trước–trong bằng sụn–màng.",
+      "summaryEn": "~3.5 cm long: posterolateral one-third bony and anteromedial two-thirds cartilaginous.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_AUD_TUBE_R:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Cân bằng áp suất không khí hai bên màng nhĩ và dẫn lưu dịch tiết tai giữa ra hầu.",
+      "summaryEn": "Equalizes middle ear pressure with atmospheric pressure and drains secretions to nasopharynx.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Ở trẻ em vòi nhĩ ngắn, nằm ngang và rộng hơn nên dễ viêm tai giữa ngược dòng từ mũi họng.",
+      "clinicalPearlEn": "In children the tube is shorter, wider, and more horizontal, increasing otitis media risk.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

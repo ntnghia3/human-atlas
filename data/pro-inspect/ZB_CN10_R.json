@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_CN10_R",
+  "partId": "ZB0012",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh lang thang phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right vagus nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Thoát ra ở rãnh sau trám hành của hành não dưới dây CN IX, mang hạch trên và hạch dưới.",
+      "en": "Emerges from the postolivary sulcus of the medulla below CN IX, bearing superior and inferior vagal ganglia."
+    },
+    "course": {
+      "vi": "Qua lỗ tĩnh mạch cảnh, đi trong bao cảnh cổ xuống trung thất, bám thực quản qua cơ hoành vào ổ bụng.",
+      "en": "Exits jugular foramen, descends within the carotid sheath into thorax, forms esophageal plexus, enters abdomen through esophageal hiatus."
+    },
+    "branches": {
+      "vi": "Nhánh hầu, TK thanh quản trên, TK thanh quản quặt ngược, nhánh tim, nhánh phổi và thân lang thang trước–sau.",
+      "en": "Pharyngeal, superior laryngeal, recurrent laryngeal, cardiac, pulmonary branches, and anterior/posterior vagal trunks."
+    },
+    "territory": {
+      "vi": "Thanh quản, hầu, tim, phổi và ống tiêu hóa từ thực quản đến 2/3 phải đại tràng ngang.",
+      "en": "Pharynx, larynx, heart, lungs, and GI tract from esophagus to the distal transverse colon (proximal two-thirds)."
+    },
+    "functionSummary": {
+      "vi": "Dây phó giao cảm chính của cơ thể: phát âm, nuốt, giảm nhịp tim, co phế quản và tăng nhu động tiêu hóa.",
+      "en": "Primary parasympathetic nerve supplying phonation, swallowing, heart rate modulation, bronchoconstriction, and GI motility."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7088",
+    "FMA9603",
+    "FMA3768",
+    "FMA7394"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_CN10_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6332",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus vagus",
+      "category": "origin",
+      "summaryVi": "Thoát ra ở rãnh sau trám hành của hành não dưới dây CN IX, mang hạch trên và hạch dưới.",
+      "summaryEn": "Emerges from the postolivary sulcus of the medulla below CN IX, bearing superior and inferior vagal ganglia.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN10_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Qua lỗ tĩnh mạch cảnh, đi trong bao cảnh cổ xuống trung thất, bám thực quản qua cơ hoành vào ổ bụng.",
+      "summaryEn": "Exits jugular foramen, descends within the carotid sheath into thorax, forms esophageal plexus, enters abdomen through esophageal hiatus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Tổn thương TK thanh quản quặt ngược (nhánh CN X) trong mổ tuyến giáp gây khàn tiếng hoặc khó thở thanh quản.",
+      "clinicalPearlEn": "Injury to the recurrent laryngeal branch during thyroidectomy causes hoarseness or bilateral vocal cord adduction airway compromise.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN10_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh hầu, TK thanh quản trên, TK thanh quản quặt ngược, nhánh tim, nhánh phổi và thân lang thang trước–sau.",
+      "summaryEn": "Pharyngeal, superior laryngeal, recurrent laryngeal, cardiac, pulmonary branches, and anterior/posterior vagal trunks.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

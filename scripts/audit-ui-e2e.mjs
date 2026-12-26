@@ -329,17 +329,36 @@ async function loadApp(cdp, url, {language = 'vi', theme = 'studio-light', clear
   await waitForAtlasLoaded(cdp);
 }
 
-async function openShareConcept(cdp, conceptId, {baseUrl = PREVIEW_URL, keepStorage = true, waitMs = 800} = {}) {
-  const target = `${baseUrl}/#ha=1&c=${conceptId}&view=three-quarter&i=0`;
+async function waitForRafs(cdp, count = 3) {
+  await cdp.eval(`new Promise(resolve => {
+    let n = ${count};
+    const tick = () => { if (--n <= 0) resolve(true); else requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  })`);
+}
+
+async function openShareConcept(cdp, conceptId, {baseUrl = PREVIEW_URL, keepStorage = true, view = 'three-quarter', isolate = false, waitMs = 400} = {}) {
+  const target = `${baseUrl}/#ha=1&c=${conceptId}&view=${view}&i=${isolate ? 1 : 0}`;
   if (!keepStorage) {
     await loadApp(cdp, target);
-    return;
+  } else {
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(100);
+    await cdp.send('Page.navigate', {url: target});
+    await waitForAtlasLoaded(cdp);
   }
-  await cdp.send('Page.navigate', {url: 'about:blank'});
-  await sleep(100);
-  await cdp.send('Page.navigate', {url: target});
-  await waitForAtlasLoaded(cdp);
-  await sleep(waitMs);
+  const start = Date.now();
+  while (Date.now() - start < 15000) {
+    const ready = await cdp.eval(`(() => ({
+      hashOk: window.location.hash.includes('c=${conceptId}'),
+      hasSheet: !!document.querySelector('.detail-sheet'),
+      isIsolated: !!document.querySelector('.detail-sheet.is-isolated'),
+    }))()`);
+    if (ready?.hashOk && ready?.hasSheet && (!isolate || ready?.isIsolated)) break;
+    await sleep(150);
+  }
+  await waitForRafs(cdp, 3);
+  if (waitMs > 0) await sleep(waitMs);
 }
 
 async function searchAndSelect(cdp, query, useTouch = true) {
@@ -699,12 +718,40 @@ async function main() {
       if (p.entry?.level === 'error') report.errors.logErrors.push({phase: currentPhase, source: p.entry.source, text: p.entry.text, url: p.entry.url});
     });
     const glbResponses = [];
+    const loadedChunkIndices = new Set();
     cdp.on('Network.responseReceived', p => {
-      if (p.response?.status >= 400) report.errors.httpErrors.push({phase: currentPhase, status: p.response.status, url: p.response.url});
-      if (/\/models\/high-lod\/.*\.glb/i.test(p.response?.url || '')) {
-        glbResponses.push({phase: currentPhase, status: p.response.status, url: p.response.url});
+      const respUrl = p.response?.url || '';
+      if (p.response?.status >= 400) report.errors.httpErrors.push({phase: currentPhase, status: p.response.status, url: respUrl});
+      if (/\/models\/high-lod\/.*\.glb/i.test(respUrl)) {
+        glbResponses.push({phase: currentPhase, status: p.response.status, url: respUrl});
       }
+      const cm = respUrl.match(/\/models\/body-(\d+)\.bin(?:\.gz)?(?:\?|$)/i);
+      if (cm && p.response?.status === 200) loadedChunkIndices.add(Number(cm[1]));
     });
+    const waitForChunkLoaded = async (chunkIdx, timeoutMs = 15000) => {
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        const netOk = loadedChunkIndices.has(chunkIdx);
+        const domReady = await cdp.eval(`(() => {
+          const loading = document.querySelector('.loading:not(.error)');
+          if (loading) return false;
+          const notes = [...document.querySelectorAll('.detail-sheet .context-note')].map(el => el.textContent || '');
+          return !notes.some(t => /Đã tải|Loaded/i.test(t));
+        })()`);
+        if (netOk && domReady) return true;
+        await sleep(120);
+      }
+      return false;
+    };
+    const waitForGlbResponse = async (filename, timeoutMs = 15000, fromIndex = 0) => {
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        const hit = glbResponses.slice(fromIndex).find(g => g.url.endsWith('/' + filename));
+        if (hit) return hit;
+        await sleep(150);
+      }
+      return null;
+    };
     cdp.on('Network.loadingFailed', p => {
       if (p.errorText === 'net::ERR_ABORTED' || p.canceled) return;
       report.errors.networkFailures.push({phase: currentPhase, errorText: p.errorText, type: p.type});
@@ -1352,20 +1399,41 @@ async function main() {
 
     // High-LOD GLB Pro Inspect tests on 3 Batch 2B concepts (Mobile 390x844 + Desktop 1440x900)
     const highLodTargets = [
-      {id: 'FMA9603', file: 'FMA9603.glb', label: 'thyroid'},
-      {id: 'FMA52748', file: 'FMA52748.glb', label: 'mandible'},
-      {id: 'ZB_COCHLEA_L', file: 'ZB_COCHLEA_L.glb', label: 'cochlea'},
+      {id: 'FMA9603', file: 'FMA9603.glb', label: 'thyroid', chunk: null},
+      {id: 'FMA52748', file: 'FMA52748.glb', label: 'mandible', chunk: 12},
+      {id: 'ZB_COCHLEA_L', file: 'ZB_COCHLEA_L.glb', label: 'cochlea', chunk: null},
     ];
-    // 1440x900 Desktop Pro Inspect High-LOD
+    // 1440x900 Desktop Pro Inspect High-LOD (deterministic per-navigation chunk + GLB network wait)
     await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
     for (const t of highLodTargets) {
       currentPhase = `b2b-glb-1440-${t.label}`;
-      await openShareConcept(cdp, t.id, {keepStorage: true, waitMs: 750});
+      loadedChunkIndices.clear();
+      await openShareConcept(cdp, t.id, {keepStorage: true, waitMs: 300});
+      if (t.chunk !== null) {
+        const chunkOk = await waitForChunkLoaded(t.chunk, 15000);
+        recordInteraction(`1440x900: Chunk ${t.chunk} loaded for ${t.id}`, chunkOk, {chunk: t.chunk, loadedCount: loadedChunkIndices.size});
+      }
+      const glbStartIdx = glbResponses.length;
       await clickEl(cdp, '.detail-primary-inspect', false);
-      await sleep(1600);
-      const hit = glbResponses.find(g => g.url.endsWith('/' + t.file));
+      const hit = await waitForGlbResponse(t.file, 15000, glbStartIdx);
+      await waitForRafs(cdp, 3);
+      await sleep(400);
       recordInteraction(`1440x900: Pro Inspect loads ${t.file} (200 OK)`, Boolean(hit && hit.status === 200), hit ?? 'MISSING');
-      const shot = t.id === 'FMA9603' ? 'b2b-06-pro-inspect-highlod-glb.png' : t.id === 'ZB_COCHLEA_L' ? 'b2b-06b-pro-inspect-cochlea-glb.png' : null;
+      const shot =
+        t.id === 'FMA9603'
+          ? 'b2c-d1440-pro-thyroid-light.png'
+          : t.id === 'ZB_COCHLEA_L'
+            ? 'b2c-d1440-pro-cochlea-glb.png'
+            : 'b2c-d1440-pro-mandible-glb.png';
+      const hasFacts = await cdp.eval(`!!document.querySelector('.pro-facts-card')`);
+      recordInteraction(`1440x900: Pro Inspect ${t.id} displays structuredFacts card`, hasFacts, {hasFacts});
+      if (t.id === 'FMA9603' || t.id === 'ZB_COCHLEA_L') {
+        const noFakeHmu = await cdp.eval(`!/YHN 2025|HMU 2025/i.test(document.querySelector('.pro-inspect-panel')?.textContent || '')`);
+        recordInteraction(`1440x900: Pro Inspect ${t.id} (TA2 textbook) shows NO fake HMU 2025 label`, noFakeHmu, {noFakeHmu});
+      } else if (t.id === 'FMA52748') {
+        const hasRealHmu = await cdp.eval(`/YHN 2025|HMU 2025/i.test(document.querySelector('.pro-inspect-panel')?.textContent || '')`);
+        recordInteraction(`1440x900: Pro Inspect ${t.id} (real HMU 2025) displays HMU 2025 label`, hasRealHmu, {hasRealHmu});
+      }
       await checkState(`1440x900: Pro Inspect High-LOD (${t.id} ${t.label})`, shot);
       // Toggle Pins / Related / Orientation buttons cleanly inside toolbar
       const toolbarBtns = await cdp.eval(`[...document.querySelectorAll('.pro-inspect-toolbar button:not(.exit-btn)')].map((_, i) => i)`);
@@ -1376,50 +1444,174 @@ async function main() {
       await clickEl(cdp, '.pro-inspect-toolbar .exit-btn', false);
       await sleep(300);
     }
-    // 390x844 Mobile Pro Inspect High-LOD
+    // 390x844 Mobile Pro Inspect High-LOD + Batch 2C curated profiles (Peek + Expanded)
     await setViewport(cdp, 390, 844, true, true, 2);
     await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
     for (const t of highLodTargets) {
       currentPhase = `b2b-glb-390-${t.label}`;
-      await openShareConcept(cdp, t.id, {keepStorage: true, waitMs: 700});
+      loadedChunkIndices.clear();
+      await openShareConcept(cdp, t.id, {keepStorage: true, waitMs: 300});
+      if (t.chunk !== null) await waitForChunkLoaded(t.chunk, 15000);
+      const glbStartIdx = glbResponses.length;
       await clickEl(cdp, '.detail-peek-primary', true);
-      await sleep(1300);
-      await checkState(`390x844: Pro Inspect High-LOD Peek (${t.id} ${t.label})`, null, {checkClear3D: true});
+      const hit390 = await waitForGlbResponse(t.file, 15000, glbStartIdx);
+      recordInteraction(`390x844: Pro Inspect loads ${t.file} (200 OK)`, Boolean(hit390 && hit390.status === 200), hit390 ?? 'MISSING');
+      await waitForRafs(cdp, 3);
+      await sleep(350);
+      const peekShot = t.id === 'FMA9603' ? 'b2c-m390-pro-thyroid-peek.png' : null;
+      await checkState(`390x844: Pro Inspect High-LOD Peek (${t.id} ${t.label})`, peekShot, {checkClear3D: true});
+      if (t.id === 'FMA9603') {
+        await clickEl(cdp, '.pro-mobile-head-actions button:first-child', true);
+        await sleep(350);
+        const factsVisible = await cdp.eval(`(() => { const el = document.querySelector('.pro-facts-card'); return el ? el.textContent.trim().length > 20 && !/\\b(undefined|NaN)\\b/.test(el.textContent) : false; })()`);
+        recordInteraction('390x844: Pro Inspect Thyroid Expanded shows clean structuredFacts', factsVisible, {factsVisible});
+        await checkState('390x844: Pro Inspect High-LOD Expanded (FMA9603 thyroid)', 'b2c-m390-pro-thyroid-expanded.png');
+      }
       await clickEl(cdp, '.pro-mobile-exit-btn', true);
       await sleep(300);
     }
 
-    // 6 Dedicated Batch 2B 3D Context Screenshots (1440x900)
+    // Batch 2C Pro Inspect: CN X (ZB_CN10_L) & ACL (ZA_44614_L) on Desktop & Mobile (light<->dark, VI<->EN)
+    currentPhase = 'b2c-pro-cn10-desktop-dark';
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await openShareConcept(cdp, 'ZB_CN10_L', {keepStorage: true, waitMs: 400});
+    await clickEl(cdp, '.detail-primary-inspect', false);
+    await sleep(900);
+    await waitForRafs(cdp, 3);
+    const cn10Facts = await cdp.eval(`(() => { const el = document.querySelector('.pro-facts-card'); return el ? {ok: !/\\b(undefined|NaN)\\b/.test(el.textContent), len: el.textContent.trim().length, overflowX: el.scrollWidth > el.clientWidth + 2} : null; })()`);
+    recordInteraction('1440x900: Pro Inspect ZB_CN10_L (cinematic-dark) clean structuredFacts', Boolean(cn10Facts?.ok && cn10Facts.len > 40 && !cn10Facts.overflowX), cn10Facts);
+    await checkState('1440x900: Pro Inspect ZB_CN10_L (cinematic-dark)', 'b2c-d1440-pro-cn10-dark.png');
+    await clickEl(cdp, '.pro-inspect-toolbar .exit-btn', false);
+    await sleep(250);
+
+    currentPhase = 'b2c-pro-acl-mobile-dark';
+    await setViewport(cdp, 390, 844, true, true, 2);
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await openShareConcept(cdp, 'ZA_44614_L', {keepStorage: true, waitMs: 400});
+    await clickEl(cdp, '.detail-peek-primary', true);
+    await sleep(800);
+    await clickEl(cdp, '.pro-mobile-head-actions button:first-child', true);
+    await sleep(350);
+    const aclFactsVi = await cdp.eval(`(() => { const el = document.querySelector('.pro-facts-card'); return el ? {ok: !/\\b(undefined|NaN)\\b/.test(el.textContent), len: el.textContent.trim().length, overflowX: el.scrollWidth > el.clientWidth + 2} : null; })()`);
+    recordInteraction('390x844: Pro Inspect ZA_44614_L Expanded VI (cinematic-dark) clean facts', Boolean(aclFactsVi?.ok && aclFactsVi.len > 40 && !aclFactsVi.overflowX), aclFactsVi);
+    await checkState('390x844: Pro Inspect ZA_44614_L Expanded VI (dark)', 'b2c-m390-pro-acl-expanded-dark.png');
+    await clickEl(cdp, '.pro-mobile-exit-btn', true);
+    await sleep(250);
+
+    // Batch 2C: Switch ACL to EN & light mode to confirm bilingual facts + no overflow
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'en', theme: 'studio-light', clearPro: true});
+    await openShareConcept(cdp, 'ZA_44614_L', {keepStorage: true, waitMs: 400});
+    await clickEl(cdp, '.detail-peek-primary', true);
+    await sleep(750);
+    await clickEl(cdp, '.pro-mobile-head-actions button:first-child', true);
+    await sleep(300);
+    const aclFactsEn = await cdp.eval(`(() => { const el = document.querySelector('.pro-facts-card'); return el ? {ok: !/\\b(undefined|NaN)\\b/.test(el.textContent) && /femoral|tibial/i.test(el.textContent), len: el.textContent.trim().length} : null; })()`);
+    recordInteraction('390x844: Pro Inspect ZA_44614_L Expanded EN (studio-light) clean English facts', Boolean(aclFactsEn?.ok && aclFactsEn.len > 40), aclFactsEn);
+    await clickEl(cdp, '.pro-mobile-exit-btn', true);
+    await sleep(250);
+
+    // Batch 2C: Dynamic Counts in About Dialog (VI & EN)
+    currentPhase = 'b2c-dynamic-counts-about';
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    for (const cfg of [
+      {lang: 'vi', expectParts: '2.455', expectConcepts: '3.686', shot: 'b2c-about-vi.png'},
+      {lang: 'en', expectParts: '2,455', expectConcepts: '3,686', shot: 'b2c-about-en.png'},
+    ]) {
+      await loadApp(cdp, PREVIEW_URL, {language: cfg.lang, theme: 'studio-light', clearPro: true});
+      const aria = cfg.lang === 'vi' ? 'button[aria-label="Giới thiệu atlas"]' : 'button[aria-label="About this atlas"]';
+      await clickEl(cdp, aria, false);
+      await sleep(350);
+      const aboutText = await cdp.eval(`document.querySelector('.about-sheet')?.textContent || ''`);
+      const hasDynamic = aboutText.includes(cfg.expectParts) && aboutText.includes(cfg.expectConcepts);
+      const hasStale = /(2\.234|3\.432|2,234|3,432)/.test(aboutText);
+      recordInteraction(`1440x900: About (${cfg.lang.toUpperCase()}) dynamic counts ${cfg.expectParts}/${cfg.expectConcepts}, no stale numbers`, hasDynamic && !hasStale, {hasDynamic, hasStale});
+      await checkState(`1440x900: About dialog (${cfg.lang.toUpperCase()} dynamic counts)`, cfg.shot, {skipViLeakCheck: cfg.lang !== 'vi'});
+      await clickEl(cdp, '.about-sheet [data-slot="sheet-close"]', false);
+      await sleep(200);
+    }
+
+    // Batch 2C: Detail Sheet Expanded + Evidence Drawer for 4 VERIFIED concepts across upgraded systems
+    const verifiedChecks = [
+      {id: 'FMA7088', sys: 'cardiac', label: 'heart'},
+      {id: 'FMA7148', sys: 'digestive', label: 'stomach'},
+      {id: 'FMA13889', sys: 'endocrine', label: 'pituitary'},
+      {id: 'FMA62004', sys: 'nervous', label: 'medulla'},
+    ];
+    await setViewport(cdp, 390, 844, true, true, 2);
+    for (const vc of verifiedChecks) {
+      currentPhase = `b2c-verified-390-${vc.label}`;
+      const theme = vc.id === 'FMA7148' ? 'cinematic-dark' : 'studio-light';
+      await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme, clearPro: true});
+      await openShareConcept(cdp, vc.id, {keepStorage: true, waitMs: 350});
+      await clickEl(cdp, '.detail-peek-bar button[aria-label="Mở rộng"]', true);
+      await sleep(300);
+      // Open evidence disclosure drawer and wait for lazy citation card
+      const hasEv = await cdp.eval(`!!document.querySelector('.evidence-disclosure summary')`);
+      if (hasEv) {
+        await clickEl(cdp, '.evidence-disclosure summary', true);
+        const startEv = Date.now();
+        while (Date.now() - startEv < 8000) {
+          const loaded = await cdp.eval(`!!document.querySelector('.evidence-disclosure .source-detail-card')`);
+          if (loaded) break;
+          await sleep(150);
+        }
+      }
+      const evInfo = await cdp.eval(`(() => {
+        const badge = document.querySelector('.evidence-status')?.textContent?.trim() || '';
+        const hasCard = !!document.querySelector('.evidence-disclosure .source-detail-card');
+        const badLeak = /\\b(VERIFIED|PROVISIONAL_SOURCED|PROVISIONAL_TRANSLATED|DIRECT_SOURCE|CONTROLLED_DERIVED)\\b/.test(badge);
+        return {badge, hasCard, badLeak};
+      })()`);
+      recordInteraction(
+        `390x844: Detail+Evidence ${vc.id} (${vc.sys}) shows clean verified badge & citation card`,
+        /Đã xác minh/i.test(evInfo.badge) && evInfo.hasCard && !evInfo.badLeak,
+        evInfo,
+      );
+      const shot =
+        vc.id === 'FMA7088'
+          ? 'b2c-m390-detail-evidence-light.png'
+          : vc.id === 'FMA7148'
+            ? 'b2c-m390-detail-evidence-dark.png'
+            : null;
+      await checkState(`390x844: Detail+Evidence (${vc.id} ${vc.sys} ${theme})`, shot);
+    }
+    // Check EN Detail Sheet Expanded on FMA7088 + Landscape 844x390 Evidence Drawer
+    await loadApp(cdp, PREVIEW_URL, {language: 'en', theme: 'studio-light', clearPro: true});
+    await openShareConcept(cdp, 'FMA7088', {keepStorage: true, waitMs: 300});
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Expand"]', true);
+    await sleep(250);
+    await checkState('390x844: Detail Expanded EN (FMA7088 heart)', null, {skipViLeakCheck: true});
+
+    await setViewport(cdp, 844, 390, true, true, 2);
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await openShareConcept(cdp, 'FMA7088', {keepStorage: true, waitMs: 300});
+    const hasEv844 = await cdp.eval(`!!document.querySelector('.evidence-disclosure summary')`);
+    if (hasEv844) {
+      await clickEl(cdp, '.evidence-disclosure summary', true);
+      await sleep(500);
+    }
+    await checkState('844x390: Detail+Evidence (FMA7088 heart)', 'b2c-m844-detail-evidence.png');
+
+    // 5 Dedicated Batch 2B/2C 3D Context Screenshots (1440x900) with stable hash-navigation wait
     await setViewport(cdp, 1440, 900, false, false, 1);
     const contextShots = [
-      {file: 'b2b-01-respiratory-bronchi-larynx.png', concept: 'FMA7394', view: 'anterior', isolate: false, presetIdx: 3, zooms: 6, theme: 'studio-light'},
-      {file: 'b2b-02-cranial-nerves-skull.png', concept: 'ZB_CN10_L', view: 'three-quarter', isolate: true, presetIdx: null, zooms: 0, theme: 'cinematic-dark'},
-      {file: 'b2b-03-ear-inner-middle-orbit.png', concept: 'ZB_VESTIBULE_L', view: 'left-lateral', isolate: true, presetIdx: null, zooms: 0, theme: 'studio-light'},
-      {file: 'b2b-04-lymphatic-nodes.png', concept: 'ZB_LN_MEDIASTINAL', view: 'anterior', isolate: false, presetIdx: 3, zooms: 4, theme: 'cinematic-dark'},
-      {file: 'b2b-05-thyroid-cardiac-neck.png', concept: 'FMA9603', view: 'anterior', isolate: false, presetIdx: 3, zooms: 6, theme: 'studio-light'},
+      {file: 'b2b-01-respiratory-bronchi-larynx.png', concept: 'FMA7394', view: 'anterior', isolate: true, theme: 'studio-light'},
+      {file: 'b2b-02-cranial-nerves-skull.png', concept: 'ZB_CN10_L', view: 'three-quarter', isolate: true, theme: 'cinematic-dark'},
+      {file: 'b2b-03-ear-inner-middle-orbit.png', concept: 'ZB_VESTIBULE_L', view: 'left-lateral', isolate: true, theme: 'studio-light'},
+      {file: 'b2b-04-lymphatic-nodes.png', concept: 'ZB_LN_MEDIASTINAL', view: 'anterior', isolate: true, theme: 'cinematic-dark'},
+      {file: 'b2b-05-thyroid-cardiac-neck.png', concept: 'FMA9603', view: 'anterior', isolate: true, theme: 'studio-light'},
     ];
     for (const sc of contextShots) {
       currentPhase = `b2b-ctx-${sc.file}`;
       await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: sc.theme, clearPro: true});
-      await cdp.send('Page.navigate', {url: 'about:blank'});
-      await sleep(80);
-      await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=${sc.concept}&view=${sc.view}&i=${sc.isolate ? 1 : 0}`});
-      await waitForAtlasLoaded(cdp);
-      await sleep(600);
-      if (sc.presetIdx) {
-        await clickEl(cdp, `.layers-panel .layer-presets button:nth-of-type(${sc.presetIdx})`, false);
-        await sleep(250);
-        await clickEl(cdp, 'button[aria-label="Đưa phần đang chọn vào giữa khung nhìn"]', false);
-        await sleep(250);
-        for (let k = 0; k < sc.zooms; k++) { await clickEl(cdp, 'button[aria-label="Phóng to"]', false); await sleep(60); }
-        await sleep(450);
-      } else {
-        await sleep(600);
-      }
+      await openShareConcept(cdp, sc.concept, {keepStorage: true, view: sc.view, isolate: sc.isolate, waitMs: 550});
+      await waitForRafs(cdp, 3);
+      await sleep(350);
       await capturePng(cdp, sc.file);
     }
 
-    // LandmarkStudio (?studio=1) on short-lived dev server
+    // LandmarkStudio (?studio=1) on short-lived dev server (verify dynamic counts VI + EN!)
     currentPhase = '1440-landmark-studio';
     console.log('Starting short-lived vite dev server for LandmarkStudio (?studio=1) on', DEV_URL);
     devProc = spawn(
@@ -1429,8 +1621,22 @@ async function main() {
     );
     await waitForHttp(DEV_URL, 25000);
     await loadApp(cdp, `${DEV_URL}/?studio=1`, {language: 'vi', theme: 'studio-light', baseOrigin: DEV_URL});
-    await sleep(1300);
-    await checkState('1440x900: LandmarkStudio (?studio=1)', 'd1440-05-landmark-studio.png', {skipViLeakCheck: true});
+    await sleep(1100);
+    const studioPhVi = await cdp.eval(`document.querySelector('.landmark-studio-panel input[type="search"]')?.getAttribute('placeholder') || ''`);
+    recordInteraction(
+      '1440x900: LandmarkStudio (VI) dynamic placeholder 3.686 / 2.455',
+      studioPhVi.includes('3.686') && studioPhVi.includes('2.455') && !/(3\.432|2\.234)/.test(studioPhVi),
+      {placeholder: studioPhVi},
+    );
+    await checkState('1440x900: LandmarkStudio (?studio=1 VI)', 'b2c-studio-vi.png', {skipViLeakCheck: true});
+    await loadApp(cdp, `${DEV_URL}/?studio=1`, {language: 'en', theme: 'studio-light', baseOrigin: DEV_URL});
+    await sleep(900);
+    const studioPhEn = await cdp.eval(`document.querySelector('.landmark-studio-panel input[type="search"]')?.getAttribute('placeholder') || ''`);
+    recordInteraction(
+      '1440x900: LandmarkStudio (EN) dynamic placeholder 3,686 / 2,455',
+      studioPhEn.includes('3,686') && studioPhEn.includes('2,455') && !/(3,432|2,234)/.test(studioPhEn),
+      {placeholder: studioPhEn},
+    );
 
     // Final error tally
     const totalErrors =

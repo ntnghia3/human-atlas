@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA9531",
+  "partId": "FJ2438",
+  "system": "cardiac",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Thành của tâm nhĩ trái (đường giữa).",
+    "summaryEn": "Wall of left atrium (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Thành tâm nhĩ trái nằm sau nhất của tim (sát thực quản), nhận máu giàu oxy từ 4 TM phổi.",
+      "en": "Posterior-most cardiac chamber directly anterior to esophagus, receiving four pulmonary veins."
+    },
+    "functionSummary": {
+      "vi": "Tiểu nhĩ trái là nơi dễ hình thành huyết khối khi rung nhĩ mạn tính.",
+      "en": "Left atrial appendage is the most common site of thrombus formation in atrial fibrillation."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7088",
+    "FMA7243"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA9531:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & đặc điểm",
+      "nameEn": "Location & features",
+      "category": "landmark",
+      "summaryVi": "Thành tâm nhĩ trái nằm sau nhất của tim (sát thực quản), nhận máu giàu oxy từ 4 TM phổi.",
+      "summaryEn": "Posterior-most cardiac chamber directly anterior to esophagus, receiving four pulmonary veins.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA9531:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Tiểu nhĩ trái là nơi dễ hình thành huyết khối khi rung nhĩ mạn tính.",
+      "summaryEn": "Left atrial appendage is the most common site of thrombus formation in atrial fibrillation.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Siêu âm tim qua thực quản đánh giá rõ nhất thành sau và tiểu nhĩ trái.",
+      "clinicalPearlEn": "Transesophageal echocardiography offers optimal imaging of left atrium and appendage.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

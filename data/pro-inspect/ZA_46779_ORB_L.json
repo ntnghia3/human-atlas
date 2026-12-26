@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_46779_ORB_L",
+  "partId": "ZA0015",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Cơ vòng mắt trái thuộc hệ cơ (bên trái (+X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.157.",
+    "summaryEn": "Orbital part of left orbicularis oculi (left side (+X)). Attachment data aligned with HMU 2025 p.157."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Bờ trong ổ mắt, dây chằng mi trong và xương lệ.",
+      "en": "Medial orbital margin, medial palpebral ligament, and lacrimal bone.",
+      "sourcePage": 157
+    },
+    "insertion": {
+      "vi": "Da quanh ổ mắt, sụn mi và dây chằng mi ngoài.",
+      "en": "Lateral palpebral raphe and skin surrounding the orbital margin.",
+      "sourcePage": 157
+    },
+    "action": {
+      "vi": "Nhắm chặt hoặc khép nhẹ mí mắt.",
+      "en": "Closes eyelids gently (palpebral) or tightly (orbital); aids tear drainage.",
+      "sourcePage": 157
+    },
+    "innervation": {
+      "vi": "Nhánh thái dương và gò má của thần kinh mặt (TK sọ VII).",
+      "en": "Temporal and zygomatic branches of facial nerve (CN VII).",
+      "sourcePage": 157
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 1. Các cơ mặt",
+    "pages": [
+      157
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_46779_ORB_L:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Bờ trong ổ mắt, dây chằng mi trong và xương lệ.",
+      "summaryEn": "Medial orbital margin, medial palpebral ligament, and lacrimal bone.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_46779_ORB_L:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Da quanh ổ mắt, sụn mi và dây chằng mi ngoài.",
+      "summaryEn": "Lateral palpebral raphe and skin surrounding the orbital margin.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_46779_ORB_L:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Nhắm chặt hoặc khép nhẹ mí mắt. Chi phối: Nhánh thái dương và gò má của thần kinh mặt (TK sọ VII).",
+      "summaryEn": "Closes eyelids gently (palpebral) or tightly (orbital); aids tear drainage. Innervation: Temporal and zygomatic branches of facial nerve (CN VII).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    }
+  ]
+}

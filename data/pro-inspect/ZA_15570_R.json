@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_15570_R",
+  "partId": "ZA0008",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Cơ ngang bụng phải thuộc hệ cơ (bên phải (−X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.170.",
+    "summaryEn": "Right transversus abdominis (right side (−X)). Attachment data aligned with HMU 2025 p.170."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mặt trong 6 sụn sườn dưới, mạc ngực-thắt lưng, mào chậu và 1/3 ngoài dây chằng bẹn.",
+      "en": "Internal surfaces of costal cartilages VII–XII, thoracolumbar fascia, iliac crest, inguinal ligament.",
+      "sourcePage": 170
+    },
+    "insertion": {
+      "vi": "Đường trắng, mào mu và lược xương mu (qua liềm bẹn).",
+      "en": "Linea alba, pubic crest, and pectineal line via conjoint tendon.",
+      "sourcePage": 170
+    },
+    "action": {
+      "vi": "Ép các tạng bụng và làm vững thành bụng.",
+      "en": "Deepest abdominal wall muscle; compresses and stabilizes abdominal viscera.",
+      "sourcePage": 170
+    },
+    "innervation": {
+      "vi": "Thần kinh gian sườn dưới (T7–T11), TK dưới sườn (T12), TK chậu-hạ vị và chậu-bẹn (L1).",
+      "en": "Anterior rami of T7–T12, iliohypogastric, and ilioinguinal nerves.",
+      "sourcePage": 170
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 3. Các cơ thành bụng trước - bên",
+    "pages": [
+      170
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_15570_R:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Mặt trong 6 sụn sườn dưới, mạc ngực-thắt lưng, mào chậu và 1/3 ngoài dây chằng bẹn.",
+      "summaryEn": "Internal surfaces of costal cartilages VII–XII, thoracolumbar fascia, iliac crest, inguinal ligament.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    },
+    {
+      "id": "tx:ZA_15570_R:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Đường trắng, mào mu và lược xương mu (qua liềm bẹn).",
+      "summaryEn": "Linea alba, pubic crest, and pectineal line via conjoint tendon.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    },
+    {
+      "id": "tx:ZA_15570_R:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Ép các tạng bụng và làm vững thành bụng. Chi phối: Thần kinh gian sườn dưới (T7–T11), TK dưới sườn (T12), TK chậu-hạ vị và chậu-bẹn (L1).",
+      "summaryEn": "Deepest abdominal wall muscle; compresses and stabilizes abdominal viscera. Innervation: Anterior rami of T7–T12, iliohypogastric, and ilioinguinal nerves.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    }
+  ]
+}

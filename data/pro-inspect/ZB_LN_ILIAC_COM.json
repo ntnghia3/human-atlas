@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_ILIAC_COM",
+  "partId": "ZB0313",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Chuỗi hạch bạch huyết chậu chung thuộc hệ bạch huyết vùng (đường giữa).",
+    "summaryEn": "Common iliac lymph nodes regional lymphatic station (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Dọc động–tĩnh mạch chậu chung trước đốt sống L4–L5.",
+      "en": "Along common iliac vessels anterior to L4–L5 vertebrae."
+    },
+    "territory": {
+      "vi": "Trạm trung gian gom bạch huyết từ chuỗi chậu ngoài và chậu trong chuyển lên chuỗi cạnh ĐM chủ bụng.",
+      "en": "Intermediate relay receiving external and internal iliac lymph toward para-aortic chains."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_ILIAC_COM:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Trạm trung gian gom bạch huyết từ chuỗi chậu ngoài và chậu trong chuyển lên chuỗi cạnh ĐM chủ bụng.",
+      "summaryEn": "Intermediate relay receiving external and internal iliac lymph toward para-aortic chains.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

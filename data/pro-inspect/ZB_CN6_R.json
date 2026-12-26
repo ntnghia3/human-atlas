@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_CN6_R",
+  "partId": "ZB0004",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh vận nhãn ngoài phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right abducent nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhân vận nhãn ngoài ở cầu não, thoát ra ở rãnh hành–cầu ngay trên tháp hành.",
+      "en": "Abducent nucleus in the dorsal pons; emerges at the pontomedullary junction above the medullary pyramid."
+    },
+    "course": {
+      "vi": "Chạy ra trước qua bể cầu não, xuyên màng cứng vào xoang hang (nằm sát ĐM cảnh trong), qua khe ổ mắt trên.",
+      "en": "Runs anteriorly through the pontine cistern, traverses the cavernous sinus beside the ICA, enters the superior orbital fissure."
+    },
+    "branches": {
+      "vi": "Nhánh vận động đơn độc đến mặt trong cơ thẳng ngoài nhãn cầu.",
+      "en": "Pure somatic motor trunk supplying the lateral rectus extraocular muscle."
+    },
+    "territory": {
+      "vi": "Cơ thẳng ngoài nhãn cầu cùng bên.",
+      "en": "Ipsilateral lateral rectus muscle of the orbit."
+    },
+    "functionSummary": {
+      "vi": "Dạng (liếc ngoài) nhãn cầu cùng bên theo trục đứng.",
+      "en": "Abducts the eyeball laterally."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_SINUS_CAV_L",
+    "ZB_SINUS_CAV_R"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_CN6_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "category": "origin",
+      "summaryVi": "Nhân vận nhãn ngoài ở cầu não, thoát ra ở rãnh hành–cầu ngay trên tháp hành.",
+      "summaryEn": "Abducent nucleus in the dorsal pons; emerges at the pontomedullary junction above the medullary pyramid.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN6_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Chạy ra trước qua bể cầu não, xuyên màng cứng vào xoang hang (nằm sát ĐM cảnh trong), qua khe ổ mắt trên.",
+      "summaryEn": "Runs anteriorly through the pontine cistern, traverses the cavernous sinus beside the ICA, enters the superior orbital fissure.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Do đường đi nội sọ dài, CN VI dễ bị tổn thương khi tăng áp lực nội sọ gây song thị ngang và lác trong.",
+      "clinicalPearlEn": "Its long intracranial course makes CN VI vulnerable in raised intracranial pressure, causing medial strabismus and diplopia.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN6_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh vận động đơn độc đến mặt trong cơ thẳng ngoài nhãn cầu.",
+      "summaryEn": "Pure somatic motor trunk supplying the lateral rectus extraocular muscle.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

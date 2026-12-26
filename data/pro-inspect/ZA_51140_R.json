@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_51140_R",
+  "partId": "ZA0036",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Cơ duỗi các ngón chân ngắn phải thuộc hệ cơ (bên phải (−X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.152.",
+    "summaryEn": "Right extensor digitorum brevis (right side (−X)). Attachment data aligned with HMU 2025 p.152."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mặt trên ngoài phần trước xương gót.",
+      "en": "Dorsal lateral surface of calcaneus and inferior extensor retinaculum.",
+      "sourcePage": 152
+    },
+    "insertion": {
+      "vi": "Gân cơ duỗi các ngón chân dài ở ngón chân II–IV.",
+      "en": "Long extensor tendons of toes II–IV (and base of proximal phalanx I).",
+      "sourcePage": 152
+    },
+    "action": {
+      "vi": "Hỗ trợ duỗi các ngón chân II–IV tại khớp đốt bàn-đốt ngón.",
+      "en": "Assists extension of metatarsophalangeal and IP joints of toes II–IV.",
+      "sourcePage": 152
+    },
+    "innervation": {
+      "vi": "Thần kinh mác sâu (S1–S2).",
+      "en": "Deep fibular (peroneal) nerve (S1–S2).",
+      "sourcePage": 152
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 3: Cơ và mạc của chi dưới",
+    "sectionHeading": "Các cơ ở mu chân",
+    "pages": [
+      152
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_51140_R:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:2671",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "nameLatin": "Extensor brevis digitorum",
+      "category": "origin",
+      "summaryVi": "Mặt trên ngoài phần trước xương gót.",
+      "summaryEn": "Dorsal lateral surface of calcaneus and inferior extensor retinaculum.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.152"
+    },
+    {
+      "id": "tx:ZA_51140_R:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Gân cơ duỗi các ngón chân dài ở ngón chân II–IV.",
+      "summaryEn": "Long extensor tendons of toes II–IV (and base of proximal phalanx I).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.152"
+    },
+    {
+      "id": "tx:ZA_51140_R:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Hỗ trợ duỗi các ngón chân II–IV tại khớp đốt bàn-đốt ngón. Chi phối: Thần kinh mác sâu (S1–S2).",
+      "summaryEn": "Assists extension of metatarsophalangeal and IP joints of toes II–IV. Innervation: Deep fibular (peroneal) nerve (S1–S2).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.152"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_N_FIBULAR_R",
+  "partId": "ZB0040",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh mác chung phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right common fibular nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhánh tận phía ngoài của dây thần kinh ngồi (rễ L4–S2).",
+      "en": "Lateral terminal division of the sciatic nerve (L4–S2)."
+    },
+    "course": {
+      "vi": "Đi sát bờ trong gân nhị đầu đùi, vòng nông quanh cổ xương mác rồi chia TK mác nông và TK mác sâu.",
+      "en": "Follows biceps femoris tendon laterally, winds superficially around the neck of fibula, divides into superficial and deep branches."
+    },
+    "branches": {
+      "vi": "TK mác nông (khu cẳng chân ngoài, mu chân) và TK mác sâu (khu trước, kẽ ngón I–II).",
+      "en": "Superficial fibular nerve (evertors, dorsal foot) and deep fibular nerve (dorsiflexors, first web space)."
+    },
+    "territory": {
+      "vi": "Cơ khu cẳng chân trước và ngoài; da mặt ngoài cẳng chân và mu bàn chân.",
+      "en": "Anterior and lateral leg compartments; skin of lateral leg and dorsum of foot."
+    },
+    "functionSummary": {
+      "vi": "Gấp mu chân (nâng bàn chân), nghiêng ngoài bàn chân và duỗi các ngón chân.",
+      "en": "Ankle dorsiflexion, foot eversion, and toe extension."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_N_SCIATIC_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_N_FIBULAR_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6571",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus fibularis communis",
+      "category": "origin",
+      "summaryVi": "Nhánh tận phía ngoài của dây thần kinh ngồi (rễ L4–S2).",
+      "summaryEn": "Lateral terminal division of the sciatic nerve (L4–S2).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_FIBULAR_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Đi sát bờ trong gân nhị đầu đùi, vòng nông quanh cổ xương mác rồi chia TK mác nông và TK mác sâu.",
+      "summaryEn": "Follows biceps femoris tendon laterally, winds superficially around the neck of fibula, divides into superficial and deep branches.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Dây thần kinh hay bị tổn thương nhất ở chi dưới do nằm nông sát cổ xương mác, gây bàn chân rũ (steppage gait).",
+      "clinicalPearlEn": "Most commonly injured lower limb nerve due to superficial course around the fibular neck, causing foot drop.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_FIBULAR_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "TK mác nông (khu cẳng chân ngoài, mu chân) và TK mác sâu (khu trước, kẽ ngón I–II).",
+      "summaryEn": "Superficial fibular nerve (evertors, dorsal foot) and deep fibular nerve (dorsiflexors, first web space).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

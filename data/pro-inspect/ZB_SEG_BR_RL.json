@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_SEG_BR_RL",
+  "partId": "ZB0123",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Phế quản phân thùy thùy dưới phổi phải thuộc cây phế quản phải (−X).",
+    "summaryEn": "Segmental bronchi of right lower lobe within the right bronchial tree."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Tách từ phế quản thùy đi vào lõi từng phân thùy phế quản–phổi độc lập.",
+      "en": "Branches from the lobar bronchus supplying independent bronchopulmonary segments."
+    },
+    "morphology": {
+      "vi": "Thành có các mảnh sụn trong không đều, cơ trơn Reissessen và niêm mạc biểu mô trụ giả tầng có lông chuyển.",
+      "en": "Irregular hyaline cartilage plates, smooth muscle layer, and ciliated pseudostratified respiratory epithelium."
+    },
+    "bloodSupply": {
+      "vi": "Nuôi dưỡng bởi các động mạch phế quản tách từ ĐM chủ ngực (hoặc ĐM gian sườn sau phải).",
+      "en": "Supplied by bronchial arteries arising from thoracic aorta or right posterior intercostal artery."
+    },
+    "functionSummary": {
+      "vi": "Dẫn khí đến từng đơn vị phẫu thuật–chức năng độc lập (phân thùy phổi).",
+      "en": "Ventilates anatomically and surgically resectable bronchopulmonary segments."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7394"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_SEG_BR_RL:tree",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh thế hệ III",
+      "nameEn": "Tertiary (segmental) division",
+      "category": "branch",
+      "summaryVi": "Mỗi phế quản phân thùy kèm theo 1 nhánh ĐM phổi tạo thành cuống phân thùy độc lập.",
+      "summaryEn": "Each segmental bronchus accompanies a pulmonary artery branch forming a resectable unit.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

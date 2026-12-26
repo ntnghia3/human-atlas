@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_CAUDA_EQUINA",
+  "partId": "ZB0041",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Chùm đuôi ngựa nằm theo trục giải phẫu chuẩn (đường giữa / song phương).",
+    "summaryEn": "Cauda equina oriented to standard anatomical axes (midline / bilateral)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Tập hợp các rễ thần kinh tủy thắt lưng (L2–L5), cùng (S1–S5) và cụt đi xuống dưới nón tủy.",
+      "en": "Bundle of lumbar (L2–L5), sacral (S1–S5), and coccygeal spinal nerve roots descending below the conus medullaris."
+    },
+    "course": {
+      "vi": "Nằm tự do trong bao màng cứng và khoang dưới nhện của ống sống từ khoảng L1–L2 đến cùng S2.",
+      "en": "Courses inferiorly within the dural sac and CSF-filled lumbar cistern from ~L1–L2 to S2."
+    },
+    "branches": {
+      "vi": "Các cặp rễ trước–sau thoát lần lượt qua các lỗ gian đốt sống thắt lưng và lỗ cùng tương ứng.",
+      "en": "Paired anterior/posterior roots exit sequentially through corresponding lumbar and sacral intervertebral foramina."
+    },
+    "territory": {
+      "vi": "Chi dưới, vùng đáy chậu, cơ thắt bàng quang và trực tràng.",
+      "en": "Lower limbs, perineum, and autonomic/sphincter control of bladder and rectum."
+    },
+    "functionSummary": {
+      "vi": "Dẫn truyền vận động–cảm giác chi dưới và kiểm soát tiểu tiện, đại tiện vùng chậu.",
+      "en": "Conveys motor and sensory signals to the lower extremities and pelvic viscera/sphincters."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_SPINAL_DURA",
+    "ZB_N_SCIATIC_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_CAUDA_EQUINA:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6163",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Cauda equina",
+      "category": "origin",
+      "summaryVi": "Tập hợp các rễ thần kinh tủy thắt lưng (L2–L5), cùng (S1–S5) và cụt đi xuống dưới nón tủy.",
+      "summaryEn": "Bundle of lumbar (L2–L5), sacral (S1–S5), and coccygeal spinal nerve roots descending below the conus medullaris.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CAUDA_EQUINA:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Nằm tự do trong bao màng cứng và khoang dưới nhện của ống sống từ khoảng L1–L2 đến cùng S2.",
+      "summaryEn": "Courses inferiorly within the dural sac and CSF-filled lumbar cistern from ~L1–L2 to S2.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Hội chứng chùm đuôi ngựa là cấp cứu ngoại thần kinh: bí tiểu, mất cảm giác vùng yên ngựa và yếu hai chân.",
+      "clinicalPearlEn": "Cauda equina syndrome is a surgical emergency presenting with urinary retention, saddle anesthesia, and bilateral leg weakness.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CAUDA_EQUINA:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Các cặp rễ trước–sau thoát lần lượt qua các lỗ gian đốt sống thắt lưng và lỗ cùng tương ứng.",
+      "summaryEn": "Paired anterior/posterior roots exit sequentially through corresponding lumbar and sacral intervertebral foramina.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

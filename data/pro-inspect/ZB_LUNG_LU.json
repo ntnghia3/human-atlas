@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LUNG_LU",
+  "partId": "ZB0104",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Thùy trên phổi trái thuộc phổi trái (+X).",
+    "summaryEn": "Upper lobe of left lung of the left lung."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phần trước–trên phổi trái, trên khe chếch; có khuyết tim và lưỡi phổi (lingula).",
+      "en": "Anterosuperior portion of left lung above oblique fissure, featuring cardiac notch and lingula."
+    },
+    "morphology": {
+      "vi": "Gồm các phân thùy đỉnh–sau (SI+II), trước (SIII), lưỡi trên (SIV) và lưỡi dưới (SV).",
+      "en": "Contains apicoposterior (SI+II), anterior (SIII), superior lingular (SIV), and inferior lingular (SV) segments."
+    },
+    "bloodSupply": {
+      "vi": "Cấp máu chức năng từ nhánh ĐM phổi (trao đổi khí) và nuôi dưỡng nhu mô từ ĐM phế quản.",
+      "en": "Functional perfusion from pulmonary artery branches; parenchymal supply from bronchial arteries."
+    },
+    "functionSummary": {
+      "vi": "Trao đổi khí; tương ứng hợp nhất thùy trên và thùy giữa bên phải.",
+      "en": "Ventilated by left superior lobar bronchus; lingula is homologous to right middle lobe."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_BRONCH_LU",
+    "ZB_SEG_BR_LU",
+    "FMA7310"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_LUNG_LU:seg",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân thùy phế quản – phổi",
+      "nameEn": "Bronchopulmonary segments",
+      "category": "subpart",
+      "summaryVi": "Gồm các phân thùy đỉnh–sau (SI+II), trước (SIII), lưỡi trên (SIV) và lưỡi dưới (SV).",
+      "summaryEn": "Contains apicoposterior (SI+II), anterior (SIII), superior lingular (SIV), and inferior lingular (SV) segments.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_LUNG_LU:pos",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & ranh giới khe",
+      "nameEn": "Position & fissure boundaries",
+      "category": "landmark",
+      "summaryVi": "Phần trước–trên phổi trái, trên khe chếch; có khuyết tim và lưỡi phổi (lingula).",
+      "summaryEn": "Anterosuperior portion of left lung above oblique fissure, featuring cardiac notch and lingula.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

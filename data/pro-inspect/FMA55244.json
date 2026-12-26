@@ -1,1 +1,60 @@
-{"schemaVersion":1,"conceptId":"FMA55244","system":"connective","inspectArchetype":"muscle_attachment","coverageTier":"subpart_interactive","orientationGuide":{"side":"midline","summaryVi":"Dây chằng thanh âm đỉnh hướng theo trục chuẩn: mặt trước +Z, phía đầu +Y.","summaryEn":"Vocal ligament oriented to standard anatomical axes: anterior +Z, superior +Y."},"relatedConceptIds":["FMA45740","FMA13409","FMA45739","FMA13408","FMA13352","FMA46636"],"details":[{"id":"part:FJ2787","regionCode":1,"partId":"FJ2787","placementStatus":"subpart_mesh","fmaId":"FMA55246","nameVi":"dây chằng thanh âm trái","nameEn":"left vocal ligament","category":"landmark","summaryVi":"Thành phần \"dây chằng thanh âm trái\" thuộc Dây chằng thanh âm (connective).","summaryEn":"Sub-part \"left vocal ligament\" of vocal ligament (connective).","pinLocalPos":[0.00121,1.48236,0.00844],"pinNormal":[0.1423,0.12,0.9898],"relatedConceptIds":[],"sourceRef":"BodyParts3D · TA2"},{"id":"part:FJ2805","regionCode":2,"partId":"FJ2805","placementStatus":"subpart_mesh","fmaId":"FMA55245","nameVi":"dây chằng thanh âm phải","nameEn":"right vocal ligament","category":"landmark","summaryVi":"Thành phần \"dây chằng thanh âm phải\" thuộc Dây chằng thanh âm (connective).","summaryEn":"Sub-part \"right vocal ligament\" of vocal ligament (connective).","pinLocalPos":[-0.00252,1.48239,0.00845],"pinNormal":[-0.2859,0.12,0.9583],"relatedConceptIds":[],"sourceRef":"BodyParts3D · TA2"}]}
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA55244",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "subpart_interactive",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng thanh âm nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Vocal ligament within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Cặp dải đàn hồi căng từ góc sụn giáp tới mỏm thanh âm của hai sụn phễu.",
+      "en": "Paired elastic bands stretching from inner thyroid angle to vocal processes of arytenoids."
+    },
+    "relations": {
+      "vi": "Nằm trong nếp thanh âm thật, giới hạn khe thanh môn.",
+      "en": "Forms the vibrating fibrous core of each true vocal fold bordering the rima glottidis."
+    },
+    "functionSummary": {
+      "vi": "Điều chỉnh độ căng và tần số rung tạo âm thanh (phát âm).",
+      "en": "Vibrates under expiratory airflow to produce phonation."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA55099",
+    "FMA55109"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA55244:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1661",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Ligamentum vocale",
+      "category": "landmark",
+      "summaryVi": "Cặp dải đàn hồi căng từ góc sụn giáp tới mỏm thanh âm của hai sụn phễu.",
+      "summaryEn": "Paired elastic bands stretching from inner thyroid angle to vocal processes of arytenoids.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA55244:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Nằm trong nếp thanh âm thật, giới hạn khe thanh môn.",
+      "summaryEn": "Forms the vibrating fibrous core of each true vocal fold bordering the rima glottidis.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Độ căng dây chằng thanh âm được tinh chỉnh bởi cơ nhẫn–giáp và cơ giáp–phễu.",
+      "clinicalPearlEn": "Tension modulated by cricothyroid and thyroarytenoid/vocalis muscles.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_N_FEMORAL_R",
+  "partId": "ZB0032",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh đùi phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right femoral nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhánh lớn nhất của đám rối thắt lưng, từ ngành sau các rễ L2–L4.",
+      "en": "Largest branch of the lumbar plexus, formed by posterior divisions of L2–L4 anterior rami."
+    },
+    "course": {
+      "vi": "Chui qua bờ ngoài cơ thắt lưng lớn, đi dưới dây chằng bẹn (ngoài ĐM đùi) vào tam giác đùi (Scarpa).",
+      "en": "Emerges lateral to psoas major, descends under inguinal ligament lateral to femoral artery into femoral triangle."
+    },
+    "branches": {
+      "vi": "Nhánh cơ tứ đầu đùi, cơ may, cơ lược, TK bì đùi trước và TK hiển (cảm giác đến bờ trong bàn chân).",
+      "en": "Muscular branches (quadriceps, sartorius, pectineus), anterior femoral cutaneous, and saphenous nerve."
+    },
+    "territory": {
+      "vi": "Cơ khu đùi trước và da mặt trước đùi, mặt trong cẳng chân–bàn chân (qua TK hiển).",
+      "en": "Anterior thigh muscles and skin of anterior thigh plus medial leg/foot via saphenous nerve."
+    },
+    "functionSummary": {
+      "vi": "Gấp háng và duỗi khớp gối (chi phối chính phản xạ gân bánh chè L2–L4).",
+      "en": "Hip flexion and knee extension; mediates the L2–L4 patellar tendon reflex."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA24474"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_N_FEMORAL_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6522",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus femoralis",
+      "category": "origin",
+      "summaryVi": "Nhánh lớn nhất của đám rối thắt lưng, từ ngành sau các rễ L2–L4.",
+      "summaryEn": "Largest branch of the lumbar plexus, formed by posterior divisions of L2–L4 anterior rami.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_FEMORAL_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Chui qua bờ ngoài cơ thắt lưng lớn, đi dưới dây chằng bẹn (ngoài ĐM đùi) vào tam giác đùi (Scarpa).",
+      "summaryEn": "Emerges lateral to psoas major, descends under inguinal ligament lateral to femoral artery into femoral triangle.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Mốc gây tê TK đùi trong tam giác Scarpa tuân theo quy tắc “NAVEL” (TK nằm ngoài cùng so với ĐM và TM đùi).",
+      "clinicalPearlEn": "In the femoral triangle, the femoral nerve lies immediately lateral to the femoral artery (outside the femoral sheath).",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_FEMORAL_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh cơ tứ đầu đùi, cơ may, cơ lược, TK bì đùi trước và TK hiển (cảm giác đến bờ trong bàn chân).",
+      "summaryEn": "Muscular branches (quadriceps, sartorius, pectineus), anterior femoral cutaneous, and saphenous nerve.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

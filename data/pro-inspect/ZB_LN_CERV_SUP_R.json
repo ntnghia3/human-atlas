@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_CERV_SUP_R",
+  "partId": "ZB0304",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Chuỗi hạch bạch huyết cổ nông phải thuộc hệ bạch huyết vùng (phải −X).",
+    "summaryEn": "Right superficial cervical lymph nodes regional lymphatic station (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm nông dọc tĩnh mạch cảnh ngoài và mặt ngoài cơ ức–đòn–chũm.",
+      "en": "Superficial along external jugular vein and outer aspect of sternocleidomastoid."
+    },
+    "territory": {
+      "vi": "Nhận bạch huyết từ da vùng cổ bên, loa tai sau, tuyến mang tai rồi đổ vào chuỗi hạch cổ sâu.",
+      "en": "Drains lateral neck skin, posterior auricle, and parotid region toward deep cervical nodes."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_CERV_SUP_R:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Nhận bạch huyết từ da vùng cổ bên, loa tai sau, tuyến mang tai rồi đổ vào chuỗi hạch cổ sâu.",
+      "summaryEn": "Drains lateral neck skin, posterior auricle, and parotid region toward deep cervical nodes.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

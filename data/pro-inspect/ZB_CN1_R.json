@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_CN1_R",
+  "partId": "ZB0002",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh khứu giác phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right olfactory nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Tế bào khứu giác ở niêm mạc vùng khứu (trần ổ mũi); các sợi hợp thành hành khứu (CN I).",
+      "en": "Olfactory receptor neurons in the superior nasal mucosa; axons synapse in the olfactory bulb (CN I)."
+    },
+    "course": {
+      "vi": "Đi xuyên qua mảnh sàng xương sàng vào hố sọ trước, chạy trên rãnh khứu đến dải khứu.",
+      "en": "Ascends through the cribriform plate of ethmoid bone into the anterior cranial fossa along the olfactory groove."
+    },
+    "branches": {
+      "vi": "Hành khứu, dải khứu và các vân khứu trong, giữa, ngoài dẫn tới vỏ não khứu giác.",
+      "en": "Olfactory bulb, tract, and medial, intermediate, and lateral striae projecting to primary olfactory cortex."
+    },
+    "territory": {
+      "vi": "Cảm giác khứu giác đặc hiệu từ niêm mạc trần ổ mũi và phần trên vách mũi.",
+      "en": "Special sensory innervation (smell) from the olfactory mucosa of the nasal cavity roof."
+    },
+    "functionSummary": {
+      "vi": "Dẫn truyền cảm giác khứu giác (ngửi) — dây thần kinh sọ duy nhất không qua đồi thị trước vỏ não.",
+      "en": "Transmits olfaction directly to cortical olfactory areas without a primary thalamic relay."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA50801"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_CN1_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6181",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus olfactorius",
+      "category": "origin",
+      "summaryVi": "Tế bào khứu giác ở niêm mạc vùng khứu (trần ổ mũi); các sợi hợp thành hành khứu (CN I).",
+      "summaryEn": "Olfactory receptor neurons in the superior nasal mucosa; axons synapse in the olfactory bulb (CN I).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN1_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Đi xuyên qua mảnh sàng xương sàng vào hố sọ trước, chạy trên rãnh khứu đến dải khứu.",
+      "summaryEn": "Ascends through the cribriform plate of ethmoid bone into the anterior cranial fossa along the olfactory groove.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Gãy tầng trước nền sọ có thể làm rách sợi CN I gây mất mùi (anosmia) và rò dịch não tủy qua mũi.",
+      "clinicalPearlEn": "Anterior skull base fractures may shear olfactory fila, causing anosmia and CSF rhinorrhea.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN1_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Hành khứu, dải khứu và các vân khứu trong, giữa, ngoài dẫn tới vỏ não khứu giác.",
+      "summaryEn": "Olfactory bulb, tract, and medial, intermediate, and lateral striae projecting to primary olfactory cortex.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

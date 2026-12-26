@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LARYNGOPHARYNX",
+  "partId": "ZB0108",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Thanh hầu (hầu thanh quản) nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Laryngopharynx within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phía sau thanh quản, từ bờ trên nắp thanh môn đến bờ dưới sụn nhẫn (C6).",
+      "en": "Posterior to larynx, from superior epiglottis margin to inferior border of cricoid cartilage (C6)."
+    },
+    "relations": {
+      "vi": "Liên tiếp thực quản ở C6; hai bên có ngách lê (xoang lê) nơi hay mắc dị vật.",
+      "en": "Continues into esophagus at C6; flanked bilaterally by piriform recesses."
+    },
+    "functionSummary": {
+      "vi": "Dẫn thức ăn từ hầu xuống thực quản đồng thời tránh đường vào thanh quản khi nuốt.",
+      "en": "Channels food bolus toward esophagus around the laryngeal inlet."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_OROPHARYNX",
+    "FMA9615",
+    "FMA55130"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_LARYNGOPHARYNX:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:2879",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Pars laryngea pharyngis",
+      "category": "landmark",
+      "summaryVi": "Phía sau thanh quản, từ bờ trên nắp thanh môn đến bờ dưới sụn nhẫn (C6).",
+      "summaryEn": "Posterior to larynx, from superior epiglottis margin to inferior border of cricoid cartilage (C6).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_LARYNGOPHARYNX:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Liên tiếp thực quản ở C6; hai bên có ngách lê (xoang lê) nơi hay mắc dị vật.",
+      "summaryEn": "Continues into esophagus at C6; flanked bilaterally by piriform recesses.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Ngách lê là vị trí điển hình bị mắc xương cá và là nơi dễ tổn thương nhánh trong TK thanh quản trên.",
+      "clinicalPearlEn": "Piriform recess is a classic foreign-body impaction site adjacent to the internal laryngeal nerve.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

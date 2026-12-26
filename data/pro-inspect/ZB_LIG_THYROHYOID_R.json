@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LIG_THYROHYOID_R",
+  "partId": "ZB0133",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây chằng giáp – móng bên phải nằm ở đường thở trên (phải −X).",
+    "summaryEn": "Right lateral thyrohyoid ligament within the upper airway (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Dây sợi nối đỉnh sừng trên sụn giáp phải với đầu sừng lớn xương móng phải.",
+      "en": "Fibrous cord linking tip of right superior thyroid horn to greater horn of hyoid."
+    },
+    "relations": {
+      "vi": "Thường chứa một hạt sụn nhỏ (sụn thóc — cartilago triticea).",
+      "en": "Frequently contains a small elastic triticeal cartilage nodule."
+    },
+    "functionSummary": {
+      "vi": "Ổn định cạnh bên phức hợp treo sụn giáp – xương móng phải.",
+      "en": "Stabilizes the lateral laryngeal suspension complex on the right side."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA55132"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_LIG_THYROHYOID_R:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1653",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Ligamentum thyreohyoideum laterale",
+      "category": "landmark",
+      "summaryVi": "Dây sợi nối đỉnh sừng trên sụn giáp phải với đầu sừng lớn xương móng phải.",
+      "summaryEn": "Fibrous cord linking tip of right superior thyroid horn to greater horn of hyoid.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_LIG_THYROHYOID_R:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Thường chứa một hạt sụn nhỏ (sụn thóc — cartilago triticea).",
+      "summaryEn": "Frequently contains a small elastic triticeal cartilage nodule.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

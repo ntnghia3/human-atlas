@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_44631_L",
+  "partId": "ZA0149",
+  "system": "connective",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Sụn chêm ngoài trái — cấu trúc dây chằng/sụn chêm giữ vững khớp (bên trái (+X)).",
+    "summaryEn": "Left lateral meniscus stabilizing ligament/meniscus (left side (+X))."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Sụn sợi hình chữ O (tròn gần kín) trên mâm chày ngoài, không dính dây chằng bên mác.",
+      "en": "More circular (O-shaped) fibrocartilage on lateral tibial plateau, free from LCL."
+    },
+    "origin": {
+      "vi": "Sừng trước bám phía trước gò gian lồi cầu ngoài.",
+      "en": "Anterior horn attaches near anterior intercondylar eminence."
+    },
+    "insertion": {
+      "vi": "Sừng sau bám ngay sau gò gian lồi cầu trong/ngoài.",
+      "en": "Posterior horn attaches behind intercondylar eminence."
+    },
+    "functionSummary": {
+      "vi": "Giảm xóc, phân phối tải trọng vùng ngoài khớp gối và hỗ trợ lăn–trượt lồi cầu.",
+      "en": "Load transmission, shock absorption, and dynamic stabilization of lateral knee compartment."
+    },
+    "relations": {
+      "vi": "Di động hơn sụn chêm trong nhờ gân cơ khoeo tách rời với LCL.",
+      "en": "More mobile than medial meniscus, separated from LCL by popliteus tendon."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA9660",
+    "FMA44620"
+  ],
+  "details": [
+    {
+      "id": "tx:ZA_44631_L:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1885",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Meniscus lateralis",
+      "category": "origin",
+      "summaryVi": "Sừng trước bám phía trước gò gian lồi cầu ngoài.",
+      "summaryEn": "Anterior horn attaches near anterior intercondylar eminence.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44631_L:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Sừng sau bám ngay sau gò gian lồi cầu trong/ngoài.",
+      "summaryEn": "Posterior horn attaches behind intercondylar eminence.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44631_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Giảm xóc, phân phối tải trọng vùng ngoài khớp gối và hỗ trợ lăn–trượt lồi cầu.",
+      "summaryEn": "Load transmission, shock absorption, and dynamic stabilization of lateral knee compartment.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Di động hơn sụn chêm trong nhờ gân cơ khoeo tách rời với LCL.",
+      "clinicalPearlEn": "More mobile than medial meniscus, separated from LCL by popliteus tendon.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

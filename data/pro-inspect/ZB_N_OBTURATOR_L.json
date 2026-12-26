@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_N_OBTURATOR_L",
+  "partId": "ZB0033",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Dây thần kinh bịt trái nằm theo trục giải phẫu chuẩn (bên trái +X).",
+    "summaryEn": "Left obturator nerve oriented to standard anatomical axes (left +X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Ngành trước các rễ L2–L4 của đám rối thắt lưng.",
+      "en": "Formed by anterior divisions of L2–L4 anterior rami of the lumbar plexus."
+    },
+    "course": {
+      "vi": "Chạy dọc thành bên chậu hông bé, chui qua ống bịt cùng bó mạch bịt xuống khu đùi trong.",
+      "en": "Descends along lateral pelvic wall, exits through the obturator canal into the medial compartment of the thigh."
+    },
+    "branches": {
+      "vi": "Nhánh trước (cơ khép dài, ngắn, thon, bì đùi trong) và nhánh sau (cơ bịt ngoài, khép lớn).",
+      "en": "Anterior division (adductor longus/brevis, gracilis, sensory) and posterior division (obturator externus, adductor magnus)."
+    },
+    "territory": {
+      "vi": "Nhóm cơ khép đùi và vùng da nhỏ mặt trong đùi dưới.",
+      "en": "Medial (adductor) compartment of the thigh and a small cutaneous patch over the distal medial thigh."
+    },
+    "functionSummary": {
+      "vi": "Khép đùi và tham gia xoay ngoài khớp háng (cơ bịt ngoài).",
+      "en": "Thigh adduction and lateral rotation via obturator externus."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA22327"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_N_OBTURATOR_L:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6532",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus obturatorius",
+      "category": "origin",
+      "summaryVi": "Ngành trước các rễ L2–L4 của đám rối thắt lưng.",
+      "summaryEn": "Formed by anterior divisions of L2–L4 anterior rami of the lumbar plexus.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_OBTURATOR_L:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Chạy dọc thành bên chậu hông bé, chui qua ống bịt cùng bó mạch bịt xuống khu đùi trong.",
+      "summaryEn": "Descends along lateral pelvic wall, exits through the obturator canal into the medial compartment of the thigh.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Có thể bị kích thích gây đau lan mặt trong gối (dấu hiệu Howship–Romberg) trong thoát vị bịt.",
+      "clinicalPearlEn": "Compression in the obturator canal (e.g., obturator hernia) causes medial knee pain (Howship–Romberg sign).",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_OBTURATOR_L:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh trước (cơ khép dài, ngắn, thon, bì đùi trong) và nhánh sau (cơ bịt ngoài, khép lớn).",
+      "summaryEn": "Anterior division (adductor longus/brevis, gracilis, sensory) and posterior division (obturator externus, adductor magnus).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

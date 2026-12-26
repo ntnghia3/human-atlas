@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA55246",
+  "partId": "FJ2787",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Dây chằng thanh âm trái nằm ở đường thở trên (trái +X).",
+    "summaryEn": "Left vocal ligament within the upper airway (left)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Căng từ mặt trong góc sụn giáp tới mỏm thanh âm sụn phễu trái.",
+      "en": "Extends from thyroid angle to vocal process of left arytenoid cartilage."
+    },
+    "relations": {
+      "vi": "Cốt lõi đàn hồi của dây thanh âm thật trái.",
+      "en": "Elastic fibrous core of the left true vocal fold."
+    },
+    "functionSummary": {
+      "vi": "Tạo rung động phát âm và khép bảo vệ đường thở.",
+      "en": "Essential for phonation and airway protection."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA55244"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA55246:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1661",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Ligamentum vocale",
+      "category": "landmark",
+      "summaryVi": "Căng từ mặt trong góc sụn giáp tới mỏm thanh âm sụn phễu trái.",
+      "summaryEn": "Extends from thyroid angle to vocal process of left arytenoid cartilage.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA55246:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Cốt lõi đàn hồi của dây thanh âm thật trái.",
+      "summaryEn": "Elastic fibrous core of the left true vocal fold.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

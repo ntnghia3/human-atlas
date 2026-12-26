@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA7240",
+  "partId": "FJ2436",
+  "system": "cardiac",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Lá vách của van ba lá (đường giữa).",
+    "summaryEn": "Septal leaflet of tricuspid valve (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Lá vách van ba lá bám vào vách liên thất, nằm giữa tâm nhĩ phải và tâm thất phải.",
+      "en": "Septal cusp of tricuspid valve anchoring near the membranous interventricular septum."
+    },
+    "functionSummary": {
+      "vi": "Đóng kín lỗ nhĩ–thất phải trong thì tâm thu thất phải; sát nút nhĩ–thất (tam giác Koch).",
+      "en": "Prevents right ventricular systolic regurgitation; directly borders the triangle of Koch and AV node."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7088",
+    "FMA9457"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA7240:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & đặc điểm",
+      "nameEn": "Location & features",
+      "category": "landmark",
+      "summaryVi": "Lá vách van ba lá bám vào vách liên thất, nằm giữa tâm nhĩ phải và tâm thất phải.",
+      "summaryEn": "Septal cusp of tricuspid valve anchoring near the membranous interventricular septum.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA7240:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Đóng kín lỗ nhĩ–thất phải trong thì tâm thu thất phải; sát nút nhĩ–thất (tam giác Koch).",
+      "summaryEn": "Prevents right ventricular systolic regurgitation; directly borders the triangle of Koch and AV node.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Mốc giải phẫu quan trọng khi phẫu thuật van ba lá để tránh gây block nhĩ–thất hoàn toàn.",
+      "clinicalPearlEn": "Surgeons avoid deep sutures near the septal base to protect the AV node and bundle of His.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

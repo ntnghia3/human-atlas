@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA76816",
+  "partId": "ZA0103",
+  "system": "connective",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng vàng — cấu trúc dây chằng/sụn chêm giữ vững khớp (vùng đường giữa).",
+    "summaryEn": "Ligamentum flavum stabilizing ligament/meniscus (midline region)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Các lá dây chằng đàn hồi màu vàng căng giữa hai bản đốt sống liên tiếp (từ C2–S1).",
+      "en": "Paired yellow elastic bands bridging adjacent vertebral laminae (C2–S1)."
+    },
+    "origin": {
+      "vi": "Bờ dưới mặt trước bản đốt sống trên.",
+      "en": "Anterior inferior surface of superior lamina."
+    },
+    "insertion": {
+      "vi": "Bờ trên mặt sau bản đốt sống dưới.",
+      "en": "Posterior superior surface of inferior lamina."
+    },
+    "functionSummary": {
+      "vi": "Bảo vệ mặt sau tủy sống, duy trì độ cong sinh lý và hỗ trợ dựng thẳng lưng khi đứng.",
+      "en": "Forms posterior canal wall, preserves lordosis, and assists elastic recoil from flexion."
+    },
+    "relations": {
+      "vi": "Phì đại dây chằng vàng là nguyên nhân thường gặp gây hẹp ống sống thắt lưng ở người lớn tuổi.",
+      "en": "Hypertrophy/buckling contributes to lumbar spinal stenosis in older adults."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:FMA76816:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "category": "origin",
+      "summaryVi": "Bờ dưới mặt trước bản đốt sống trên.",
+      "summaryEn": "Anterior inferior surface of superior lamina.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA76816:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Bờ trên mặt sau bản đốt sống dưới.",
+      "summaryEn": "Posterior superior surface of inferior lamina.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA76816:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Bảo vệ mặt sau tủy sống, duy trì độ cong sinh lý và hỗ trợ dựng thẳng lưng khi đứng.",
+      "summaryEn": "Forms posterior canal wall, preserves lordosis, and assists elastic recoil from flexion.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Phì đại dây chằng vàng là nguyên nhân thường gặp gây hẹp ống sống thắt lưng ở người lớn tuổi.",
+      "clinicalPearlEn": "Hypertrophy/buckling contributes to lumbar spinal stenosis in older adults.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

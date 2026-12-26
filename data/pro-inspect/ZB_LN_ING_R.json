@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_ING_R",
+  "partId": "ZB0315",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Chuỗi hạch bạch huyết bẹn phải thuộc hệ bạch huyết vùng (phải −X).",
+    "summaryEn": "Right inguinal lymph nodes regional lymphatic station (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm dưới dây chằng bẹn trong tam giác đùi (gồm nhóm nông và nhóm sâu cạnh TM đùi).",
+      "en": "Below the inguinal ligament in the femoral triangle (superficial and deep groups)."
+    },
+    "territory": {
+      "vi": "Dẫn lưu chi dưới, tầng sinh môn, bìu/âm hộ, hậu môn dưới đường lược và thành bụng dưới rốn.",
+      "en": "Drains lower limb, perineum, scrotum/vulva, distal anal canal, and infraumbilical wall."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_ING_R:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Dẫn lưu chi dưới, tầng sinh môn, bìu/âm hộ, hậu môn dưới đường lược và thành bụng dưới rốn.",
+      "summaryEn": "Drains lower limb, perineum, scrotum/vulva, distal anal canal, and infraumbilical wall.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

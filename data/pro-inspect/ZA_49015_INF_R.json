@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_49015_INF_R",
+  "partId": "ZA0034",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Cơ chân bướm ngoài phải thuộc hệ cơ (bên phải (−X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.160.",
+    "summaryEn": "Inferior head of right lateral pterygoid (right side (−X)). Attachment data aligned with HMU 2025 p.160."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mặt dưới cánh lớn xương bướm và mặt ngoài mảnh chân bướm ngoài.",
+      "en": "Greater wing of sphenoid and lateral surface of lateral pterygoid plate.",
+      "sourcePage": 160
+    },
+    "insertion": {
+      "vi": "Hố chân bướm cổ lồi cầu xương hàm dưới và đĩa khớp thái dương-hàm.",
+      "en": "Pterygoid fovea of mandibular neck and TMJ articular disc/capsule.",
+      "sourcePage": 160
+    },
+    "action": {
+      "vi": "Đưa xương hàm dưới ra trước, hạ hàm khi mở miệng và xoay hàm sang bên.",
+      "en": "Depresses mandible (opens mouth), protrudes jaw, side-to-side chewing.",
+      "sourcePage": 160
+    },
+    "innervation": {
+      "vi": "Nhánh cơ chân bướm ngoài của thần kinh hàm dưới (TK V3).",
+      "en": "Lateral pterygoid branch of mandibular nerve (CN V3).",
+      "sourcePage": 160
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Các cơ nhai",
+    "pages": [
+      160
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_49015_INF_R:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Mặt dưới cánh lớn xương bướm và mặt ngoài mảnh chân bướm ngoài.",
+      "summaryEn": "Greater wing of sphenoid and lateral surface of lateral pterygoid plate.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:ZA_49015_INF_R:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Hố chân bướm cổ lồi cầu xương hàm dưới và đĩa khớp thái dương-hàm.",
+      "summaryEn": "Pterygoid fovea of mandibular neck and TMJ articular disc/capsule.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:ZA_49015_INF_R:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Đưa xương hàm dưới ra trước, hạ hàm khi mở miệng và xoay hàm sang bên. Chi phối: Nhánh cơ chân bướm ngoài của thần kinh hàm dưới (TK V3).",
+      "summaryEn": "Depresses mandible (opens mouth), protrudes jaw, side-to-side chewing. Innervation: Lateral pterygoid branch of mandibular nerve (CN V3).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    }
+  ]
+}

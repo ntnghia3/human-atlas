@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_AX_R",
+  "partId": "ZB0307",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Chuỗi hạch bạch huyết nách phải thuộc hệ bạch huyết vùng (phải −X).",
+    "summaryEn": "Right axillary lymph nodes regional lymphatic station (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Tập trung trong hố nách quanh tĩnh mạch nách, gồm 5 nhóm (trước, sau, ngoài, trung tâm, đỉnh).",
+      "en": "Embedded in axillary fat around axillary vein in five groups (anterior, posterior, lateral, central, apical)."
+    },
+    "territory": {
+      "vi": "Dẫn lưu toàn bộ chi trên, thành ngực–bụng trên rốn và khoảng 75% bạch huyết tuyến vú.",
+      "en": "Drains entire upper limb, upper trunk wall, and ~75% of mammary gland lymph."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_AX_R:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Dẫn lưu toàn bộ chi trên, thành ngực–bụng trên rốn và khoảng 75% bạch huyết tuyến vú.",
+      "summaryEn": "Drains entire upper limb, upper trunk wall, and ~75% of mammary gland lymph.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Là vị trí di căn hạch vùng quan trọng nhất trong phân giai đoạn ung thư vú.",
+      "clinicalPearlEn": "Primary regional staging basin for breast carcinoma metastasis.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_SUPRASPIN_LIG",
+  "partId": "ZA0104",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng trên gai — cấu trúc dây chằng/sụn chêm giữ vững khớp (vùng đường giữa).",
+    "summaryEn": "Supraspinous ligament stabilizing ligament/meniscus (midline region)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Chạy dọc đỉnh các mỏm gai đốt sống từ C7 xuống mào cùng giữa (liên tiếp dây chằng gáy ở cổ).",
+      "en": "Spans tips of spinous processes from C7 to median sacral crest (continues as nuchal ligament)."
+    },
+    "origin": {
+      "vi": "Đỉnh mỏm gai C7 và các đốt sống ngực–thắt lưng.",
+      "en": "Spinous process apices C7–L5."
+    },
+    "insertion": {
+      "vi": "Mào xương cùng giữa.",
+      "en": "Median sacral crest."
+    },
+    "functionSummary": {
+      "vi": "Hạn chế gập cột sống quá mức cùng với dây chằng gian gai.",
+      "en": "Checks excessive vertebral flexion along the posterior tension band."
+    },
+    "relations": {
+      "vi": "Kim chọc dò tủy sống đi xuyên qua da → dây chằng trên gai → gian gai → dây chằng vàng."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZA_SUPRASPIN_LIG:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1677",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Ligamentum supraspinale",
+      "category": "origin",
+      "summaryVi": "Đỉnh mỏm gai C7 và các đốt sống ngực–thắt lưng.",
+      "summaryEn": "Spinous process apices C7–L5.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_SUPRASPIN_LIG:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Mào xương cùng giữa.",
+      "summaryEn": "Median sacral crest.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_SUPRASPIN_LIG:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Hạn chế gập cột sống quá mức cùng với dây chằng gian gai.",
+      "summaryEn": "Checks excessive vertebral flexion along the posterior tension band.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Kim chọc dò tủy sống đi xuyên qua da → dây chằng trên gai → gian gai → dây chằng vàng.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

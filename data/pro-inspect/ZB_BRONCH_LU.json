@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_BRONCH_LU",
+  "partId": "ZB0114",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Phế quản thùy trên phổi trái thuộc cây phế quản trái (+X).",
+    "summaryEn": "Left superior lobar bronchus within the left bronchial tree."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Tách trực tiếp từ phế quản chính trong vùng rốn phổi và đi vào thùy tương ứng.",
+      "en": "Branches from the main bronchus at the hilum into its corresponding lung lobe."
+    },
+    "morphology": {
+      "vi": "Thành có các mảnh sụn trong không đều, cơ trơn Reissessen và niêm mạc biểu mô trụ giả tầng có lông chuyển.",
+      "en": "Irregular hyaline cartilage plates, smooth muscle layer, and ciliated pseudostratified respiratory epithelium."
+    },
+    "bloodSupply": {
+      "vi": "Nuôi dưỡng bởi các động mạch phế quản tách từ ĐM chủ ngực (hoặc ĐM gian sườn sau phải).",
+      "en": "Supplied by bronchial arteries arising from thoracic aorta or right posterior intercostal artery."
+    },
+    "functionSummary": {
+      "vi": "Dẫn và phân phối khí từ phế quản chính vào từng thùy phổi.",
+      "en": "Conducts inspired/expired air between main bronchus and lobe."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7394"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_BRONCH_LU:tree",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:3253",
+      "nameVi": "Phân nhánh thế hệ II",
+      "nameEn": "Secondary (lobar) division",
+      "nameLatin": "Bronchus lobaris superior sinister",
+      "category": "branch",
+      "summaryVi": "Mỗi phổi phải có 3 phế quản thùy; phổi trái có 2 phế quản thùy.",
+      "summaryEn": "Right lung has 3 lobar bronchi; left lung has 2 lobar bronchi.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

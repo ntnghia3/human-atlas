@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_COCHLEA_L",
+  "partId": "ZB0209",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Ốc tai trái thuộc cơ quan thính giác – thăng bằng bên trái (+X).",
+    "summaryEn": "Left cochlea of the left auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm ở phía trước–trong mê đạo xương trong phần đá xương thái dương.",
+      "en": "Anterior-medial part of the bony labyrinth inside the petrous temporal bone."
+    },
+    "morphology": {
+      "vi": "Xoắn khoảng 2,5–2,75 vòng quanh trụ ốc tai (modiolus), gồm 3 thang: tiền đình, giữa (ống ốc tai) và nhĩ.",
+      "en": "Coils ~2.5–2.75 turns around the modiolus, enclosing scala vestibuli, scala media, and scala tympani."
+    },
+    "functionSummary": {
+      "vi": "Chuyển đổi năng lượng cơ học của sóng âm thành xung thần kinh thính giác (cơ quan Corti) gửi theo CN VIII.",
+      "en": "Transduces fluid sound waves into cochlear neural impulses via hair cells in the organ of Corti."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_VESTIBULE_L",
+    "ZB_CN8_L",
+    "ZB_STAPES_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_COCHLEA_L:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6964",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Cochlea",
+      "category": "landmark",
+      "summaryVi": "Xoắn khoảng 2,5–2,75 vòng quanh trụ ốc tai (modiolus), gồm 3 thang: tiền đình, giữa (ống ốc tai) và nhĩ.",
+      "summaryEn": "Coils ~2.5–2.75 turns around the modiolus, enclosing scala vestibuli, scala media, and scala tympani.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_COCHLEA_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Chuyển đổi năng lượng cơ học của sóng âm thành xung thần kinh thính giác (cơ quan Corti) gửi theo CN VIII.",
+      "summaryEn": "Transduces fluid sound waves into cochlear neural impulses via hair cells in the organ of Corti.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Cơ quan tiếp âm phân tần (tonotopic): đáy ốc tai nghe âm cao, đỉnh ốc tai nghe âm trầm.",
+      "clinicalPearlEn": "Tonotopic organization: base encodes high frequencies while apex encodes low frequencies.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

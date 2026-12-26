@@ -196,7 +196,13 @@ export default function DetailInspectPanel({
       : data.details.some(d => Boolean(d.partId) && d.placementStatus !== 'unplaced')
         ? 'subpart_interactive'
         : 'textbook_structured');
-  const tierLabel = t(`proInspect.tier.${coverageTier}` as MessageKey);
+  const tierLabel =
+    coverageTier === 'textbook_structured' && data.hmu2025Ref
+      ? t('proInspect.tier.hmu2025_structured')
+      : t(`proInspect.tier.${coverageTier}` as MessageKey);
+  const factsHeadingLabel = data.hmu2025Ref
+    ? t('proInspect.factsHeadingHmu')
+    : t('proInspect.factsHeading');
 
   const categoryLabel = (category: DetailCategory): string =>
     t(`proInspect.category.${category}` as MessageKey);
@@ -516,9 +522,9 @@ export default function DetailInspectPanel({
             </button>
           )}
           {(factEntries.length > 0 || (data.inspectArchetype === 'muscle_attachment' && attachmentBoneIds.length > 0)) && (
-            <section className="pro-facts-card" aria-label={t('proInspect.factsHeading')}>
+            <section className="pro-facts-card" aria-label={factsHeadingLabel}>
               <div className="pro-facts-head">
-                <span>{t('proInspect.factsHeading')}</span>
+                <span>{factsHeadingLabel}</span>
                 {data.hmu2025Ref?.pages?.length ? (
                   <span className="pro-facts-page">
                     HMU 2025 · {t('proInspect.pageShort', {page: data.hmu2025Ref.pages[0]})}

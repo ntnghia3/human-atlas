@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_BRACH_PLEX_R",
+  "partId": "ZB0018",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Đám rối cánh tay phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right brachial plexus oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhánh trước các dây thần kinh tủy sống cổ C5–C8 và ngực T1.",
+      "en": "Anterior rami of spinal nerves C5, C6, C7, C8, and T1."
+    },
+    "course": {
+      "vi": "Qua khe giữa cơ bậc thang trước và giữa, đi dưới xương đòn vào hố nách tạo 3 thân, 6 ngành và 3 bó.",
+      "en": "Passes between anterior and middle scalene muscles, travels beneath the clavicle into axilla (roots, trunks, divisions, cords)."
+    },
+    "branches": {
+      "vi": "5 dây tận lớn: nách, cơ bì, giữa, trụ, quay cùng các nhánh bên (ngực dài, lưng vai, trên vai, ngực–lưng).",
+      "en": "Five terminal nerves (axillary, musculocutaneous, median, ulnar, radial) plus collateral trunk/cord branches."
+    },
+    "territory": {
+      "vi": "Toàn bộ vận động và phần lớn cảm giác của chi trên và đai vai.",
+      "en": "Motor and major sensory innervation of the pectoral girdle and entire upper limb."
+    },
+    "functionSummary": {
+      "vi": "Trạm phân phối thần kinh vận động–cảm giác cho toàn bộ chi trên.",
+      "en": "Principal somatic nerve network distributing motor and sensory fibers to the upper extremity."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_N_MEDIAN_L",
+    "ZB_N_ULNAR_L",
+    "ZB_N_RADIAL_L",
+    "ZB_N_AXILLARY_L",
+    "ZB_N_MUSCULOCUT_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_BRACH_PLEX_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6395",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "PLEXUS BRACHIALIS",
+      "category": "origin",
+      "summaryVi": "Nhánh trước các dây thần kinh tủy sống cổ C5–C8 và ngực T1.",
+      "summaryEn": "Anterior rami of spinal nerves C5, C6, C7, C8, and T1.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_BRACH_PLEX_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Qua khe giữa cơ bậc thang trước và giữa, đi dưới xương đòn vào hố nách tạo 3 thân, 6 ngành và 3 bó.",
+      "summaryEn": "Passes between anterior and middle scalene muscles, travels beneath the clavicle into axilla (roots, trunks, divisions, cords).",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Tổn thương thân trên C5–C6 gây liệt Erb–Duchenne; tổn thương thân dưới C8–T1 gây liệt Klumpke.",
+      "clinicalPearlEn": "Upper trunk (C5–C6) traction causes Erb–Duchenne palsy; lower trunk (C8–T1) injury causes Klumpke palsy.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_BRACH_PLEX_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "5 dây tận lớn: nách, cơ bì, giữa, trụ, quay cùng các nhánh bên (ngực dài, lưng vai, trên vai, ngực–lưng).",
+      "summaryEn": "Five terminal nerves (axillary, musculocutaneous, median, ulnar, radial) plus collateral trunk/cord branches.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_VESTIBULE_R",
+  "partId": "ZB0212",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Tiền đình và các ống bán khuyên phải thuộc cơ quan thính giác – thăng bằng bên phải (−X).",
+    "summaryEn": "Right vestibule and semicircular canals of the right auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm sau–ngoài ốc tai trong phần đá xương thái dương (hệ mê đạo xương).",
+      "en": "Posterior-lateral bony labyrinth inside petrous temporal bone, directly behind the cochlea."
+    },
+    "morphology": {
+      "vi": "Gồm khoang tiền đình trung tâm (soan nang, cầu nang) và 3 ống bán khuyên (trước, sau, ngoài) vuông góc nhau.",
+      "en": "Central vestibule (utricle, saccule) plus three orthogonal semicircular canals (anterior, posterior, lateral)."
+    },
+    "functionSummary": {
+      "vi": "Cảm nhận gia tốc thẳng, trọng lực (soan nang/cầu nang) và gia tốc góc xoay đầu (3 ống bán khuyên).",
+      "en": "Detects linear acceleration/gravity (otolith organs) and rotational head acceleration (semicircular canals)."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_COCHLEA_L",
+    "ZB_CN8_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_VESTIBULE_R:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6942",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Vestibulum",
+      "category": "landmark",
+      "summaryVi": "Gồm khoang tiền đình trung tâm (soan nang, cầu nang) và 3 ống bán khuyên (trước, sau, ngoài) vuông góc nhau.",
+      "summaryEn": "Central vestibule (utricle, saccule) plus three orthogonal semicircular canals (anterior, posterior, lateral).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_VESTIBULE_R:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Cảm nhận gia tốc thẳng, trọng lực (soan nang/cầu nang) và gia tốc góc xoay đầu (3 ống bán khuyên).",
+      "summaryEn": "Detects linear acceleration/gravity (otolith organs) and rotational head acceleration (semicircular canals).",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Sỏi tai lạc chỗ vào ống bán khuyên sau gây chóng mặt tư thế kịch phát lành tính (BPPV).",
+      "clinicalPearlEn": "Dislodged otoconia in the posterior canal cause benign paroxysmal positional vertigo (BPPV).",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

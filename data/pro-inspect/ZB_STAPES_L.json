@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_STAPES_L",
+  "partId": "ZB0207",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Xương bàn đạp trái thuộc cơ quan thính giác – thăng bằng bên trái (+X).",
+    "summaryEn": "Left stapes of the left auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Xương con trong cùng của tai giữa; nền xương đậy kín cửa sổ bầu dục vào tiền đình.",
+      "en": "Innermost auditory ossicle; its footplate seats in the oval window of the vestibule."
+    },
+    "morphology": {
+      "vi": "Xương nhỏ nhất cơ thể người (khoảng 3 mm, khoảng 3 mg), gồm chỏm, hai trụ (trước/sau) và nền.",
+      "en": "Smallest bone in the human body (~3 mm, ~3 mg) with head, anterior/posterior crura, and footplate."
+    },
+    "functionSummary": {
+      "vi": "Tập trung và khuếch đại áp lực âm thanh (khoảng 20 lần) vào nội dịch/ngoại dịch tai trong.",
+      "en": "Amplifies acoustic pressure (~20×) into the fluid-filled cochlea via the oval window."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_INCUS_L",
+    "ZB_COCHLEA_L",
+    "ZB_VESTIBULE_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_STAPES_L:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:895",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Stapes",
+      "category": "landmark",
+      "summaryVi": "Xương nhỏ nhất cơ thể người (khoảng 3 mm, khoảng 3 mg), gồm chỏm, hai trụ (trước/sau) và nền.",
+      "summaryEn": "Smallest bone in the human body (~3 mm, ~3 mg) with head, anterior/posterior crura, and footplate.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_STAPES_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Tập trung và khuếch đại áp lực âm thanh (khoảng 20 lần) vào nội dịch/ngoại dịch tai trong.",
+      "summaryEn": "Amplifies acoustic pressure (~20×) into the fluid-filled cochlea via the oval window.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Xơ cứng xương bàn đạp (otosclerosis) gây cố định nền xương và điếc dẫn truyền tiến triển.",
+      "clinicalPearlEn": "Otosclerosis fixes the stapes footplate in the oval window, causing conductive deafness.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

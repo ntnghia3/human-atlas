@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_TONSIL_R",
+  "partId": "ZB0317",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Hạnh nhân khẩu cái phải thuộc hệ bạch huyết vùng (phải −X).",
+    "summaryEn": "Right palatine tonsil regional lymphatic station (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm trong hố hạnh nhân giữa hai cung khẩu cái–lưỡi và khẩu cái–hầu (eo họng).",
+      "en": "Nested in the tonsillar fossa between palatoglossal and palatopharyngeal arches of oropharynx."
+    },
+    "territory": {
+      "vi": "Thuộc vòng bạch huyết Waldeyer bảo vệ miễn dịch cửa ngõ hầu miệng; dẫn lưu về hạch cảnh–hai thân bụng.",
+      "en": "Part of Waldeyer lymphoid ring providing mucosal immunity; drains to jugulodigastric node."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_TONSIL_R:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:2853",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "nameLatin": "Tonsilla palatina",
+      "category": "layer_zone",
+      "summaryVi": "Thuộc vòng bạch huyết Waldeyer bảo vệ miễn dịch cửa ngõ hầu miệng; dẫn lưu về hạch cảnh–hai thân bụng.",
+      "summaryEn": "Part of Waldeyer lymphoid ring providing mucosal immunity; drains to jugulodigastric node.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

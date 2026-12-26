@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_MEDIASTINAL",
+  "partId": "ZB0308",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Chuỗi hạch bạch huyết trung thất thuộc hệ bạch huyết vùng (đường giữa).",
+    "summaryEn": "Mediastinal lymph nodes regional lymphatic station (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phân bố dọc khí–phế quản, quai ĐM chủ, màng ngoài tim và cạnh thực quản trong trung thất.",
+      "en": "Distributed along trachea, bronchi, aortic arch, pericardium, and esophagus in mediastinum."
+    },
+    "territory": {
+      "vi": "Dẫn lưu phổi, màng phổi tạng, tim, thực quản đoạn ngực và tuyến ức.",
+      "en": "Drains lungs, visceral pleura, heart, thoracic esophagus, and thymus."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_MEDIASTINAL:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Dẫn lưu phổi, màng phổi tạng, tim, thực quản đoạn ngực và tuyến ức.",
+      "summaryEn": "Drains lungs, visceral pleura, heart, thoracic esophagus, and thymus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Hệ thống phân nhóm hạch trung thất (IASLC) giữ vai trò trung tâm trong đánh giá giai đoạn N của ung thư phổi.",
+      "clinicalPearlEn": "IASLC mediastinal nodal stations determine N-staging in lung cancer.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

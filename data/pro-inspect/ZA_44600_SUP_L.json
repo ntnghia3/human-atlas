@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_44600_SUP_L",
+  "partId": "ZA0141",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Phần nông dây chằng bên chày trái — cấu trúc dây chằng/sụn chêm giữ vững khớp (bên trái (+X)).",
+    "summaryEn": "Superficial part of left tibial collateral ligament stabilizing ligament/meniscus (left side (+X))."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Dải rộng, dẹt ở mặt trong khớp gối; phần sâu dính chặt vào bao khớp và sụn chêm trong.",
+      "en": "Broad flat band along medial knee; deep fibers fuse with capsule and medial meniscus."
+    },
+    "origin": {
+      "vi": "Mỏm trên lồi cầu trong xương đùi.",
+      "en": "Medial epicondyle of femur."
+    },
+    "insertion": {
+      "vi": "Mặt trong đầu trên xương chày (phía sau chân ngỗng).",
+      "en": "Medial surface of proximal tibia (deep to pes anserinus)."
+    },
+    "functionSummary": {
+      "vi": "Giữ vững khớp gối chống lực vẹo ngoài (valgus).",
+      "en": "Primary restraint against valgus stress at the knee joint."
+    },
+    "relations": {
+      "vi": "Tổn thương lực vẹo ngoài có thể tạo “tam chứng bất hạnh O’Donoghue” (MCL + sụn chêm trong + ACL).",
+      "en": "Valgus trauma may produce the unhappy triad involving MCL, medial meniscus, and ACL."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA44620",
+    "FMA44614"
+  ],
+  "details": [
+    {
+      "id": "tx:ZA_44600_SUP_L:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1896",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Ligamentum collaterale tibiale",
+      "category": "origin",
+      "summaryVi": "Mỏm trên lồi cầu trong xương đùi.",
+      "summaryEn": "Medial epicondyle of femur.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44600_SUP_L:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Mặt trong đầu trên xương chày (phía sau chân ngỗng).",
+      "summaryEn": "Medial surface of proximal tibia (deep to pes anserinus).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44600_SUP_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Giữ vững khớp gối chống lực vẹo ngoài (valgus).",
+      "summaryEn": "Primary restraint against valgus stress at the knee joint.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Tổn thương lực vẹo ngoài có thể tạo “tam chứng bất hạnh O’Donoghue” (MCL + sụn chêm trong + ACL).",
+      "clinicalPearlEn": "Valgus trauma may produce the unhappy triad involving MCL, medial meniscus, and ACL.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}
