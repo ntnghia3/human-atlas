@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_BUCCINATOR_R",
+  "partId": "ZB0412",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Cơ mút phải thuộc hệ cơ (bên phải (−X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.157.",
+    "summaryEn": "Right buccinator (right side (−X)). Attachment data aligned with HMU 2025 p.157."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mỏm huyệt răng xương hàm trên, hàm dưới vùng răng cối và đường đan chân bướm-hàm.",
+      "en": "Alveolar processes of maxilla and mandible and pterygomandibular raphe.",
+      "sourcePage": 157
+    },
+    "insertion": {
+      "vi": "Góc miệng và cơ vòng miệng.",
+      "en": "Fibers blend into orbicularis oris at the angle of the mouth (modiolus).",
+      "sourcePage": 157
+    },
+    "action": {
+      "vi": "Ép má sát vào răng khi nhai và thổi khí.",
+      "en": "Compresses cheek against teeth during chewing, blowing, and whistling.",
+      "sourcePage": 157
+    },
+    "innervation": {
+      "vi": "Nhánh má của thần kinh mặt (TK sọ VII).",
+      "en": "Buccal branch of facial nerve (CN VII).",
+      "sourcePage": 157
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 1. Các cơ mặt",
+    "pages": [
+      157
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZB_BUCCINATOR_R:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Mỏm huyệt răng xương hàm trên, hàm dưới vùng răng cối và đường đan chân bướm-hàm.",
+      "summaryEn": "Alveolar processes of maxilla and mandible and pterygomandibular raphe.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZB_BUCCINATOR_R:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Góc miệng và cơ vòng miệng.",
+      "summaryEn": "Fibers blend into orbicularis oris at the angle of the mouth (modiolus).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZB_BUCCINATOR_R:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Ép má sát vào răng khi nhai và thổi khí. Chi phối: Nhánh má của thần kinh mặt (TK sọ VII).",
+      "summaryEn": "Compresses cheek against teeth during chewing, blowing, and whistling. Innervation: Buccal branch of facial nerve (CN VII).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    }
+  ]
+}

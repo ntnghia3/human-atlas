@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_CN11_L",
+  "partId": "ZB0013",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Dây thần kinh phụ trái nằm theo trục giải phẫu chuẩn (bên trái +X).",
+    "summaryEn": "Left accessory nerve oriented to standard anatomical axes (left +X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Rễ tủy xuất phát từ sừng trước tủy cổ C1–C5 (và sợi sọ hợp nhất gần CN X).",
+      "en": "Spinal root arises from anterior horn cells of C1–C5 segments (cranial fibers join CN X)."
+    },
+    "course": {
+      "vi": "Đi lên qua lỗ lớn xương chẩm, thoát sọ qua lỗ tĩnh mạch cảnh, chạy chéo qua tam giác cổ sau.",
+      "en": "Ascends through foramen magnum, exits via jugular foramen, courses obliquely across the posterior triangle of the neck."
+    },
+    "branches": {
+      "vi": "Nhánh vận động cho cơ ức–đòn–chũm và nhánh tận đến mặt sâu cơ thang.",
+      "en": "Motor branches to sternocleidomastoid and trapezius muscles."
+    },
+    "territory": {
+      "vi": "Cơ ức–đòn–chũm và cơ thang cùng bên.",
+      "en": "Ipsilateral sternocleidomastoid and trapezius muscles."
+    },
+    "functionSummary": {
+      "vi": "Xoay đầu sang bên đối diện (ức–đòn–chũm) và nhún vai, xoay ổ chảo lên trên (cơ thang).",
+      "en": "Turns the head contralaterally (SCM) and elevates/upwardly rotates the scapula (trapezius)."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA13408"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_CN11_L:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6352",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus accessorius",
+      "category": "origin",
+      "summaryVi": "Rễ tủy xuất phát từ sừng trước tủy cổ C1–C5 (và sợi sọ hợp nhất gần CN X).",
+      "summaryEn": "Spinal root arises from anterior horn cells of C1–C5 segments (cranial fibers join CN X).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN11_L:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Đi lên qua lỗ lớn xương chẩm, thoát sọ qua lỗ tĩnh mạch cảnh, chạy chéo qua tam giác cổ sau.",
+      "summaryEn": "Ascends through foramen magnum, exits via jugular foramen, courses obliquely across the posterior triangle of the neck.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Dễ bị tổn thương nông ở tam giác cổ sau khi sinh thiết hạch cổ, gây xệ vai và yếu nhún vai.",
+      "clinicalPearlEn": "Superficial course in the posterior triangle puts CN XI at risk during lymph node biopsy, causing shoulder droop.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN11_L:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh vận động cho cơ ức–đòn–chũm và nhánh tận đến mặt sâu cơ thang.",
+      "summaryEn": "Motor branches to sternocleidomastoid and trapezius muscles.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

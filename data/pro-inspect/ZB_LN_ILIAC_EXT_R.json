@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_ILIAC_EXT_R",
+  "partId": "ZB0312",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Chuỗi hạch bạch huyết chậu ngoài phải thuộc hệ bạch huyết vùng (phải −X).",
+    "summaryEn": "Right external iliac lymph nodes regional lymphatic station (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Chạy dọc động–tĩnh mạch chậu ngoài trên eo chậu trên.",
+      "en": "Follows external iliac vessels along the pelvic brim."
+    },
+    "territory": {
+      "vi": "Nhận bạch huyết từ chuỗi hạch bẹn, thành bụng dưới, phần trước bàng quang và đổ lên hạch chậu chung.",
+      "en": "Receives drainage from inguinal nodes, lower abdominal wall, and anterior bladder."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_ILIAC_EXT_R:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Nhận bạch huyết từ chuỗi hạch bẹn, thành bụng dưới, phần trước bàng quang và đổ lên hạch chậu chung.",
+      "summaryEn": "Receives drainage from inguinal nodes, lower abdominal wall, and anterior bladder.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

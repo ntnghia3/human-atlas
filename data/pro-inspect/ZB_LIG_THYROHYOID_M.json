@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LIG_THYROHYOID_M",
+  "partId": "ZB0131",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng giáp – móng giữa nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Median thyrohyoid ligament within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phần giữa dày lên của màng giáp–móng nối khuyết giáp trên với xương móng.",
+      "en": "Thickened central band of the thyrohyoid membrane connecting thyroid notch to hyoid."
+    },
+    "relations": {
+      "vi": "Nằm nông ở đường giữa cổ trước, giữa các cơ dưới móng.",
+      "en": "Lies superficially at the anterior midline between infrahyoid strap muscles."
+    },
+    "functionSummary": {
+      "vi": "Tăng cường độ bền cho màng giáp–móng theo chiều dọc khi nuốt và phát âm.",
+      "en": "Reinforces the anterior thyrohyoid suspension during phonation and deglutition."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA55132",
+    "FMA55099"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_LIG_THYROHYOID_M:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1652",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Ligamentum thyreohyoideum medianum",
+      "category": "landmark",
+      "summaryVi": "Phần giữa dày lên của màng giáp–móng nối khuyết giáp trên với xương móng.",
+      "summaryEn": "Thickened central band of the thyrohyoid membrane connecting thyroid notch to hyoid.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_LIG_THYROHYOID_M:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Nằm nông ở đường giữa cổ trước, giữa các cơ dưới móng.",
+      "summaryEn": "Lies superficially at the anterior midline between infrahyoid strap muscles.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

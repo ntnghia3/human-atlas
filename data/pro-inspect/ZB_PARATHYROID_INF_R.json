@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_PARATHYROID_INF_R",
+  "partId": "ZB0405",
+  "system": "endocrine",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Tuyến cận giáp dưới phải nằm ở mặt sau thùy phải (−X) tuyến giáp.",
+    "summaryEn": "Right inferior parathyroid gland lies on the posterior aspect of the right thyroid lobe."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Mặt sau cực dưới thùy tuyến giáp, vị trí giải phẫu thay đổi nhiều hơn (nguồn gốc túi hầu III).",
+      "en": "Posterior inferior pole of thyroid lobe; more variable position (3rd pharyngeal pouch origin)."
+    },
+    "morphology": {
+      "vi": "Hạt dẹt hình bầu dục nhỏ kích thước khoảng 5–6 mm, màu vàng nâu nhạt, bọc trong bao riêng.",
+      "en": "Small ovoid gland (~5–6 mm, ~30–50 mg), yellow-tan in color, enclosed in its own fibrous capsule."
+    },
+    "relations": {
+      "vi": "Sát bao xơ sau tuyến giáp và gần đường đi TK thanh quản quặt ngược.",
+      "en": "Closely adherent to posterior thyroid capsule near the recurrent laryngeal nerve."
+    },
+    "bloodSupply": {
+      "vi": "Chủ yếu từ nhánh nhỏ của ĐM giáp dưới (một phần từ nhánh nối ĐM giáp trên).",
+      "en": "Predominantly supplied by branches of the inferior thyroid artery."
+    },
+    "functionSummary": {
+      "vi": "Tiết hormon cận giáp (PTH) làm tăng canxi máu và giảm phosphat máu qua xương, thận, ruột.",
+      "en": "Secretes parathyroid hormone (PTH), raising serum calcium and lowering phosphate via bone, kidney, and gut."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA9603"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_PARATHYROID_INF_R:surg",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:3872",
+      "nameVi": "Ý nghĩa ngoại khoa",
+      "nameEn": "Surgical relevance",
+      "nameLatin": "Glandula parathyreoidea inferior",
+      "category": "landmark",
+      "summaryVi": "Hay lạc chỗ xuống trung thất trên hoặc nằm dọc dây chằng giáp–ức cùng tuyến ức.",
+      "summaryEn": "More variable; may descend into superior mediastinum near the thymus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Cắt nhầm cả 4 tuyến gây hạ canxi máu cấp (dấu hiệu Chvostek, Trousseau, co giật tetany).",
+      "clinicalPearlEn": "Inadvertent removal or devascularization of all glands leads to acute hypocalcemia and tetany.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

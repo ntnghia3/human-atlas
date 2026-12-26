@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_INTERSPIN_LIG",
+  "partId": "ZA0105",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng gian gai — cấu trúc dây chằng/sụn chêm giữ vững khớp (vùng đường giữa).",
+    "summaryEn": "Interspinous ligament stabilizing ligament/meniscus (midline region)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm giữa các mỏm gai liền kề từ gốc đến đỉnh mỏm gai.",
+      "en": "Thin fibrous sheets uniting adjacent spinous processes."
+    },
+    "origin": {
+      "vi": "Bờ dưới mỏm gai đốt sống trên.",
+      "en": "Inferior border of superior spinous process."
+    },
+    "insertion": {
+      "vi": "Bờ trên mỏm gai đốt sống dưới.",
+      "en": "Superior border of inferior spinous process."
+    },
+    "functionSummary": {
+      "vi": "Kháng lực xé và gập cúi quá mức cột sống.",
+      "en": "Resists hyperflexion and anterior shear between vertebral segments."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZA_INTERSPIN_LIG:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "category": "origin",
+      "summaryVi": "Bờ dưới mỏm gai đốt sống trên.",
+      "summaryEn": "Inferior border of superior spinous process.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_INTERSPIN_LIG:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Bờ trên mỏm gai đốt sống dưới.",
+      "summaryEn": "Superior border of inferior spinous process.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_INTERSPIN_LIG:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Kháng lực xé và gập cúi quá mức cột sống.",
+      "summaryEn": "Resists hyperflexion and anterior shear between vertebral segments.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

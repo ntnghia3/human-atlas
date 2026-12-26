@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA31894",
+  "partId": "ZA0102",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng dọc sau — cấu trúc dây chằng/sụn chêm giữ vững khớp (vùng đường giữa).",
+    "summaryEn": "Posterior longitudinal ligament stabilizing ligament/meniscus (midline region)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm trong ống sống, áp mặt sau thân đốt sống và đĩa đệm từ C2 đến xương cùng.",
+      "en": "Within vertebral canal along posterior vertebral bodies and discs from C2 to sacrum."
+    },
+    "origin": {
+      "vi": "Liên tiếp màng mái từ thân đốt trục (C2).",
+      "en": "Continuous with tectorial membrane from axis (C2)."
+    },
+    "insertion": {
+      "vi": "Ống xương cùng.",
+      "en": "Floor of sacral canal."
+    },
+    "functionSummary": {
+      "vi": "Hạn chế cúi quá mức cột sống và ngăn đĩa đệm thoát vị thẳng ra sau.",
+      "en": "Limits spinal flexion and partially resists direct posterior disc herniation."
+    },
+    "relations": {
+      "vi": "Do hẹp dần về vùng thắt lưng nên đĩa đệm hay thoát vị lệch sau–bên chèn rễ thần kinh.",
+      "en": "Narrows in lumbar region, predisposing discs to posterolateral herniation toward nerve roots."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:FMA31894:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1680",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Ligamentum longitudinale posterius",
+      "category": "origin",
+      "summaryVi": "Liên tiếp màng mái từ thân đốt trục (C2).",
+      "summaryEn": "Continuous with tectorial membrane from axis (C2).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA31894:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Ống xương cùng.",
+      "summaryEn": "Floor of sacral canal.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA31894:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Hạn chế cúi quá mức cột sống và ngăn đĩa đệm thoát vị thẳng ra sau.",
+      "summaryEn": "Limits spinal flexion and partially resists direct posterior disc herniation.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Do hẹp dần về vùng thắt lưng nên đĩa đệm hay thoát vị lệch sau–bên chèn rễ thần kinh.",
+      "clinicalPearlEn": "Narrows in lumbar region, predisposing discs to posterolateral herniation toward nerve roots.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA31893",
+  "partId": "ZA0101",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng dọc trước — cấu trúc dây chằng/sụn chêm giữ vững khớp (vùng đường giữa).",
+    "summaryEn": "Anterior longitudinal ligament stabilizing ligament/meniscus (midline region)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Chạy dọc mặt trước–bên toàn bộ các thân đốt sống và đĩa đệm từ C1 đến xương cùng.",
+      "en": "Runs vertically along anterior/anterolateral vertebral bodies and discs from C1 to sacrum."
+    },
+    "origin": {
+      "vi": "Củ trước đốt đội (C1) và phần nền xương chẩm.",
+      "en": "Anterior tubercle of atlas (C1) and basiocciput."
+    },
+    "insertion": {
+      "vi": "Mặt trước–trên xương cùng.",
+      "en": "Anterior superior aspect of sacrum."
+    },
+    "functionSummary": {
+      "vi": "Hạn chế ưỡn quá mức cột sống và chống trượt đĩa đệm ra trước.",
+      "en": "Limits spinal hyperextension and reinforces anterior annulus fibrosus."
+    },
+    "relations": {
+      "vi": "Dây chằng rất chắc; tổn thương thường gặp trong chấn thương giật cổ kiểu “roi da” (whiplash).",
+      "en": "Strongest longitudinal spinal restraint; can fail in severe hyperextension (whiplash) injuries."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:FMA31893:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1679",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Ligamentum longitudinale anterius",
+      "category": "origin",
+      "summaryVi": "Củ trước đốt đội (C1) và phần nền xương chẩm.",
+      "summaryEn": "Anterior tubercle of atlas (C1) and basiocciput.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA31893:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Mặt trước–trên xương cùng.",
+      "summaryEn": "Anterior superior aspect of sacrum.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA31893:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Hạn chế ưỡn quá mức cột sống và chống trượt đĩa đệm ra trước.",
+      "summaryEn": "Limits spinal hyperextension and reinforces anterior annulus fibrosus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Dây chằng rất chắc; tổn thương thường gặp trong chấn thương giật cổ kiểu “roi da” (whiplash).",
+      "clinicalPearlEn": "Strongest longitudinal spinal restraint; can fail in severe hyperextension (whiplash) injuries.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

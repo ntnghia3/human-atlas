@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_N_AXILLARY_R",
+  "partId": "ZB0022",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh nách phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right axillary nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhánh tận bó sau đám rối cánh tay (rễ C5–C6).",
+      "en": "Terminal branch of the posterior cord of the brachial plexus (C5–C6)."
+    },
+    "course": {
+      "vi": "Chui qua lỗ tứ giác (Velpeau) cùng ĐM mũ cánh tay sau, vòng quanh cổ phẫu thuật xương cánh tay.",
+      "en": "Passes through the quadrangular space with posterior circumflex humeral artery around the surgical neck of humerus."
+    },
+    "branches": {
+      "vi": "Nhánh trước–sau nuôi cơ delta, nhánh cho cơ tròn bé và TK bì cánh tay ngoài trên.",
+      "en": "Anterior/posterior branches to deltoid, branch to teres minor, and superior lateral brachial cutaneous nerve."
+    },
+    "territory": {
+      "vi": "Cơ delta, cơ tròn bé và vùng da mặt ngoài vai (vùng phù hiệu quân đội).",
+      "en": "Deltoid, teres minor, and skin over the lateral shoulder (regimental badge area)."
+    },
+    "functionSummary": {
+      "vi": "Dạng cánh tay (15°–90°), xoay ngoài vai và cảm giác vùng da cơ delta.",
+      "en": "Abducts the arm beyond 15° (deltoid), assists lateral rotation (teres minor), lateral shoulder sensation."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA5906"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_N_AXILLARY_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6440",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus axillaris",
+      "category": "origin",
+      "summaryVi": "Nhánh tận bó sau đám rối cánh tay (rễ C5–C6).",
+      "summaryEn": "Terminal branch of the posterior cord of the brachial plexus (C5–C6).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_AXILLARY_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Chui qua lỗ tứ giác (Velpeau) cùng ĐM mũ cánh tay sau, vòng quanh cổ phẫu thuật xương cánh tay.",
+      "summaryEn": "Passes through the quadrangular space with posterior circumflex humeral artery around the surgical neck of humerus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Dễ tổn thương khi gãy cổ phẫu thuật xương cánh tay hoặc trật khớp vai xuống dưới.",
+      "clinicalPearlEn": "Frequently injured in surgical neck humeral fractures or inferior shoulder dislocations.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_AXILLARY_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh trước–sau nuôi cơ delta, nhánh cho cơ tròn bé và TK bì cánh tay ngoài trên.",
+      "summaryEn": "Anterior/posterior branches to deltoid, branch to teres minor, and superior lateral brachial cutaneous nerve.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

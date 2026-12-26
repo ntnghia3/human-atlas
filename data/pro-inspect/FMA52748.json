@@ -1,1 +1,75 @@
-{"schemaVersion":1,"conceptId":"FMA52748","partId":"FJ3289","system":"skeletal","inspectArchetype":"surface_regions","coverageTier":"textbook_structured","orientationGuide":{"side":"midline","summaryVi":"Xương hàm dưới đỉnh hướng theo trục chuẩn: mặt trước +Z, phía đầu +Y. Một đường chéo mờ từ củ cằm chạy lên tới bờ trước ngành hàm.","summaryEn":"Mandible oriented to standard anatomical axes: anterior +Z, superior +Y."},"structuredFacts":{"location":{"vi":"Xương hàm dưới là xương to nhất, khỏe nhất và nằm thấp nhất trong các xương mặt.","sourcePage":110},"morphology":{"vi":"Thân xương hàm dưới cong lồi ra trước theo hình chữ U, gồm một nền dày ở dưới và phần huyệt răng ở trên.","sourcePage":110},"relations":{"vi":"Đường này ngăn cách hai hố lõm trên mặt trong là hố dưới lưỡi ở trên và hố dưới hàm ở dưới.","sourcePage":111}},"hmu2025Ref":{"chapter":"Chương 2: Hệ Xương - Khớp / Bài 5: Xương và khớp của sọ","sectionHeading":"Xương hàm dưới (mandible)","pages":[110]},"relatedConceptIds":["FMA49051","FMA49047","FMA49050","FMA49046","FMA33586","FMA33587"],"details":[{"id":"hmu:facial-skeleton-1","regionCode":0,"placementStatus":"unplaced","nameVi":"CÁC XƯƠNG MẬT","nameEn":"Facial skeleton","category":"landmark","summaryVi":"Mốc giải phẫu \"CÁC XƯƠNG MẬT\" thuộc Xương hàm dưới, tham chiếu giáo trình Giải phẫu người YHN 2025.","summaryEn":"Anatomical landmark \"Facial skeleton\" of mandible, referenced from HMU 2025 textbook.","relatedConceptIds":[],"sourceRef":"HMU_2025 p.110"}]}
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA52748",
+  "partId": "FJ3289",
+  "system": "skeletal",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Xương hàm dưới định hướng theo trục chuẩn: mặt trước +Z, phía đầu +Y. Gồm thân xương hình chữ U và hai ngành hàm đi lên khớp với xương thái dương.",
+    "summaryEn": "Mandible oriented to standard anatomical axes: anterior +Z, superior +Y. Comprises U-shaped body and bilateral rami articulating at the TMJ."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Xương hàm dưới là xương to nhất, khỏe nhất và nằm thấp nhất trong các xương mặt.",
+      "sourcePage": 110
+    },
+    "morphology": {
+      "vi": "Thân xương hàm dưới cong lồi ra trước theo hình chữ U, gồm một nền dày ở dưới và phần huyệt răng ở trên.",
+      "sourcePage": 110
+    },
+    "relations": {
+      "vi": "Đường này ngăn cách hai hố lõm trên mặt trong là hố dưới lưỡi ở trên và hố dưới hàm ở dưới.",
+      "sourcePage": 111
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 2: Hệ Xương - Khớp / Bài 5: Xương và khớp của sọ",
+    "sectionHeading": "Xương hàm dưới (mandible)",
+    "pages": [
+      110
+    ]
+  },
+  "relatedConceptIds": [
+    "FMA49051",
+    "FMA49047",
+    "FMA49050",
+    "FMA49046",
+    "FMA33586",
+    "FMA33587"
+  ],
+  "details": [
+    {
+      "id": "hmu:mandible-body-1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:838",
+      "nameVi": "Thân xương hàm dưới",
+      "nameEn": "Body of mandible",
+      "nameLatin": "Corpus mandibulae",
+      "category": "landmark",
+      "summaryVi": "Phần ngang cong lồi hình chữ U, gồm nền dày phía dưới và phần huyệt răng mang răng hàm dưới phía trên.",
+      "summaryEn": "U-shaped horizontal portion comprising a thick inferior base and superior alveolar arch supporting mandibular teeth.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU_2025 p.110"
+    },
+    {
+      "id": "hmu:mandible-ramus-2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:856",
+      "nameVi": "Ngành hàm & góc hàm",
+      "nameEn": "Ramus and angle of mandible",
+      "nameLatin": "Ramus mandibulae",
+      "category": "landmark",
+      "summaryVi": "Bản xương đứng ở hai bên mang mỏm vẹt (bám cơ thái dương) và chỏm lồi cầu (khớp thái dương–hàm).",
+      "summaryEn": "Vertical bilateral plate bearing the coronoid process (temporalis) and condylar process (TMJ articulation).",
+      "relatedConceptIds": [
+        "ZA_49004_L",
+        "ZA_49004_R"
+      ],
+      "sourceRef": "HMU_2025 p.111"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_N_ULNAR_R",
+  "partId": "ZB0028",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Dây thần kinh trụ phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right ulnar nerve oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhánh tận bó trong đám rối cánh tay (rễ C8–T1, có thể kèm C7).",
+      "en": "Terminal branch of the medial cord of the brachial plexus (C8–T1, sometimes C7)."
+    },
+    "course": {
+      "vi": "Chạy sau mỏm trên lồi cầu trong xương cánh tay (rãnh TK trụ), xuống cẳng tay trong, qua kênh Guyon.",
+      "en": "Passes posterior to medial epicondyle of humerus (cubital tunnel), descends medial forearm, enters hand via Guyon canal."
+    },
+    "branches": {
+      "vi": "Nhánh cơ trụ trước, nhánh bì mu tay, nhánh nông gan tay và nhánh sâu vận động bàn tay.",
+      "en": "Branches to FCU/medial FDP, dorsal cutaneous, superficial sensory, and deep motor hand branches."
+    },
+    "territory": {
+      "vi": "Hầu hết cơ nội tại bàn tay (trừ mô cái và giun 1–2); cảm giác 1,5 ngón phía trụ cả gan và mu.",
+      "en": "Most intrinsic hand muscles (interossei, hypothenar, adductor pollicis, lumbricals 3–4); medial 1.5 digits sensation."
+    },
+    "functionSummary": {
+      "vi": "Thực hiện các động tác tinh vi bàn tay (dạng/khép ngón) và cảm giác bờ trụ bàn tay.",
+      "en": "Controls precision finger abduction/adduction and medial hand sensation."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA5906"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_N_ULNAR_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6449",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus ulnaris",
+      "category": "origin",
+      "summaryVi": "Nhánh tận bó trong đám rối cánh tay (rễ C8–T1, có thể kèm C7).",
+      "summaryEn": "Terminal branch of the medial cord of the brachial plexus (C8–T1, sometimes C7).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_ULNAR_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Chạy sau mỏm trên lồi cầu trong xương cánh tay (rãnh TK trụ), xuống cẳng tay trong, qua kênh Guyon.",
+      "summaryEn": "Passes posterior to medial epicondyle of humerus (cubital tunnel), descends medial forearm, enters hand via Guyon canal.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Dễ bị kẹp ở rãnh ròng rọc–khuỷu (sau mỏm trên lồi cầu trong) gây bàn tay vuốt trụ.",
+      "clinicalPearlEn": "Compression at the cubital tunnel or Guyon canal produces ulnar claw hand and Froment sign.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_ULNAR_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh cơ trụ trước, nhánh bì mu tay, nhánh nông gan tay và nhánh sâu vận động bàn tay.",
+      "summaryEn": "Branches to FCU/medial FDP, dorsal cutaneous, superficial sensory, and deep motor hand branches.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

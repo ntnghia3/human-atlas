@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA9628",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "subpart_interactive",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Cơ thẳng bụng thuộc hệ cơ (vùng đường giữa). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.170.",
+    "summaryEn": "Rectus abdominis (midline region). Attachment data aligned with HMU 2025 p.170."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Củ mu và mào mu xương mu.",
+      "en": "Pubic crest and pubic symphysis.",
+      "sourcePage": 170
+    },
+    "insertion": {
+      "vi": "Mặt trước sụn sườn V–VII và mỏm mũi kiếm xương ức.",
+      "en": "Costal cartilages V–VII and xiphoid process of sternum.",
+      "sourcePage": 170
+    },
+    "action": {
+      "vi": "Gấp cột sống (đoạn thắt lưng) và làm căng thành bụng trước.",
+      "en": "Flexes trunk anteriorly, compresses abdominal viscera, and supports expiration.",
+      "sourcePage": 170
+    },
+    "innervation": {
+      "vi": "Các thần kinh gian sườn dưới (T7–T11) và thần kinh dưới sườn (T12).",
+      "en": "Thoracoabdominal nerves (anterior rami of T7–T12).",
+      "sourcePage": 170
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 3. Các cơ thành bụng trước - bên",
+    "pages": [
+      170
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:FMA9628:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Củ mu và mào mu xương mu.",
+      "summaryEn": "Pubic crest and pubic symphysis.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    },
+    {
+      "id": "tx:FMA9628:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Mặt trước sụn sườn V–VII và mỏm mũi kiếm xương ức.",
+      "summaryEn": "Costal cartilages V–VII and xiphoid process of sternum.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    },
+    {
+      "id": "tx:FMA9628:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Gấp cột sống (đoạn thắt lưng) và làm căng thành bụng trước. Chi phối: Các thần kinh gian sườn dưới (T7–T11) và thần kinh dưới sườn (T12).",
+      "summaryEn": "Flexes trunk anteriorly, compresses abdominal viscera, and supports expiration. Innervation: Thoracoabdominal nerves (anterior rami of T7–T12).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    }
+  ]
+}

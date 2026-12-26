@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA55130",
+  "partId": "FJ2770",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Sụn nắp thanh môn nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Epiglottis within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Sụn đàn hồi hình lá nằm phía trước–trên lỗ thanh quản, sau gốc lưỡi.",
+      "en": "Leaf-shaped elastic cartilage positioned superior and posterior to tongue base and hyoid."
+    },
+    "relations": {
+      "vi": "Cuống sụn gắn vào mặt trong góc sụn giáp bằng dây chằng giáp–nắp thanh môn.",
+      "en": "Stem attaches to the internal angle of thyroid cartilage via the thyroepiglottic ligament."
+    },
+    "functionSummary": {
+      "vi": "Gập xuống che kín tiền đình thanh quản khi nuốt để chống sặc thức ăn vào khí quản.",
+      "en": "Deflects over the laryngeal inlet during swallowing to prevent aspiration."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA55099",
+    "FMA9615"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA55130:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:3190",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Epiglottis",
+      "category": "landmark",
+      "summaryVi": "Sụn đàn hồi hình lá nằm phía trước–trên lỗ thanh quản, sau gốc lưỡi.",
+      "summaryEn": "Leaf-shaped elastic cartilage positioned superior and posterior to tongue base and hyoid.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA55130:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Cuống sụn gắn vào mặt trong góc sụn giáp bằng dây chằng giáp–nắp thanh môn.",
+      "summaryEn": "Stem attaches to the internal angle of thyroid cartilage via the thyroepiglottic ligament.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Viêm nắp thanh môn cấp là cấp cứu đường thở nguy hiểm.",
+      "clinicalPearlEn": "Acute epiglottitis is a life-threatening upper airway emergency.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

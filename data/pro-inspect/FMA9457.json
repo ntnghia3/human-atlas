@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA9457",
+  "partId": "FJ2439",
+  "system": "cardiac",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Thành của tâm nhĩ phải (đường giữa).",
+    "summaryEn": "Wall of right atrium (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Thành tâm nhĩ phải tạo bờ phải tim, nhận máu từ TM chủ trên, TM chủ dưới và xoang vành.",
+      "en": "Forms right cardiac border receiving venous return from SVC, IVC, and coronary sinus."
+    },
+    "functionSummary": {
+      "vi": "Chứa nút xoang nhĩ (SA) ở chỗ nối TM chủ trên và nút nhĩ–thất (AV) ở tam giác Koch.",
+      "en": "Contains SA pacemaker node at crista terminalis and AV node near septal tricuspid base."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7088",
+    "FMA7240"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA9457:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & đặc điểm",
+      "nameEn": "Location & features",
+      "category": "landmark",
+      "summaryVi": "Thành tâm nhĩ phải tạo bờ phải tim, nhận máu từ TM chủ trên, TM chủ dưới và xoang vành.",
+      "summaryEn": "Forms right cardiac border receiving venous return from SVC, IVC, and coronary sinus.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA9457:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Chứa nút xoang nhĩ (SA) ở chỗ nối TM chủ trên và nút nhĩ–thất (AV) ở tam giác Koch.",
+      "summaryEn": "Contains SA pacemaker node at crista terminalis and AV node near septal tricuspid base.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Bề mặt trong có phần sau nhẵn (xoang TM chủ) và phần trước gồ ghề (cơ lược).",
+      "clinicalPearlEn": "Smooth posterior sinus venarum contrasts with ridged anterior pectinate muscle wall.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -244,10 +244,10 @@ const localizationCounts = Object.values(LOCALIZATION_CATALOG).reduce((counts, r
   counts[record.evidenceStatus] = (counts[record.evidenceStatus] ?? 0) + 1;
   return counts;
 }, {});
-assert.deepEqual(localizationCounts, {VERIFIED: 841, PROVISIONAL_SOURCED: 212, PROVISIONAL_TRANSLATED: 2633});
+assert.deepEqual(localizationCounts, {VERIFIED: 1087, PROVISIONAL_SOURCED: 152, PROVISIONAL_TRANSLATED: 2447});
 assert.ok(Object.values(LOCALIZATION_CATALOG).every(record => record.vietnamese.trim().length > 0));
 const hmuHeartPresentation = getEvidencePresentation(LOCALIZATION_CATALOG.FMA7088, 'vi', TERMINOLOGY_SOURCES);
-assert.equal(hmuHeartPresentation.evidenceStatus, 'PROVISIONAL_SOURCED');
+assert.equal(hmuHeartPresentation.evidenceStatus, 'VERIFIED');
 assert.ok(hmuHeartPresentation.sourceSummary?.includes('Đại học Y Hà Nội (2025)'));
 
 const presentationFor = predicate => getEvidencePresentation(Object.values(LOCALIZATION_CATALOG).find(predicate), 'vi', TERMINOLOGY_SOURCES);

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_NASOPHARYNX",
+  "partId": "ZB0106",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Tỵ hầu (hầu mũi) nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Nasopharynx within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phía sau ổ mũi, từ nền sọ đến mặt phẳng khẩu cái mềm.",
+      "en": "Posterior to nasal cavities, from skull base to soft palate level."
+    },
+    "relations": {
+      "vi": "Chứa hạnh nhân hầu (VA), lỗ hầu vòi nhĩ và gờ vòi ở thành bên.",
+      "en": "Contains pharyngeal tonsil (adenoid), pharyngeal opening of auditory tube, and torus tubarius."
+    },
+    "functionSummary": {
+      "vi": "Dẫn khí hô hấp thuần túy (biểu mô trụ giả tầng có lông chuyển), thông tai giữa qua vòi nhĩ.",
+      "en": "Purely respiratory airway lined by pseudostratified ciliated epithelium; equalizes middle ear pressure."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_AUD_TUBE_L",
+    "ZB_OROPHARYNX"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_NASOPHARYNX:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:2862",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Pars nasalis pharyngis",
+      "category": "landmark",
+      "summaryVi": "Phía sau ổ mũi, từ nền sọ đến mặt phẳng khẩu cái mềm.",
+      "summaryEn": "Posterior to nasal cavities, from skull base to soft palate level.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_NASOPHARYNX:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Chứa hạnh nhân hầu (VA), lỗ hầu vòi nhĩ và gờ vòi ở thành bên.",
+      "summaryEn": "Contains pharyngeal tonsil (adenoid), pharyngeal opening of auditory tube, and torus tubarius.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Viêm VA phì đại có thể làm tắc vòi nhĩ gây viêm tai giữa ứ dịch ở trẻ em.",
+      "clinicalPearlEn": "Adenoid hypertrophy can obstruct the auditory tube orifice and predispose to otitis media.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

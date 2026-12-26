@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA7243",
+  "partId": "FJ2432",
+  "system": "cardiac",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Lá sau của van hai lá (đường giữa).",
+    "summaryEn": "Posterior leaflet of mitral valve (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Lá sau (lá thành) van hai lá nhỏ hơn lá trước, gồm ba thùy (P1–P2–P3) dọc vòng van sau.",
+      "en": "Posterior (mural) mitral leaflet spanning two-thirds of the annulus with P1–P2–P3 scallops."
+    },
+    "functionSummary": {
+      "vi": "Phối hợp cùng lá trước ngăn máu phụt ngược về tâm nhĩ trái trong thì tâm thu thất trái.",
+      "en": "Coapts with anterior leaflet to seal the left AV orifice during ventricular systole."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7088",
+    "FMA9531"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA7243:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & đặc điểm",
+      "nameEn": "Location & features",
+      "category": "landmark",
+      "summaryVi": "Lá sau (lá thành) van hai lá nhỏ hơn lá trước, gồm ba thùy (P1–P2–P3) dọc vòng van sau.",
+      "summaryEn": "Posterior (mural) mitral leaflet spanning two-thirds of the annulus with P1–P2–P3 scallops.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA7243:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Phối hợp cùng lá trước ngăn máu phụt ngược về tâm nhĩ trái trong thì tâm thu thất trái.",
+      "summaryEn": "Coapts with anterior leaflet to seal the left AV orifice during ventricular systole.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Sa thùy P2 là tổn thương thường gặp nhất trong bệnh lý hở van hai lá thoái hóa.",
+      "clinicalPearlEn": "P2 scallop prolapse is the most frequent cause of degenerative mitral regurgitation.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

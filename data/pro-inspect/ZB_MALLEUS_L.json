@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_MALLEUS_L",
+  "partId": "ZB0203",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Xương búa trái thuộc cơ quan thính giác – thăng bằng bên trái (+X).",
+    "summaryEn": "Left malleus of the left auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Xương con ngoài cùng trong hòm nhĩ (tai giữa), gắn mặt trong màng nhĩ.",
+      "en": "Most lateral auditory ossicle in the tympanic cavity, attached to the tympanic membrane."
+    },
+    "morphology": {
+      "vi": "Xương con lớn nhất (khoảng 8 mm), gồm chỏm, cổ, cán và hai mỏm (trước, ngoài).",
+      "en": "Largest ossicle (~8 mm) comprising head, neck, handle (manubrium), anterior and lateral processes."
+    },
+    "functionSummary": {
+      "vi": "Nhận rung động từ màng nhĩ và truyền qua khớp búa–đe sang xương đe.",
+      "en": "Transmits tympanic membrane vibrations across the incudomalleolar joint to the incus."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_TYMP_L",
+    "ZB_INCUS_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_MALLEUS_L:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:881",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Malleus",
+      "category": "landmark",
+      "summaryVi": "Xương con lớn nhất (khoảng 8 mm), gồm chỏm, cổ, cán và hai mỏm (trước, ngoài).",
+      "summaryEn": "Largest ossicle (~8 mm) comprising head, neck, handle (manubrium), anterior and lateral processes.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_MALLEUS_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Nhận rung động từ màng nhĩ và truyền qua khớp búa–đe sang xương đe.",
+      "summaryEn": "Transmits tympanic membrane vibrations across the incudomalleolar joint to the incus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Cơ căng màng nhĩ (CN V3) bám vào cán búa giúp giảm biên độ rung khi có tiếng ồn lớn.",
+      "clinicalPearlEn": "Tensor tympani (CN V3) pulls the handle medially to dampen loud low-frequency sounds.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

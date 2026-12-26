@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA50868",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "subpart_interactive",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây thần kinh mặt nằm theo trục giải phẫu chuẩn (đường giữa / song phương).",
+    "summaryEn": "Facial nerve oriented to standard anatomical axes (midline / bilateral)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Thoát ra ở rãnh hành–cầu (góc cầu–tiểu não) gồm rễ vận động chính và thần kinh trung gian (Wrisberg).",
+      "en": "Emerges at the cerebellopontine angle with a motor root and sensory/parasympathetic nervus intermedius."
+    },
+    "course": {
+      "vi": "Đi vào ống tai trong, chạy trong ống thần kinh mặt (xương đá), thoát qua lỗ trâm–chũm rồi chia trong tuyến mang tai.",
+      "en": "Traverses the internal acoustic meatus and facial canal in petrous temporal bone, exits via stylomastoid foramen."
+    },
+    "branches": {
+      "vi": "Thần kinh đá lớn, cơ bàn đạp, thừng nhĩ; 5 nhánh tận mặt (thái dương, gò má, má, bờ hàm dưới, cổ).",
+      "en": "Greater petrosal, nerve to stapedius, chorda tympani; five facial branches (temporal, zygomatic, buccal, marginal mandibular, cervical)."
+    },
+    "territory": {
+      "vi": "Cơ bám da mặt, vị giác 2/3 trước lưỡi, tuyến lệ, tuyến dưới hàm và tuyến dưới lưỡi.",
+      "en": "Muscles of facial expression, taste to anterior two-thirds of tongue, lacrimal and submandibular/sublingual glands."
+    },
+    "functionSummary": {
+      "vi": "Dây hỗn hợp: vận động biểu cảm mặt, vị giác, tiết dịch tuyến lệ và nước bọt (trừ tuyến mang tai).",
+      "en": "Mixed cranial nerve controlling facial expression, anterior tongue taste, and secretomotor parasympathetic fibers."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_STAPES_L",
+    "ZB_STAPES_R",
+    "ZA_46779_ORB_L",
+    "ZA_46841_L"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA50868:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6284",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus facialis",
+      "category": "origin",
+      "summaryVi": "Thoát ra ở rãnh hành–cầu (góc cầu–tiểu não) gồm rễ vận động chính và thần kinh trung gian (Wrisberg).",
+      "summaryEn": "Emerges at the cerebellopontine angle with a motor root and sensory/parasympathetic nervus intermedius.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA50868:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Đi vào ống tai trong, chạy trong ống thần kinh mặt (xương đá), thoát qua lỗ trâm–chũm rồi chia trong tuyến mang tai.",
+      "summaryEn": "Traverses the internal acoustic meatus and facial canal in petrous temporal bone, exits via stylomastoid foramen.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Liệt mặt ngoại biên (Bell) làm mất nếp nhăn trán, không nhắm kín mắt và méo miệng sang bên lành.",
+      "clinicalPearlEn": "Lower motor neuron facial palsy causes ipsilateral weakness of both upper and lower face, including inability to close the eye.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA50868:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Thần kinh đá lớn, cơ bàn đạp, thừng nhĩ; 5 nhánh tận mặt (thái dương, gò má, má, bờ hàm dưới, cổ).",
+      "summaryEn": "Greater petrosal, nerve to stapedius, chorda tympani; five facial branches (temporal, zygomatic, buccal, marginal mandibular, cervical).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_13891_L",
+  "partId": "ZA0005",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Cơ chéo bụng trong trái thuộc hệ cơ (bên trái (+X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.170.",
+    "summaryEn": "Left internal oblique muscle of abdomen (left side (+X)). Attachment data aligned with HMU 2025 p.170."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mạc ngực-thắt lưng, mào chậu và 1/2 ngoài dây chằng bẹn.",
+      "en": "Thoracolumbar fascia, anterior iliac crest, lateral inguinal ligament.",
+      "sourcePage": 170
+    },
+    "insertion": {
+      "vi": "Bờ dưới các xương sườn X–XII, đường trắng và xương mu (qua liềm bẹn).",
+      "en": "Inferior borders of ribs X–XII, linea alba, and pectineal line via conjoint tendon.",
+      "sourcePage": 170
+    },
+    "action": {
+      "vi": "Co hai bên ép tạng bụng và gấp cột sống; co một bên nghiêng và xoay cột sống.",
+      "en": "Compresses abdomen; bilaterally flexes trunk; unilaterally rotates/bends ipsilaterally.",
+      "sourcePage": 170
+    },
+    "innervation": {
+      "vi": "Thần kinh gian sườn dưới (T7–T11), TK dưới sườn (T12), TK chậu-hạ vị và chậu-bẹn (L1).",
+      "en": "Anterior rami of T7–T12, iliohypogastric, and ilioinguinal nerves.",
+      "sourcePage": 170
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 3. Các cơ thành bụng trước - bên",
+    "pages": [
+      170
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_13891_L:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Mạc ngực-thắt lưng, mào chậu và 1/2 ngoài dây chằng bẹn.",
+      "summaryEn": "Thoracolumbar fascia, anterior iliac crest, lateral inguinal ligament.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    },
+    {
+      "id": "tx:ZA_13891_L:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Bờ dưới các xương sườn X–XII, đường trắng và xương mu (qua liềm bẹn).",
+      "summaryEn": "Inferior borders of ribs X–XII, linea alba, and pectineal line via conjoint tendon.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    },
+    {
+      "id": "tx:ZA_13891_L:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Co hai bên ép tạng bụng và gấp cột sống; co một bên nghiêng và xoay cột sống. Chi phối: Thần kinh gian sườn dưới (T7–T11), TK dưới sườn (T12), TK chậu-hạ vị và chậu-bẹn (L1).",
+      "summaryEn": "Compresses abdomen; bilaterally flexes trunk; unilaterally rotates/bends ipsilaterally. Innervation: Anterior rami of T7–T12, iliohypogastric, and ilioinguinal nerves.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.170"
+    }
+  ]
+}

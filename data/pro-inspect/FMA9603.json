@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA9603",
+  "partId": "ZB0401",
+  "system": "endocrine",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Tuyến giáp nằm trước–bên khí quản cổ (C5–T1), hình cánh bướm gồm 2 thùy bên nối nhau qua eo tuyến giáp.",
+    "summaryEn": "Butterfly-shaped gland wrapping the anterior/lateral trachea (C5–T1) with two lateral lobes joined by an isthmus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Vùng cổ trước dưới sụn giáp, ôm lấy các vòng sụn khí quản II–IV (ngang đốt sống C5–T1).",
+      "en": "Anterior neck below the thyroid cartilage, straddling tracheal rings II–IV (C5–T1 level)."
+    },
+    "morphology": {
+      "vi": "Hình chữ H hoặc cánh bướm nặng khoảng 20–25 g, gồm thùy phải, thùy trái, eo tuyến giáp (và thùy tháp).",
+      "en": "Butterfly-shaped bilobed organ (~20–25 g) with right/left lobes, central isthmus, and variable pyramidal lobe."
+    },
+    "relations": {
+      "vi": "Phía sau sát bao cảnh, tuyến cận giáp và TK thanh quản quặt ngược; phía trước có các cơ dưới móng.",
+      "en": "Posteriorly abuts carotid sheath, parathyroid glands, and recurrent laryngeal nerves; anteriorly covered by infrahyoid strap muscles."
+    },
+    "bloodSupply": {
+      "vi": "ĐM giáp trên (cảnh ngoài), ĐM giáp dưới (thân giáp–cổ); dẫn lưu TM giáp trên, giữa, dưới.",
+      "en": "Superior thyroid artery (ECA) and inferior thyroid artery (thyrocervical trunk); superior, middle, inferior thyroid veins."
+    },
+    "functionSummary": {
+      "vi": "Tiết hormone T3, T4 điều hòa chuyển hóa cơ bản và calcitonin tham gia cân bằng canxi máu.",
+      "en": "Secretes T3 and T4 regulating basal metabolic rate, plus calcitonin assisting calcium homeostasis."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_PARATHYROID_SUP_L",
+    "ZB_PARATHYROID_INF_L",
+    "FMA7394",
+    "FMA55099",
+    "ZB_CN10_L"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA9603:lobes",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:3863",
+      "nameVi": "Hai thùy bên & eo tuyến giáp",
+      "nameEn": "Lateral lobes & isthmus",
+      "nameLatin": "Glandula thyreoidea",
+      "category": "subpart",
+      "summaryVi": "Hai thùy hình nón áp sát khí quản và sụn giáp, nối qua eo tuyến giáp trước vòng sụn khí quản II–III.",
+      "summaryEn": "Conical lateral lobes embrace trachea and thyroid cartilage, connected anteriorly by the isthmus over tracheal rings II–III.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA9603:rln",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan thần kinh thanh quản quặt ngược",
+      "nameEn": "Recurrent laryngeal nerve relation",
+      "category": "landmark",
+      "summaryVi": "Chạy trong rãnh khí–thực quản phía sau thùy tuyến giáp, bắt chéo ĐM giáp dưới trước khi vào thanh quản.",
+      "summaryEn": "Courses in the tracheoesophageal groove posterior to each lobe, closely intersecting the inferior thyroid artery.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Phải bảo tồn TK thanh quản quặt ngược và 4 tuyến cận giáp khi cắt tuyến giáp.",
+      "clinicalPearlEn": "Thyroidectomy requires preserving recurrent laryngeal nerves and parathyroid glands.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA9603:vessels",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Hệ mạch nuôi tuyến giáp",
+      "nameEn": "Thyroid vascular supply",
+      "category": "branch",
+      "summaryVi": "Mạch máu dồi dào từ ĐM giáp trên và ĐM giáp dưới (có thể có ĐM giáp giữa đơn độc).",
+      "summaryEn": "Richly vascularized via paired superior and inferior thyroid arteries (occasionally thyroidea ima artery).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA7334",
+  "partId": "ZB0103",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Thùy dưới phổi phải thuộc phổi phải (−X).",
+    "summaryEn": "Lower lobe of right lung of the right lung."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phần sau–dưới phổi phải, nằm dưới khe chếch và tựa lên vòm hoành phải.",
+      "en": "Posteroinferior portion of right lung below oblique fissure, resting on right hemidiaphragm."
+    },
+    "morphology": {
+      "vi": "Gồm 5 phân thùy: trên (SVI), đáy trong (SVII), đáy trước (SVIII), đáy ngoài (SIX), đáy sau (SX).",
+      "en": "Five segments: superior (SVI), medial (SVII), anterior (SVIII), lateral (SIX), and posterior basal (SX)."
+    },
+    "bloodSupply": {
+      "vi": "Cấp máu chức năng từ nhánh ĐM phổi (trao đổi khí) và nuôi dưỡng nhu mô từ ĐM phế quản.",
+      "en": "Functional perfusion from pulmonary artery branches; parenchymal supply from bronchial arteries."
+    },
+    "functionSummary": {
+      "vi": "Trao đổi khí chủ yếu vùng nền phổi phải; dị vật dễ rơi vào phế quản thùy dưới phải.",
+      "en": "Major basal gas exchange region; common destination for aspirated foreign bodies."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_BRONCH_RL",
+    "ZB_SEG_BR_RL",
+    "FMA7309"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA7334:seg",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân thùy phế quản – phổi",
+      "nameEn": "Bronchopulmonary segments",
+      "category": "subpart",
+      "summaryVi": "Gồm 5 phân thùy: trên (SVI), đáy trong (SVII), đáy trước (SVIII), đáy ngoài (SIX), đáy sau (SX).",
+      "summaryEn": "Five segments: superior (SVI), medial (SVII), anterior (SVIII), lateral (SIX), and posterior basal (SX).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA7334:pos",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & ranh giới khe",
+      "nameEn": "Position & fissure boundaries",
+      "category": "landmark",
+      "summaryVi": "Phần sau–dưới phổi phải, nằm dưới khe chếch và tựa lên vòm hoành phải.",
+      "summaryEn": "Posteroinferior portion of right lung below oblique fissure, resting on right hemidiaphragm.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

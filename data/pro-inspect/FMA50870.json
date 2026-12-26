@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA50870",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "subpart_interactive",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây thần kinh thiệt hầu nằm theo trục giải phẫu chuẩn (đường giữa / song phương).",
+    "summaryEn": "Glossopharyngeal nerve oriented to standard anatomical axes (midline / bilateral)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Thoát ra ở rãnh sau trám hành của hành não bằng 3–5 rễ nhỏ phía trên dây thần kinh lang thang.",
+      "en": "Exits the postolivary sulcus of the medulla oblongata superior to the vagus nerve."
+    },
+    "course": {
+      "vi": "Rời sọ qua lỗ tĩnh mạch cảnh, đi xuống giữa ĐM cảnh trong và TM cảnh trong rồi vòng tới gốc lưỡi.",
+      "en": "Exits skull via jugular foramen, descends between ICA and IJV, curves anteriorly around stylopharyngeus to tongue base."
+    },
+    "branches": {
+      "vi": "Nhánh nhĩ (Jacobson), nhánh xoang cảnh, nhánh hầu, nhánh hạnh nhân, nhánh cơ trâm–hầu và nhánh lưỡi.",
+      "en": "Tympanic nerve, carotid sinus nerve, pharyngeal, tonsillar, stylopharyngeus, and lingual branches."
+    },
+    "territory": {
+      "vi": "Vị giác & cảm giác 1/3 sau lưỡi, niêm mạc hầu, hòm nhĩ, xoang cảnh và tuyến mang tai (qua hạch tai).",
+      "en": "Taste and sensation to posterior one-third of tongue, pharynx, tympanic cavity, carotid body/sinus, and parotid gland."
+    },
+    "functionSummary": {
+      "vi": "Cung hướng tâm phản xạ nôn, điều hòa huyết áp xoang cảnh, nuốt (cơ trâm–hầu) và tiết nước bọt mang tai.",
+      "en": "Afferent limb of the gag reflex, baroreceptor/chemoreceptor carotid input, stylopharyngeus motor, and parotid secretomotor."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_TONSIL_L",
+    "ZB_TONSIL_R",
+    "ZB_OROPHARYNX"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA50870:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6320",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus glossopharyngeus",
+      "category": "origin",
+      "summaryVi": "Thoát ra ở rãnh sau trám hành của hành não bằng 3–5 rễ nhỏ phía trên dây thần kinh lang thang.",
+      "summaryEn": "Exits the postolivary sulcus of the medulla oblongata superior to the vagus nerve.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA50870:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Rời sọ qua lỗ tĩnh mạch cảnh, đi xuống giữa ĐM cảnh trong và TM cảnh trong rồi vòng tới gốc lưỡi.",
+      "summaryEn": "Exits skull via jugular foramen, descends between ICA and IJV, curves anteriorly around stylopharyngeus to tongue base.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Tổn thương CN IX làm mất phản xạ nôn cùng bên và mất vị giác 1/3 sau lưỡi.",
+      "clinicalPearlEn": "CN IX injury abolishes the ipsilateral gag reflex afferent limb and taste on the posterior third of the tongue.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA50870:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh nhĩ (Jacobson), nhánh xoang cảnh, nhánh hầu, nhánh hạnh nhân, nhánh cơ trâm–hầu và nhánh lưỡi.",
+      "summaryEn": "Tympanic nerve, carotid sinus nerve, pharyngeal, tonsillar, stylopharyngeus, and lingual branches.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA49011",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "subpart_interactive",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Cơ chân bướm trong thuộc hệ cơ (vùng đường giữa). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.160.",
+    "summaryEn": "Medial pterygoid (midline region). Attachment data aligned with HMU 2025 p.160."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mặt trong mảnh chân bướm ngoài, mỏm tháp xương khẩu cái và củ xương hàm trên.",
+      "en": "Medial surface of lateral pterygoid plate, palatine bone, and maxillary tuberosity.",
+      "sourcePage": 160
+    },
+    "insertion": {
+      "vi": "Mặt trong ngành và góc xương hàm dưới.",
+      "en": "Medial surface of mandibular angle and ramus.",
+      "sourcePage": 160
+    },
+    "action": {
+      "vi": "Nâng xương hàm dưới và đưa hàm sang bên khi nhai.",
+      "en": "Elevates mandible and assists contralateral grinding movement.",
+      "sourcePage": 160
+    },
+    "innervation": {
+      "vi": "Nhánh cơ chân bướm trong của thần kinh hàm dưới (TK V3).",
+      "en": "Medial pterygoid branch of mandibular nerve (CN V3).",
+      "sourcePage": 160
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Các cơ nhai",
+    "pages": [
+      160
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:FMA49011:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Mặt trong mảnh chân bướm ngoài, mỏm tháp xương khẩu cái và củ xương hàm trên.",
+      "summaryEn": "Medial surface of lateral pterygoid plate, palatine bone, and maxillary tuberosity.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:FMA49011:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Mặt trong ngành và góc xương hàm dưới.",
+      "summaryEn": "Medial surface of mandibular angle and ramus.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:FMA49011:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Nâng xương hàm dưới và đưa hàm sang bên khi nhai. Chi phối: Nhánh cơ chân bướm trong của thần kinh hàm dưới (TK V3).",
+      "summaryEn": "Elevates mandible and assists contralateral grinding movement. Innervation: Medial pterygoid branch of mandibular nerve (CN V3).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    }
+  ]
+}

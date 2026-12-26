@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_SPINAL_DURA",
+  "partId": "ZB0042",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Màng cứng tủy sống nằm theo trục giải phẫu chuẩn (đường giữa / song phương).",
+    "summaryEn": "Spinal dura mater oriented to standard anatomical axes (midline / bilateral)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Liên tiếp với lớp trong màng cứng nội sọ từ bờ lỗ lớn xương chẩm (C0).",
+      "en": "Continuous with the inner meningeal layer of cranial dura mater from the foramen magnum."
+    },
+    "course": {
+      "vi": "Bao bọc tủy sống và chùm đuôi ngựa trong ống sống, tận cùng thành túi màng cứng ngang mức đốt cùng S2.",
+      "en": "Surrounds spinal cord and cauda equina inside vertebral canal, terminating as the dural sac at vertebral level S2."
+    },
+    "branches": {
+      "vi": "Các ống bao rễ thần kinh chạy ra hai bên qua lỗ gian đốt sống.",
+      "en": "Forms tubular dural root sleeves extending laterally around exiting spinal nerve roots."
+    },
+    "territory": {
+      "vi": "Khoang ngoài màng cứng chứa mỡ và đám rối tĩnh mạch Batson nằm phía ngoài màng cứng.",
+      "en": "Separated from vertebral periosteum by the epidural space containing fat and internal vertebral venous plexus."
+    },
+    "functionSummary": {
+      "vi": "Bao sợi bền vững bảo vệ cơ học cho tủy sống, rễ thần kinh và giữ dịch não tủy.",
+      "en": "Tough fibrous sheath protecting the spinal cord, nerve roots, and cerebrospinal fluid."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_CAUDA_EQUINA"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_SPINAL_DURA:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "category": "origin",
+      "summaryVi": "Liên tiếp với lớp trong màng cứng nội sọ từ bờ lỗ lớn xương chẩm (C0).",
+      "summaryEn": "Continuous with the inner meningeal layer of cranial dura mater from the foramen magnum.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_SPINAL_DURA:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Bao bọc tủy sống và chùm đuôi ngựa trong ống sống, tận cùng thành túi màng cứng ngang mức đốt cùng S2.",
+      "summaryEn": "Surrounds spinal cord and cauda equina inside vertebral canal, terminating as the dural sac at vertebral level S2.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Chọc dò dịch não tủy thường thực hiện ở khe L3–L4 hoặc L4–L5 (dưới nón tủy L1–L2, trên đáy bao S2).",
+      "clinicalPearlEn": "Lumbar puncture safely targets L3–L4 or L4–L5 below the conus medullaris yet inside the dural sac.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_SPINAL_DURA:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Các ống bao rễ thần kinh chạy ra hai bên qua lỗ gian đốt sống.",
+      "summaryEn": "Forms tubular dural root sleeves extending laterally around exiting spinal nerve roots.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

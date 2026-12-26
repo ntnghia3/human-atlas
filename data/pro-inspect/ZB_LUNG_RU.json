@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LUNG_RU",
+  "partId": "ZB0101",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Thùy trên phổi phải thuộc phổi phải (−X).",
+    "summaryEn": "Upper lobe of right lung of the right lung."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phần trên phổi phải, từ đỉnh phổi xuống khe ngang (ngang xương sườn IV) và phần trên khe chếch.",
+      "en": "Superior third of right lung above horizontal fissure (rib IV) and upper oblique fissure."
+    },
+    "morphology": {
+      "vi": "Gồm 3 phân thùy phế quản–phổi: đỉnh (SI), sau (SII) và trước (SIII).",
+      "en": "Subdivided into three bronchopulmonary segments: apical (SI), posterior (SII), and anterior (SIII)."
+    },
+    "bloodSupply": {
+      "vi": "Cấp máu chức năng từ nhánh ĐM phổi (trao đổi khí) và nuôi dưỡng nhu mô từ ĐM phế quản.",
+      "en": "Functional perfusion from pulmonary artery branches; parenchymal supply from bronchial arteries."
+    },
+    "functionSummary": {
+      "vi": "Trao đổi khí oxy và khí cacbonic; được thông khí bởi phế quản thùy trên phải.",
+      "en": "Gas exchange unit ventilated by the right superior lobar bronchus."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_BRONCH_RU",
+    "ZB_SEG_BR_RU",
+    "FMA7309"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_LUNG_RU:seg",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân thùy phế quản – phổi",
+      "nameEn": "Bronchopulmonary segments",
+      "category": "subpart",
+      "summaryVi": "Gồm 3 phân thùy phế quản–phổi: đỉnh (SI), sau (SII) và trước (SIII).",
+      "summaryEn": "Subdivided into three bronchopulmonary segments: apical (SI), posterior (SII), and anterior (SIII).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_LUNG_RU:pos",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & ranh giới khe",
+      "nameEn": "Position & fissure boundaries",
+      "category": "landmark",
+      "summaryVi": "Phần trên phổi phải, từ đỉnh phổi xuống khe ngang (ngang xương sườn IV) và phần trên khe chếch.",
+      "summaryEn": "Superior third of right lung above horizontal fissure (rib IV) and upper oblique fissure.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

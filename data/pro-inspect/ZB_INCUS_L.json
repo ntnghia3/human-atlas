@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_INCUS_L",
+  "partId": "ZB0205",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Xương đe trái thuộc cơ quan thính giác – thăng bằng bên trái (+X).",
+    "summaryEn": "Left incus of the left auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm giữa xương búa và xương bàn đạp trong khoang hòm nhĩ.",
+      "en": "Middle auditory ossicle articulating between malleus and stapes."
+    },
+    "morphology": {
+      "vi": "Hình răng hàm gồm thân xương, trụ ngắn và trụ dài tận cùng bằng mỏm đậu.",
+      "en": "Molar-shaped bone with body, short crus, and long crus ending at the lenticular process."
+    },
+    "functionSummary": {
+      "vi": "Làm đòn bẩy khuếch đại và truyền cơ năng từ xương búa sang xương bàn đạp.",
+      "en": "Acts as a mechanical lever relaying sound energy from malleus to stapes."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_MALLEUS_L",
+    "ZB_STAPES_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_INCUS_L:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:888",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Incus",
+      "category": "landmark",
+      "summaryVi": "Hình răng hàm gồm thân xương, trụ ngắn và trụ dài tận cùng bằng mỏm đậu.",
+      "summaryEn": "Molar-shaped bone with body, short crus, and long crus ending at the lenticular process.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_INCUS_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Làm đòn bẩy khuếch đại và truyền cơ năng từ xương búa sang xương bàn đạp.",
+      "summaryEn": "Acts as a mechanical lever relaying sound energy from malleus to stapes.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Trụ dài xương đe dễ bị tiêu xương do viêm tai giữa mạn hoặc cholesteatoma.",
+      "clinicalPearlEn": "The long crus is vulnerable to ischemic necrosis in chronic otitis media.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

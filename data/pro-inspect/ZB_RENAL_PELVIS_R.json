@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_RENAL_PELVIS_R",
+  "partId": "ZB0462",
+  "system": "urinary",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Bể thận phải (bên phải −X).",
+    "summaryEn": "Right renal pelvis (right)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Bể thận phải hình phễu dẹt nằm trong xoang và rốn thận phải, nối đài thận lớn với niệu quản phải.",
+      "en": "Funnel-shaped expansion at the right renal hilum collecting urine from major calyces into ureter."
+    },
+    "functionSummary": {
+      "vi": "Vị trí chỗ nối bể thận–niệu quản là nơi hẹp tự nhiên dễ bị kẹt sỏi thận.",
+      "en": "Ureteropelvic junction is a physiological narrowing where renal calculi frequently obstruct."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7204"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_RENAL_PELVIS_R:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:3384",
+      "nameVi": "Vị trí & đặc điểm",
+      "nameEn": "Location & features",
+      "nameLatin": "Pelvis renalis",
+      "category": "landmark",
+      "summaryVi": "Bể thận phải hình phễu dẹt nằm trong xoang và rốn thận phải, nối đài thận lớn với niệu quản phải.",
+      "summaryEn": "Funnel-shaped expansion at the right renal hilum collecting urine from major calyces into ureter.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_RENAL_PELVIS_R:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Vị trí chỗ nối bể thận–niệu quản là nơi hẹp tự nhiên dễ bị kẹt sỏi thận.",
+      "summaryEn": "Ureteropelvic junction is a physiological narrowing where renal calculi frequently obstruct.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Thu gom nước tiểu từ các đài thận đẩy xuống niệu quản bằng nhu động cơ trơn.",
+      "clinicalPearlEn": "Channels urine from calyces into ureter via rhythmic smooth muscle peristalsis.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

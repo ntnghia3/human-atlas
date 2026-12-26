@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_44620_R",
+  "partId": "ZA0148",
+  "system": "connective",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Sụn chêm trong phải — cấu trúc dây chằng/sụn chêm giữ vững khớp (bên phải (−X)).",
+    "summaryEn": "Right medial meniscus stabilizing ligament/meniscus (right side (−X))."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Sụn sợi hình chữ C nằm trên mâm chày trong, mặt ngoài dính dây chằng bên chày.",
+      "en": "C-shaped fibrocartilage pad on medial tibial plateau, firmly attached to MCL."
+    },
+    "origin": {
+      "vi": "Sừng trước bám vùng gian lồi cầu trước mâm chày.",
+      "en": "Anterior horn attaches to anterior intercondylar area."
+    },
+    "insertion": {
+      "vi": "Sừng sau bám vùng gian lồi cầu sau ngay trước PCL.",
+      "en": "Posterior horn attaches anterior to PCL insertion."
+    },
+    "functionSummary": {
+      "vi": "Giảm xóc, phân tán lực nén, tăng độ tương thích và bôi trơn khớp gối.",
+      "en": "Shock absorption, load distribution, joint congruity, and lubrication."
+    },
+    "relations": {
+      "vi": "Ít di động hơn sụn chêm ngoài nên dễ bị rách khi xoay vặn gối chịu lực.",
+      "en": "Less mobile than lateral meniscus and more prone to tearing during twisting loads."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA44600",
+    "FMA44631"
+  ],
+  "details": [
+    {
+      "id": "tx:ZA_44620_R:att1",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1888",
+      "nameVi": "Điểm bám 1",
+      "nameEn": "Attachment 1",
+      "nameLatin": "Meniscus medialis",
+      "category": "origin",
+      "summaryVi": "Sừng trước bám vùng gian lồi cầu trước mâm chày.",
+      "summaryEn": "Anterior horn attaches to anterior intercondylar area.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44620_R:att2",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Điểm bám 2",
+      "nameEn": "Attachment 2",
+      "category": "insertion",
+      "summaryVi": "Sừng sau bám vùng gian lồi cầu sau ngay trước PCL.",
+      "summaryEn": "Posterior horn attaches anterior to PCL insertion.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZA_44620_R:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng giữ vững & lâm sàng",
+      "nameEn": "Stability & clinical note",
+      "category": "landmark",
+      "summaryVi": "Giảm xóc, phân tán lực nén, tăng độ tương thích và bôi trơn khớp gối.",
+      "summaryEn": "Shock absorption, load distribution, joint congruity, and lubrication.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Ít di động hơn sụn chêm ngoài nên dễ bị rách khi xoay vặn gối chịu lực.",
+      "clinicalPearlEn": "Less mobile than lateral meniscus and more prone to tearing during twisting loads.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

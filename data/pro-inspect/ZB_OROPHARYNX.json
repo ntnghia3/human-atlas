@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_OROPHARYNX",
+  "partId": "ZB0107",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Khẩu hầu (hầu miệng) nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Oropharynx within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phía sau khoang miệng, từ khẩu cái mềm đến bờ trên nắp thanh môn.",
+      "en": "Posterior to oral cavity, spanning soft palate to upper border of epiglottis."
+    },
+    "relations": {
+      "vi": "Chứa hạnh nhân khẩu cái (amidan) giữa cung khẩu cái–lưỡi và cung khẩu cái–hầu.",
+      "en": "Houses palatine tonsils within tonsillar fossae between palatoglossal and palatopharyngeal arches."
+    },
+    "functionSummary": {
+      "vi": "Giao lộ chung của đường hô hấp và đường tiêu hóa; tham gia phản xạ nuốt.",
+      "en": "Shared conduit for respiration and deglutition; lined by stratified squamous epithelium."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_TONSIL_L",
+    "ZB_TONSIL_R",
+    "ZB_NASOPHARYNX",
+    "ZB_LARYNGOPHARYNX"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_OROPHARYNX:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:2875",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "nameLatin": "Pars oralis pharyngis",
+      "category": "landmark",
+      "summaryVi": "Phía sau khoang miệng, từ khẩu cái mềm đến bờ trên nắp thanh môn.",
+      "summaryEn": "Posterior to oral cavity, spanning soft palate to upper border of epiglottis.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_OROPHARYNX:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Chứa hạnh nhân khẩu cái (amidan) giữa cung khẩu cái–lưỡi và cung khẩu cái–hầu.",
+      "summaryEn": "Houses palatine tonsils within tonsillar fossae between palatoglossal and palatopharyngeal arches.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Là vị trí thường gặp của viêm amidan và hội chứng ngưng thở khi ngủ.",
+      "clinicalPearlEn": "Common site of tonsillitis and obstructive sleep apnea narrowing.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

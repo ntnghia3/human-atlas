@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_N_RADIAL_L",
+  "partId": "ZB0029",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Dây thần kinh quay trái nằm theo trục giải phẫu chuẩn (bên trái +X).",
+    "summaryEn": "Left radial nerve oriented to standard anatomical axes (left +X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhánh tận lớn nhất của bó sau đám rối cánh tay (rễ C5–T1).",
+      "en": "Largest terminal branch of the posterior cord of the brachial plexus (C5–T1)."
+    },
+    "course": {
+      "vi": "Đi qua lỗ tam giác cánh tay–tam đầu, áp sát rãnh TK quay mặt sau thân xương cánh tay rồi chia nhánh nông/sâu.",
+      "en": "Enters radial groove on posterior humerus with profunda brachii artery, divides near lateral epicondyle into superficial and deep branches."
+    },
+    "branches": {
+      "vi": "Nhánh cơ tam đầu, TK bì cánh tay sau–ngoài dưới, nhánh nông cảm giác và TK gian cốt sau (vận động).",
+      "en": "Triceps muscular branches, posterior cutaneous nerves, superficial radial nerve, and posterior interosseous nerve (PIN)."
+    },
+    "territory": {
+      "vi": "Tất cả cơ duỗi cánh tay–cẳng tay sau và vùng da mặt sau cánh tay, mu tay phía quay (trừ đầu ngón).",
+      "en": "Posterior arm and forearm extensor muscles; dorsal lateral hand sensation (web space of thumb)."
+    },
+    "functionSummary": {
+      "vi": "Duỗi khuỷu, duỗi cổ tay và duỗi các ngón tay.",
+      "en": "Extends elbow, wrist, and metacarpophalangeal joints."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA5906",
+    "FMA23131"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_N_RADIAL_L:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6431",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus radialis",
+      "category": "origin",
+      "summaryVi": "Nhánh tận lớn nhất của bó sau đám rối cánh tay (rễ C5–T1).",
+      "summaryEn": "Largest terminal branch of the posterior cord of the brachial plexus (C5–T1).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_RADIAL_L:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Đi qua lỗ tam giác cánh tay–tam đầu, áp sát rãnh TK quay mặt sau thân xương cánh tay rồi chia nhánh nông/sâu.",
+      "summaryEn": "Enters radial groove on posterior humerus with profunda brachii artery, divides near lateral epicondyle into superficial and deep branches.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Gãy 1/3 giữa thân xương cánh tay dễ làm tổn thương TK quay gây liệt duỗi cổ tay (“bàn tay rũ cổ cò”).",
+      "clinicalPearlEn": "Midshaft humeral fractures jeopardize the radial nerve in the spiral groove, causing wrist drop.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_RADIAL_L:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh cơ tam đầu, TK bì cánh tay sau–ngoài dưới, nhánh nông cảm giác và TK gian cốt sau (vận động).",
+      "summaryEn": "Triceps muscular branches, posterior cutaneous nerves, superficial radial nerve, and posterior interosseous nerve (PIN).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

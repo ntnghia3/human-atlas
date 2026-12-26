@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_48996_SUP_L",
+  "partId": "ZA0023",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Cơ cắn trái thuộc hệ cơ (bên trái (+X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.160.",
+    "summaryEn": "Superficial part of left masseter (left side (+X)). Attachment data aligned with HMU 2025 p.160."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Bờ dưới và mặt trong cung gò má.",
+      "en": "Zygomatic arch and maxillary process of zygomatic bone.",
+      "sourcePage": 160
+    },
+    "insertion": {
+      "vi": "Mặt ngoài ngành và góc xương hàm dưới.",
+      "en": "Lateral surface of mandibular ramus and angle of mandible.",
+      "sourcePage": 160
+    },
+    "action": {
+      "vi": "Kéo xương hàm dưới lên trên để cắn và nghiến răng.",
+      "en": "Powerfully elevates mandible to close jaws; assists protraction.",
+      "sourcePage": 160
+    },
+    "innervation": {
+      "vi": "Thần kinh cắn (nhánh TK hàm dưới V3).",
+      "en": "Masseteric branch of mandibular nerve (CN V3).",
+      "sourcePage": 160
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Các cơ nhai",
+    "pages": [
+      160
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_48996_SUP_L:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:2105",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "nameLatin": "Masseter",
+      "category": "origin",
+      "summaryVi": "Bờ dưới và mặt trong cung gò má.",
+      "summaryEn": "Zygomatic arch and maxillary process of zygomatic bone.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:ZA_48996_SUP_L:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Mặt ngoài ngành và góc xương hàm dưới.",
+      "summaryEn": "Lateral surface of mandibular ramus and angle of mandible.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:ZA_48996_SUP_L:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Kéo xương hàm dưới lên trên để cắn và nghiến răng. Chi phối: Thần kinh cắn (nhánh TK hàm dưới V3).",
+      "summaryEn": "Powerfully elevates mandible to close jaws; assists protraction. Innervation: Masseteric branch of mandibular nerve (CN V3).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_PARAAORTIC",
+  "partId": "ZB0310",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Chuỗi hạch bạch huyết cạnh động mạch chủ bụng thuộc hệ bạch huyết vùng (đường giữa).",
+    "summaryEn": "Para-aortic lymph nodes regional lymphatic station (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Xếp thành các nhóm trước, bên và sau động mạch chủ bụng từ chạc ba chậu tới cơ hoành.",
+      "en": "Pre-aortic, lateral aortic, and retro-aortic chains along the abdominal aorta."
+    },
+    "territory": {
+      "vi": "Nhận bạch huyết từ thận, thượng thận, tinh hoàn/buồng trứng và các hạch chậu chung.",
+      "en": "Drains kidneys, adrenals, gonads (testes/ovaries), and common iliac chains."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_PARAAORTIC:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Nhận bạch huyết từ thận, thượng thận, tinh hoàn/buồng trứng và các hạch chậu chung.",
+      "summaryEn": "Drains kidneys, adrenals, gonads (testes/ovaries), and common iliac chains.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

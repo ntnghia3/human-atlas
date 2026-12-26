@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_46810_L",
+  "partId": "ZA0021",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Cơ gò má lớn trái thuộc hệ cơ (bên trái (+X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.157.",
+    "summaryEn": "Left zygomaticus major (left side (+X)). Attachment data aligned with HMU 2025 p.157."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mặt ngoài xương gò má.",
+      "en": "Lateral surface of zygomatic bone.",
+      "sourcePage": 157
+    },
+    "insertion": {
+      "vi": "Da và cơ ở góc miệng.",
+      "en": "Angle of mouth (modiolus) blending with orbicularis oris.",
+      "sourcePage": 157
+    },
+    "action": {
+      "vi": "Kéo góc miệng lên trên và ra sau khi cười.",
+      "en": "Draws angle of mouth superolaterally as in smiling.",
+      "sourcePage": 157
+    },
+    "innervation": {
+      "vi": "Nhánh gò má và má của thần kinh mặt (TK sọ VII).",
+      "en": "Zygomatic and buccal branches of facial nerve (CN VII).",
+      "sourcePage": 157
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 1. Các cơ mặt",
+    "pages": [
+      157
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_46810_L:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Mặt ngoài xương gò má.",
+      "summaryEn": "Lateral surface of zygomatic bone.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_46810_L:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Da và cơ ở góc miệng.",
+      "summaryEn": "Angle of mouth (modiolus) blending with orbicularis oris.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_46810_L:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Kéo góc miệng lên trên và ra sau khi cười. Chi phối: Nhánh gò má và má của thần kinh mặt (TK sọ VII).",
+      "summaryEn": "Draws angle of mouth superolaterally as in smiling. Innervation: Zygomatic and buccal branches of facial nerve (CN VII).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    }
+  ]
+}

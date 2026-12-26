@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LUNG_LL",
+  "partId": "ZB0105",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Thùy dưới phổi trái thuộc phổi trái (+X).",
+    "summaryEn": "Lower lobe of left lung of the left lung."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Phần sau–dưới phổi trái, dưới khe chếch và tựa lên vòm hoành trái.",
+      "en": "Posteroinferior portion of left lung below oblique fissure, resting on left hemidiaphragm."
+    },
+    "morphology": {
+      "vi": "Gồm 4–5 phân thùy: trên (SVI) và nhóm đáy (đáy trước–trong, đáy ngoài, đáy sau).",
+      "en": "Superior (SVI) and basal segments (anteromedial, lateral, posterior basal)."
+    },
+    "bloodSupply": {
+      "vi": "Cấp máu chức năng từ nhánh ĐM phổi (trao đổi khí) và nuôi dưỡng nhu mô từ ĐM phế quản.",
+      "en": "Functional perfusion from pulmonary artery branches; parenchymal supply from bronchial arteries."
+    },
+    "functionSummary": {
+      "vi": "Trao đổi khí vùng nền phổi trái; được thông khí bởi phế quản thùy dưới trái.",
+      "en": "Gas exchange unit ventilated by the left inferior lobar bronchus."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_BRONCH_LL",
+    "ZB_SEG_BR_LL",
+    "FMA7310"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_LUNG_LL:seg",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân thùy phế quản – phổi",
+      "nameEn": "Bronchopulmonary segments",
+      "category": "subpart",
+      "summaryVi": "Gồm 4–5 phân thùy: trên (SVI) và nhóm đáy (đáy trước–trong, đáy ngoài, đáy sau).",
+      "summaryEn": "Superior (SVI) and basal segments (anteromedial, lateral, posterior basal).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_LUNG_LL:pos",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & ranh giới khe",
+      "nameEn": "Position & fissure boundaries",
+      "category": "landmark",
+      "summaryVi": "Phần sau–dưới phổi trái, dưới khe chếch và tựa lên vòm hoành trái.",
+      "summaryEn": "Posteroinferior portion of left lung below oblique fissure, resting on left hemidiaphragm.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -126,6 +126,14 @@ export default function LandmarkStudio({
 
   const partById = useMemo(() => new Map(atlas.parts.map(p => [p.id, p])), [atlas]);
   const conceptById = useMemo(() => new Map(atlas.concepts.map(c => [c.id, c])), [atlas]);
+  const numberFormatter = useMemo(
+    () => new Intl.NumberFormat(language === 'vi' ? 'vi-VN' : 'en-US'),
+    [language],
+  );
+  const studioSearchPlaceholder = t('studio.searchStructurePlaceholder', {
+    concepts: numberFormatter.format(atlas.concepts.length),
+    parts: numberFormatter.format(atlas.parts.length),
+  });
 
   const isDetailPlaced = (item: ProInspectDetailItem): boolean => {
     if (item.placementStatus === 'surface_mapped' || item.placementStatus === 'pin_placed' || item.placementStatus === 'subpart_mesh') {
@@ -477,8 +485,8 @@ export default function LandmarkStudio({
           type="search"
           value={structureQuery}
           onChange={e => setStructureQuery(e.target.value)}
-          placeholder={t('studio.searchStructurePlaceholder')}
-          aria-label={t('studio.searchStructurePlaceholder')}
+          placeholder={studioSearchPlaceholder}
+          aria-label={studioSearchPlaceholder}
         />
         <select
           aria-label={t('studio.selectStructure')}

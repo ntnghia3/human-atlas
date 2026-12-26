@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_AURICLE_L",
+  "partId": "ZB0215",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Loa tai trái thuộc cơ quan thính giác – thăng bằng bên trái (+X).",
+    "summaryEn": "Left auricle of the left auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Gắn ở mặt ngoài sọ vùng thái dương, bao quanh lối vào ống tai ngoài.",
+      "en": "Attached laterally to the temporal region framing the external acoustic meatus."
+    },
+    "morphology": {
+      "vi": "Khung sụn đàn hồi phủ da dính chặt, tạo các gờ đặc trưng: vành tai, đối vành, loa, bình tai, đối bình và dái tai.",
+      "en": "Elastic cartilage framework covered tightly by skin forming helix, antihelix, concha, tragus, antitragus, and lobule."
+    },
+    "functionSummary": {
+      "vi": "Thu gom và định hướng sóng âm vào ống tai ngoài, hỗ trợ phân biệt âm trước–sau và trên–dưới.",
+      "en": "Collects and funnels sound waves into the external canal, aiding spatial sound localization."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_TYMP_L"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_AURICLE_L:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:104",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Auricula",
+      "category": "landmark",
+      "summaryVi": "Khung sụn đàn hồi phủ da dính chặt, tạo các gờ đặc trưng: vành tai, đối vành, loa, bình tai, đối bình và dái tai.",
+      "summaryEn": "Elastic cartilage framework covered tightly by skin forming helix, antihelix, concha, tragus, antitragus, and lobule.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_AURICLE_L:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Thu gom và định hướng sóng âm vào ống tai ngoài, hỗ trợ phân biệt âm trước–sau và trên–dưới.",
+      "summaryEn": "Collects and funnels sound waves into the external canal, aiding spatial sound localization.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Tụ máu sụn vành tai không dẫn lưu sớm có thể gây hoại tử sụn biến dạng (“tai súp lơ”).",
+      "clinicalPearlEn": "Untreated auricular hematoma deprives perichondrium blood supply causing cauliflower ear deformity.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

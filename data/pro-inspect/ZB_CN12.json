@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_CN12",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "subpart_interactive",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây thần kinh hạ thiệt nằm theo trục giải phẫu chuẩn (đường giữa / song phương).",
+    "summaryEn": "Hypoglossal nerve oriented to standard anatomical axes (midline / bilateral)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Nhân vận động hạ thiệt ở hành não; thoát ra ở rãnh trước trám hành giữa tháp và trám hành.",
+      "en": "Hypoglossal nucleus in the medulla; exits the preolivary sulcus between pyramid and olive."
+    },
+    "course": {
+      "vi": "Rời sọ qua ống hạ thiệt, đi xuống giữa ĐM cảnh trong và TM cảnh trong rồi vòng ra trước vào sàn miệng.",
+      "en": "Exits via hypoglossal canal, descends between ICA and IJV, loops anteriorly into the floor of mouth."
+    },
+    "branches": {
+      "vi": "Nhánh lưỡi cho các cơ nội tại và ngoại lai của lưỡi (rễ trên quai cổ mang sợi C1 đi kèm).",
+      "en": "Lingual muscular branches (C1 fibers hitchhike via superior root of ansa cervicalis to infrahyoid muscles)."
+    },
+    "territory": {
+      "vi": "Tất cả cơ nội tại và ngoại lai của lưỡi (trừ cơ khẩu cái–lưỡi do CN X chi phối).",
+      "en": "All intrinsic and extrinsic tongue muscles except palatoglossus (CN X)."
+    },
+    "functionSummary": {
+      "vi": "Vận động chủ động lưỡi trong nói, nhai và giai đoạn đầu của nuốt.",
+      "en": "Pure motor control of tongue movements for speech, mastication, and swallowing."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA54640"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_CN12:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6357",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus hypoglossus",
+      "category": "origin",
+      "summaryVi": "Nhân vận động hạ thiệt ở hành não; thoát ra ở rãnh trước trám hành giữa tháp và trám hành.",
+      "summaryEn": "Hypoglossal nucleus in the medulla; exits the preolivary sulcus between pyramid and olive.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN12:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Rời sọ qua ống hạ thiệt, đi xuống giữa ĐM cảnh trong và TM cảnh trong rồi vòng ra trước vào sàn miệng.",
+      "summaryEn": "Exits via hypoglossal canal, descends between ICA and IJV, loops anteriorly into the floor of mouth.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Liệt CN XII một bên làm đầu lưỡi lệch về BÊN TỔN THƯƠNG khi thè lưỡi.",
+      "clinicalPearlEn": "Unilateral CN XII palsy causes the protruded tongue to deviate TOWARD the lesioned side.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_CN12:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh lưỡi cho các cơ nội tại và ngoại lai của lưỡi (rễ trên quai cổ mang sợi C1 đi kèm).",
+      "summaryEn": "Lingual muscular branches (C1 fibers hitchhike via superior root of ansa cervicalis to infrahyoid muscles).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

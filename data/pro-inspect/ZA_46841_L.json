@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_46841_L",
+  "partId": "ZA0019",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Cơ vòng miệng trái thuộc hệ cơ (bên trái (+X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.157.",
+    "summaryEn": "Left orbicularis oris (left side (+X)). Attachment data aligned with HMU 2025 p.157."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Các sợi quanh miệng từ xương hàm trên, hàm dưới và góc miệng.",
+      "en": "Maxilla and mandible midline fibers and interlacing neighboring facial muscles.",
+      "sourcePage": 157
+    },
+    "insertion": {
+      "vi": "Niêm mạc và da môi trên và môi dưới.",
+      "en": "Skin and mucous membrane surrounding the oral fissure and modiolus.",
+      "sourcePage": 157
+    },
+    "action": {
+      "vi": "Khép và chúm môi.",
+      "en": "Closes, purses, and protrudes the lips during speech and eating.",
+      "sourcePage": 157
+    },
+    "innervation": {
+      "vi": "Nhánh má và bờ hàm dưới của thần kinh mặt (TK sọ VII).",
+      "en": "Buccal and marginal mandibular branches of facial nerve (CN VII).",
+      "sourcePage": 157
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 1. Các cơ mặt",
+    "pages": [
+      157
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_46841_L:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Các sợi quanh miệng từ xương hàm trên, hàm dưới và góc miệng.",
+      "summaryEn": "Maxilla and mandible midline fibers and interlacing neighboring facial muscles.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_46841_L:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Niêm mạc và da môi trên và môi dưới.",
+      "summaryEn": "Skin and mucous membrane surrounding the oral fissure and modiolus.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_46841_L:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Khép và chúm môi. Chi phối: Nhánh má và bờ hàm dưới của thần kinh mặt (TK sọ VII).",
+      "summaryEn": "Closes, purses, and protrudes the lips during speech and eating. Innervation: Buccal and marginal mandibular branches of facial nerve (CN VII).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    }
+  ]
+}

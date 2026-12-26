@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA9583",
+  "partId": "ZB0109",
+  "system": "respiratory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "bilateral",
+    "summaryVi": "Màng phổi là bao thanh mạc kép lót quanh hai phổi và mặt trong thành ngực.",
+    "summaryEn": "Double-layered serous membrane enveloping each lung and lining the thoracic cavity."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Khoang màng phổi nằm giữa lá tạng (bám sát nhu mô phổi) và lá thành (lót thành ngực, hoành, trung thất).",
+      "en": "Surrounds each lung with visceral pleura adherent to parenchyma and parietal pleura lining thorax."
+    },
+    "morphology": {
+      "vi": "Khoang ảo có áp suất âm chứa lớp dịch thanh mạc mỏng (khoảng 5–15 mL) giúp hai lá trượt êm ái.",
+      "en": "Potential negative-pressure cavity containing thin serous film (~5–15 mL) minimizing friction."
+    },
+    "relations": {
+      "vi": "Tạo các ngách sườn–hoành và sườn–trung thất; chọc dịch màng phổi thường ở bờ trên xương sườn.",
+      "en": "Forms costodiaphragmatic and costomediastinal recesses; thoracentesis enters above rib superior margin."
+    },
+    "functionSummary": {
+      "vi": "Truyền lực giãn nở của lồng ngực và cơ hoành sang phổi nhờ sức căng bề mặt áp suất âm.",
+      "en": "Couples lung expansion to thoracic wall and diaphragm movement via negative intrapleural pressure."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA7309",
+    "FMA7310"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA9583:layers",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:3322",
+      "nameVi": "Lá tạng & lá thành",
+      "nameEn": "Visceral & parietal layers",
+      "nameLatin": "Pleura",
+      "category": "layer_zone",
+      "summaryVi": "Lá tạng không có cảm giác đau bản thể; lá thành giàu thần kinh gian sườn và thần kinh hoành nên rất nhạy đau.",
+      "summaryEn": "Visceral pleura is autonomic (pain-insensitive); parietal pleura is somatically innervated and pain-sensitive.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA9583:recess",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Ngách sườn – hoành",
+      "nameEn": "Costodiaphragmatic recess",
+      "category": "landmark",
+      "summaryVi": "Nơi thấp nhất của khoang màng phổi, thường đọng dịch đầu tiên khi tràn dịch màng phổi.",
+      "summaryEn": "Dependent pleural gutter where pleural effusions accumulate first.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Tràn khí hoặc tràn dịch màng phổi làm mất áp suất âm gây xẹp phổi.",
+      "clinicalPearlEn": "Air (pneumothorax) or fluid (effusion) disrupts negative pressure and collapses lung tissue.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

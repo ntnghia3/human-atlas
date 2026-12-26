@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_13357_L",
+  "partId": "ZA0001",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Cơ lưng rộng trái thuộc hệ cơ (bên trái (+X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.130.",
+    "summaryEn": "Left latissimus dorsi (left side (+X)). Attachment data aligned with HMU 2025 p.130."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Mỏm gai các đốt sống T7–L5, mào xương cùng giữa, mạc ngực-thắt lưng và 1/3 sau mào chậu.",
+      "en": "Spinous processes T7–L5, median sacral crest, thoracolumbar fascia, posterior third of iliac crest.",
+      "sourcePage": 130
+    },
+    "insertion": {
+      "vi": "Đáy rãnh gian củ xương cánh tay.",
+      "en": "Floor of intertubercular sulcus (bicipital groove) of humerus.",
+      "sourcePage": 130
+    },
+    "action": {
+      "vi": "Duỗi, khép và xoay trong cánh tay tại khớp vai.",
+      "en": "Extends, adducts, and medially rotates the humerus at the shoulder joint.",
+      "sourcePage": 130
+    },
+    "innervation": {
+      "vi": "Thần kinh ngực-lưng (C6–C8).",
+      "en": "Thoracodorsal nerve (C6–C8).",
+      "sourcePage": 130
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 2: Cơ và mạc của chi trên",
+    "sectionHeading": "Bảng 1. Các cơ ở vai và nách",
+    "pages": [
+      130
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_13357_L:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Mỏm gai các đốt sống T7–L5, mào xương cùng giữa, mạc ngực-thắt lưng và 1/3 sau mào chậu.",
+      "summaryEn": "Spinous processes T7–L5, median sacral crest, thoracolumbar fascia, posterior third of iliac crest.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.130"
+    },
+    {
+      "id": "tx:ZA_13357_L:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Đáy rãnh gian củ xương cánh tay.",
+      "summaryEn": "Floor of intertubercular sulcus (bicipital groove) of humerus.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.130"
+    },
+    {
+      "id": "tx:ZA_13357_L:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Duỗi, khép và xoay trong cánh tay tại khớp vai. Chi phối: Thần kinh ngực-lưng (C6–C8).",
+      "summaryEn": "Extends, adducts, and medially rotates the humerus at the shoulder joint. Innervation: Thoracodorsal nerve (C6–C8).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.130"
+    }
+  ]
+}

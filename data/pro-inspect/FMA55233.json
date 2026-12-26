@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA55233",
+  "partId": "FJ2789",
+  "system": "connective",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Dây chằng nhẫn – giáp nằm ở đường thở trên (đường giữa).",
+    "summaryEn": "Cricothyroid ligament within the upper airway (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nối bờ trên cung sụn nhẫn với bờ dưới sụn giáp và tạo nón đàn hồi thanh quản.",
+      "en": "Connects superior arch of cricoid cartilage to inferior thyroid cartilage (conus elasticus)."
+    },
+    "relations": {
+      "vi": "Bờ tự do phía trên dày lên tạo dây chằng thanh âm hai bên.",
+      "en": "Its thickened superior free border forms the paired vocal ligaments."
+    },
+    "functionSummary": {
+      "vi": "Giữ vững khớp nhẫn–giáp và tham gia cấu trúc nón đàn hồi vùng hạ thanh môn.",
+      "en": "Reinforces anterior laryngeal framework and contributes to the vocal fold core."
+    }
+  },
+  "relatedConceptIds": [
+    "FMA55099",
+    "FMA9615",
+    "ZB_LIG_CRICOTHYROID_M"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA55233:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vị trí & cấu tạo",
+      "nameEn": "Location & structure",
+      "category": "landmark",
+      "summaryVi": "Nối bờ trên cung sụn nhẫn với bờ dưới sụn giáp và tạo nón đàn hồi thanh quản.",
+      "summaryEn": "Connects superior arch of cricoid cartilage to inferior thyroid cartilage (conus elasticus).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA55233:rel",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Liên quan giải phẫu",
+      "nameEn": "Anatomical relations",
+      "category": "layer_zone",
+      "summaryVi": "Bờ tự do phía trên dày lên tạo dây chằng thanh âm hai bên.",
+      "summaryEn": "Its thickened superior free border forms the paired vocal ligaments.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Màng nhẫn–giáp là vị trí mở khí quản cấp cứu (mở màng nhẫn–giáp).",
+      "clinicalPearlEn": "Midline site for emergency surgical cricothyrotomy.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

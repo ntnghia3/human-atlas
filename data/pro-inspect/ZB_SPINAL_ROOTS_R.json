@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_SPINAL_ROOTS_R",
+  "partId": "ZB0044",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Rễ thần kinh tủy sống phải nằm theo trục giải phẫu chuẩn (bên phải −X).",
+    "summaryEn": "Right spinal nerve roots oriented to standard anatomical axes (right −X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Rễ trước (vận động) và rễ sau (cảm giác, có hạch gai) tách từ mặt trước–bên và sau–bên tủy sống.",
+      "en": "Anterior (motor) and posterior (sensory, with dorsal root ganglion) rootlets emerging from the spinal cord."
+    },
+    "course": {
+      "vi": "Hai rễ hợp lại ngay trong lỗ gian đốt sống tạo thành thân dây thần kinh tủy sống hỗn hợp.",
+      "en": "Unite near the intervertebral foramen to form a mixed spinal nerve dividing into anterior and posterior rami."
+    },
+    "branches": {
+      "vi": "Nhánh trước (tạo các đám rối cổ, cánh tay, thắt lưng–cùng), nhánh sau và nhánh màng tủy.",
+      "en": "Anterior ramus (limb plexuses and intercostal nerves), posterior ramus, and recurrent meningeal branch."
+    },
+    "territory": {
+      "vi": "Phân bố theo khoanh da (dermatome) và khoanh cơ (myotome) tương ứng từng đoạn tủy.",
+      "en": "Segmental dermatome sensory and myotome motor distribution matching each spinal cord level."
+    },
+    "functionSummary": {
+      "vi": "Cầu nối dẫn truyền hai chiều giữa hệ thần kinh trung ương và ngoại biên.",
+      "en": "Primary bidirectional conduit connecting the spinal cord with peripheral somatic and autonomic targets."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_CAUDA_EQUINA"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_SPINAL_ROOTS_R:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6143",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "nameLatin": "Nervus spinalis",
+      "category": "origin",
+      "summaryVi": "Rễ trước (vận động) và rễ sau (cảm giác, có hạch gai) tách từ mặt trước–bên và sau–bên tủy sống.",
+      "summaryEn": "Anterior (motor) and posterior (sensory, with dorsal root ganglion) rootlets emerging from the spinal cord.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_SPINAL_ROOTS_R:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Hai rễ hợp lại ngay trong lỗ gian đốt sống tạo thành thân dây thần kinh tủy sống hỗn hợp.",
+      "summaryEn": "Unite near the intervertebral foramen to form a mixed spinal nerve dividing into anterior and posterior rami.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Thoát vị đĩa đệm thường chèn ép rễ sau gây đau rễ lan theo khoanh da đặc trưng (đau thần kinh tọa).",
+      "clinicalPearlEn": "Disc herniation commonly compresses adjacent nerve roots, producing radicular pain along the affected dermatome.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_SPINAL_ROOTS_R:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh trước (tạo các đám rối cổ, cánh tay, thắt lưng–cùng), nhánh sau và nhánh màng tủy.",
+      "summaryEn": "Anterior ramus (limb plexuses and intercostal nerves), posterior ramus, and recurrent meningeal branch.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "FMA20229",
+  "partId": "ZB0421",
+  "system": "skeletal",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Xương cụt (đường giữa).",
+    "summaryEn": "Coccyx (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Xương cụt hình tam giác nhỏ ở tận cùng dưới cột sống, gồm 3–5 đốt sống cụt hợp nhất.",
+      "en": "Small triangular bone terminating the vertebral column, formed by 3–5 fused coccygeal vertebrae."
+    },
+    "functionSummary": {
+      "vi": "Gắn với đỉnh xương cùng qua khớp cùng–cụt; nơi bám cơ nâng hậu môn và cơ cụt.",
+      "en": "Articulates with sacral apex; anchors levator ani, coccygeus, and gluteus maximus fibers."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_CAUDA_EQUINA"
+  ],
+  "details": [
+    {
+      "id": "tx:FMA20229:loc",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:1092",
+      "nameVi": "Vị trí & đặc điểm",
+      "nameEn": "Location & features",
+      "nameLatin": "OS COCCYGIS",
+      "category": "landmark",
+      "summaryVi": "Xương cụt hình tam giác nhỏ ở tận cùng dưới cột sống, gồm 3–5 đốt sống cụt hợp nhất.",
+      "summaryEn": "Small triangular bone terminating the vertebral column, formed by 3–5 fused coccygeal vertebrae.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:FMA20229:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Gắn với đỉnh xương cùng qua khớp cùng–cụt; nơi bám cơ nâng hậu môn và cơ cụt.",
+      "summaryEn": "Articulates with sacral apex; anchors levator ani, coccygeus, and gluteus maximus fibers.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Nâng đỡ nhẹ sàn chậu và tham gia phân bố trọng lực khi ngồi.",
+      "clinicalPearlEn": "Provides attachment for pelvic floor ligaments/muscles and slight weight support when seated.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

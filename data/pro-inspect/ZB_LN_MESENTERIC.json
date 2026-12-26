@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_LN_MESENTERIC",
+  "partId": "ZB0309",
+  "system": "lymphatic",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "midline",
+    "summaryVi": "Chuỗi hạch bạch huyết mạc treo thuộc hệ bạch huyết vùng (đường giữa).",
+    "summaryEn": "Mesenteric lymph nodes regional lymphatic station (midline)."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm trong lá mạc treo ruột non dọc các nhánh của động mạch mạc treo tràng trên.",
+      "en": "Within the mesentery along superior mesenteric artery branches and vascular arcades."
+    },
+    "territory": {
+      "vi": "Dẫn lưu hồi–hỗng tràng và hấp thu nhũ trấp giàu lipid về bể dưỡng chấp.",
+      "en": "Drains small intestine lymph and lipid-rich chyle into the intestinal trunk and cisterna chyli."
+    },
+    "functionSummary": {
+      "vi": "Lọc bạch huyết, bẫy kháng nguyên/mầm bệnh và kích hoạt đáp ứng miễn dịch lympho T–B.",
+      "en": "Filters lymph, traps pathogens/antigens, and supports adaptive T/B lymphocyte immune activation."
+    }
+  },
+  "details": [
+    {
+      "id": "tx:ZB_LN_MESENTERIC:drain",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Vùng dẫn lưu",
+      "nameEn": "Drainage basin",
+      "category": "layer_zone",
+      "summaryVi": "Dẫn lưu hồi–hỗng tràng và hấp thu nhũ trấp giàu lipid về bể dưỡng chấp.",
+      "summaryEn": "Drains small intestine lymph and lipid-rich chyle into the intestinal trunk and cisterna chyli.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

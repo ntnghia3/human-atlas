@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_N_SCIATIC_L",
+  "partId": "ZB0035",
+  "system": "nervous",
+  "inspectArchetype": "vascular_neural_tree",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Dây thần kinh ngồi (tọa) trái nằm theo trục giải phẫu chuẩn (bên trái +X).",
+    "summaryEn": "Left sciatic nerve oriented to standard anatomical axes (left +X)."
+  },
+  "structuredFacts": {
+    "originOrRoot": {
+      "vi": "Dây thần kinh lớn nhất cơ thể, xuất phát từ đám rối cùng (rễ L4–S3).",
+      "en": "Largest nerve in the human body, arising from the sacral plexus (L4–S3)."
+    },
+    "course": {
+      "vi": "Thoát chậu qua khuyết ngồi lớn dưới cơ hình lê, đi dọc mặt sau đùi và chia đôi ở đỉnh hố khoeo.",
+      "en": "Exits pelvis through greater sciatic foramen inferior to piriformis, descends posterior thigh, bifurcates near popliteal apex."
+    },
+    "branches": {
+      "vi": "Nhánh cơ ụ ngồi–cẳng chân (hamstrings); chia 2 nhánh tận là TK chày và TK mác chung.",
+      "en": "Motor branches to posterior thigh hamstrings; bifurcates into tibial and common fibular nerves."
+    },
+    "territory": {
+      "vi": "Toàn bộ nhóm cơ đùi sau và (qua 2 nhánh tận) toàn bộ cẳng chân và bàn chân.",
+      "en": "Posterior thigh compartment and, via tibial/common fibular divisions, all muscles and most skin below the knee."
+    },
+    "functionSummary": {
+      "vi": "Gấp gối và điều khiển toàn bộ vận động–cảm giác chính của cẳng–bàn chân.",
+      "en": "Knee flexion and principal motor/sensory supply below the knee."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_N_TIBIAL_L",
+    "ZB_N_FIBULAR_L",
+    "ZB_CAUDA_EQUINA"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_N_SCIATIC_L:root",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy / rễ",
+      "nameEn": "Origin / root",
+      "category": "origin",
+      "summaryVi": "Dây thần kinh lớn nhất cơ thể, xuất phát từ đám rối cùng (rễ L4–S3).",
+      "summaryEn": "Largest nerve in the human body, arising from the sacral plexus (L4–S3).",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_SCIATIC_L:course",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Đường đi & liên quan",
+      "nameEn": "Course & relations",
+      "category": "landmark",
+      "summaryVi": "Thoát chậu qua khuyết ngồi lớn dưới cơ hình lê, đi dọc mặt sau đùi và chia đôi ở đỉnh hố khoeo.",
+      "summaryEn": "Exits pelvis through greater sciatic foramen inferior to piriformis, descends posterior thigh, bifurcates near popliteal apex.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Tiêm mông phải chọn góc phần tư trên–ngoài để tránh đâm vào dây thần kinh ngồi.",
+      "clinicalPearlEn": "Intramuscular gluteal injections target the upper outer quadrant to avoid injuring the sciatic nerve.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_N_SCIATIC_L:branches",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Phân nhánh & vùng chi phối",
+      "nameEn": "Branches & territory",
+      "category": "branch",
+      "summaryVi": "Nhánh cơ ụ ngồi–cẳng chân (hamstrings); chia 2 nhánh tận là TK chày và TK mác chung.",
+      "summaryEn": "Motor branches to posterior thigh hamstrings; bifurcates into tibial and common fibular nerves.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

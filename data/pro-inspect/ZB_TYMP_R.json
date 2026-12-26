@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZB_TYMP_R",
+  "partId": "ZB0202",
+  "system": "sensory",
+  "inspectArchetype": "surface_regions",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Màng nhĩ phải thuộc cơ quan thính giác – thăng bằng bên phải (−X).",
+    "summaryEn": "Right tympanic membrane of the right auditory–vestibular apparatus."
+  },
+  "structuredFacts": {
+    "location": {
+      "vi": "Nằm ở đáy ống tai ngoài, ngăn cách tai ngoài với hòm nhĩ (tai giữa).",
+      "en": "Set obliquely at the medial end of external acoustic meatus, separating external and middle ear."
+    },
+    "morphology": {
+      "vi": "Màng mỏng bán trong suốt đường kính khoảng 9–10 mm gồm phần căng và phần chùng; cán xương búa bám mặt trong.",
+      "en": "Thin semitransparent oval membrane (~9–10 mm) with pars tensa and pars flaccida; malleus handle attaches medially."
+    },
+    "functionSummary": {
+      "vi": "Hứng sóng âm và rung động truyền cơ học vào chuỗi xương con tai giữa.",
+      "en": "Captures airborne acoustic pressure waves and transfers vibration to the malleus."
+    }
+  },
+  "relatedConceptIds": [
+    "ZB_MALLEUS_L",
+    "ZB_MALLEUS_R"
+  ],
+  "details": [
+    {
+      "id": "tx:ZB_TYMP_R:morph",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "ta2Id": "TA2:6870",
+      "nameVi": "Hình thể & cấu tạo",
+      "nameEn": "Morphology & structure",
+      "nameLatin": "Membrana tympanica",
+      "category": "landmark",
+      "summaryVi": "Màng mỏng bán trong suốt đường kính khoảng 9–10 mm gồm phần căng và phần chùng; cán xương búa bám mặt trong.",
+      "summaryEn": "Thin semitransparent oval membrane (~9–10 mm) with pars tensa and pars flaccida; malleus handle attaches medially.",
+      "relatedConceptIds": [],
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    },
+    {
+      "id": "tx:ZB_TYMP_R:fn",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Chức năng & lâm sàng",
+      "nameEn": "Function & clinical note",
+      "category": "layer_zone",
+      "summaryVi": "Hứng sóng âm và rung động truyền cơ học vào chuỗi xương con tai giữa.",
+      "summaryEn": "Captures airborne acoustic pressure waves and transfers vibration to the malleus.",
+      "relatedConceptIds": [],
+      "clinicalPearlVi": "Soi tai thấy tam giác sáng ở góc phần tư trước–dưới; rách màng nhĩ gây nghe kém dẫn truyền.",
+      "clinicalPearlEn": "Cone of light appears anteroinferiorly on otoscopy; perforation causes conductive hearing loss.",
+      "sourceRef": "Terminologia Anatomica (TA2) · Gray's Anatomy / Netter"
+    }
+  ]
+}

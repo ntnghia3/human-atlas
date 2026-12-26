@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_9624_OCC_R",
+  "partId": "ZA0014",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "right",
+    "summaryVi": "Cơ chẩm - trán phải thuộc hệ cơ (bên phải (−X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.157.",
+    "summaryEn": "Right occipital belly of occipitofrontalis (right side (−X)). Attachment data aligned with HMU 2025 p.157."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Bụng chẩm: đường gáy trên cùng và mỏm chũm; bụng trán: cân trên sọ.",
+      "en": "Frontal belly: epicranial aponeurosis; occipital belly: superior nuchal line.",
+      "sourcePage": 157
+    },
+    "insertion": {
+      "vi": "Bụng chẩm: cân trên sọ; bụng trán: da vùng lông mày và gốc mũi.",
+      "en": "Frontal belly: skin of eyebrows/forehead; occipital belly: epicranial aponeurosis.",
+      "sourcePage": 157
+    },
+    "action": {
+      "vi": "Kéo da đầu ra sau; nhướng lông mày và làm nhăn trán.",
+      "en": "Raises eyebrows, wrinkles forehead horizontally, and retracts scalp.",
+      "sourcePage": 157
+    },
+    "innervation": {
+      "vi": "Thần kinh mặt (TK sọ VII).",
+      "en": "Temporal and posterior auricular branches of facial nerve (CN VII).",
+      "sourcePage": 157
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Bảng 1. Các cơ mặt",
+    "pages": [
+      157
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_9624_OCC_R:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Bụng chẩm: đường gáy trên cùng và mỏm chũm; bụng trán: cân trên sọ.",
+      "summaryEn": "Frontal belly: epicranial aponeurosis; occipital belly: superior nuchal line.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_9624_OCC_R:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Bụng chẩm: cân trên sọ; bụng trán: da vùng lông mày và gốc mũi.",
+      "summaryEn": "Frontal belly: skin of eyebrows/forehead; occipital belly: epicranial aponeurosis.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    },
+    {
+      "id": "tx:ZA_9624_OCC_R:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Kéo da đầu ra sau; nhướng lông mày và làm nhăn trán. Chi phối: Thần kinh mặt (TK sọ VII).",
+      "summaryEn": "Raises eyebrows, wrinkles forehead horizontally, and retracts scalp. Innervation: Temporal and posterior auricular branches of facial nerve (CN VII).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.157"
+    }
+  ]
+}

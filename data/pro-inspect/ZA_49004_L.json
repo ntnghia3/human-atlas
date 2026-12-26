@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "conceptId": "ZA_49004_L",
+  "partId": "ZA0027",
+  "system": "muscular",
+  "inspectArchetype": "muscle_attachment",
+  "coverageTier": "textbook_structured",
+  "orientationGuide": {
+    "side": "left",
+    "summaryVi": "Cơ thái dương trái thuộc hệ cơ (bên trái (+X)). Nguồn bảng cơ Giải phẫu người YHN 2025 tr.160.",
+    "summaryEn": "Left temporalis (left side (+X)). Attachment data aligned with HMU 2025 p.160."
+  },
+  "structuredFacts": {
+    "origin": {
+      "vi": "Hố thái dương và mặt sâu mạc thái dương.",
+      "en": "Temporal fossa floor and deep surface of temporal fascia.",
+      "sourcePage": 160
+    },
+    "insertion": {
+      "vi": "Mỏm vẹt và bờ trước ngành xương hàm dưới.",
+      "en": "Coronoid process and anterior border of mandibular ramus.",
+      "sourcePage": 160
+    },
+    "action": {
+      "vi": "Kéo xương hàm dưới lên trên (khép hàm) và kéo hàm ra sau.",
+      "en": "Elevates mandible (anterior fibers) and retracts mandible (posterior fibers).",
+      "sourcePage": 160
+    },
+    "innervation": {
+      "vi": "Các thần kinh thái dương sâu (nhánh TK hàm dưới V3).",
+      "en": "Deep temporal branches of mandibular nerve (CN V3).",
+      "sourcePage": 160
+    }
+  },
+  "hmu2025Ref": {
+    "chapter": "Chương 3: Hệ Cơ / Bài 4: Cơ và mạc của đầu, cổ và thân",
+    "sectionHeading": "Các cơ nhai",
+    "pages": [
+      160
+    ]
+  },
+  "details": [
+    {
+      "id": "tx:ZA_49004_L:origin",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Nguyên ủy",
+      "nameEn": "Origin",
+      "category": "origin",
+      "summaryVi": "Hố thái dương và mặt sâu mạc thái dương.",
+      "summaryEn": "Temporal fossa floor and deep surface of temporal fascia.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:ZA_49004_L:insertion",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Bám tận",
+      "nameEn": "Insertion",
+      "category": "insertion",
+      "summaryVi": "Mỏm vẹt và bờ trước ngành xương hàm dưới.",
+      "summaryEn": "Coronoid process and anterior border of mandibular ramus.",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    },
+    {
+      "id": "tx:ZA_49004_L:action",
+      "regionCode": 0,
+      "placementStatus": "unplaced",
+      "nameVi": "Động tác & chi phối thần kinh",
+      "nameEn": "Action & innervation",
+      "category": "layer_zone",
+      "summaryVi": "Kéo xương hàm dưới lên trên (khép hàm) và kéo hàm ra sau. Chi phối: Các thần kinh thái dương sâu (nhánh TK hàm dưới V3).",
+      "summaryEn": "Elevates mandible (anterior fibers) and retracts mandible (posterior fibers). Innervation: Deep temporal branches of mandibular nerve (CN V3).",
+      "relatedConceptIds": [],
+      "sourceRef": "HMU2025 tr.160"
+    }
+  ]
+}
