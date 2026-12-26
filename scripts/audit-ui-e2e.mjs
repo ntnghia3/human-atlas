@@ -452,6 +452,7 @@ async function runInvariants(cdp, stateName, opts = {}) {
       '.detail-sheet', '.about-sheet', '.layers-panel.mobile-open',
       '.search-panel', '.saved-panel', '.pro-inspect-panel',
       '.pro-inspect-toolbar', '.landmark-studio-panel', '.pro-orientation-popover',
+      '.ospe-setup-card', '.ospe-hud-bar', '.ospe-stage-card', '.ospe-summary-card',
     ];
     const openContainers = [];
     for (const sel of containerSels) {
@@ -471,6 +472,7 @@ async function runInvariants(cdp, stateName, opts = {}) {
       '.detail-sheet', '.about-sheet', '.layers-panel.mobile-open',
       '.search-panel', '.saved-panel', '.anatomy-search-results',
       '.pro-inspect-panel', '.pro-inspect-toolbar', '.peel-pill',
+      '.ospe-setup-card', '.ospe-hud-bar', '.ospe-stage-card', '.ospe-summary-card',
     ];
     for (const csel of checkBtnContainers) {
       for (const container of document.querySelectorAll(csel)) {
@@ -572,7 +574,7 @@ async function runInvariants(cdp, stateName, opts = {}) {
 
     // 6. Pairwise non-overlap across independent visible panels
     const indepPanels = [];
-    const indepSels = ['.layers-panel', '.detail-sheet', '.pro-inspect-panel', '.landmark-studio-panel', '.search-panel:not(.saved-panel)', '.saved-panel', '.about-sheet', '.mobile-options-popover', '.theme-popover', '.view-controls', '.peel-pill', '.pro-hd-loading-pill'];
+    const indepSels = ['.layers-panel', '.detail-sheet', '.pro-inspect-panel', '.landmark-studio-panel', '.search-panel:not(.saved-panel)', '.saved-panel', '.about-sheet', '.mobile-options-popover', '.theme-popover', '.view-controls', '.peel-pill', '.pro-hd-loading-pill', '.ospe-hud-bar', '.ospe-stage-card', '.ospe-summary-card'];
     for (const sel of indepSels) {
       if (sel === '.layers-panel' && (isMobilePortrait || isMobileLandscape)) {
         const el = document.querySelector('.layers-panel.mobile-open');
@@ -1915,6 +1917,293 @@ async function main() {
     await sleep(350);
     const hdPillCleared = await cdp.eval(`!document.querySelector('.pro-hd-loading-pill')`);
     recordInteraction('G3A High-LOD Pill: disappears cleanly after FMA9603.glb loads', hdPillCleared, {hdPillCleared});
+
+    // =======================================================================
+    // 6. BATCH 3B DEEP E2E: OSPE / 3D Spotter Quiz Mode
+    // =======================================================================
+
+    // 6.1 Top Bar Integrity (390x844 & 844x390) + Setup Sheet (Light & Dark)
+    await setViewport(cdp, 390, 844, true, true, 2);
+    currentPhase = 'g3b-topbar-setup-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.eval(`localStorage.removeItem('human-atlas.ospe-mistakes');`);
+    const topBar390 = await cdp.eval(`(() => {
+      const hdr = document.querySelector('.studio-header');
+      const h1 = document.querySelector('.studio-header h1');
+      const btn = document.querySelector('.ospe-trigger-btn');
+      const hr = hdr?.getBoundingClientRect();
+      const br = btn?.getBoundingClientRect();
+      return {
+        headerH: hr ? +hr.height.toFixed(1) : 999,
+        h1ScrollW: h1 ? h1.scrollWidth : 999,
+        h1ClientW: h1 ? h1.clientWidth : 0,
+        h1Text: h1?.textContent?.trim() || '',
+        btnW: br ? +br.width.toFixed(1) : 0,
+        btnH: br ? +br.height.toFixed(1) : 0,
+        overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+      };
+    })()`);
+    recordInteraction(
+      'G3B Top Bar 390x844: height<=52, logo uncut, OSPE>=44x44, no overflow',
+      topBar390.headerH <= 52 && topBar390.h1ScrollW <= topBar390.h1ClientW + 1 && topBar390.btnW >= 44 && topBar390.btnH >= 44 && !topBar390.overflowX,
+      topBar390,
+    );
+
+    await clickEl(cdp, '.ospe-trigger-btn', true);
+    await sleep(320);
+    await checkState('390x844: G3B OSPE Setup (studio-light)', 'ospe-setup-390.png');
+
+    // Close setup, switch dark, reopen Setup for dark screenshot
+    await clickEl(cdp, '.ospe-icon-close', true);
+    await sleep(200);
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await clickEl(cdp, '.ospe-trigger-btn', true);
+    await sleep(300);
+    await checkState('390x844: G3B OSPE Setup (cinematic-dark)', 'ospe-setup-390-dark.png');
+
+    // 6.2 MCQ 5-question flow on 390x844 (Region: Đầu & Cổ, studio-light)
+    currentPhase = 'g3b-mcq-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.eval(`localStorage.removeItem('human-atlas.ospe-mistakes');`);
+    await clickEl(cdp, '.ospe-trigger-btn', true);
+    await sleep(280);
+    // Select Đầu & Cổ (2nd chip after Toàn thân) and 5 câu (1st pill button)
+    await clickEl(cdp, '.ospe-chip-grid .ospe-chip:nth-of-type(2)', true);
+    await sleep(120);
+    await clickEl(cdp, '.ospe-options-row-2col .ospe-section:first-child .ospe-pill-btn:nth-of-type(1)', true);
+    await sleep(120);
+    await clickEl(cdp, '.ospe-start-btn', true);
+    await sleep(900);
+    await waitForRafs(cdp, 3);
+
+    // Verify Anti-Spoiler, chrome suppression, clear 3D >= 52%, 4 distinct clean options
+    const mcqInit = await cdp.eval(`(() => {
+      const hud = document.querySelector('.ospe-hud-bar')?.getBoundingClientRect();
+      const card = document.querySelector('.ospe-stage-card')?.getBoundingClientRect();
+      const opts = [...document.querySelectorAll('.ospe-option-btn .ospe-option-label')].map(el => el.textContent.trim());
+      const distinct = new Set(opts.map(s => s.toLowerCase())).size;
+      const badCode = opts.some(s => /\\b(?:ZA_|ZB_|FMA\\d+)|\\b(?:undefined|NaN)\\b/.test(s));
+      return {
+        hasHeader: !!document.querySelector('.studio-header'),
+        hasDock: !!document.querySelector('.bottom-dock'),
+        hasCaption: !!document.querySelector('.scene-caption'),
+        hasDetail: !!document.querySelector('.detail-sheet'),
+        clear3DPct: (hud && card) ? +(((card.top - hud.bottom) / window.innerHeight) * 100).toFixed(1) : 0,
+        optCount: opts.length,
+        distinct,
+        badCode,
+      };
+    })()`);
+    // Tap canvas center -> detail sheet must NOT open during OSPE
+    await touchTap(cdp, 195, 250);
+    await sleep(220);
+    const detailAfterTap = await cdp.eval(`!!document.querySelector('.detail-sheet')`);
+    recordInteraction(
+      'G3B OSPE MCQ 390x844: Anti-Spoiler, chrome hidden, 3D>=52%, 4 distinct clean opts',
+      !mcqInit.hasHeader && !mcqInit.hasDock && !mcqInit.hasCaption && !mcqInit.hasDetail && !detailAfterTap
+        && mcqInit.clear3DPct >= 52 && mcqInit.optCount === 4 && mcqInit.distinct === 4 && !mcqInit.badCode,
+      {...mcqInit, detailAfterTap},
+    );
+    await checkState('390x844: G3B OSPE Active MCQ (before answer)', 'ospe-active-mcq-390-before.png');
+
+    // Toggle X-Ray <-> Isolate and verify canvas visual change
+    const beforeTogglePng = await capturePng(cdp);
+    await clickEl(cdp, '.ospe-hud-view-btn', true);
+    await sleep(550);
+    await waitForRafs(cdp, 3);
+    const afterTogglePng = await capturePng(cdp);
+    const toggleDiff = diffPngRegion(beforeTogglePng, afterTogglePng, {left: 10, top: 60, right: 380, bottom: 480, vw: 390, vh: 844});
+    recordInteraction('G3B OSPE 390x844: X-Ray <-> Isolate toggle updates 3D view', toggleDiff > 0.008, {toggleDiff});
+    await clickEl(cdp, '.ospe-hud-view-btn', true);
+    await sleep(350);
+
+    // Answer all 5 questions (capture after-answer on Q1)
+    let sawCorrect = false, sawWrong = false;
+    for (let qi = 0; qi < 5; qi++) {
+      await clickEl(cdp, '.ospe-option-btn:nth-of-type(1)', true);
+      await sleep(280);
+      const statusCls = await cdp.eval(`document.querySelector('.ospe-status-pill')?.className || ''`);
+      if (statusCls.includes('is-correct')) sawCorrect = true;
+      if (statusCls.includes('is-wrong')) sawWrong = true;
+      if (qi === 0) {
+        await checkState('390x844: G3B OSPE Active MCQ (after answer)', 'ospe-active-mcq-390-after.png');
+      }
+      await clickEl(cdp, '.ospe-next-btn', true);
+      await sleep(520);
+      await waitForRafs(cdp, 2);
+    }
+    const summaryLoaded = await cdp.eval(`!!document.querySelector('.ospe-summary-card')`);
+    const summaryRows = await cdp.eval(`document.querySelectorAll('.ospe-summary-row').length`);
+    recordInteraction('G3B OSPE 390x844: completed 5-Q flow into Summary', summaryLoaded && summaryRows === 5, {summaryLoaded, summaryRows, sawCorrect, sawWrong});
+    await checkState('390x844: G3B OSPE Summary', 'ospe-summary-390.png');
+
+    // Click another summary row and verify 3D camera changes
+    if (summaryRows >= 2) {
+      const sumBeforePng = await capturePng(cdp);
+      await clickEl(cdp, '.ospe-summary-row:nth-of-type(2)', true);
+      await sleep(550);
+      await waitForRafs(cdp, 3);
+      const sumAfterPng = await capturePng(cdp);
+      const sumDiff = diffPngRegion(sumBeforePng, sumAfterPng, {left: 10, top: 60, right: 380, bottom: 390, vw: 390, vh: 844});
+      recordInteraction('G3B OSPE Summary 390x844: tapping row focuses 3D structure', sumDiff > 0.005, {sumDiff});
+    }
+
+    const mistakesStored = await cdp.eval(`(() => { try { const d = JSON.parse(localStorage.getItem('human-atlas.ospe-mistakes') || '{}'); return Array.isArray(d.entries) ? d.entries.length : 0; } catch { return -1; } })()`);
+    const hasRetryBtn = await cdp.eval(`!!document.querySelector('.ospe-summary-btn--retry')`);
+    recordInteraction('G3B OSPE Mistakes persisted in localStorage', mistakesStored >= 0 && (!sawWrong || (mistakesStored >= 1 && hasRetryBtn)), {mistakesStored, hasRetryBtn, sawWrong});
+    if (hasRetryBtn) {
+      await clickEl(cdp, '.ospe-summary-btn--retry', true);
+      await sleep(500);
+      const retryActive = await cdp.eval(`!!document.querySelector('.ospe-stage-card')`);
+      recordInteraction('G3B OSPE Retry missed launches review quiz', retryActive, {retryActive});
+      await clickEl(cdp, '.ospe-hud-exit', true);
+      await sleep(250);
+    } else {
+      await clickEl(cdp, '.ospe-summary-btn--primary', true);
+      await sleep(250);
+    }
+
+    // 6.3 Active Recall on 390x844
+    currentPhase = 'g3b-recall-390';
+    await clickEl(cdp, '.ospe-trigger-btn', true);
+    await sleep(280);
+    await clickEl(cdp, '.ospe-mode-card:nth-of-type(2)', true); // Recall
+    await sleep(120);
+    await clickEl(cdp, '.ospe-options-row-2col .ospe-section:first-child .ospe-pill-btn:nth-of-type(1)', true); // 5 Qs
+    await sleep(100);
+    await clickEl(cdp, '.ospe-start-btn', true);
+    await sleep(750);
+    const noSpoilerRecall = await cdp.eval(`!document.querySelector('.ospe-answer-reveal')`);
+    await clickEl(cdp, '.ospe-reveal-btn', true);
+    await sleep(260);
+    const recallRevealedOk = await cdp.eval(`(() => { const p = document.querySelector('.ospe-answer-primary')?.textContent?.trim() || ''; return p.length > 0 && !/undefined|NaN/.test(p); })()`);
+    recordInteraction('G3B OSPE Recall 390x844: hidden before reveal, bilingual after reveal', noSpoilerRecall && recallRevealedOk, {noSpoilerRecall, recallRevealedOk});
+    await checkState('390x844: G3B OSPE Active Recall (revealed)', 'ospe-active-recall-390.png');
+    await clickEl(cdp, '.ospe-grade-known', true);
+    await sleep(220);
+    const recallScore1 = await cdp.eval(`document.querySelector('.ospe-hud-score')?.textContent?.trim() || ''`);
+    recordInteraction('G3B OSPE Recall 390x844: self-grade Known increments score', recallScore1.includes('1'), {recallScore1});
+    // Exit confirm check
+    await clickEl(cdp, '.ospe-hud-exit', true);
+    await sleep(160);
+    const confirmShown = await cdp.eval(`!!document.querySelector('.ospe-exit-confirm')`);
+    if (confirmShown) await clickEl(cdp, '.ospe-confirm-leave', true);
+    await sleep(260);
+
+    // 6.4 Theory (structuredFacts) on 1440x900 (VI) + Keyboard 1/Enter + Summary + EN dark 1042x654
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    currentPhase = 'g3b-theory-1440';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.ospe-trigger-btn', false);
+    await sleep(450);
+    await clickEl(cdp, '.ospe-mode-card:nth-of-type(3)', false); // Theory
+    await sleep(160);
+    await clickEl(cdp, '.ospe-source-tab:nth-of-type(2)', false); // System
+    await sleep(140);
+    await clickEl(cdp, '.ospe-chip-grid--systems .ospe-chip:nth-of-type(2)', false); // Muscular (rich structuredFacts)
+    await sleep(160);
+    await clickEl(cdp, '.ospe-options-row-2col .ospe-section:first-child .ospe-pill-btn:nth-of-type(1)', false); // 5 Qs
+    await sleep(140);
+    await clickEl(cdp, '.ospe-start-btn', false);
+    const startT = Date.now();
+    while (Date.now() - startT < 15000) {
+      if (await cdp.eval(`!!document.querySelector('.ospe-stage-card--theory')`)) break;
+      await sleep(200);
+    }
+    await sleep(600);
+    await waitForRafs(cdp, 3);
+    const theoryInfo = await cdp.eval(`(() => {
+      const opts = [...document.querySelectorAll('.ospe-option-btn .ospe-option-label')].map(e => e.textContent.trim());
+      return {
+        prompt: document.querySelector('.ospe-question-prompt')?.textContent?.trim() || '',
+        count: opts.length,
+        distinct: new Set(opts.map(s => s.toLowerCase())).size,
+        bad: opts.some(s => /\\b(?:ZA_|ZB_|FMA\\d+)|\\b(?:undefined|NaN)\\b/.test(s)),
+      };
+    })()`);
+    recordInteraction(
+      'G3B OSPE Theory 1440x900: 4 clean distinct structuredFacts options',
+      theoryInfo.count === 4 && theoryInfo.distinct === 4 && !theoryInfo.bad && theoryInfo.prompt.length > 10,
+      theoryInfo,
+    );
+    await checkState('1440x900: G3B OSPE Active Theory (VI)', 'ospe-active-theory-1440.png');
+    // Keyboard shortcuts: '1' then 'Enter' across questions until summary
+    for (let qi = 0; qi < 5; qi++) {
+      await cdp.send('Input.dispatchKeyEvent', {type: 'keyDown', key: '1', code: 'Digit1'});
+      await cdp.send('Input.dispatchKeyEvent', {type: 'keyUp', key: '1', code: 'Digit1'});
+      await sleep(200);
+      await cdp.send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Enter', code: 'Enter'});
+      await cdp.send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Enter', code: 'Enter'});
+      await sleep(360);
+      if (await cdp.eval(`!!document.querySelector('.ospe-summary-card')`)) break;
+    }
+    const theorySummaryOk = await cdp.eval(`!!document.querySelector('.ospe-summary-card')`);
+    recordInteraction('G3B OSPE Theory 1440x900: keyboard 1/Enter finishes quiz', theorySummaryOk, {theorySummaryOk});
+    await checkState('1440x900: G3B OSPE Summary', 'ospe-summary-1440.png');
+
+    // EN + cinematic-dark check on 1042x654
+    const waitOspeStart = async (timeoutMs = 8000) => {
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        if (await cdp.eval(`!!document.querySelector('.ospe-start-btn')`)) return;
+        await sleep(120);
+      }
+      throw new Error('Timed out waiting for .ospe-start-btn');
+    };
+    await setViewport(cdp, 1042, 654, false, false, 1);
+    currentPhase = 'g3b-en-dark-1042';
+    await loadApp(cdp, PREVIEW_URL, {language: 'en', theme: 'cinematic-dark', clearPro: true});
+    await clickEl(cdp, '.ospe-trigger-btn', false);
+    await waitOspeStart();
+    await clickEl(cdp, '.ospe-start-btn', false);
+    await sleep(650);
+    await checkState('1042x654: G3B OSPE Active MCQ (EN cinematic-dark)', null, {skipViLeakCheck: true});
+
+    // 6.5 Mobile Landscape 844x390 (>= 60% horizontal 3D canvas)
+    await setViewport(cdp, 844, 390, true, true, 2);
+    currentPhase = 'g3b-landscape-844';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    const topBar844 = await cdp.eval(`(() => {
+      const hdr = document.querySelector('.studio-header')?.getBoundingClientRect();
+      return {headerH: hdr ? +hdr.height.toFixed(1) : 999, overflowX: document.documentElement.scrollWidth > window.innerWidth + 1};
+    })()`);
+    recordInteraction('G3B Top Bar 844x390: height<=52, no overflow', topBar844.headerH <= 52 && !topBar844.overflowX, topBar844);
+    await clickEl(cdp, '.ospe-trigger-btn', true);
+    await waitOspeStart();
+    await clickEl(cdp, '.ospe-start-btn', true);
+    await sleep(650);
+    const landMetrics = await cdp.eval(`(() => {
+      const card = document.querySelector('.ospe-stage-card')?.getBoundingClientRect();
+      return {cardW: card ? +card.width.toFixed(1) : 999, left3DPct: card ? +((card.left / window.innerWidth) * 100).toFixed(1) : 0};
+    })()`);
+    recordInteraction('G3B OSPE 844x390: drawer<=325px leaving >=60% 3D width', landMetrics.cardW <= 325 && landMetrics.left3DPct >= 60, landMetrics);
+    await checkState('844x390: G3B OSPE Active MCQ (landscape)', 'ospe-active-844-landscape.png');
+
+    // 6.6 Saved -> Quiz this list Entry (390x844) & Clean Exit Restoration
+    await setViewport(cdp, 390, 844, true, true, 2);
+    currentPhase = 'g3b-saved-entry-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.eval(`localStorage.setItem('human-atlas.saved-structures', JSON.stringify({version: 1, entries: [{conceptId: 'FMA7088'}, {conceptId: 'FMA7148'}]}));`);
+    await cdp.send('Page.navigate', {url: PREVIEW_URL});
+    await waitForAtlasLoaded(cdp);
+    await clickEl(cdp, '.saved-trigger-btn', true);
+    await sleep(300);
+    const hasSavedOspeBtn = await cdp.eval(`!!document.querySelector('.saved-ospe-btn')`);
+    await checkState('390x844: G3B Saved panel with OSPE launch button', 'ospe-saved-entry-390.png');
+    await clickEl(cdp, '.saved-ospe-btn', true);
+    await sleep(280);
+    await clickEl(cdp, '.ospe-start-btn', true);
+    await sleep(600);
+    const savedProgress = await cdp.eval(`document.querySelector('.ospe-hud-progress')?.textContent?.trim() || ''`);
+    recordInteraction('G3B OSPE Saved entry: launches exactly 2-Q quiz', hasSavedOspeBtn && savedProgress.includes('1/2'), {hasSavedOspeBtn, savedProgress});
+    // Exit back to Atlas and verify full restoration
+    await clickEl(cdp, '.ospe-hud-exit', true);
+    await sleep(350);
+    const restored = await cdp.eval(`!!document.querySelector('.studio-header') && !!document.querySelector('.bottom-dock') && !document.querySelector('.ospe-hud-bar')`);
+    await touchTap(cdp, 195, 290);
+    await sleep(450);
+    const normalTapWorks = await cdp.eval(`!!document.querySelector('.detail-sheet')`);
+    recordInteraction('G3B OSPE Exit: restores full Atlas chrome & tap-to-inspect', restored && normalTapWorks, {restored, normalTapWorks});
 
     // Final error tally
     const totalErrors =

@@ -7,6 +7,18 @@ import {PointerTap} from '../app/pointer-tap.ts';
 import {nextModelChunk} from '../app/model-download.ts';
 import {createPartVisibility} from '../app/anatomy.ts';
 import {buildAtlasRegionIndex, classifyPartRegion, REGION_IDS} from '../app/regions.ts';
+import {
+  buildOspeCatalog,
+  cleanStructuredFactText,
+  clearOspeMistake,
+  generateSpotterQuestions,
+  generateTheoryQuestions,
+  OSPE_MISTAKES_STORAGE_KEY,
+  readOspeMistakes,
+  recordOspeMistake,
+  selectSpatialDistractors,
+  writeOspeMistakes,
+} from '../app/ospe/engine.ts';
 import {atlasTools} from '../app/agent-tools.ts';
 import {createSearchMatcher} from '../app/search-normalization.ts';
 import {addSavedAnatomy,readSavedAnatomy,removeSavedAnatomy,savedAnatomyKey,validateSavedAnatomy,writeSavedAnatomy} from '../app/saved-anatomy.ts';
@@ -460,6 +472,120 @@ assert.match(proInspectCssSource,/\.pro-inspect-panel\[data-detent="expanded"\]\
   assert.match(pageSource, /region-chip-grid/, 'UI must render 6 anatomical region chips');
   assert.match(engineSource, /onHighLodLoadingChange/, 'DetailInspectEngine must report High-LOD GLB loading state');
   console.log('Batch 3A region counts:', regIndex.countsByRegion);
+}
+
+// Batch 3B unit contracts: OSPE spatial distractors, bilateral pairing, mistakes persistence, and structuredFacts theory generation
+{
+  const atlas3b = JSON.parse(await readFile(new URL('../public/models/atlas.json', import.meta.url), 'utf8'));
+  const inspectIdx3b = JSON.parse(await readFile(new URL('../public/pro-inspect/index.json', import.meta.url), 'utf8'));
+  const regIndex3b = buildAtlasRegionIndex(atlas3b);
+  const catalog3b = buildOspeCatalog(atlas3b, regIndex3b, inspectIdx3b);
+  const byConcept3b = new Map(catalog3b.map(item => [item.conceptId, item]));
+
+  // Seeded deterministic PRNG
+  let seed = 42;
+  const rng = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  // Bilateral pair priority: Left kidney (FMA7205) should include Right kidney (FMA7204)
+  const leftKidneyItem = byConcept3b.get('FMA7205');
+  assert.ok(leftKidneyItem, 'OSPE catalog must include left kidney FMA7205');
+  const kidneyOptsVi = selectSpatialDistractors(leftKidneyItem, catalog3b, 'vi', 3, rng);
+  assert.equal(kidneyOptsVi.length, 4, 'MCQ must return exactly 4 options');
+  assert.equal(kidneyOptsVi.filter(o => o.isCorrect).length, 1, 'MCQ must have exactly 1 correct option');
+  assert.ok(kidneyOptsVi.some(o => o.conceptId === 'FMA7204'), 'paired structure distractors should include contralateral kidney');
+  assert.equal(new Set(kidneyOptsVi.map(o => o.label.toLowerCase().trim())).size, 4, 'VI MCQ options must be 100% distinct');
+
+  const kidneyOptsEn = selectSpatialDistractors(leftKidneyItem, catalog3b, 'en', 3, rng);
+  assert.equal(new Set(kidneyOptsEn.map(o => o.label.toLowerCase().trim())).size, 4, 'EN MCQ options must be 100% distinct');
+
+  // Full-body skin exclusion check
+  const wholeBodyQuestions = generateSpotterQuestions({
+    config: {sourceType: 'region', regionId: 'head-neck', systemId: 'skeletal', mode: 'mcq', questionCount: 20, timerSeconds: 0},
+    catalog: catalog3b,
+    atlas: atlas3b,
+    regionIndex: regIndex3b,
+    language: 'vi',
+    savedStructures: [],
+    mistakes: [],
+    inspectIndex: inspectIdx3b,
+    rng,
+  });
+  assert.equal(wholeBodyQuestions.length, 20, 'head-neck region must yield 20 MCQ questions');
+  for (const q of wholeBodyQuestions) {
+    assert.notEqual(q.system, 'integumentary', 'default quiz must exclude integumentary skin');
+    assert.equal(q.options?.length, 4);
+    assert.equal(new Set(q.options.map(o => o.label.toLowerCase().trim())).size, 4, 'all 4 labels must be unique');
+    for (const o of q.options) {
+      assert.doesNotMatch(o.label, /\b(?:ZA_|ZB_|FMA\d+|undefined|NaN)\b/, 'option label must not leak raw IDs');
+    }
+  }
+
+  // Mistakes localStorage persistence: add, deduplicate, clear on correct, malformed, blocked
+  const mMap = new Map();
+  const mStore = {getItem: k => mMap.get(k) ?? null, setItem: (k, v) => mMap.set(k, v)};
+  let mList = recordOspeMistake([], {conceptId: 'FMA7088'}, 1000);
+  mList = recordOspeMistake(mList, {conceptId: 'FMA7088'}, 2000);
+  assert.equal(mList.length, 1, 'recording same mistake twice must deduplicate');
+  assert.equal(mList[0].wrongCount, 2, 'wrongCount must increment');
+  mList = recordOspeMistake(mList, {conceptId: 'FMA7148'}, 3000);
+  assert.equal(writeOspeMistakes(mList, mStore), true);
+  assert.equal(readOspeMistakes(atlas3b, mStore).length, 2);
+  mList = clearOspeMistake(mList, {conceptId: 'FMA7088'});
+  assert.equal(mList.length, 1, 'clearing correct answer must remove from mistakes');
+  assert.equal(mList[0].conceptId, 'FMA7148');
+  mMap.set(OSPE_MISTAKES_STORAGE_KEY, '{corrupted');
+  assert.deepEqual(readOspeMistakes(atlas3b, mStore), [], 'malformed mistakes storage must fail safely');
+  const blockedM = {getItem(){throw new Error('blocked');}, setItem(){throw new Error('blocked');}};
+  assert.deepEqual(readOspeMistakes(atlas3b, blockedM), []);
+  assert.equal(writeOspeMistakes(mList, blockedM), false);
+
+  // Theory fact cleaning & generation against real public/pro-inspect JSON files
+  assert.equal(cleanStructuredFactText('Vi trí, kích thước, hình thể và liên quan'), null, 'OCR heading stub must be filtered');
+  assert.equal(cleanStructuredFactText('Sự cấp máu, dẫn lưu bạch huyết và chi phối thần kinh'), null, 'OCR heading stub must be filtered');
+  assert.equal(cleanStructuredFactText('short'), null, 'too-short string must be filtered');
+  assert.ok(cleanStructuredFactText('Nhánh trâm-móng của thần kinh mặt (TK sọ VII).'), 'valid innervation fact must pass cleaning');
+
+  const fetchLocalConcept = async cid => {
+    try {
+      return JSON.parse(await readFile(new URL(`../public/pro-inspect/${cid}.json`, import.meta.url), 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+  const theoryVi = await generateTheoryQuestions({
+    config: {sourceType: 'system', regionId: 'all', systemId: 'muscular', mode: 'theory', questionCount: 5, timerSeconds: 0},
+    catalog: catalog3b,
+    atlas: atlas3b,
+    regionIndex: regIndex3b,
+    language: 'vi',
+    savedStructures: [],
+    mistakes: [],
+    inspectIndex: inspectIdx3b,
+    fetchConcept: fetchLocalConcept,
+    rng,
+  });
+  assert.ok(theoryVi.length >= 3, `muscular VI theory mode must yield >= 3 questions, got ${theoryVi.length}`);
+  for (const q of theoryVi) {
+    assert.equal(q.options?.length, 4);
+    assert.equal(new Set(q.options.map(o => o.label.toLowerCase().trim())).size, 4, 'theory VI options must be distinct');
+    for (const o of q.options) {
+      assert.doesNotMatch(o.label, /\b(?:ZA_|ZB_|FMA\d+|undefined|NaN)\b/);
+    }
+  }
+  const theoryEn = await generateTheoryQuestions({
+    config: {sourceType: 'region', regionId: 'all', systemId: 'cardiac', mode: 'theory', questionCount: 5, timerSeconds: 0},
+    catalog: catalog3b,
+    atlas: atlas3b,
+    regionIndex: regIndex3b,
+    language: 'en',
+    savedStructures: [],
+    mistakes: [],
+    inspectIndex: inspectIdx3b,
+    fetchConcept: fetchLocalConcept,
+    rng,
+  });
+  assert.ok(theoryEn.length >= 2, `whole-body EN theory mode must yield >= 2 questions, got ${theoryEn.length}`);
+  console.log(`Batch 3B OSPE unit contracts passed (catalog=${catalog3b.length}, theoryVi=${theoryVi.length}, theoryEn=${theoryEn.length}).`);
 }
 
 console.log('Tap, drag, multitouch, pan, clamping, studio theme, and empty-view checks passed.');
