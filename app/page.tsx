@@ -1661,6 +1661,9 @@ export default function Home() {
             <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noreferrer">{t('about.datasetLicense')} <ArrowUpRight size={14}/></a>
             <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noreferrer">{t('about.originalGeometry')} <ArrowUpRight size={14}/></a>
             <a href="https://academic.oup.com/nar/article/37/suppl_1/D782/1000752" target="_blank" rel="noreferrer">{t('about.sourcePublication')} <ArrowUpRight size={14}/></a>
+            <p>{t('about.zanatomyDescription')}</p>
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">{t('about.zanatomyLicense')} <ArrowUpRight size={14}/></a>
+            <a href="https://github.com/LluisV/Z-Anatomy" target="_blank" rel="noreferrer">{t('about.zanatomyProject')} <ArrowUpRight size={14}/></a>
           </div>
         </SheetContent>
       </Sheet>

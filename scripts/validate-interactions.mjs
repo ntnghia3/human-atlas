@@ -82,8 +82,8 @@ for (const file of ['atlas.json']) {
   const chunkByPartId=new Map(atlas.parts.map(part=>[part.id,part.chunk]));
   const heart=atlas.concepts.find(concept=>concept.id==='FMA7088');
   assert.equal(heart?.elements.length,83);
-  assert.equal(atlas.parts.length,2234);
-  assert.equal(atlas.concepts.length,3432);
+  assert.equal(atlas.parts.length,2330);
+  assert.equal(atlas.concepts.length,3548);
   assert.equal(atlas.concepts.filter(concept=>concept.elements.length>50).length,113);
   assert.equal(Math.max(...atlas.concepts.map(concept=>concept.elements.length)),atlas.parts.length,'the atlas contains a concept with every modeled part');
   const heartParts=heart.elements.map(id=>atlas.parts.find(part=>part.id===id));

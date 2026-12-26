@@ -6,21 +6,21 @@
 
 ## Tóm tắt Điều hành (Executive Summary)
 
-- **Quy mô Atlas:** **2,234** mảnh 3D · **3,432** concepts · **2,288,268** tam giác (tâm hình học: tính từ **100% đỉnh thật** trong `body-*.bin`).
+- **Quy mô Atlas:** **2,330** mảnh 3D · **3,548** concepts · **2,400,238** tam giác (tâm hình học: tính từ **100% đỉnh thật** trong `body-*.bin`).
 - **Trục mặt phẳng đứng dọc giữa ($X_{mid}$):** **`-0.000702 m`** (tính từ **47** xương trục không phân bên: cột sống/ức/cùng/cụt; quy ước: **Trái = `+X`, Phải = `-X`**).
 - **P0 — Lỗi Sai Trái/Phải (Somatic flip / Pair swap):** **0** lỗi đảo bên xương/cơ/thần kinh + **0** cặp đối xứng bị đảo thứ tự X (**52** mục giải phẫu tạng lệch trục tự nhiên như tim/gan/dạ dày & **0** cấu trúc vắt qua đường giữa được tách riêng để duyệt y khoa).
-- **P0 — Khuyết Cặp Đối Xứng (15 hệ):** **43** cấu trúc chỉ có 1 bên cần đối xứng/bổ sung (**42** cấu trúc bất đối xứng sinh lý bình thường như thùy giữa phổi phải/nhánh mạch vành/nhánh gan), **25** cặp lệch số mảnh con, **23** cặp chênh lệch số tam giác **`> 2.0×`**.
+- **P0 — Khuyết Cặp Đối Xứng (15 hệ):** **40** cấu trúc chỉ có 1 bên cần đối xứng/bổ sung (**42** cấu trúc bất đối xứng sinh lý bình thường như thùy giữa phổi phải/nhánh mạch vành/nhánh gan), **25** cặp lệch số mảnh con, **23** cặp chênh lệch số tam giác **`> 2.0×`**.
 - **Phân loại hệ cần rà soát:** **23** mảnh có nhãn gán chéo nhóm mô (phần lớn là sụn sườn/sụn thanh quản cần tách vật liệu sụn, đã xử lý trong shader PBR mới).
-- **Chất lượng hình học (7 vùng):** **580** mảnh `< 300` tam giác (26.0%) · **156** mảnh phẳng `flatness < 0.12` (7.0%).
-- **Độ tin cậy Thuật ngữ & Pro-Inspect:** **841 / 3,432** concepts `VERIFIED` (24.5%) · **2,386** có JSON chi tiết · **819** có dữ liệu YHN 2025 (`structuredFacts`).
+- **Chất lượng hình học (7 vùng):** **596** mảnh `< 300` tam giác (25.6%) · **164** mảnh phẳng `flatness < 0.12` (7.0%).
+- **Độ tin cậy Thuật ngữ & Pro-Inspect:** **841 / 3,548** concepts `VERIFIED` (23.7%) · **2,386** có JSON chi tiết · **819** có dữ liệu YHN 2025 (`structuredFacts`).
 
 ## Bảng Tổng quan 15 Hệ Cơ quan (P0 + Độ phủ Giáo trình + Thuật ngữ)
 
 | Hệ cơ quan | Mảnh 3D | Concepts | P0 Khuyết 1 bên | Lệch mảnh L/R | Lệch Tris >2× | Độ phủ cốt lõi (%) | Đạt / Một phần / Thiếu | Thuật ngữ Verified (%) | Pro-Inspect JSON |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
 | **Hệ xương** (`skeletal`) | 243 | 529 | 0 | 0 | 0 | **91.7%** | 33 / 0 / 3 | 91 (17.2%) | 357/529 |
-| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 50 | 117 | 2 | 0 | 0 | **45.0%** | 9 / 0 / 11 | 31 (26.5%) | 48/117 |
-| **Hệ cơ** (`muscular`) | 413 | 713 | 3 | 5 | 2 | **84.7%** | 113 / 1 / 20 | 308 (43.2%) | 585/713 |
+| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 107 | 180 | 2 | 0 | 0 | **90.0%** | 18 / 0 / 2 | 31 (17.2%) | 48/180 |
+| **Hệ cơ** (`muscular`) | 452 | 766 | 0 | 5 | 2 | **95.1%** | 127 / 1 / 6 | 308 (40.2%) | 585/766 |
 | **Hệ thần kinh** (`nervous`) | 146 | 302 | 1 | 0 | 1 | **45.7%** | 16 / 0 / 19 | 85 (28.1%) | 195/302 |
 | **Tim** (`cardiac`) | 23 | 90 | 0 | 0 | 1 | **75.0%** | 9 / 0 / 3 | 1 (1.1%) | 60/90 |
 | **Động mạch** (`arterial`) | 639 | 825 | 25 | 6 | 6 | **95.0%** | 19 / 0 / 1 | 178 (21.6%) | 545/825 |
@@ -38,7 +38,7 @@
 
 ## 1. Kiểm toán P0 — Sai Trái/Phải theo Tọa Độ 3D Thật (Laterality Geometry)
 
-- Đã quét **1,739** mảnh có nhãn `left` hoặc `right` (ngưỡng cảnh báo lệch tâm hình học: `> 5.0 mm` sang bên đối diện tính từ $X_{mid} = -0.000702\text{ m}$).
+- Đã quét **1,830** mảnh có nhãn `left` hoặc `right` (ngưỡng cảnh báo lệch tâm hình học: `> 5.0 mm` sang bên đối diện tính từ $X_{mid} = -0.000702\text{ m}$).
 - **P0 — Đảo bên trực tiếp (somatic, không vắt đường giữa):** **0** mảnh.
 - **P0 — Cặp Trái/Phải đảo thứ tự X (`meanX(left) < meanX(right)`):** **0** cặp.
 
@@ -127,7 +127,7 @@
 
 ## 2. Kiểm toán P0 — Khuyết Cặp Đối Xứng trên cả 15 Hệ
 
-### 2A. Cấu trúc đối xứng bị thiếu 1 bên — P0 (43 cấu trúc)
+### 2A. Cấu trúc đối xứng bị thiếu 1 bên — P0 (40 cấu trúc)
 
 | Hệ | Cấu trúc (EN) | Tên VI | Có bên | Thiếu bên | Số mảnh | Tam giác | Part IDs |
 | :--- | :--- | :--- | :---: | :---: | ---: | ---: | :--- |
@@ -158,9 +158,6 @@
 | `arterial` | Medial proper palmar digital artery of right ring finger | động mạch gan ngón tay riêng trong của ngón áp út phải | Phải | **Trái** | 1 | 158 | `FJ2369` |
 | `connective` | Tendon of right levator palpebrae superioris | gân cơ nâng mi trên phải | Phải | **Trái** | 1 | 1,674 | `FJ1343` |
 | `connective` | Right intermediate tendon | Gân trung gian phải | Phải | **Trái** | 1 | 448 | `FJ1581` |
-| `muscular` | Superior oblique part of left longus colli | phần chéo trên cơ dài cổ trái | Trái | **Phải** | 1 | 950 | `FJ1600` |
-| `muscular` | Vertical intermediate part of left longus colli | phần thẳng cơ dài cổ trái | Trái | **Phải** | 1 | 660 | `FJ1601` |
-| `muscular` | Inferior oblique part of left longus colli | phần chéo dưới cơ dài cổ trái | Trái | **Phải** | 1 | 498 | `FJ1557` |
 | `nervous` | Left stria terminalis | Vân tận cùng trái | Trái | **Phải** | 1 | 648 | `FJ1778` |
 | `respiratory` | Left main bronchus | Phế quản chính trái | Trái | **Phải** | 1 | 2,594 | `FJ2450` |
 | `respiratory` | Right main bronchus proper | phế quản chính phải riêng | Phải | **Trái** | 1 | 2,346 | `FJ2539` |
@@ -243,24 +240,24 @@
 
 **Đang thiếu (3):** Xương sàng (*Ethmoid bone*); Xương cụt (*Coccyx*); Đĩa đệm gian đốt sống (*Intervertebral discs*).
 
-### Khớp / Dây chằng / Mô liên kết (`connective`) — Độ phủ: **45.0%** (9 đủ / 0 một phần / 11 thiếu trên tổng 20)
+### Khớp / Dây chằng / Mô liên kết (`connective`) — Độ phủ: **90.0%** (18 đủ / 0 một phần / 2 thiếu trên tổng 20)
 
-**Đang thiếu (11):** Đĩa đệm gian đốt sống (*Intervertebral discs*); Dây chằng cột sống (ALL/PLL/vàng) (*Spinal ligaments (ALL/PLL/flavum)*); Bao khớp & dây chằng vai (*Shoulder joint capsule & ligaments*); Dây chằng bên khuỷu / vòng quay (*Elbow collateral & annular ligaments*); Bao khớp & dây chằng chậu–đùi (*Hip capsule & iliofemoral ligament*); Dây chằng chéo trước (ACL) (*Anterior cruciate ligament*); Dây chằng chéo sau (PCL) (*Posterior cruciate ligament*); Dây chằng bên chày / bên mác (MCL/LCL) (*Tibial & fibular collateral ligaments*); Sụn chêm trong & ngoài (*Medial & lateral menisci*); Dây chằng bánh chè (*Patellar ligament*); Dây chằng cổ chân (deltoid/ATFL) (*Ankle ligaments (deltoid/talofibular)*).
+**Đang thiếu (2):** Đĩa đệm gian đốt sống (*Intervertebral discs*); Dây chằng bánh chè (*Patellar ligament*).
 
-### Hệ cơ (`muscular`) — Độ phủ: **84.7%** (113 đủ / 1 một phần / 20 thiếu trên tổng 134)
+### Hệ cơ (`muscular`) — Độ phủ: **95.1%** (127 đủ / 1 một phần / 6 thiếu trên tổng 134)
 
 | Nhóm cơ (YHN 2025) | Tổng | Đủ | Một phần | Thiếu |
 | :--- | ---: | ---: | ---: | ---: |
 | Thành ngực & hoành | 4 | 4 | 0 | 0 |
-| Vùng lưng | 6 | 5 | 0 | 1 |
-| Chi trên | 32 | 31 | 0 | 1 |
-| Cơ cổ | 45 | 37 | 1 | 7 |
+| Vùng lưng | 6 | 6 | 0 | 0 |
+| Chi trên | 32 | 32 | 0 | 0 |
+| Cơ cổ | 45 | 40 | 1 | 4 |
 | Chi dưới | 36 | 35 | 0 | 1 |
-| Thành bụng | 2 | 1 | 0 | 1 |
-| Cơ mặt | 5 | 0 | 0 | 5 |
-| Cơ nhai | 4 | 0 | 0 | 4 |
+| Thành bụng | 2 | 2 | 0 | 0 |
+| Cơ mặt | 5 | 4 | 0 | 1 |
+| Cơ nhai | 4 | 4 | 0 | 0 |
 
-**Đang thiếu (20):** Cơ lưng rộng (*latissimus dorsi*); Cơ vuông gan chân (*quadratus plantae*); Cơ duỗi các ngón chân ngắn (*extensor digitorum brevis*); Cơ chẩm - trán (*occipitofrontalis*); Cơ vòng mắt (*orbicularis oculi*); Cơ vòng miệng (*orbicularis oris*); Cơ mút (*buccinator*); Cơ gò má lớn (*zygomaticus major*); Cơ cắn (*masseter*); Cơ thái dương (*temporalis*); Cơ chân bướm trong (*medial pterygoid*); Cơ chân bướm ngoài (*lateral pterygoid*); Cơ vuông thắt lưng (*quadratus lumborum*); Cơ thẳng bụng (*rectus abdominis*); Cơ chéo bụng trong (*internal oblique*); Cơ ngang bụng (*transversus abdominis*); Cơ hành xốp (*bulbospongiosus*); Cơ ngồi - hang (*ischiocavernosus*); Cơ ngang đáy chậu sâu (*deep transverse perineal muscle*); Cơ thắt niệu đạo ngoài (*external urethral sphincter*).
+**Đang thiếu (6):** Cơ vuông gan chân (*quadratus plantae*); Cơ mút (*buccinator*); Cơ hành xốp (*bulbospongiosus*); Cơ ngồi - hang (*ischiocavernosus*); Cơ ngang đáy chậu sâu (*deep transverse perineal muscle*); Cơ thắt niệu đạo ngoài (*external urethral sphincter*).
 
 **Một phần / cần hoàn thiện (1):** Cơ ngang đáy chậu nông (Bị gộp 1 mảnh).
 
@@ -320,13 +317,13 @@
 
 | Vùng giải phẫu | Số mảnh | Tổng tam giác | `< 300` tris | Flat `< 0.12` | Cả 2 lỗi | Tổng gắn cờ | Ví dụ mảnh thô nhất |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Đầu–Mặt** | 449 | 566,756 | 85 (18.9%) | 22 (4.9%) | 7 | **100** | Interpeduncular fossa (58t, f=0.61), Interpeduncular fossa (76t, f=0.58), Anterior communicating artery (80t, f=0.2) |
-| **Cổ** | 145 | 189,846 | 11 (7.6%) | 9 (6.2%) | 2 | **18** | Left corniculate cartilage (134t, f=0.92), Left common carotid artery (164t, f=0.18), Right cuneiform cartilage (170t, f=0.55) |
-| **Ngực** | 416 | 424,782 | 162 (38.9%) | 13 (3.1%) | 3 | **172** | Superior branch of medial segmental artery (64t, f=0.33), Posterior branch of lateral segmental artery (66t, f=0.61), Superior lingular bronchial tree (70t, f=0.56) |
-| **Bụng–Chậu** | 394 | 400,792 | 110 (27.9%) | 22 (5.6%) | 8 | **124** | Posterior cecal artery (74t, f=0.33), Right internal iliac vein (74t, f=0.39), Right epididymis (76t, f=0.39) |
-| **Lưng–Cột sống** | 245 | 246,246 | 97 (39.6%) | 13 (5.3%) | 0 | **110** | Lateral branch of right superior segmental artery (52t, f=0.27), Left superior segmental bronchial tree (58t, f=0.24), Left lateral basal segmental artery (58t, f=0.26) |
-| **Chi trên** | 300 | 199,616 | 76 (25.3%) | 34 (11.3%) | 9 | **101** | Distal phalanx of right ring finger (112t, f=0.53), Proper palmar digital vein of left index finger (126t, f=0.31), Lateral proper palmar digital artery of left little finger (132t, f=0.25) |
-| **Chi dưới** | 285 | 260,230 | 39 (13.7%) | 43 (15.1%) | 4 | **78** | Sesamoid bone of right foot (80t, f=0.67), Sesamoid bone of left foot (100t, f=0.7), Middle phalanx of right little toe (136t, f=0.74) |
+| **Đầu–Mặt** | 473 | 593,270 | 87 (18.4%) | 22 (4.7%) | 7 | **102** | Interpeduncular fossa (58t, f=0.61), Interpeduncular fossa (76t, f=0.58), Anterior communicating artery (80t, f=0.2) |
+| **Cổ** | 148 | 191,954 | 11 (7.4%) | 10 (6.8%) | 2 | **19** | Left corniculate cartilage (134t, f=0.92), Left common carotid artery (164t, f=0.18), Right cuneiform cartilage (170t, f=0.55) |
+| **Ngực** | 429 | 436,614 | 164 (38.2%) | 14 (3.3%) | 3 | **175** | Left coracoacromial ligament (32t, f=0.51), Right coracoacromial ligament (32t, f=0.52), Superior branch of medial segmental artery (64t, f=0.33) |
+| **Bụng–Chậu** | 408 | 426,388 | 110 (27%) | 24 (5.9%) | 8 | **126** | Posterior cecal artery (74t, f=0.33), Right internal iliac vein (74t, f=0.39), Right epididymis (76t, f=0.39) |
+| **Lưng–Cột sống** | 253 | 265,982 | 97 (38.3%) | 17 (6.7%) | 0 | **114** | Lateral branch of right superior segmental artery (52t, f=0.27), Left superior segmental bronchial tree (58t, f=0.24), Left lateral basal segmental artery (58t, f=0.26) |
+| **Chi trên** | 312 | 205,520 | 80 (25.6%) | 34 (10.9%) | 9 | **105** | Distal phalanx of right ring finger (112t, f=0.53), Proper palmar digital vein of left index finger (126t, f=0.31), Lateral proper palmar digital artery of left little finger (132t, f=0.25) |
+| **Chi dưới** | 307 | 280,510 | 47 (15.3%) | 43 (14%) | 4 | **86** | Sesamoid bone of right foot (80t, f=0.67), Right posterior talofibular ligament (96t, f=0.4), Left posterior talofibular ligament (96t, f=0.42) |
 
 ---
 
@@ -335,8 +332,8 @@
 | Hệ cơ quan | Concepts | `VERIFIED` | `PROV_SOURCED` | `PROV_TRANSLATED` | Có JSON Pro-Inspect | Có YHN 2025 Facts | Surface / Subpart / Textbook | Chưa có JSON |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
 | **Hệ xương** (`skeletal`) | 529 | 91 (17.2%) | 38 | 400 | 357 | 188 | 2 / 242 / 113 | 172 |
-| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 117 | 31 (26.5%) | 6 | 80 | 48 | 0 | 0 / 48 / 0 | 69 |
-| **Hệ cơ** (`muscular`) | 713 | 308 (43.2%) | 10 | 395 | 585 | 397 | 2 / 340 / 243 | 128 |
+| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 180 | 31 (17.2%) | 6 | 143 | 48 | 0 | 0 / 48 / 0 | 132 |
+| **Hệ cơ** (`muscular`) | 766 | 308 (40.2%) | 10 | 448 | 585 | 397 | 2 / 340 / 243 | 181 |
 | **Hệ thần kinh** (`nervous`) | 302 | 85 (28.1%) | 31 | 186 | 195 | 42 | 0 / 180 / 15 | 107 |
 | **Tim** (`cardiac`) | 90 | 1 (1.1%) | 9 | 80 | 60 | 3 | 0 / 60 / 0 | 30 |
 | **Động mạch** (`arterial`) | 825 | 178 (21.6%) | 46 | 601 | 545 | 65 | 1 / 527 / 17 | 280 |
@@ -349,4 +346,4 @@
 | **Hệ nội tiết** (`endocrine`) | 8 | 1 (12.5%) | 2 | 5 | 6 | 5 | 0 / 3 / 3 | 2 |
 | **Cơ quan giác quan** (`sensory`) | 86 | 24 (27.9%) | 11 | 51 | 58 | 7 | 0 / 57 / 1 | 28 |
 | **Bề mặt cơ thể (da)** (`integumentary`) | 18 | 3 (16.7%) | 1 | 14 | 5 | 1 | 0 / 5 / 0 | 13 |
-| **Tổng cộng (15 hệ)** | **3,432** | **841 (24.5%)** | **212** | **2,379** | **2,386** | **819** | — | **1,046** |
+| **Tổng cộng (15 hệ)** | **3,548** | **841 (23.7%)** | **212** | **2,495** | **2,386** | **819** | — | **1,162** |

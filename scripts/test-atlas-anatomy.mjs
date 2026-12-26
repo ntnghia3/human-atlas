@@ -11,16 +11,16 @@ const FIX_LOG_PATH = resolve(ROOT, 'docs/en-vi/ATLAS_ANATOMY_FIX_LOG.json');
 const atlas = JSON.parse(readFileSync(ATLAS_PATH, 'utf8'));
 const fixLog = JSON.parse(readFileSync(FIX_LOG_PATH, 'utf8'));
 
-// 1. Structural & bidirectional integrity of 2,234 parts and 3,432 concepts
-assert.equal(atlas.parts.length, 2234, 'atlas must contain exactly 2,234 parts');
-assert.equal(atlas.concepts.length, 3432, 'atlas must contain exactly 3,432 concepts');
+// 1. Structural & bidirectional integrity of 2,330 parts and 3,548 concepts
+assert.equal(atlas.parts.length, 2330, 'atlas must contain exactly 2,330 parts');
+assert.equal(atlas.concepts.length, 3548, 'atlas must contain exactly 3,548 concepts');
 
 const partById = new Map();
 for (const part of atlas.parts) {
   assert.ok(part.id && !partById.has(part.id), `Duplicate or empty part id: ${part.id}`);
   partById.set(part.id, part);
 }
-assert.equal(partById.size, 2234);
+assert.equal(partById.size, 2330);
 
 const conceptById = new Map();
 for (const concept of atlas.concepts) {
@@ -34,7 +34,7 @@ for (const concept of atlas.concepts) {
     seen.add(el);
   }
 }
-assert.equal(conceptById.size, 3432);
+assert.equal(conceptById.size, 3548);
 
 for (const part of atlas.parts) {
   const concept = conceptById.get(part.conceptId);
@@ -46,7 +46,7 @@ for (const part of atlas.parts) {
 }
 
 // 2. Binary chunk metadata remains intact and untouched
-assert.equal(atlas.chunks.length, 15, 'atlas must retain all 15 chunks');
+assert.equal(atlas.chunks.length, 16, 'atlas must contain all 16 chunks (15 BodyParts3D + 1 Z-Anatomy Batch 2A)');
 for (const chunk of atlas.chunks) {
   const binName = chunk.url.split('/').pop();
   const gzName = chunk.gzip.split('/').pop();
@@ -67,11 +67,11 @@ assert.equal(auditSummary.countsBySeverity.TRANSLATION_TYPE_MISMATCH, 0, 'TRANSL
 assert.equal(auditSummary.bilateralSystemMismatches, 0, 'Bilateral system mismatches must be 0');
 assert.equal(auditSummary.bugDrivenMultiSystemConcepts, 0, 'Bug-driven multi-system concepts must be 0');
 
-// 4. Exact post-fix system counts summing to 2,234
+// 4. Exact post-fix system counts summing to 2,330
 const expectedSystemCounts = {
   skeletal: 243,
-  muscular: 413,
-  connective: 50,
+  muscular: 452,
+  connective: 107,
   cardiac: 23,
   nervous: 146,
   sensory: 31,
@@ -88,9 +88,19 @@ const expectedSystemCounts = {
 assert.deepEqual(auditSummary.systemCounts, expectedSystemCounts, 'Post-fix system counts must match expected totals');
 assert.equal(
   Object.values(auditSummary.systemCounts).reduce((sum, n) => sum + n, 0),
-  2234,
-  'System counts must sum to 2,234',
+  2330,
+  'System counts must sum to 2,330',
 );
+
+// Batch 2A spot checks: mirrored right longus colli & Z-Anatomy geometry
+assert.equal(partById.get('FJ1557M')?.system, 'muscular', 'FJ1557M (mirrored inferior oblique right longus colli) must be muscular');
+assert.equal(partById.get('FJ1600M')?.system, 'muscular', 'FJ1600M (mirrored superior oblique right longus colli) must be muscular');
+assert.equal(partById.get('FJ1601M')?.system, 'muscular', 'FJ1601M (mirrored vertical intermediate right longus colli) must be muscular');
+assert.equal(partById.get('ZA0001')?.system, 'muscular', 'ZA0001 (Left latissimus dorsi) must be muscular');
+assert.equal(partById.get('ZA0002')?.system, 'muscular', 'ZA0002 (Right latissimus dorsi) must be muscular');
+assert.equal(partById.get('ZA0101')?.system, 'connective', 'ZA0101 (Anterior longitudinal ligament) must be connective');
+assert.equal(partById.get('ZA0137')?.system, 'connective', 'ZA0137 (Left ACL) must be connective');
+assert.equal(partById.get('ZA0138')?.system, 'connective', 'ZA0138 (Right ACL) must be connective');
 
 // 5. Representative spot checks
 assert.equal(partById.get('FJ1423M')?.system, 'connective', 'FJ1423M (Left iliotibial tract) must be connective');

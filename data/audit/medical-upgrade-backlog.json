@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T07:14:20.202Z",
+  "generatedAt": "2026-12-26T08:40:06.187Z",
   "sourceFiles": [
     "public/models/atlas.json",
     "public/models/body-*.bin",
@@ -9,24 +9,24 @@
     "data/terminology/research/m04b2i/localization-catalog.json"
   ],
   "summary": {
-    "totalParts": 2234,
-    "totalConcepts": 3432,
-    "totalTriangles": 2288268,
+    "totalParts": 2330,
+    "totalConcepts": 3548,
+    "totalTriangles": 2400238,
     "usingTrueVertexCentroids": true,
     "axialReferenceParts": 47,
     "midSagittalX": -0.000702,
-    "lateralityPartsScanned": 1739,
+    "lateralityPartsScanned": 1830,
     "p0SomaticFlips": 0,
     "p0PairSwaps": 0,
     "reviewVisceralAsymmetry": 52,
     "reviewMidlineCrossing": 0,
-    "p0OneSidedBilateral": 43,
+    "p0OneSidedBilateral": 40,
     "normalAsymmetricCount": 42,
     "subpartCountMismatches": 25,
     "triangleAsymmetriesGt2x": 23,
     "systemMisclassifications": 23,
-    "lowPolyLt300": 580,
-    "flatLt012": 156,
+    "lowPolyLt300": 596,
+    "flatLt012": 164,
     "terminologyVerified": 841,
     "proInspectDetailedJson": 2386,
     "proInspectStructuredFacts": 819
@@ -1219,45 +1219,6 @@
         "totalTris": 448,
         "partIds": [
           "FJ1581"
-        ]
-      },
-      {
-        "system": "muscular",
-        "baseName": "superior oblique part of <SIDE> longus colli",
-        "sampleName": "Superior oblique part of left longus colli",
-        "sampleVi": "phần chéo trên cơ dài cổ trái",
-        "presentSide": "left",
-        "missingSide": "right",
-        "partCount": 1,
-        "totalTris": 950,
-        "partIds": [
-          "FJ1600"
-        ]
-      },
-      {
-        "system": "muscular",
-        "baseName": "vertical intermediate part of <SIDE> longus colli",
-        "sampleName": "Vertical intermediate part of left longus colli",
-        "sampleVi": "phần thẳng cơ dài cổ trái",
-        "presentSide": "left",
-        "missingSide": "right",
-        "partCount": 1,
-        "totalTris": 660,
-        "partIds": [
-          "FJ1601"
-        ]
-      },
-      {
-        "system": "muscular",
-        "baseName": "inferior oblique part of <SIDE> longus colli",
-        "sampleName": "Inferior oblique part of left longus colli",
-        "sampleVi": "phần chéo dưới cơ dài cổ trái",
-        "presentSide": "left",
-        "missingSide": "right",
-        "partCount": 1,
-        "totalTris": 498,
-        "partIds": [
-          "FJ1557"
         ]
       },
       {
@@ -3221,10 +3182,10 @@
     },
     "connective": {
       "total": 20,
-      "present": 9,
+      "present": 18,
       "partial": 0,
-      "missingCount": 11,
-      "coveragePct": 45,
+      "missingCount": 2,
+      "coveragePct": 90,
       "missingItems": [
         {
           "nameVi": "Đĩa đệm gian đốt sống",
@@ -3232,64 +3193,19 @@
           "group": "Cột sống"
         },
         {
-          "nameVi": "Dây chằng cột sống (ALL/PLL/vàng)",
-          "nameEn": "Spinal ligaments (ALL/PLL/flavum)",
-          "group": "Cột sống"
-        },
-        {
-          "nameVi": "Bao khớp & dây chằng vai",
-          "nameEn": "Shoulder joint capsule & ligaments",
-          "group": "Khớp vai"
-        },
-        {
-          "nameVi": "Dây chằng bên khuỷu / vòng quay",
-          "nameEn": "Elbow collateral & annular ligaments",
-          "group": "Khớp khuỷu"
-        },
-        {
-          "nameVi": "Bao khớp & dây chằng chậu–đùi",
-          "nameEn": "Hip capsule & iliofemoral ligament",
-          "group": "Khớp háng"
-        },
-        {
-          "nameVi": "Dây chằng chéo trước (ACL)",
-          "nameEn": "Anterior cruciate ligament",
-          "group": "Khớp gối"
-        },
-        {
-          "nameVi": "Dây chằng chéo sau (PCL)",
-          "nameEn": "Posterior cruciate ligament",
-          "group": "Khớp gối"
-        },
-        {
-          "nameVi": "Dây chằng bên chày / bên mác (MCL/LCL)",
-          "nameEn": "Tibial & fibular collateral ligaments",
-          "group": "Khớp gối"
-        },
-        {
-          "nameVi": "Sụn chêm trong & ngoài",
-          "nameEn": "Medial & lateral menisci",
-          "group": "Khớp gối"
-        },
-        {
           "nameVi": "Dây chằng bánh chè",
           "nameEn": "Patellar ligament",
           "group": "Khớp gối"
-        },
-        {
-          "nameVi": "Dây chằng cổ chân (deltoid/ATFL)",
-          "nameEn": "Ankle ligaments (deltoid/talofibular)",
-          "group": "Khớp cổ chân"
         }
       ],
       "partialItems": []
     },
     "muscular": {
       "total": 134,
-      "present": 113,
+      "present": 127,
       "partial": 1,
-      "missingCount": 20,
-      "coveragePct": 84.7,
+      "missingCount": 6,
+      "coveragePct": 95.1,
       "groups": [
         {
           "group": "Thành ngực & hoành",
@@ -3301,23 +3217,23 @@
         {
           "group": "Vùng lưng",
           "total": 6,
-          "present": 5,
+          "present": 6,
           "partial": 0,
-          "missing": 1
+          "missing": 0
         },
         {
           "group": "Chi trên",
           "total": 32,
-          "present": 31,
+          "present": 32,
           "partial": 0,
-          "missing": 1
+          "missing": 0
         },
         {
           "group": "Cơ cổ",
           "total": 45,
-          "present": 37,
+          "present": 40,
           "partial": 1,
-          "missing": 7
+          "missing": 4
         },
         {
           "group": "Chi dưới",
@@ -3329,105 +3245,35 @@
         {
           "group": "Thành bụng",
           "total": 2,
-          "present": 1,
+          "present": 2,
           "partial": 0,
-          "missing": 1
+          "missing": 0
         },
         {
           "group": "Cơ mặt",
           "total": 5,
-          "present": 0,
+          "present": 4,
           "partial": 0,
-          "missing": 5
+          "missing": 1
         },
         {
           "group": "Cơ nhai",
           "total": 4,
-          "present": 0,
+          "present": 4,
           "partial": 0,
-          "missing": 4
+          "missing": 0
         }
       ],
       "missingItems": [
-        {
-          "nameVi": "Cơ lưng rộng",
-          "nameEn": "latissimus dorsi",
-          "group": "Vùng lưng"
-        },
         {
           "nameVi": "Cơ vuông gan chân",
           "nameEn": "quadratus plantae",
           "group": "Chi dưới"
         },
         {
-          "nameVi": "Cơ duỗi các ngón chân ngắn",
-          "nameEn": "extensor digitorum brevis",
-          "group": "Chi trên"
-        },
-        {
-          "nameVi": "Cơ chẩm - trán",
-          "nameEn": "occipitofrontalis",
-          "group": "Cơ mặt"
-        },
-        {
-          "nameVi": "Cơ vòng mắt",
-          "nameEn": "orbicularis oculi",
-          "group": "Cơ mặt"
-        },
-        {
-          "nameVi": "Cơ vòng miệng",
-          "nameEn": "orbicularis oris",
-          "group": "Cơ mặt"
-        },
-        {
           "nameVi": "Cơ mút",
           "nameEn": "buccinator",
           "group": "Cơ mặt"
-        },
-        {
-          "nameVi": "Cơ gò má lớn",
-          "nameEn": "zygomaticus major",
-          "group": "Cơ mặt"
-        },
-        {
-          "nameVi": "Cơ cắn",
-          "nameEn": "masseter",
-          "group": "Cơ nhai"
-        },
-        {
-          "nameVi": "Cơ thái dương",
-          "nameEn": "temporalis",
-          "group": "Cơ nhai"
-        },
-        {
-          "nameVi": "Cơ chân bướm trong",
-          "nameEn": "medial pterygoid",
-          "group": "Cơ nhai"
-        },
-        {
-          "nameVi": "Cơ chân bướm ngoài",
-          "nameEn": "lateral pterygoid",
-          "group": "Cơ nhai"
-        },
-        {
-          "nameVi": "Cơ vuông thắt lưng",
-          "nameEn": "quadratus lumborum",
-          "group": "Thành bụng"
-        },
-        {
-          "nameVi": "Cơ thẳng bụng",
-          "nameEn": "rectus abdominis",
-          "group": "Cơ cổ"
-        },
-        {
-          "nameVi": "Cơ chéo bụng trong",
-          "nameEn": "internal oblique",
-          "group": "Cơ cổ"
-        },
-        {
-          "nameVi": "Cơ ngang bụng",
-          "nameEn": "transversus abdominis",
-          "group": "Cơ cổ"
         },
         {
           "nameVi": "Cơ hành xốp",
@@ -3835,14 +3681,14 @@
     {
       "regionId": "head-face",
       "labelVi": "Đầu–Mặt",
-      "totalParts": 449,
-      "totalTris": 566756,
-      "lt300Count": 85,
-      "lt300Pct": 18.9,
+      "totalParts": 473,
+      "totalTris": 593270,
+      "lt300Count": 87,
+      "lt300Pct": 18.4,
       "flat12Count": 22,
-      "flat12Pct": 4.9,
+      "flat12Pct": 4.7,
       "bothCount": 7,
-      "flaggedCount": 100,
+      "flaggedCount": 102,
       "worstParts": [
         {
           "partId": "FJ1763",
@@ -3905,14 +3751,14 @@
     {
       "regionId": "neck",
       "labelVi": "Cổ",
-      "totalParts": 145,
-      "totalTris": 189846,
+      "totalParts": 148,
+      "totalTris": 191954,
       "lt300Count": 11,
-      "lt300Pct": 7.6,
-      "flat12Count": 9,
-      "flat12Pct": 6.2,
+      "lt300Pct": 7.4,
+      "flat12Count": 10,
+      "flat12Pct": 6.8,
       "bothCount": 2,
-      "flaggedCount": 18,
+      "flaggedCount": 19,
       "worstParts": [
         {
           "partId": "FJ2776",
@@ -3975,15 +3821,29 @@
     {
       "regionId": "thorax",
       "labelVi": "Ngực",
-      "totalParts": 416,
-      "totalTris": 424782,
-      "lt300Count": 162,
-      "lt300Pct": 38.9,
-      "flat12Count": 13,
-      "flat12Pct": 3.1,
+      "totalParts": 429,
+      "totalTris": 436614,
+      "lt300Count": 164,
+      "lt300Pct": 38.2,
+      "flat12Count": 14,
+      "flat12Pct": 3.3,
       "bothCount": 3,
-      "flaggedCount": 172,
+      "flaggedCount": 175,
       "worstParts": [
+        {
+          "partId": "ZA0119",
+          "system": "connective",
+          "nameEn": "Left coracoacromial ligament",
+          "tris": 32,
+          "flatness": 0.51
+        },
+        {
+          "partId": "ZA0120",
+          "system": "connective",
+          "nameEn": "Right coracoacromial ligament",
+          "tris": 32,
+          "flatness": 0.52
+        },
         {
           "partId": "FJ2986",
           "system": "arterial",
@@ -4025,34 +3885,20 @@
           "nameEn": "Superior lingular artery",
           "tris": 84,
           "flatness": 0.52
-        },
-        {
-          "partId": "FJ2537",
-          "system": "respiratory",
-          "nameEn": "Left medial basal segmental bronchial tree",
-          "tris": 88,
-          "flatness": 0.64
-        },
-        {
-          "partId": "FJ2478",
-          "system": "respiratory",
-          "nameEn": "Superior lingular bronchial tree",
-          "tris": 88,
-          "flatness": 0.73
         }
       ]
     },
     {
       "regionId": "abdomen-pelvis",
       "labelVi": "Bụng–Chậu",
-      "totalParts": 394,
-      "totalTris": 400792,
+      "totalParts": 408,
+      "totalTris": 426388,
       "lt300Count": 110,
-      "lt300Pct": 27.9,
-      "flat12Count": 22,
-      "flat12Pct": 5.6,
+      "lt300Pct": 27,
+      "flat12Count": 24,
+      "flat12Pct": 5.9,
       "bothCount": 8,
-      "flaggedCount": 124,
+      "flaggedCount": 126,
       "worstParts": [
         {
           "partId": "FJ3553",
@@ -4115,14 +3961,14 @@
     {
       "regionId": "back-spine",
       "labelVi": "Lưng–Cột sống",
-      "totalParts": 245,
-      "totalTris": 246246,
+      "totalParts": 253,
+      "totalTris": 265982,
       "lt300Count": 97,
-      "lt300Pct": 39.6,
-      "flat12Count": 13,
-      "flat12Pct": 5.3,
+      "lt300Pct": 38.3,
+      "flat12Count": 17,
+      "flat12Pct": 6.7,
       "bothCount": 0,
-      "flaggedCount": 110,
+      "flaggedCount": 114,
       "worstParts": [
         {
           "partId": "FJ2993",
@@ -4185,14 +4031,14 @@
     {
       "regionId": "upper-limb",
       "labelVi": "Chi trên",
-      "totalParts": 300,
-      "totalTris": 199616,
-      "lt300Count": 76,
-      "lt300Pct": 25.3,
+      "totalParts": 312,
+      "totalTris": 205520,
+      "lt300Count": 80,
+      "lt300Pct": 25.6,
       "flat12Count": 34,
-      "flat12Pct": 11.3,
+      "flat12Pct": 10.9,
       "bothCount": 9,
-      "flaggedCount": 101,
+      "flaggedCount": 105,
       "worstParts": [
         {
           "partId": "FJ3197",
@@ -4255,14 +4101,14 @@
     {
       "regionId": "lower-limb",
       "labelVi": "Chi dưới",
-      "totalParts": 285,
-      "totalTris": 260230,
-      "lt300Count": 39,
-      "lt300Pct": 13.7,
+      "totalParts": 307,
+      "totalTris": 280510,
+      "lt300Count": 47,
+      "lt300Pct": 15.3,
       "flat12Count": 43,
-      "flat12Pct": 15.1,
+      "flat12Pct": 14,
       "bothCount": 4,
-      "flaggedCount": 78,
+      "flaggedCount": 86,
       "worstParts": [
         {
           "partId": "FJ3372",
@@ -4272,53 +4118,53 @@
           "flatness": 0.67
         },
         {
+          "partId": "ZA0154",
+          "system": "connective",
+          "nameEn": "Right posterior talofibular ligament",
+          "tris": 96,
+          "flatness": 0.4
+        },
+        {
+          "partId": "ZA0153",
+          "system": "connective",
+          "nameEn": "Left posterior talofibular ligament",
+          "tris": 96,
+          "flatness": 0.42
+        },
+        {
+          "partId": "ZA0156",
+          "system": "connective",
+          "nameEn": "Right calcaneofibular ligament",
+          "tris": 96,
+          "flatness": 0.46
+        },
+        {
+          "partId": "ZA0155",
+          "system": "connective",
+          "nameEn": "Left calcaneofibular ligament",
+          "tris": 96,
+          "flatness": 0.49
+        },
+        {
+          "partId": "ZA0152",
+          "system": "connective",
+          "nameEn": "Right anterior talofibular ligament",
+          "tris": 96,
+          "flatness": 0.83
+        },
+        {
+          "partId": "ZA0151",
+          "system": "connective",
+          "nameEn": "Left anterior talofibular ligament",
+          "tris": 96,
+          "flatness": 0.89
+        },
+        {
           "partId": "FJ3266",
           "system": "skeletal",
           "nameEn": "Sesamoid bone of left foot",
           "tris": 100,
           "flatness": 0.7
-        },
-        {
-          "partId": "FJ3305",
-          "system": "skeletal",
-          "nameEn": "Middle phalanx of right little toe",
-          "tris": 136,
-          "flatness": 0.74
-        },
-        {
-          "partId": "FJ3270",
-          "system": "skeletal",
-          "nameEn": "Sesamoid bone of left foot",
-          "tris": 142,
-          "flatness": 0.57
-        },
-        {
-          "partId": "FJ3376",
-          "system": "skeletal",
-          "nameEn": "Sesamoid bone of right foot",
-          "tris": 156,
-          "flatness": 0.59
-        },
-        {
-          "partId": "FJ1399",
-          "system": "muscular",
-          "nameEn": "Opponens digiti minimi of right foot",
-          "tris": 182,
-          "flatness": 0.3
-        },
-        {
-          "partId": "FJ1399M",
-          "system": "muscular",
-          "nameEn": "Opponens digiti minimi of left foot",
-          "tris": 182,
-          "flatness": 0.3
-        },
-        {
-          "partId": "FJ1385",
-          "system": "muscular",
-          "nameEn": "Second lumbrical of right foot",
-          "tris": 194,
-          "flatness": 0.23
         }
       ]
     }
@@ -4339,29 +4185,29 @@
     },
     "connective": {
       "system": "connective",
-      "totalConcepts": 117,
+      "totalConcepts": 180,
       "verified": 31,
       "provisionalSourced": 6,
-      "provisionalTranslated": 80,
+      "provisionalTranslated": 143,
       "detailedJson": 48,
       "structuredFacts": 0,
       "surfaceMapped": 0,
       "subpartInteractive": 48,
       "textbookStructured": 0,
-      "uncoveredProInspect": 69
+      "uncoveredProInspect": 132
     },
     "muscular": {
       "system": "muscular",
-      "totalConcepts": 713,
+      "totalConcepts": 766,
       "verified": 308,
       "provisionalSourced": 10,
-      "provisionalTranslated": 395,
+      "provisionalTranslated": 448,
       "detailedJson": 585,
       "structuredFacts": 397,
       "surfaceMapped": 2,
       "subpartInteractive": 340,
       "textbookStructured": 243,
-      "uncoveredProInspect": 128
+      "uncoveredProInspect": 181
     },
     "nervous": {
       "system": "nervous",
@@ -4898,42 +4744,6 @@
     {
       "priority": "P0",
       "category": "bilateral_missing_side",
-      "system": "muscular",
-      "targetEn": "Superior oblique part of left longus colli",
-      "targetVi": "phần chéo trên cơ dài cổ trái",
-      "partIds": [
-        "FJ1600"
-      ],
-      "missingSide": "right",
-      "action": "Mirror X from left side (1 part(s), 950 tris) or import Z-Anatomy right mesh."
-    },
-    {
-      "priority": "P0",
-      "category": "bilateral_missing_side",
-      "system": "muscular",
-      "targetEn": "Vertical intermediate part of left longus colli",
-      "targetVi": "phần thẳng cơ dài cổ trái",
-      "partIds": [
-        "FJ1601"
-      ],
-      "missingSide": "right",
-      "action": "Mirror X from left side (1 part(s), 660 tris) or import Z-Anatomy right mesh."
-    },
-    {
-      "priority": "P0",
-      "category": "bilateral_missing_side",
-      "system": "muscular",
-      "targetEn": "Inferior oblique part of left longus colli",
-      "targetVi": "phần chéo dưới cơ dài cổ trái",
-      "partIds": [
-        "FJ1557"
-      ],
-      "missingSide": "right",
-      "action": "Mirror X from left side (1 part(s), 498 tris) or import Z-Anatomy right mesh."
-    },
-    {
-      "priority": "P0",
-      "category": "bilateral_missing_side",
       "system": "nervous",
       "targetEn": "Left stria terminalis",
       "targetVi": "Vân tận cùng trái",
@@ -5151,99 +4961,9 @@
       "priority": "P1",
       "category": "missing_core_structure",
       "system": "connective",
-      "group": "Cột sống",
-      "targetEn": "Spinal ligaments (ALL/PLL/flavum)",
-      "targetVi": "Dây chằng cột sống (ALL/PLL/vàng)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp vai",
-      "targetEn": "Shoulder joint capsule & ligaments",
-      "targetVi": "Bao khớp & dây chằng vai",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp khuỷu",
-      "targetEn": "Elbow collateral & annular ligaments",
-      "targetVi": "Dây chằng bên khuỷu / vòng quay",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp háng",
-      "targetEn": "Hip capsule & iliofemoral ligament",
-      "targetVi": "Bao khớp & dây chằng chậu–đùi",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp gối",
-      "targetEn": "Anterior cruciate ligament",
-      "targetVi": "Dây chằng chéo trước (ACL)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp gối",
-      "targetEn": "Posterior cruciate ligament",
-      "targetVi": "Dây chằng chéo sau (PCL)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp gối",
-      "targetEn": "Tibial & fibular collateral ligaments",
-      "targetVi": "Dây chằng bên chày / bên mác (MCL/LCL)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp gối",
-      "targetEn": "Medial & lateral menisci",
-      "targetVi": "Sụn chêm trong & ngoài",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
       "group": "Khớp gối",
       "targetEn": "Patellar ligament",
       "targetVi": "Dây chằng bánh chè",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Khớp cổ chân",
-      "targetEn": "Ankle ligaments (deltoid/talofibular)",
-      "targetVi": "Dây chằng cổ chân (deltoid/ATFL)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Vùng lưng",
-      "targetEn": "latissimus dorsi",
-      "targetVi": "Cơ lưng rộng",
       "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
     },
     {
@@ -5259,126 +4979,9 @@
       "priority": "P1",
       "category": "missing_core_structure",
       "system": "muscular",
-      "group": "Chi trên",
-      "targetEn": "extensor digitorum brevis",
-      "targetVi": "Cơ duỗi các ngón chân ngắn",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ mặt",
-      "targetEn": "occipitofrontalis",
-      "targetVi": "Cơ chẩm - trán",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ mặt",
-      "targetEn": "orbicularis oculi",
-      "targetVi": "Cơ vòng mắt",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ mặt",
-      "targetEn": "orbicularis oris",
-      "targetVi": "Cơ vòng miệng",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
       "group": "Cơ mặt",
       "targetEn": "buccinator",
       "targetVi": "Cơ mút",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ mặt",
-      "targetEn": "zygomaticus major",
-      "targetVi": "Cơ gò má lớn",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ nhai",
-      "targetEn": "masseter",
-      "targetVi": "Cơ cắn",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ nhai",
-      "targetEn": "temporalis",
-      "targetVi": "Cơ thái dương",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ nhai",
-      "targetEn": "medial pterygoid",
-      "targetVi": "Cơ chân bướm trong",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ nhai",
-      "targetEn": "lateral pterygoid",
-      "targetVi": "Cơ chân bướm ngoài",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Thành bụng",
-      "targetEn": "quadratus lumborum",
-      "targetVi": "Cơ vuông thắt lưng",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ cổ",
-      "targetEn": "rectus abdominis",
-      "targetVi": "Cơ thẳng bụng",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ cổ",
-      "targetEn": "internal oblique",
-      "targetVi": "Cơ chéo bụng trong",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ cổ",
-      "targetEn": "transversus abdominis",
-      "targetVi": "Cơ ngang bụng",
       "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
     },
     {
