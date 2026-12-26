@@ -750,7 +750,17 @@ function main() {
     }
   }
 
-  const index = buildProInspectIndex(atlas, detailedConceptIds, undefined, detailMetaMap);
+  const glbMap = new Map();
+  const highLodDir = resolve(ROOT, 'public/models/high-lod');
+  if (existsSync(highLodDir)) {
+    for (const file of readdirSync(highLodDir)) {
+      if (!file.toLowerCase().endsWith('.glb')) continue;
+      const conceptId = file.replace(/\.glb$/i, '');
+      glbMap.set(conceptId, `/models/high-lod/${file}`);
+    }
+  }
+
+  const index = buildProInspectIndex(atlas, detailedConceptIds, glbMap, detailMetaMap);
   writeFileSync(join(DATA_DIR, 'index.json'), `${JSON.stringify(index)}\n`);
 
   // Sync data/pro-inspect/*.json -> public/pro-inspect/*.json (excluding internal curated tables)

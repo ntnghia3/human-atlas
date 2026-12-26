@@ -149,9 +149,9 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const publicIndex = JSON.parse(readFileSync(resolve(ROOT, 'public/pro-inspect/index.json'), 'utf8'));
 
   assert.deepEqual(dataIndex, publicIndex, 'data/pro-inspect/index.json and public/pro-inspect/index.json must match');
-  assert.equal(dataIndex.totalConcepts, 3432);
-  assert.equal(dataIndex.totalParts, 2234);
-  assert.equal(Object.keys(dataIndex.concepts).length, 3432);
+  assert.equal(dataIndex.totalConcepts, 3548);
+  assert.equal(dataIndex.totalParts, 2330);
+  assert.equal(Object.keys(dataIndex.concepts).length, 3548);
 
   // Every one of the 15 systems must be represented in the index
   for (const sys of SYSTEMS) {
@@ -190,8 +190,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
       assert.equal(opp.bilateralPairId, concept.id, `Bilateral pair must be symmetric for ${concept.id}`);
     }
   }
-  assert.equal(multiPartCount, 1925);
-  assert.equal(dataIndex.summary.tierBAutoCount, 1925);
+  assert.equal(multiPartCount, 1948);
+  assert.equal(dataIndex.summary.tierBAutoCount, 1948);
 
   const pairs = detectBilateralPairs(atlas);
   assert.ok(pairs.size >= 1500, 'Should detect bilateral pairs across Left/Right structures');
