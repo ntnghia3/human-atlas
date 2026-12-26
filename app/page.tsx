@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, EyeOff, Focus, GraduationCap, Hand, Info, Layers2, Layers3, Lock, Pause, RotateCcw, RotateCw, ScanEye, Search, Settings, SlidersHorizontal, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, EyeOff, Flag, Focus, GraduationCap, Hand, Info, Layers2, Layers3, Lock, NotebookPen, Pause, Pencil, RotateCcw, RotateCw, ScanEye, Scissors, Search, Settings, SlidersHorizontal, Sparkles, Trash2, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -36,6 +36,7 @@ const DetailInspectPanel = lazy(() => import('./pro-inspect/DetailInspectPanel')
 const LandmarkStudio = lazy(() => import('./pro-inspect/LandmarkStudio'));
 const OspePanel = lazy(() => import('./ospe/OspePanel'));
 import {
+  arePartsLoaded,
   buildOspeCatalog,
   clearOspeMistake,
   countEligibleStructures,
@@ -44,6 +45,7 @@ import {
   generateTheoryQuestions,
   readOspeMistakes,
   recordOspeMistake,
+  stepOspeTimer,
   writeOspeMistakes,
 } from './ospe/engine';
 import type {
@@ -55,7 +57,20 @@ import type {
   OspeTargetRef,
   OspeViewMode,
 } from './ospe/types';
-import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type NavigationMode, type Part, type SceneState, type SystemId, type View} from './anatomy';
+import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type ClipAxis, type ClippingState, type Concept, type NavigationMode, type Part, type SceneState, type SystemId, type View} from './anatomy';
+import {DEFAULT_CLIPPING_STATE} from './clipping';
+import {buildHighYieldDeckIndex, HIGH_YIELD_DECKS, type HighYieldDeckId} from './high-yield-decks';
+import {
+  buildAnatomyReportText,
+  deleteStudyNote,
+  hasStudyNote,
+  MAX_STUDY_NOTE_LENGTH,
+  readStudyNotes,
+  setStudyNote,
+  writeStudyNotes,
+  type AnatomyReportCategory,
+  type StudyNotesMap,
+} from './study-notes';
 import {ANATOMICAL_REGIONS, buildAtlasRegionIndex, type RegionId} from './regions';
 import type {CameraOrientation} from './camera-state';
 import {createSearchMatcher} from './search-normalization';
@@ -101,7 +116,29 @@ import {
 // rendered Vietnamese status now comes from getEvidencePresentation().
 void evidenceStatusLabelKey;
 
-const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], individualSelection: null, manuallyHidden: [], isolate: false, xray: false, activeRegion: null, view: 'three-quarter', navigationMode: 'orbit', rotate: false, reset: 0, zoom: 0, focus: 0};
+const initial: SceneState = {explode: 0, visible: DEFAULT_VISIBLE, selected: [], individualSelection: null, manuallyHidden: [], isolate: false, xray: false, activeRegion: null, clip: DEFAULT_CLIPPING_STATE, flip180: 0, view: 'three-quarter', navigationMode: 'orbit', rotate: false, reset: 0, zoom: 0, focus: 0};
+
+const CLIP_AXIS_OPTIONS: readonly {id: ClipAxis; shortKey: MessageKey; fullKey: MessageKey}[] = [
+  {id: 'off', shortKey: 'clip.off', fullKey: 'clip.off'},
+  {id: 'axial', shortKey: 'clip.axial', fullKey: 'clip.axialFull'},
+  {id: 'sagittal', shortKey: 'clip.sagittal', fullKey: 'clip.sagittalFull'},
+  {id: 'coronal', shortKey: 'clip.coronal', fullKey: 'clip.coronalFull'},
+];
+
+const REPORT_CATEGORY_OPTIONS: readonly {id: AnatomyReportCategory; labelKey: MessageKey}[] = [
+  {id: 'geometry', labelKey: 'report.categoryGeometry'},
+  {id: 'vietnamese', labelKey: 'report.categoryVietnamese'},
+  {id: 'missing_detail', labelKey: 'report.categoryMissing'},
+];
+
+function isOspeQuickTimerEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return new URLSearchParams(window.location.search).get('ospeQuickTimer') === '1';
+  } catch {
+    return false;
+  }
+}
 
 type SearchSystemGroupId = 'all' | 'skeletal' | 'muscular' | 'connective' | 'vascular' | 'nervous' | 'viscera' | 'sensory';
 const SEARCH_SYSTEM_GROUPS: readonly {id: SearchSystemGroupId; labelKey: MessageKey; systems: readonly SystemId[]}[] = [
@@ -295,6 +332,18 @@ export default function Home() {
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [optionsMenuOpen, setOptionsMenuOpen] = useState(false);
   const [dockPopover, setDockPopover] = useState<'explode' | 'view' | null>(null);
+  const [explodeTab, setExplodeTab] = useState<'explode' | 'clip'>('explode');
+  const [layersTab, setLayersTab] = useState<'systems' | 'high-yield'>('systems');
+  const [activeDeckId, setActiveDeckId] = useState<HighYieldDeckId | null>(null);
+  const [studyNotes, setStudyNotes] = useState<StudyNotesMap>(() => readStudyNotes());
+  const [noteEditing, setNoteEditing] = useState(false);
+  const [noteDraft, setNoteDraft] = useState('');
+  const [noteSavedHint, setNoteSavedHint] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportCategory, setReportCategory] = useState<AnatomyReportCategory>('geometry');
+  const [reportText, setReportText] = useState('');
+  const [reportStatus, setReportStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const [ospeSetupError, setOspeSetupError] = useState<string | null>(null);
   const [detailDetent, setDetailDetent] = useState<'peek' | 'expanded'>('peek');
   const [peelMode, setPeelMode] = useState(false);
   const [searchSystemFilter, setSearchSystemFilter] = useState<SearchSystemGroupId>('all');
@@ -358,6 +407,7 @@ export default function Home() {
     h: typeof window !== 'undefined' ? window.innerHeight : 900,
   }));
   const ospeQuestionStartedAtRef = useRef(0);
+  const ospePrevReadyRef = useRef(true);
   const preOspeSnapshotRef = useRef<{state: SceneState; chosen: Concept | null; details: boolean; peelMode: boolean} | null>(null);
   const engineHandleRef = useRef<DetailInspectEngineHandle | null>(null);
   const [engineHandleState, setEngineHandleState] = useState<DetailInspectEngineHandle | null>(null);
@@ -513,6 +563,19 @@ export default function Home() {
   }, [atlas, ospeMistakes]);
 
   useEffect(() => {
+    writeStudyNotes(studyNotes);
+  }, [studyNotes]);
+
+  useEffect(() => {
+    setNoteEditing(false);
+    setNoteDraft('');
+    setNoteSavedHint(false);
+    setReportOpen(false);
+    setReportText('');
+    setReportStatus('idle');
+  }, [chosen?.id]);
+
+  useEffect(() => {
     if (ospePhase !== 'setup' || inspectIndex) return;
     let active = true;
     loadProInspectIndex()
@@ -626,7 +689,16 @@ export default function Home() {
 
   const parts = useMemo(() => new Map(atlas?.parts.map(part => [part.id, part])), [atlas]);
   const concepts = useMemo(() => new Map(atlas?.concepts.map(concept => [concept.id, concept])), [atlas]);
+  const partChunkById = useMemo(() => new Map(atlas?.parts.map(part => [part.id, part.chunk]) ?? []), [atlas]);
   const regionIndex = useMemo(() => atlas ? buildAtlasRegionIndex(atlas) : null, [atlas]);
+  const highYieldDeckIndex = useMemo(() => atlas ? buildHighYieldDeckIndex(atlas) : null, [atlas]);
+  const highYieldDeckCounts = useMemo(() => {
+    const out = {} as Record<HighYieldDeckId, number>;
+    for (const d of HIGH_YIELD_DECKS) {
+      out[d.id] = highYieldDeckIndex?.[d.id]?.conceptCount ?? 0;
+    }
+    return out;
+  }, [highYieldDeckIndex]);
   const ospeCatalog = useMemo(
     () => (atlas && ospePhase !== 'idle' ? buildOspeCatalog(atlas, regionIndex, inspectIndex) : []),
     [atlas, inspectIndex, ospePhase, regionIndex],
@@ -651,6 +723,11 @@ export default function Home() {
     return map;
   }, [atlas, parts]);
   const loadedChunkSet = useMemo(() => new Set(loadedChunks), [loadedChunks]);
+  const ospeCurrentQuestion = ospePhase === 'active' ? ospeQuestions[ospeIndex] ?? null : null;
+  const ospeCurrentQuestionReady = useMemo(
+    () => !ospeCurrentQuestion || arePartsLoaded(ospeCurrentQuestion.partIds, partChunkById, loadedChunkSet),
+    [loadedChunkSet, ospeCurrentQuestion, partChunkById],
+  );
   const searchIndex = useMemo(() => atlas
     ? createTerminologySearchIndex(atlas.concepts, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)
     : null, [atlas]);
@@ -735,6 +812,7 @@ export default function Home() {
   const choose = (concept: Concept) => {
     setShareNotice(null);
     setPeelMode(false);
+    setActiveDeckId(null);
     panelFocusReturn.current = null;
     detailFocusReturn.current = searchTrigger.current;
     setCameraMenuOpen(false);
@@ -761,6 +839,7 @@ export default function Home() {
       clearMemberBrowsing();
       setDetailDetent('peek');
     }
+    setActiveDeckId(null);
     panelFocusReturn.current = null;
     detailFocusReturn.current = cameraTrigger.current?.getClientRects().length ? cameraTrigger.current : firstViewControl.current;
     setCameraMenuOpen(false);
@@ -805,12 +884,100 @@ export default function Home() {
   const selectRegion = (regionId: RegionId | null) => {
     clearMemberBrowsing();
     setPeelMode(false);
+    setActiveDeckId(null);
     setDetails(false);
     setChosen(null);
     setState(current => {
       const nextRegion = regionId && current.activeRegion === regionId ? null : regionId;
       return {...current, activeRegion: nextRegion, selected: [], individualSelection: null, isolate: false, xray: false, explode: 0, rotate: false};
     });
+  };
+  const selectHighYieldDeck = (deckId: HighYieldDeckId | null) => {
+    clearMemberBrowsing();
+    setPeelMode(false);
+    setDetails(false);
+    setChosen(null);
+    if (!deckId || !highYieldDeckIndex) {
+      setActiveDeckId(null);
+      setState(current => ({...current, selected: [], individualSelection: null, xray: false, isolate: false, rotate: false}));
+      return;
+    }
+    const deck = highYieldDeckIndex[deckId];
+    if (!deck || deck.partIds.length === 0) return;
+    setActiveDeckId(deckId);
+    setPanel(null);
+    setState(current => ({
+      ...current,
+      visible: DEFAULT_VISIBLE,
+      manuallyHidden: [],
+      activeRegion: null,
+      selected: deck.partIds,
+      individualSelection: null,
+      xray: true,
+      isolate: false,
+      explode: 0,
+      clip: DEFAULT_CLIPPING_STATE,
+      view: deck.config.defaultView,
+      rotate: false,
+      reset: current.reset + 1,
+    }));
+  };
+  const updateClipState = (patch: Partial<ClippingState>) => {
+    setState(current => {
+      const prev = current.clip ?? DEFAULT_CLIPPING_STATE;
+      const next: ClippingState = {...prev, ...patch};
+      return {
+        ...current,
+        clip: next,
+        explode: next.axis !== 'off' ? 0 : current.explode,
+        isolate: next.axis !== 'off' ? false : current.isolate,
+        rotate: next.axis !== 'off' ? false : current.rotate,
+      };
+    });
+  };
+  const resetClipState = () => {
+    setState(current => ({...current, clip: DEFAULT_CLIPPING_STATE}));
+  };
+  const flipCamera180View = () => {
+    closeCameraMenu(true);
+    setState(current => ({...current, flip180: (current.flip180 ?? 0) + 1, rotate: false}));
+  };
+  const saveCurrentNote = () => {
+    if (!chosen) return;
+    setStudyNotes(curr => setStudyNote(curr, chosen.id, noteDraft));
+    setNoteEditing(false);
+    setNoteSavedHint(true);
+    window.setTimeout(() => setNoteSavedHint(false), 1800);
+  };
+  const removeCurrentNote = () => {
+    if (!chosen) return;
+    setStudyNotes(curr => deleteStudyNote(curr, chosen.id));
+    setNoteEditing(false);
+    setNoteDraft('');
+  };
+  const copyAnatomyReport = async () => {
+    if (!chosen) return;
+    const categoryOption = REPORT_CATEGORY_OPTIONS.find(c => c.id === reportCategory) ?? REPORT_CATEGORY_OPTIONS[0];
+    const nameVi = resolveConceptName(chosen, 'vi', TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES);
+    const shareUrl = createShareUrl(window.location.href, chosen.id, state.individualSelection ?? undefined, shareViewForState(state.view), state.isolate, Boolean(state.xray));
+    const reportPayload = buildAnatomyReportText({
+      categoryLabel: t(categoryOption.labelKey),
+      conceptId: chosen.id,
+      partId: state.individualSelection,
+      nameVi,
+      nameEn: chosen.name,
+      systemName: system ? displaySystemName(system) : '',
+      shareUrl,
+      description: reportText,
+    });
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard-unavailable');
+      await navigator.clipboard.writeText(reportPayload);
+      setReportStatus('copied');
+      window.setTimeout(() => setReportStatus('idle'), 2200);
+    } catch {
+      setReportStatus('failed');
+    }
   };
   const toggleSavedTarget = () => {
     if (!savedTarget) return;
@@ -1147,6 +1314,8 @@ export default function Home() {
     preInspectSnapshotRef.current = null;
     exitDetailInspect();
     setPeelMode(false);
+    setActiveDeckId(null);
+    setExplodeTab('explode');
     setSearchSystemFilter('all');
     setHighLodLoading(false);
     panelFocusReturn.current = null;
@@ -1156,7 +1325,7 @@ export default function Home() {
     setDetailDetent('peek');
     closeCameraMenu(true);
     clearMemberBrowsing();
-    setState(current => ({...initial, visible: DEFAULT_VISIBLE, reset: current.reset + 1, zoom: current.zoom, focus: current.focus}));
+    setState(current => ({...initial, visible: DEFAULT_VISIBLE, clip: DEFAULT_CLIPPING_STATE, reset: current.reset + 1, zoom: current.zoom, focus: current.focus}));
     setChosen(null);
     setDetails(false);
     setPanel(null);
@@ -1216,6 +1385,7 @@ export default function Home() {
       visible: DEFAULT_VISIBLE,
       manuallyHidden: [],
       activeRegion: null,
+      clip: DEFAULT_CLIPPING_STATE,
       explode: 0,
       rotate: false,
       selected: q.partIds,
@@ -1234,6 +1404,8 @@ export default function Home() {
       preOspeSnapshotRef.current = {state, chosen, details, peelMode};
     }
     setPeelMode(false);
+    setActiveDeckId(null);
+    setOspeSetupError(null);
     setPanel(null);
     setDetails(false);
     setAbout(false);
@@ -1266,14 +1438,18 @@ export default function Home() {
     }
   };
 
+  const initialOspeTimer = (seconds: number) => (seconds > 0 ? (isOspeQuickTimerEnabled() ? 2 : seconds) : null);
+
   const beginOspeWithQuestions = (questions: OspeQuestion[], cfg: OspeConfig) => {
     if (!questions.length) {
+      setOspeSetupError(cfg.mode === 'theory' ? t('ospe.theoryBuildFailed') : null);
       setOspePhase('setup');
       return;
     }
     if (!preOspeSnapshotRef.current) {
       preOspeSnapshotRef.current = {state, chosen, details, peelMode};
     }
+    setOspeSetupError(null);
     setOspeConfig(cfg);
     setOspeQuestions(questions);
     setOspeIndex(0);
@@ -1282,8 +1458,9 @@ export default function Home() {
     setOspeRecallRevealed(false);
     setOspeRecallInput('');
     setOspeSummaryFocusIdx(0);
-    setOspeTimerRemaining(cfg.timerSeconds > 0 ? cfg.timerSeconds : null);
+    setOspeTimerRemaining(initialOspeTimer(cfg.timerSeconds));
     ospeQuestionStartedAtRef.current = Date.now();
+    ospePrevReadyRef.current = arePartsLoaded(questions[0].partIds, partChunkById, loadedChunkSet);
     setOspePhase('active');
     applyOspeQuestionToScene(questions[0], 'xray');
   };
@@ -1292,6 +1469,7 @@ export default function Home() {
     if (!atlas || !regionIndex) return;
     const cfg: OspeConfig = {...ospeConfig, ...override};
     setOspeConfig(cfg);
+    setOspeSetupError(null);
     setOspePhase('loading');
     try {
       const idx = inspectIndex ?? (await loadProInspectIndex().catch(() => null));
@@ -1369,8 +1547,9 @@ export default function Home() {
       setOspeIndex(nextIdx);
       setOspeRecallRevealed(false);
       setOspeRecallInput('');
-      setOspeTimerRemaining(ospeConfig.timerSeconds > 0 ? ospeConfig.timerSeconds : null);
+      setOspeTimerRemaining(initialOspeTimer(ospeConfig.timerSeconds));
       ospeQuestionStartedAtRef.current = Date.now();
+      ospePrevReadyRef.current = arePartsLoaded(ospeQuestions[nextIdx].partIds, partChunkById, loadedChunkSet);
       applyOspeQuestionToScene(ospeQuestions[nextIdx], ospeViewMode);
     } else {
       setOspeTimerRemaining(null);
@@ -1417,13 +1596,28 @@ export default function Home() {
     void startOspeQuiz({mode: ospeConfig.mode === 'recall' ? 'recall' : 'mcq'}, missedTargets);
   };
 
-  // Timer countdown during active OSPE station
+  // Refocus camera & start elapsed clock once slow-4G chunk finishes loading for the active OSPE station
+  useEffect(() => {
+    if (ospePhase !== 'active' || !ospeCurrentQuestion) {
+      ospePrevReadyRef.current = true;
+      return;
+    }
+    if (!ospePrevReadyRef.current && ospeCurrentQuestionReady) {
+      ospeQuestionStartedAtRef.current = Date.now();
+      applyOspeQuestionToScene(ospeCurrentQuestion, ospeViewMode);
+    }
+    ospePrevReadyRef.current = ospeCurrentQuestionReady;
+  }, [ospeCurrentQuestion, ospeCurrentQuestionReady, ospePhase, ospeViewMode]);
+
+  // Timer countdown during active OSPE station (paused cleanly while geometry chunk loads)
   useEffect(() => {
     if (ospePhase !== 'active' || ospeConfig.timerSeconds <= 0) return;
+    if (!ospeCurrentQuestionReady) return;
     const q = ospeQuestions[ospeIndex];
     if (!q || ospeAnswers.some(a => a.questionId === q.id)) return;
-    if (ospeTimerRemaining === null) return;
-    if (ospeTimerRemaining <= 0) {
+    const step = stepOspeTimer(ospeTimerRemaining);
+    if (step.next === null) return;
+    if (step.timedOut) {
       recordOspeOutcome(q, 'timeout');
       return;
     }
@@ -1431,7 +1625,11 @@ export default function Home() {
       setOspeTimerRemaining(curr => (curr === null ? null : Math.max(0, curr - 1)));
     }, 1000);
     return () => window.clearTimeout(id);
-  }, [ospeAnswers, ospeConfig.timerSeconds, ospeIndex, ospePhase, ospeQuestions, ospeTimerRemaining]);
+  }, [ospeAnswers, ospeConfig.timerSeconds, ospeCurrentQuestionReady, ospeIndex, ospePhase, ospeQuestions, ospeTimerRemaining]);
+
+  const clipState = state.clip ?? DEFAULT_CLIPPING_STATE;
+  const activeDeckConfig = activeDeckId ? HIGH_YIELD_DECKS.find(d => d.id === activeDeckId) ?? null : null;
+  const chosenNote = chosen ? studyNotes[chosen.id] ?? null : null;
 
   const detailSheetOpen = details && selectedParts.length > 0 && !detailInspectActive && !studioMode && !ospeOpen;
   const mobileOverlayOpen = panel !== null || detailSheetOpen || detailInspectActive || studioMode || about;
@@ -1472,6 +1670,7 @@ export default function Home() {
         theme={themeId}
         ariaLabel={t('scene.aria')}
         peelMode={ospeOpen ? false : peelMode}
+        ospeActive={ospeStageActive}
         disableKeyboardShortcuts={ospePhase === 'active'}
         getPartLabel={(part: Part) => {
           if (ospePhase === 'active') return '';
@@ -1708,66 +1907,129 @@ export default function Home() {
         </div>
       </div>}
       {!detailInspectActive && !studioMode && !ospeStageActive && <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
-          <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')} title={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{formatNumber(activeSystems.length)}</Badge></div>
-        <div className="layer-presets">
-          <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id)) && !state.activeRegion} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, activeRegion: null, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
-          <Button variant="ghost" aria-pressed={state.visible.length === 1 && state.visible[0] === 'skeletal'} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, visible: ['skeletal']}))}>{t('controls.skeleton')}</Button>
-          <Button variant="ghost" aria-pressed={state.visible.length === 6 && ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'].every(id => state.visible.includes(id as SystemId))} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive']}))}>{t('controls.organs')}</Button>
-        </div>
-        <div className="region-study-section" role="group" aria-label={t('regions.heading')}>
-          <div className="region-study-head">
-            <span>{t('regions.heading')}</span>
-            {state.activeRegion && (
-              <button type="button" className="region-clear-btn" onClick={() => selectRegion(null)}>
-                {t('regions.clear')}
-              </button>
-            )}
-          </div>
-          <div className="region-chip-grid">
-            {ANATOMICAL_REGIONS.map(region => (
-              <button
-                key={region.id}
-                type="button"
-                className={`region-chip ${state.activeRegion === region.id ? 'active' : ''}`}
-                aria-pressed={state.activeRegion === region.id}
-                onClick={() => selectRegion(region.id)}
-              >
-                {t(region.labelKey)}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="peel-mode-bar">
+          <div className="panel-heading"><span>{t(layersTab === 'high-yield' ? 'highYield.heading' : 'controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')} title={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{formatNumber(layersTab === 'high-yield' ? HIGH_YIELD_DECKS.length : activeSystems.length)}</Badge></div>
+        <div className="layers-mode-tabs" role="tablist" aria-label={t('controls.systems')}>
           <button
             type="button"
-            className={`peel-toggle-btn ${peelMode ? 'active' : ''}`}
-            aria-pressed={peelMode}
-            aria-label={t('peel.toggleAria')}
-            onClick={togglePeelMode}
+            role="tab"
+            aria-selected={layersTab === 'systems'}
+            className={`layers-mode-tab ${layersTab === 'systems' ? 'is-active' : ''}`}
+            onClick={() => setLayersTab('systems')}
           >
-            <Layers2 size={14}/>
-            <span>{t('peel.toggle')}</span>
+            {t('layers.tabSystems')}
           </button>
-          {state.manuallyHidden.length > 0 && (
-            <div className="peel-mode-actions">
-              <button type="button" className="peel-mini-btn" aria-label={t('controls.undoHide')} title={t('controls.undoHide')} onClick={undoLastHide}>
-                <Undo2 size={13}/>
-                <span>{formatNumber(state.manuallyHidden.length)}</span>
-              </button>
-              <button type="button" className="peel-mini-btn" aria-label={t('peel.showAllAria')} title={t('peel.showAll')} onClick={showAllHiddenParts}>
-                <Eye size={13}/>
-                <span>{t('peel.showAll')}</span>
-              </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={layersTab === 'high-yield'}
+            className={`layers-mode-tab ${layersTab === 'high-yield' ? 'is-active' : ''}`}
+            onClick={() => setLayersTab('high-yield')}
+          >
+            {t('layers.tabHighYield')}
+          </button>
+        </div>
+        {layersTab === 'systems' ? (
+          <>
+            <div className="layer-presets">
+              <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id)) && !state.activeRegion && !activeDeckId} onClick={() => { setActiveDeckId(null); setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, activeRegion: null, visible: activeSystems.map(item => item.id)})); }}>{t('controls.all')}</Button>
+              <Button variant="ghost" aria-pressed={state.visible.length === 1 && state.visible[0] === 'skeletal'} onClick={() => { setActiveDeckId(null); setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, visible: ['skeletal']})); }}>{t('controls.skeleton')}</Button>
+              <Button variant="ghost" aria-pressed={state.visible.length === 6 && ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive'].every(id => state.visible.includes(id as SystemId))} onClick={() => { setActiveDeckId(null); setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, visible: ['cardiac', 'respiratory', 'digestive', 'urinary', 'endocrine', 'reproductive']})); }}>{t('controls.organs')}</Button>
             </div>
-          )}
-        </div>
-        <div className="system-list">
-          {activeSystems.map(item => <div className={`system-row ${state.visible.includes(item.id) ? 'enabled' : ''}`} key={item.id}>
-            <Button variant="ghost" className="system-name" title={t('controls.showOnlySystem')} onClick={() => setState(current => ({...current, visible: [item.id], isolate: false, selected: [], individualSelection: null}))}><span className="system-dot" style={{background: item.color}}/>{displaySystemName(item)}<span className="system-count">{formatNumber(counts[item.id])}</span></Button>
-            <Switch checked={state.visible.includes(item.id)} onCheckedChange={() => toggle(item.id)} aria-label={t('controls.toggleSystem', {system: displaySystemName(item)})}/>
-          </div>)}
-        </div>
-        <div className="panel-foot"><span>{t('controls.piecesVisible', {count: formatNumber(visibleCount)})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false}))}>{t('controls.hideAll')}</Button></div>
+            <div className="region-study-section" role="group" aria-label={t('regions.heading')}>
+              <div className="region-study-head">
+                <span>{t('regions.heading')}</span>
+                {state.activeRegion && (
+                  <button type="button" className="region-clear-btn" onClick={() => selectRegion(null)}>
+                    {t('regions.clear')}
+                  </button>
+                )}
+              </div>
+              <div className="region-chip-grid">
+                {ANATOMICAL_REGIONS.map(region => (
+                  <button
+                    key={region.id}
+                    type="button"
+                    className={`region-chip ${state.activeRegion === region.id ? 'active' : ''}`}
+                    aria-pressed={state.activeRegion === region.id}
+                    onClick={() => selectRegion(region.id)}
+                  >
+                    {t(region.labelKey)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="peel-mode-bar">
+              <button
+                type="button"
+                className={`peel-toggle-btn ${peelMode ? 'active' : ''}`}
+                aria-pressed={peelMode}
+                aria-label={t('peel.toggleAria')}
+                onClick={togglePeelMode}
+              >
+                <Layers2 size={14}/>
+                <span>{t('peel.toggle')}</span>
+              </button>
+              {state.manuallyHidden.length > 0 && (
+                <div className="peel-mode-actions">
+                  <button type="button" className="peel-mini-btn" aria-label={t('controls.undoHide')} title={t('controls.undoHide')} onClick={undoLastHide}>
+                    <Undo2 size={13}/>
+                    <span>{formatNumber(state.manuallyHidden.length)}</span>
+                  </button>
+                  <button type="button" className="peel-mini-btn" aria-label={t('peel.showAllAria')} title={t('peel.showAll')} onClick={showAllHiddenParts}>
+                    <Eye size={13}/>
+                    <span>{t('peel.showAll')}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+            <div className="system-list">
+              {activeSystems.map(item => <div className={`system-row ${state.visible.includes(item.id) ? 'enabled' : ''}`} key={item.id}>
+                <Button variant="ghost" className="system-name" title={t('controls.showOnlySystem')} onClick={() => { setActiveDeckId(null); setState(current => ({...current, visible: [item.id], isolate: false, selected: [], individualSelection: null})); }}><span className="system-dot" style={{background: item.color}}/>{displaySystemName(item)}<span className="system-count">{formatNumber(counts[item.id])}</span></Button>
+                <Switch checked={state.visible.includes(item.id)} onCheckedChange={() => toggle(item.id)} aria-label={t('controls.toggleSystem', {system: displaySystemName(item)})}/>
+              </div>)}
+            </div>
+            <div className="panel-foot"><span>{t('controls.piecesVisible', {count: formatNumber(visibleCount)})}</span><Button variant="ghost" onClick={() => { setActiveDeckId(null); setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false})); }}>{t('controls.hideAll')}</Button></div>
+          </>
+        ) : (
+          <div className="high-yield-panel-body">
+            <p className="high-yield-subtitle">{t('highYield.subtitle')}</p>
+            <div className="high-yield-list">
+              {HIGH_YIELD_DECKS.map(deck => {
+                const count = highYieldDeckCounts[deck.id] ?? 0;
+                const active = activeDeckId === deck.id;
+                return (
+                  <div className={`high-yield-card ${active ? 'is-active' : ''}`} key={deck.id}>
+                    <button
+                      type="button"
+                      className="high-yield-card-main"
+                      aria-pressed={active}
+                      onClick={() => selectHighYieldDeck(deck.id)}
+                    >
+                      <strong className="high-yield-card-title">{t(deck.titleKey)}</strong>
+                      <span className="high-yield-card-meta">{t('highYield.count', {count: formatNumber(count)})}</span>
+                      <span className="high-yield-card-desc">{t(deck.subtitleKey)}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="high-yield-quiz-btn"
+                      onClick={() => openOspeSetup({sourceType: 'deck', deckId: deck.id})}
+                      aria-label={`${t('highYield.quiz')}: ${t(deck.titleKey)}`}
+                    >
+                      <GraduationCap size={14}/>
+                      <span>{t('highYield.quiz')}</span>
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+            {activeDeckId && (
+              <div className="panel-foot">
+                <span>{t('highYield.count', {count: formatNumber(highYieldDeckCounts[activeDeckId] ?? 0)})}</span>
+                <Button variant="ghost" onClick={() => selectHighYieldDeck(null)}>{t('highYield.clear')}</Button>
+              </div>
+            )}
+          </div>
+        )}
       </section>}
       <div className="compact-controls">
       {!ospeStageActive && <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
@@ -1778,6 +2040,7 @@ export default function Home() {
         <div id="camera-control-panel" className="camera-control-panel">
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.directions')}</span><div className="camera-direction-buttons">
             {viewChoices.map(({view, symbolKey, symbol}) => <Button ref={view === 'three-quarter' ? firstViewControl : undefined} variant="ghost" key={view} className={state.view === view ? 'active' : ''} aria-pressed={state.view === view} disabled={state.explode > .8 && view !== 'anterior'} onClick={() => chooseView(view)} title={state.explode > .8 && view !== 'anterior' ? t('camera.viewLockedExploded') : t(viewMessageKeys[view])} aria-label={t(viewMessageKeys[view])}><span aria-hidden="true">{symbolKey ? t(symbolKey) : symbol}</span></Button>)}
+            <Button variant="ghost" className="camera-flip180-btn" disabled={state.explode > .8} onClick={flipCamera180View} title={t('camera.flip180')} aria-label={t('camera.flip180')}><span aria-hidden="true">180°</span></Button>
           </div></div>
           <i className="camera-control-divider"/>
           <div className="camera-control-section"><span className="camera-control-label">{t('camera.actions')}</span><div className="camera-action-buttons">
@@ -1830,7 +2093,10 @@ export default function Home() {
             <ComboboxEmpty>{t('search.noMatches')}</ComboboxEmpty>
             <ComboboxList>{(concept: Concept) => <ComboboxItem key={concept.id} value={concept}>
               <span className="search-result-label">
-                <span className="search-result-name">{resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)}</span>
+                <span className="search-result-name">
+                  {resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)}
+                  {hasStudyNote(studyNotes, concept.id) && <span className="has-note-dot" title={t('notes.hasNoteIndicator')} aria-label={t('notes.hasNoteIndicator')}/>}
+                </span>
                 {language === 'vi' && <span className="search-result-english">{concept.name}</span>}
               </span>
               <span className="small-number">{formatNumber(concept.elements.length)} {concept.elements.length === 1 ? t('search.piece') : t('search.pieces')}</span>
@@ -1857,14 +2123,18 @@ export default function Home() {
             const label = resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES);
             return <div className="saved-structure-row" key={savedAnatomyKey(entry)}>
               <Button variant="ghost" className="saved-structure-open" aria-label={t('saved.open', {structure: label})} onClick={() => openSavedStructure(entry)}>
-                <span>{label}</span><small>{t(entry.partId ? 'saved.part' : 'saved.concept')}</small>
+                <span className="saved-structure-title-row">
+                  <span>{label}</span>
+                  {hasStudyNote(studyNotes, entry.conceptId) && <span className="has-note-dot" title={t('notes.hasNoteIndicator')} aria-label={t('notes.hasNoteIndicator')}/>}
+                </span>
+                <small>{t(entry.partId ? 'saved.part' : 'saved.concept')}</small>
               </Button>
               <Button variant="ghost" className="saved-structure-remove" aria-label={t('saved.removeNamed', {structure: label})} title={t('saved.removeNamed', {structure: label})} onClick={() => removeSavedTarget(entry)}><X size={16}/></Button>
             </div>;
           })}</div>}
       </section>}
       </div>
-      {!detailInspectActive && !studioMode && !ospeStageActive && !peelPillVisible && <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.xray ? (chosenName ? `${t('scene.xrayContext')} · ${chosenName}` : t('scene.xrayContext')) : activeRegionConfig ? t('regions.caption', {region: t(activeRegionConfig.labelKey)}) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>}
+      {!detailInspectActive && !studioMode && !ospeStageActive && !peelPillVisible && <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : activeDeckConfig ? t('highYield.caption', {deck: t(activeDeckConfig.titleKey)}) : state.xray ? (chosenName ? `${t('scene.xrayContext')} · ${chosenName}` : t('scene.xrayContext')) : activeRegionConfig ? t('regions.caption', {region: t(activeRegionConfig.labelKey)}) : clipState.axis !== 'off' ? t(CLIP_AXIS_OPTIONS.find(o => o.id === clipState.axis)?.fullKey ?? 'clip.title') : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>}
       {peelPillVisible && (
         <div className={`peel-pill glass ${peelMode ? 'is-peeling' : ''}`} role="region" aria-label={peelMode ? t('peel.toggle') : t('peel.hiddenStatus', {count: formatNumber(state.manuallyHidden.length)})}>
           <span className="peel-pill-status">
@@ -1896,23 +2166,129 @@ export default function Home() {
       )}
       {!detailInspectActive && !studioMode && !ospeStageActive && <div ref={mobileDockRef} className={`bottom-dock glass ${mobileOverlayOpen ? 'is-mobile-hidden' : ''}`}>
         <div className="desktop-dock-content">
-          <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; setState(current => ({...current, explode: v / 100, xray: v > 2 ? false : current.xray, view: v > 80 ? 'anterior' : current.view, rotate: false})); }}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>{forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}</div>
+          <div className="desktop-dock-main">
+            <div className="explode-clip-tabs" role="tablist" aria-label={t('controls.explode')}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={explodeTab === 'explode'}
+                className={`explode-clip-tab ${explodeTab === 'explode' ? 'is-active' : ''}`}
+                onClick={() => setExplodeTab('explode')}
+              >
+                <SlidersHorizontal size={12}/>
+                <span>{t('controls.explodeTab')}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={explodeTab === 'clip'}
+                className={`explode-clip-tab ${explodeTab === 'clip' ? 'is-active' : ''} ${clipState.axis !== 'off' ? 'has-value' : ''}`}
+                onClick={() => setExplodeTab('clip')}
+              >
+                <Scissors size={12}/>
+                <span>{t('controls.clipTab')}</span>
+              </button>
+            </div>
+            {explodeTab === 'explode' ? (
+              <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; setState(current => ({...current, explode: v / 100, clip: v > 2 ? DEFAULT_CLIPPING_STATE : current.clip, xray: v > 2 ? false : current.xray, view: v > 80 ? 'anterior' : current.view, rotate: false})); }}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>{forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}</div>
+            ) : (
+              <div className="clip-control">
+                <div className="clip-axis-group" role="group" aria-label={t('clip.title')}>
+                  {CLIP_AXIS_OPTIONS.map(opt => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={clipState.axis === opt.id}
+                      className={`clip-axis-btn ${clipState.axis === opt.id ? 'is-active' : ''}`}
+                      onClick={() => updateClipState({axis: opt.id})}
+                    >
+                      {t(opt.shortKey)}
+                    </button>
+                  ))}
+                </div>
+                {clipState.axis !== 'off' && (
+                  <div className="clip-slider-wrap">
+                    <div className="clip-slider-row">
+                      <Slider aria-label={t('clip.sliderAria')} min={0} max={100} step={1} value={[Math.round(clipState.position * 100)]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; updateClipState({position: v / 100}); }}/>
+                      <output className="clip-depth-output">{Math.round(clipState.position * 100)}%</output>
+                    </div>
+                    <div className="clip-action-row">
+                      <button type="button" className={`clip-action-btn ${clipState.flip ? 'is-active' : ''}`} aria-pressed={clipState.flip} onClick={() => updateClipState({flip: !clipState.flip})}>{t('clip.flip')}</button>
+                      <button type="button" className="clip-action-btn" onClick={resetClipState}>{t('clip.reset')}</button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
           <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')} title={t('controls.resetViewLayers')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
         </div>
         {dockPopover === 'explode' && (
           <div className="dock-popover dock-explode-popover glass" role="region" aria-label={t('controls.explode')}>
             <div className="dock-popover-head">
-              <div className="explode-label">
-                <label id="mobile-explode-label">{t('controls.explode')}</label>
-                <output>{Math.round(state.explode * 100)}<span>%</span></output>
+              <div className="explode-clip-tabs explode-clip-tabs--popover" role="tablist" aria-label={t('controls.explode')}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={explodeTab === 'explode'}
+                  className={`explode-clip-tab ${explodeTab === 'explode' ? 'is-active' : ''}`}
+                  onClick={() => setExplodeTab('explode')}
+                >
+                  <SlidersHorizontal size={13}/>
+                  <span>{t('controls.explodeTab')}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={explodeTab === 'clip'}
+                  className={`explode-clip-tab ${explodeTab === 'clip' ? 'is-active' : ''} ${clipState.axis !== 'off' ? 'has-value' : ''}`}
+                  onClick={() => setExplodeTab('clip')}
+                >
+                  <Scissors size={13}/>
+                  <span>{t('controls.clipTab')}</span>
+                </button>
               </div>
               <Button variant="ghost" className="icon-button dock-popover-close" onClick={() => setDockPopover(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={16}/></Button>
             </div>
-            <div className="explode-control">
-              <Slider aria-labelledby="mobile-explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; setState(current => ({...current, explode: v / 100, xray: v > 2 ? false : current.xray, view: v > 80 ? 'anterior' : current.view, rotate: false})); }}/>
-              <div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>
-              {forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}
-            </div>
+            {explodeTab === 'explode' ? (
+              <div className="explode-control">
+                <div className="explode-label">
+                  <label id="mobile-explode-label">{t('controls.explode')}</label>
+                  <output>{Math.round(state.explode * 100)}<span>%</span></output>
+                </div>
+                <Slider aria-labelledby="mobile-explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; setState(current => ({...current, explode: v / 100, clip: v > 2 ? DEFAULT_CLIPPING_STATE : current.clip, xray: v > 2 ? false : current.xray, view: v > 80 ? 'anterior' : current.view, rotate: false})); }}/>
+                <div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>
+                {forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}
+              </div>
+            ) : (
+              <div className="clip-control clip-control--popover">
+                <div className="clip-axis-group clip-axis-group--popover" role="group" aria-label={t('clip.title')}>
+                  {CLIP_AXIS_OPTIONS.map(opt => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={clipState.axis === opt.id}
+                      className={`clip-axis-btn ${clipState.axis === opt.id ? 'is-active' : ''}`}
+                      onClick={() => updateClipState({axis: opt.id})}
+                    >
+                      {t(opt.fullKey)}
+                    </button>
+                  ))}
+                </div>
+                {clipState.axis !== 'off' && (
+                  <div className="clip-slider-wrap">
+                    <div className="clip-slider-row">
+                      <Slider aria-label={t('clip.sliderAria')} min={0} max={100} step={1} value={[Math.round(clipState.position * 100)]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; updateClipState({position: v / 100}); }}/>
+                      <output className="clip-depth-output">{Math.round(clipState.position * 100)}%</output>
+                    </div>
+                    <div className="clip-action-row">
+                      <button type="button" className={`clip-action-btn ${clipState.flip ? 'is-active' : ''}`} aria-pressed={clipState.flip} onClick={() => updateClipState({flip: !clipState.flip})}>{t('clip.flip')}</button>
+                      <button type="button" className="clip-action-btn" onClick={resetClipState}>{t('clip.reset')}</button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
         {dockPopover === 'view' && (
@@ -1936,6 +2312,16 @@ export default function Home() {
                   <span aria-hidden="true">{symbolKey ? t(symbolKey) : symbol}</span>
                 </Button>
               ))}
+              <Button
+                variant="ghost"
+                className="dock-flip180-btn"
+                disabled={state.explode > .8}
+                onClick={flipCamera180View}
+                title={t('camera.flip180')}
+                aria-label={t('camera.flip180')}
+              >
+                <span aria-hidden="true">180°</span>
+              </Button>
             </div>
             <div className="dock-view-actions">
               <Button
@@ -1958,13 +2344,13 @@ export default function Home() {
           </div>
         )}
         <div className="mobile-dock-bar">
-          <Button ref={layersTrigger} variant="ghost" className={`dock-tab-btn ${panel === 'layers' || state.activeRegion ? 'active' : ''}`} onClick={() => openPanel('layers')} aria-label={t('controls.openSystems')}>
+          <Button ref={layersTrigger} variant="ghost" className={`dock-tab-btn ${panel === 'layers' || state.activeRegion || activeDeckId ? 'active' : ''}`} onClick={() => openPanel('layers')} aria-label={t('controls.openSystems')}>
             <Layers3 size={18}/>
             <span>{t('controls.systemsShort')}</span>
           </Button>
-          <Button variant="ghost" className={`dock-tab-btn ${dockPopover === 'explode' || state.explode > 0 ? 'active' : ''}`} aria-expanded={dockPopover === 'explode'} onClick={() => { setOptionsMenuOpen(false); setDockPopover(c => c === 'explode' ? null : 'explode'); }} aria-label={t('controls.explode')}>
-            <SlidersHorizontal size={18}/>
-            <span>{state.explode > 0 ? `${t('controls.explodeShort')} ${Math.round(state.explode * 100)}%` : t('controls.explodeShort')}</span>
+          <Button variant="ghost" className={`dock-tab-btn ${dockPopover === 'explode' || state.explode > 0 || clipState.axis !== 'off' ? 'active' : ''}`} aria-expanded={dockPopover === 'explode'} onClick={() => { setOptionsMenuOpen(false); setDockPopover(c => c === 'explode' ? null : 'explode'); }} aria-label={t('controls.explode')}>
+            {clipState.axis !== 'off' ? <Scissors size={18}/> : <SlidersHorizontal size={18}/>}
+            <span>{clipState.axis !== 'off' ? `${t('clip.activeShort')} ${Math.round(clipState.position * 100)}%` : state.explode > 0 ? `${t('controls.explodeShort')} ${Math.round(state.explode * 100)}%` : t('controls.explodeShort')}</span>
           </Button>
           <Button variant="ghost" className={`dock-tab-btn ${dockPopover === 'view' || effectivePan ? 'active' : ''}`} aria-expanded={dockPopover === 'view'} onClick={() => { setOptionsMenuOpen(false); setDockPopover(c => c === 'view' ? null : 'view'); }} aria-label={t('camera.controls')}>
             {effectivePan ? <Hand size={18}/> : <Camera size={18}/>}
@@ -2136,6 +2522,99 @@ export default function Home() {
                 </>}
             </div>}
             <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">{t('detail.viewSource')} <ArrowUpRight size={14}/></a>
+            {chosen && (
+              <section className="study-notes-box" aria-label={t('notes.heading')}>
+                {!noteEditing && !chosenNote && (
+                  <button
+                    type="button"
+                    className="study-note-trigger"
+                    onClick={() => { setNoteDraft(''); setNoteEditing(true); }}
+                  >
+                    <NotebookPen size={14} aria-hidden="true"/>
+                    <span>{t('notes.addTrigger')}</span>
+                  </button>
+                )}
+                {!noteEditing && chosenNote && (
+                  <div className="study-note-card">
+                    <div className="study-note-head">
+                      <span className="study-note-label"><NotebookPen size={13} aria-hidden="true"/> {t('notes.heading')}</span>
+                      <div className="study-note-actions">
+                        <button type="button" className="study-note-icon-btn" aria-label={t('notes.edit')} title={t('notes.edit')} onClick={() => { setNoteDraft(chosenNote.text); setNoteEditing(true); }}>
+                          <Pencil size={13}/>
+                        </button>
+                        <button type="button" className="study-note-icon-btn is-danger" aria-label={t('notes.delete')} title={t('notes.delete')} onClick={removeCurrentNote}>
+                          <Trash2 size={13}/>
+                        </button>
+                      </div>
+                    </div>
+                    <p className="study-note-text">{chosenNote.text}</p>
+                    {noteSavedHint && <span className="study-note-saved-hint" role="status">{t('notes.savedToast')}</span>}
+                  </div>
+                )}
+                {noteEditing && (
+                  <div className="study-note-editor">
+                    <label className="study-note-label" htmlFor="study-note-input">{t('notes.heading')}</label>
+                    <textarea
+                      id="study-note-input"
+                      className="study-note-textarea"
+                      rows={3}
+                      maxLength={MAX_STUDY_NOTE_LENGTH}
+                      value={noteDraft}
+                      placeholder={t('notes.placeholder')}
+                      aria-label={t('notes.placeholder')}
+                      onChange={e => setNoteDraft(e.target.value)}
+                    />
+                    <div className="study-note-editor-actions">
+                      <button type="button" className="study-note-cancel-btn" onClick={() => setNoteEditing(false)}>{t('notes.cancel')}</button>
+                      <button type="button" className="study-note-save-btn" onClick={saveCurrentNote}>{t('notes.save')}</button>
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
+            {chosen && (
+              <section className="anatomy-report-wrap" aria-label={t('report.title')}>
+                <button
+                  type="button"
+                  className="anatomy-report-trigger"
+                  aria-expanded={reportOpen}
+                  onClick={() => { setReportOpen(o => !o); setReportStatus('idle'); }}
+                >
+                  <Flag size={13} aria-hidden="true"/>
+                  <span>{t('report.trigger')}</span>
+                </button>
+                {reportOpen && (
+                  <div className="anatomy-report-box">
+                    <div className="anatomy-report-cats" role="radiogroup" aria-label={t('report.title')}>
+                      {REPORT_CATEGORY_OPTIONS.map(cat => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={reportCategory === cat.id}
+                          className={`anatomy-report-cat ${reportCategory === cat.id ? 'is-active' : ''}`}
+                          onClick={() => setReportCategory(cat.id)}
+                        >
+                          {t(cat.labelKey)}
+                        </button>
+                      ))}
+                    </div>
+                    <textarea
+                      className="anatomy-report-textarea"
+                      rows={2}
+                      value={reportText}
+                      placeholder={t('report.placeholder')}
+                      aria-label={t('report.placeholder')}
+                      onChange={e => setReportText(e.target.value)}
+                    />
+                    <button type="button" className="anatomy-report-copy-btn" onClick={() => { void copyAnatomyReport(); }}>
+                      {reportStatus === 'copied' ? <Check size={13}/> : <Copy size={13}/>}
+                      <span>{t(reportStatus === 'copied' ? 'report.copied' : reportStatus === 'failed' ? 'report.copyFailed' : 'report.copy')}</span>
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
           </div>
           <div className="detail-actions">
             <div className="detail-actions-primary-row">
@@ -2298,9 +2777,12 @@ export default function Home() {
             t={t}
             config={ospeConfig}
             availableCount={ospeAvailableCount}
+            deckCounts={highYieldDeckCounts}
             savedCount={savedStructures.length}
             mistakesCount={ospeMistakes.length}
             inspectIndexLoaded={Boolean(inspectIndex)}
+            questionGeometryReady={ospeCurrentQuestionReady}
+            setupErrorNotice={ospeSetupError}
             questions={ospeQuestions}
             currentIndex={ospeIndex}
             answers={ospeAnswers}
@@ -2309,7 +2791,8 @@ export default function Home() {
             recallRevealed={ospeRecallRevealed}
             recallInput={ospeRecallInput}
             summaryFocusIndex={ospeSummaryFocusIdx}
-            onChangeConfig={patch => setOspeConfig(curr => ({...curr, ...patch}))}
+            onChangeConfig={patch => { setOspeSetupError(null); setOspeConfig(curr => ({...curr, ...patch})); }}
+            onToggleLanguage={() => setLanguage(curr => curr === 'vi' ? 'en' : 'vi')}
             onStartQuiz={override => { void startOspeQuiz(override); }}
             onCloseSetup={exitOspeSession}
             onAnswerOption={handleOspeAnswerOption}

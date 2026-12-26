@@ -1,13 +1,17 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {PerspectiveCamera,Vector3} from 'three';
+import {PerspectiveCamera,Box3,Vector3} from 'three';
 import {createExplosionLayout} from '../app/explosion-layout.ts';
-import {cameraOrientationForDirection,captureFullBodyCameraState,clampCameraTarget,computePanTargetBounds,focusCameraOn,panCameraScreenSpace,presetViewForDirection,resolveControlsMode,restoreFullBodyCameraState,setCameraPose,setPresetCameraDirection,zoomCamera} from '../app/camera-state.ts';
+import {cameraOrientationForDirection,captureFullBodyCameraState,clampCameraTarget,computePanTargetBounds,flipCamera180,focusCameraOn,panCameraScreenSpace,presetViewForDirection,resolveControlsMode,restoreFullBodyCameraState,setCameraPose,setPresetCameraDirection,zoomCamera} from '../app/camera-state.ts';
+import {computeClippingPlane,firstUnclippedHit} from '../app/clipping.ts';
+import {buildHighYieldDeckIndex,HIGH_YIELD_DECK_IDS} from '../app/high-yield-decks.ts';
+import {buildAnatomyReportText,deleteStudyNote,hasStudyNote,readStudyNotes,setStudyNote,STUDY_NOTES_STORAGE_KEY,writeStudyNotes} from '../app/study-notes.ts';
 import {PointerTap} from '../app/pointer-tap.ts';
 import {nextModelChunk} from '../app/model-download.ts';
 import {createPartVisibility} from '../app/anatomy.ts';
 import {buildAtlasRegionIndex, classifyPartRegion, REGION_IDS} from '../app/regions.ts';
 import {
+  arePartsLoaded,
   buildOspeCatalog,
   cleanStructuredFactText,
   clearOspeMistake,
@@ -16,7 +20,9 @@ import {
   OSPE_MISTAKES_STORAGE_KEY,
   readOspeMistakes,
   recordOspeMistake,
+  resolveOspeOptionLabel,
   selectSpatialDistractors,
+  stepOspeTimer,
   writeOspeMistakes,
 } from '../app/ospe/engine.ts';
 import {atlasTools} from '../app/agent-tools.ts';
@@ -586,6 +592,115 @@ assert.match(proInspectCssSource,/\.pro-inspect-panel\[data-detent="expanded"\]\
   });
   assert.ok(theoryEn.length >= 2, `whole-body EN theory mode must yield >= 2 questions, got ${theoryEn.length}`);
   console.log(`Batch 3B OSPE unit contracts passed (catalog=${catalog3b.length}, theoryVi=${theoryVi.length}, theoryEn=${theoryEn.length}).`);
+}
+
+// Batch 4A unit contracts: Clipping Plane, 180° flip, 8 High-Yield Decks, Study Notes, OSPE edge cases
+{
+  const clipBounds = new Box3(new Vector3(-0.35, 0, -0.15), new Vector3(0.35, 1.75, 0.15));
+  assert.equal(computeClippingPlane({axis: 'off', position: 0.5, flip: false}, clipBounds), null, 'off axis must return null plane');
+  const axialPlane = computeClippingPlane({axis: 'axial', position: 0.5, flip: false}, clipBounds);
+  assert.ok(axialPlane, 'axial plane must be created');
+  assert.ok(axialPlane.distanceToPoint(new Vector3(0, 0.4, 0)) > 0, 'default axial keeps inferior half');
+  assert.ok(axialPlane.distanceToPoint(new Vector3(0, 1.3, 0)) < 0, 'default axial clips superior half');
+  const axialFlip = computeClippingPlane({axis: 'axial', position: 0.5, flip: true}, clipBounds);
+  assert.ok(axialFlip && axialFlip.distanceToPoint(new Vector3(0, 1.3, 0)) > 0, 'flipped axial keeps superior half');
+  const sagPlane = computeClippingPlane({axis: 'sagittal', position: 0.5, flip: false}, clipBounds);
+  assert.ok(sagPlane && sagPlane.distanceToPoint(new Vector3(-0.2, 0.9, 0)) > 0 && sagPlane.distanceToPoint(new Vector3(0.2, 0.9, 0)) < 0, 'sagittal plane splits left/right');
+  const corPlane = computeClippingPlane({axis: 'coronal', position: 0.5, flip: false}, clipBounds);
+  assert.ok(corPlane && corPlane.distanceToPoint(new Vector3(0, 0.9, -0.1)) > 0 && corPlane.distanceToPoint(new Vector3(0, 0.9, 0.1)) < 0, 'coronal plane splits anterior/posterior');
+
+  const sampleHits = [
+    {point: new Vector3(0, 1.4, 0), distance: 1.0, id: 'outer-clipped'},
+    {point: new Vector3(0, 0.7, 0), distance: 2.0, id: 'inner-visible'},
+  ];
+  assert.equal(firstUnclippedHit(sampleHits, null)?.id, 'outer-clipped', 'without clipping returns first hit');
+  assert.equal(firstUnclippedHit(sampleHits, axialPlane)?.id, 'inner-visible', 'with clipping skips clipped outer hit and picks inner structure');
+
+  const flipCam = new PerspectiveCamera(34, 1, 0.005, 100);
+  const flipControls = {target: new Vector3(0, 0.85, 0), maxDistance: 40, enableDamping: true, autoRotate: false, update(){}};
+  const flipDir = new Vector3();
+  flipCam.position.set(0, 0.9, 3.2);
+  const afterAnt = flipCamera180(flipCam, flipControls, flipDir);
+  assert.equal(afterAnt, 'posterior', 'flip180 from anterior must land on posterior');
+  assert.ok(flipCam.position.z < 0, 'posterior camera z must be negative');
+  const afterPost = flipCamera180(flipCam, flipControls, flipDir);
+  assert.equal(afterPost, 'anterior', 'flip180 twice returns to anterior');
+
+  // 8 High-Yield Decks against real atlas.json
+  const atlas4a = JSON.parse(await readFile(new URL('../public/models/atlas.json', import.meta.url), 'utf8'));
+  const inspectIdx4a = JSON.parse(await readFile(new URL('../public/pro-inspect/index.json', import.meta.url), 'utf8'));
+  const regIdx4a = buildAtlasRegionIndex(atlas4a);
+  const deckIdx = buildHighYieldDeckIndex(atlas4a);
+  const validConceptIds = new Set(atlas4a.concepts.map(c => c.id));
+  const validPartIds = new Set(atlas4a.parts.map(p => p.id));
+  assert.equal(HIGH_YIELD_DECK_IDS.length, 8, 'must define exactly 8 high-yield decks');
+  const deckSummary = {};
+  for (const id of HIGH_YIELD_DECK_IDS) {
+    const deck = deckIdx[id];
+    assert.ok(deck, `deck ${id} must exist`);
+    assert.ok(deck.conceptCount >= 6, `deck ${id} must have >= 6 valid concepts, got ${deck.conceptCount}`);
+    assert.ok(deck.partCount >= 6, `deck ${id} must have >= 6 valid parts, got ${deck.partCount}`);
+    for (const cid of deck.conceptIds) assert.ok(validConceptIds.has(cid), `deck ${id} contains dead concept ${cid}`);
+    for (const pid of deck.partIds) assert.ok(validPartIds.has(pid), `deck ${id} contains dead part ${pid}`);
+    deckSummary[id] = {concepts: deck.conceptCount, parts: deck.partCount};
+  }
+  console.log('Batch 4A High-Yield Deck counts:', deckSummary);
+
+  // Study notes persistence + safety + report formatting
+  const noteStoreMap = new Map();
+  const noteStore = {getItem: k => noteStoreMap.get(k) ?? null, setItem: (k, v) => noteStoreMap.set(k, v)};
+  let notes = setStudyNote({}, 'FMA7088', '  Liệt TK quay -> bàn tay rũ  ', 12345);
+  assert.equal(hasStudyNote(notes, 'FMA7088'), true);
+  assert.equal(notes.FMA7088.text, 'Liệt TK quay -> bàn tay rũ');
+  assert.equal(writeStudyNotes(notes, noteStore), true);
+  assert.equal(readStudyNotes(noteStore).FMA7088.text, 'Liệt TK quay -> bàn tay rũ');
+  notes = deleteStudyNote(notes, 'FMA7088');
+  assert.equal(hasStudyNote(notes, 'FMA7088'), false);
+  noteStoreMap.set(STUDY_NOTES_STORAGE_KEY, '{corrupt');
+  assert.deepEqual(readStudyNotes(noteStore), {});
+  const blockedNoteStore = {getItem(){throw new Error('blocked');}, setItem(){throw new Error('blocked');}};
+  assert.deepEqual(readStudyNotes(blockedNoteStore), {});
+  assert.equal(writeStudyNotes(notes, blockedNoteStore), false);
+  const reportText = buildAnatomyReportText({
+    categoryLabel: 'Sai vị trí/hình khối',
+    conceptId: 'FMA7088',
+    nameVi: 'Tim',
+    nameEn: 'heart',
+    systemName: 'Tim',
+    shareUrl: 'https://example.com/#ha=1&c=FMA7088&view=anterior&i=0',
+    description: 'Kiểm tra van hai lá',
+  });
+  assert.match(reportText, /FMA7088/);
+  assert.match(reportText, /Tim/);
+  assert.match(reportText, /#ha=1/);
+
+  // OSPE timer=0, slow-4G chunk readiness, and instant VI<->EN option label switch
+  assert.deepEqual(stepOspeTimer(null), {next: null, timedOut: false});
+  assert.deepEqual(stepOspeTimer(2), {next: 1, timedOut: false});
+  assert.deepEqual(stepOspeTimer(0), {next: 0, timedOut: true});
+  const chunkMap = new Map([['p1', 0], ['p2', 3]]);
+  assert.equal(arePartsLoaded(['p1', 'p2'], chunkMap, new Set([0])), false, 'unloaded chunk 3 must pause timer');
+  assert.equal(arePartsLoaded(['p1', 'p2'], chunkMap, new Set([0, 3])), true, 'all chunks loaded must resume timer');
+
+  const catalog4a = buildOspeCatalog(atlas4a, regIdx4a, inspectIdx4a);
+  const deckMcq = generateSpotterQuestions({
+    config: {sourceType: 'deck', regionId: 'all', systemId: 'cardiac', deckId: 'heart-coronaries', mode: 'mcq', questionCount: 5, timerSeconds: 30},
+    catalog: catalog4a,
+    atlas: atlas4a,
+    regionIndex: regIdx4a,
+    language: 'vi',
+    savedStructures: [],
+    mistakes: [],
+    inspectIndex: inspectIdx4a,
+  });
+  assert.equal(deckMcq.length, 5, 'heart-coronaries deck must generate 5 MCQ questions');
+  for (const opt of deckMcq[0].options) {
+    assert.ok(opt.labelVi && opt.labelEn, 'MCQ options must carry both VI and EN labels');
+    assert.equal(resolveOspeOptionLabel(opt, 'vi'), opt.labelVi);
+    assert.equal(resolveOspeOptionLabel(opt, 'en'), opt.labelEn);
+  }
+
+  console.log('Batch 4A unit contracts passed (clipping, flip180, 8 decks, study notes, OSPE timer/bilingual/chunks).');
 }
 
 console.log('Tap, drag, multitouch, pan, clamping, studio theme, and empty-view checks passed.');

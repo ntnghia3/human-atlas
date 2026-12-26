@@ -1394,3 +1394,146 @@
     min-height: 38px;
   }
 }
+
+/* =========================================================================
+   Batch 4A: OSPE Language Switch, High-Yield Decks, Notices, Slow-4G Wait
+   ========================================================================= */
+
+.ospe-setup-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ospe-setup-card .ospe-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ospe-setup-card .ospe-lang-toggle:hover {
+  background: var(--surface-subtle-hover);
+}
+
+.ospe-hud-bar .ospe-hud-lang-btn {
+  min-width: 34px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.ospe-source-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ospe-setup-card .ospe-source-tab {
+  flex: 1 1 auto;
+  min-width: 68px;
+  padding: 4px 8px;
+}
+
+.ospe-chip-grid--decks {
+  grid-template-columns: 1fr;
+}
+
+.ospe-setup-card .ospe-chip--deck {
+  justify-content: space-between;
+  text-align: left;
+  padding: 7px 10px;
+  min-height: 38px;
+}
+
+.ospe-chip-deck-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ospe-chip-deck-count {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.ospe-theory-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.ospe-theory-notice svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ospe-theory-notice.is-low {
+  background: var(--ospe-warn-bg);
+  border: 1px solid var(--ospe-warn-border);
+  color: var(--ospe-warn-fg);
+}
+
+.ospe-theory-notice.is-empty {
+  background: var(--ospe-wrong-bg);
+  border: 1px solid var(--ospe-wrong-border);
+  color: var(--ospe-wrong-fg);
+}
+
+.ospe-hud-timer.is-paused {
+  background: var(--ospe-warn-bg);
+  border-color: var(--ospe-warn-border);
+  color: var(--ospe-warn-fg);
+}
+
+.ospe-chunk-wait-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--ospe-warn-bg);
+  border-bottom: 1px solid var(--ospe-warn-border);
+  color: var(--ospe-warn-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) and (min-height: 601px), (max-width: 767px) and (orientation: portrait) {
+  .ospe-hud-bar .ospe-hud-lang-btn {
+    min-width: 32px;
+    padding: 0 5px;
+    font-size: 10.5px;
+  }
+  .ospe-hud-bar .ospe-hud-btn {
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+  .ospe-hud-bar .ospe-hud-recenter-btn {
+    width: 32px;
+    min-width: 32px;
+    padding: 0;
+  }
+}
