@@ -79,10 +79,12 @@ const locCatalog = JSON.parse(readFileSync(LOC_PATH, 'utf8'));
 const locByConceptId = new Map(locCatalog.records.map(r => [r.conceptId, r]));
 const partById = new Map(atlas.parts.map(p => [p.id, p]));
 
-// --- Layer 5: Load HMU 2025 Glossary ---
-const hmuLines = readFileSync(HMU_PATH, 'utf8')
-  .split(/\r?\n/)
-  .filter(line => line.trim().length > 0);
+// --- Layer 5: Load HMU 2025 Glossary (optional local source) ---
+const hmuLines = existsSync(HMU_PATH)
+  ? readFileSync(HMU_PATH, 'utf8')
+      .split(/\r?\n/)
+      .filter(line => line.trim().length > 0)
+  : [];
 const hmuEntries = hmuLines.map((line, index) => {
   const row = JSON.parse(line);
   return {...row, _line: index + 1};

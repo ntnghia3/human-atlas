@@ -6,39 +6,39 @@
 
 ## Tóm tắt Điều hành (Executive Summary)
 
-- **Quy mô Atlas:** **2,330** mảnh 3D · **3,548** concepts · **2,400,238** tam giác (tâm hình học: tính từ **100% đỉnh thật** trong `body-*.bin`).
-- **Trục mặt phẳng đứng dọc giữa ($X_{mid}$):** **`-0.000702 m`** (tính từ **47** xương trục không phân bên: cột sống/ức/cùng/cụt; quy ước: **Trái = `+X`, Phải = `-X`**).
+- **Quy mô Atlas:** **2,455** mảnh 3D · **3,686** concepts · **2,583,737** tam giác (tâm hình học: tính từ **100% đỉnh thật** trong `body-*.bin`).
+- **Trục mặt phẳng đứng dọc giữa ($X_{mid}$):** **`-0.000698 m`** (tính từ **48** xương trục không phân bên: cột sống/ức/cùng/cụt; quy ước: **Trái = `+X`, Phải = `-X`**).
 - **P0 — Lỗi Sai Trái/Phải (Somatic flip / Pair swap):** **0** lỗi đảo bên xương/cơ/thần kinh + **0** cặp đối xứng bị đảo thứ tự X (**52** mục giải phẫu tạng lệch trục tự nhiên như tim/gan/dạ dày & **0** cấu trúc vắt qua đường giữa được tách riêng để duyệt y khoa).
-- **P0 — Khuyết Cặp Đối Xứng (15 hệ):** **40** cấu trúc chỉ có 1 bên cần đối xứng/bổ sung (**42** cấu trúc bất đối xứng sinh lý bình thường như thùy giữa phổi phải/nhánh mạch vành/nhánh gan), **25** cặp lệch số mảnh con, **23** cặp chênh lệch số tam giác **`> 2.0×`**.
+- **P0 — Khuyết Cặp Đối Xứng (15 hệ):** **42** cấu trúc chỉ có 1 bên cần đối xứng/bổ sung (**43** cấu trúc bất đối xứng sinh lý bình thường như thùy giữa phổi phải/nhánh mạch vành/nhánh gan), **25** cặp lệch số mảnh con, **24** cặp chênh lệch số tam giác **`> 2.0×`**.
 - **Phân loại hệ cần rà soát:** **23** mảnh có nhãn gán chéo nhóm mô (phần lớn là sụn sườn/sụn thanh quản cần tách vật liệu sụn, đã xử lý trong shader PBR mới).
-- **Chất lượng hình học (7 vùng):** **596** mảnh `< 300` tam giác (25.6%) · **164** mảnh phẳng `flatness < 0.12` (7.0%).
-- **Độ tin cậy Thuật ngữ & Pro-Inspect:** **841 / 3,548** concepts `VERIFIED` (23.7%) · **2,386** có JSON chi tiết · **819** có dữ liệu YHN 2025 (`structuredFacts`).
+- **Chất lượng hình học (7 vùng):** **598** mảnh `< 300` tam giác (24.4%) · **178** mảnh phẳng `flatness < 0.12` (7.3%).
+- **Độ tin cậy Thuật ngữ & Pro-Inspect:** **841 / 3,686** concepts `VERIFIED` (22.8%) · **2,386** có JSON chi tiết · **819** có dữ liệu YHN 2025 (`structuredFacts`).
 
 ## Bảng Tổng quan 15 Hệ Cơ quan (P0 + Độ phủ Giáo trình + Thuật ngữ)
 
 | Hệ cơ quan | Mảnh 3D | Concepts | P0 Khuyết 1 bên | Lệch mảnh L/R | Lệch Tris >2× | Độ phủ cốt lõi (%) | Đạt / Một phần / Thiếu | Thuật ngữ Verified (%) | Pro-Inspect JSON |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: |
-| **Hệ xương** (`skeletal`) | 243 | 529 | 0 | 0 | 0 | **91.7%** | 33 / 0 / 3 | 91 (17.2%) | 357/529 |
-| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 107 | 180 | 2 | 0 | 0 | **90.0%** | 18 / 0 / 2 | 31 (17.2%) | 48/180 |
-| **Hệ cơ** (`muscular`) | 452 | 766 | 0 | 5 | 2 | **95.1%** | 127 / 1 / 6 | 308 (40.2%) | 585/766 |
-| **Hệ thần kinh** (`nervous`) | 146 | 302 | 1 | 0 | 1 | **45.7%** | 16 / 0 / 19 | 85 (28.1%) | 195/302 |
+| **Hệ xương** (`skeletal`) | 244 | 530 | 0 | 0 | 0 | **100.0%** | 36 / 0 / 0 | 91 (17.2%) | 357/530 |
+| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 111 | 184 | 2 | 0 | 0 | **92.5%** | 18 / 1 / 1 | 31 (16.8%) | 48/184 |
+| **Hệ cơ** (`muscular`) | 454 | 769 | 0 | 5 | 2 | **95.9%** | 128 / 1 / 5 | 308 (40.1%) | 585/769 |
+| **Hệ thần kinh** (`nervous`) | 188 | 353 | 1 | 0 | 1 | **97.1%** | 34 / 0 / 1 | 85 (24.1%) | 195/353 |
 | **Tim** (`cardiac`) | 23 | 90 | 0 | 0 | 1 | **75.0%** | 9 / 0 / 3 | 1 (1.1%) | 60/90 |
-| **Động mạch** (`arterial`) | 639 | 825 | 25 | 6 | 6 | **95.0%** | 19 / 0 / 1 | 178 (21.6%) | 545/825 |
-| **Tĩnh mạch** (`venous`) | 395 | 378 | 10 | 10 | 8 | **86.7%** | 13 / 0 / 2 | 61 (16.1%) | 263/378 |
-| **Hệ bạch huyết** (`lymphatic`) | 3 | 9 | 0 | 0 | 0 | **25.0%** | 2 / 0 / 6 | 2 (22.2%) | 7/9 |
-| **Hệ hô hấp** (`respiratory`) | 127 | 132 | 2 | 4 | 3 | **36.4%** | 4 / 0 / 7 | 35 (26.5%) | 115/132 |
+| **Động mạch** (`arterial`) | 641 | 827 | 25 | 6 | 6 | **100.0%** | 20 / 0 / 0 | 178 (21.5%) | 545/827 |
+| **Tĩnh mạch** (`venous`) | 406 | 389 | 10 | 10 | 8 | **100.0%** | 15 / 0 / 0 | 61 (15.7%) | 263/389 |
+| **Hệ bạch huyết** (`lymphatic`) | 20 | 26 | 0 | 0 | 0 | **75.0%** | 6 / 0 / 2 | 2 (7.7%) | 7/26 |
+| **Hệ hô hấp** (`respiratory`) | 146 | 154 | 4 | 4 | 4 | **100.0%** | 11 / 0 / 0 | 35 (22.7%) | 115/154 |
 | **Hệ tiêu hóa** (`digestive`) | 137 | 192 | 0 | 0 | 1 | **100.0%** | 14 / 0 / 0 | 19 (9.9%) | 118/192 |
-| **Hệ tiết niệu** (`urinary`) | 6 | 12 | 0 | 0 | 0 | **83.3%** | 5 / 0 / 1 | 2 (16.7%) | 11/12 |
+| **Hệ tiết niệu** (`urinary`) | 8 | 14 | 0 | 0 | 0 | **100.0%** | 6 / 0 / 0 | 2 (14.3%) | 11/14 |
 | **Hệ sinh dục (nam)** (`reproductive`) | 12 | 21 | 0 | 0 | 1 | **75.0%** | 6 / 0 / 2 | 0 (0.0%) | 13/21 |
-| **Hệ nội tiết** (`endocrine`) | 4 | 8 | 0 | 0 | 0 | **71.4%** | 5 / 0 / 2 | 1 (12.5%) | 6/8 |
-| **Cơ quan giác quan** (`sensory`) | 31 | 86 | 0 | 0 | 0 | **45.0%** | 4 / 1 / 5 | 24 (27.9%) | 58/86 |
-| **Bề mặt cơ thể (da)** (`integumentary`) | 5 | 18 | 0 | 0 | 0 | **75.0%** | 3 / 0 / 1 | 3 (16.7%) | 5/18 |
+| **Hệ nội tiết** (`endocrine`) | 9 | 13 | 0 | 0 | 0 | **100.0%** | 7 / 0 / 0 | 1 (7.7%) | 6/13 |
+| **Cơ quan giác quan** (`sensory`) | 47 | 102 | 0 | 0 | 0 | **90.0%** | 8 / 2 / 0 | 24 (23.5%) | 58/102 |
+| **Bề mặt cơ thể (da)** (`integumentary`) | 9 | 22 | 0 | 0 | 0 | **100.0%** | 4 / 0 / 0 | 3 (13.6%) | 5/22 |
 
 ---
 
 ## 1. Kiểm toán P0 — Sai Trái/Phải theo Tọa Độ 3D Thật (Laterality Geometry)
 
-- Đã quét **1,830** mảnh có nhãn `left` hoặc `right` (ngưỡng cảnh báo lệch tâm hình học: `> 5.0 mm` sang bên đối diện tính từ $X_{mid} = -0.000702\text{ m}$).
+- Đã quét **1,937** mảnh có nhãn `left` hoặc `right` (ngưỡng cảnh báo lệch tâm hình học: `> 5.0 mm` sang bên đối diện tính từ $X_{mid} = -0.000698\text{ m}$).
 - **P0 — Đảo bên trực tiếp (somatic, không vắt đường giữa):** **0** mảnh.
 - **P0 — Cặp Trái/Phải đảo thứ tự X (`meanX(left) < meanX(right)`):** **0** cặp.
 
@@ -127,7 +127,7 @@
 
 ## 2. Kiểm toán P0 — Khuyết Cặp Đối Xứng trên cả 15 Hệ
 
-### 2A. Cấu trúc đối xứng bị thiếu 1 bên — P0 (40 cấu trúc)
+### 2A. Cấu trúc đối xứng bị thiếu 1 bên — P0 (42 cấu trúc)
 
 | Hệ | Cấu trúc (EN) | Tên VI | Có bên | Thiếu bên | Số mảnh | Tam giác | Part IDs |
 | :--- | :--- | :--- | :---: | :---: | ---: | ---: | :--- |
@@ -161,6 +161,8 @@
 | `nervous` | Left stria terminalis | Vân tận cùng trái | Trái | **Phải** | 1 | 648 | `FJ1778` |
 | `respiratory` | Left main bronchus | Phế quản chính trái | Trái | **Phải** | 1 | 2,594 | `FJ2450` |
 | `respiratory` | Right main bronchus proper | phế quản chính phải riêng | Phải | **Trái** | 1 | 2,346 | `FJ2539` |
+| `respiratory` | Segmental bronchi of right middle lobe | phế quản phân thùy thùy giữa phổi phải | Phải | **Trái** | 1 | 1,800 | `ZB0122` |
+| `respiratory` | Right middle lobar bronchus | phế quản thùy giữa phổi phải | Phải | **Trái** | 1 | 352 | `ZB0112` |
 | `venous` | Posterior vein of left ventricle | tĩnh mạch sau thất trái | Trái | **Phải** | 10 | 3,270 | `FJ2701, FJ2702, FJ2706, FJ2707, FJ2708, FJ2709, FJ2710, FJ2711, FJ2712, FJ2713` |
 | `venous` | Left apical segmental vein | tĩnh mạch phân thùy đỉnh trái | Trái | **Phải** | 7 | 1,344 | `FJ2936, FJ2947, FJ2958, FJ2961, FJ2962, FJ2963, FJ2964` |
 | `venous` | Right superior segmental vein | tĩnh mạch phân thùy trên phải | Phải | **Trái** | 6 | 1,164 | `FJ3050, FJ3051, FJ3052, FJ3063, FJ3065, FJ3066` |
@@ -202,7 +204,7 @@
 | `venous` | (L/R) superior pulmonary vein | 2 / 1 | 862 / 324 |
 | `venous` | (L/R) anterior segmental vein | 3 / 2 | 728 / 318 |
 
-### 2C. Cặp chênh lệch số tam giác > 2.0× (23 cặp)
+### 2C. Cặp chênh lệch số tam giác > 2.0× (24 cặp)
 
 | Hệ | Cấu trúc | Mảnh (T / P) | Tam giác (T / P) | Tỷ lệ |
 | :--- | :--- | :---: | :---: | ---: |
@@ -217,6 +219,7 @@
 | `venous` | Trunk of (L/R) portal vein | 1 / 1 | 704 / 206 | **3.42×** |
 | `digestive` | (L/R) hepatic duct | 1 / 1 | 736 / 226 | **3.26×** |
 | `respiratory` | (L/R) superior segmental bronchial tree | 7 / 9 | 1,066 / 3,410 | **3.20×** |
+| `respiratory` | (L/R) superior lobar bronchus | 1 / 1 | 1,100 / 352 | **3.13×** |
 | `nervous` | (L/R) lateral geniculate body | 1 / 1 | 196 / 604 | **3.08×** |
 | `reproductive` | (L/R) epididymis | 1 / 1 | 230 / 76 | **3.03×** |
 | `cardiac` | (L/R) posterior cusp of aortic valve | 1 / 1 | 906 / 314 | **2.89×** |
@@ -230,21 +233,23 @@
 | `arterial` | Caudate lobe branch of (L/R) hepatic artery | 1 / 2 | 344 / 704 | **2.05×** |
 | `arterial` | (L/R) gastric artery | 1 / 1 | 904 / 448 | **2.02×** |
 
-*Ghi chú: Đã tách riêng **42** cấu trúc bất đối xứng sinh lý bình thường (thùy giữa phổi phải, nhánh mạch vành, phân thùy/ống mật gan, v.v.) vào `p0Symmetry.normalAsymmetricReview` trong JSON backlog.*
+*Ghi chú: Đã tách riêng **43** cấu trúc bất đối xứng sinh lý bình thường (thùy giữa phổi phải, nhánh mạch vành, phân thùy/ống mật gan, v.v.) vào `p0Symmetry.normalAsymmetricReview` trong JSON backlog.*
 
 ---
 
 ## 3. Kiểm toán P1 — Độ phủ Giáo trình Cốt lõi theo từng Hệ (YHN 2025 / TA)
 
-### Hệ xương (`skeletal`) — Độ phủ: **91.7%** (33 đủ / 0 một phần / 3 thiếu trên tổng 36)
+### Hệ xương (`skeletal`) — Độ phủ: **100.0%** (36 đủ / 0 một phần / 0 thiếu trên tổng 36)
 
-**Đang thiếu (3):** Xương sàng (*Ethmoid bone*); Xương cụt (*Coccyx*); Đĩa đệm gian đốt sống (*Intervertebral discs*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
-### Khớp / Dây chằng / Mô liên kết (`connective`) — Độ phủ: **90.0%** (18 đủ / 0 một phần / 2 thiếu trên tổng 20)
+### Khớp / Dây chằng / Mô liên kết (`connective`) — Độ phủ: **92.5%** (18 đủ / 1 một phần / 1 thiếu trên tổng 20)
 
-**Đang thiếu (2):** Đĩa đệm gian đốt sống (*Intervertebral discs*); Dây chằng bánh chè (*Patellar ligament*).
+**Đang thiếu (1):** Dây chằng bánh chè (*Patellar ligament*).
 
-### Hệ cơ (`muscular`) — Độ phủ: **95.1%** (127 đủ / 1 một phần / 6 thiếu trên tổng 134)
+**Một phần / cần hoàn thiện (1):** Đĩa đệm gian đốt sống (Nằm ở hệ khác: skeletal (23 mảnh)).
+
+### Hệ cơ (`muscular`) — Độ phủ: **95.9%** (128 đủ / 1 một phần / 5 thiếu trên tổng 134)
 
 | Nhóm cơ (YHN 2025) | Tổng | Đủ | Một phần | Thiếu |
 | :--- | ---: | ---: | ---: | ---: |
@@ -254,62 +259,62 @@
 | Cơ cổ | 45 | 40 | 1 | 4 |
 | Chi dưới | 36 | 35 | 0 | 1 |
 | Thành bụng | 2 | 2 | 0 | 0 |
-| Cơ mặt | 5 | 4 | 0 | 1 |
+| Cơ mặt | 5 | 5 | 0 | 0 |
 | Cơ nhai | 4 | 4 | 0 | 0 |
 
-**Đang thiếu (6):** Cơ vuông gan chân (*quadratus plantae*); Cơ mút (*buccinator*); Cơ hành xốp (*bulbospongiosus*); Cơ ngồi - hang (*ischiocavernosus*); Cơ ngang đáy chậu sâu (*deep transverse perineal muscle*); Cơ thắt niệu đạo ngoài (*external urethral sphincter*).
+**Đang thiếu (5):** Cơ vuông gan chân (*quadratus plantae*); Cơ hành xốp (*bulbospongiosus*); Cơ ngồi - hang (*ischiocavernosus*); Cơ ngang đáy chậu sâu (*deep transverse perineal muscle*); Cơ thắt niệu đạo ngoài (*external urethral sphincter*).
 
 **Một phần / cần hoàn thiện (1):** Cơ ngang đáy chậu nông (Bị gộp 1 mảnh).
 
-### Hệ thần kinh (`nervous`) — Độ phủ: **45.7%** (16 đủ / 0 một phần / 19 thiếu trên tổng 35)
+### Hệ thần kinh (`nervous`) — Độ phủ: **97.1%** (34 đủ / 0 một phần / 1 thiếu trên tổng 35)
 
-**Đang thiếu (19):** CN I — Thần kinh khứu giác (*Olfactory nerve (CN I)*); CN VI — Thần kinh vận nhãn ngoài (*Abducent nerve (CN VI)*); CN VII — Thần kinh mặt (*Facial nerve (CN VII)*); CN VIII — Thần kinh tiền đình–ốc tai (*Vestibulocochlear nerve (CN VIII)*); CN IX — Thần kinh thiệt hầu (*Glossopharyngeal nerve (CN IX)*); CN X — Thần kinh lang thang (*Vagus nerve (CN X)*); CN XI — Thần kinh phụ (*Accessory nerve (CN XI)*); CN XII — Thần kinh hạ thiệt (*Hypoglossal nerve (CN XII)*); Thần kinh hoành / đám rối cổ (*Phrenic nerve / cervical plexus*); Đám rối cánh tay (*Brachial plexus*); Thần kinh giữa (*Median nerve*); Thần kinh trụ (*Ulnar nerve*); Thần kinh quay (*Radial nerve*); Thần kinh nách (*Axillary nerve*); Thần kinh đùi (*Femoral nerve*); Thần kinh bịt (*Obturator nerve*); Thần kinh tọa (ngồi) (*Sciatic nerve*); Thần kinh chày (*Tibial nerve*); Thần kinh mác chung (*Common fibular (peroneal) nerve*).
+**Đang thiếu (1):** Thần kinh hoành / đám rối cổ (*Phrenic nerve / cervical plexus*).
 
 ### Tim (`cardiac`) — Độ phủ: **75.0%** (9 đủ / 0 một phần / 3 thiếu trên tổng 12)
 
 **Đang thiếu (3):** Vách liên thất / liên nhĩ (*Interventricular / interatrial septum*); Màng ngoài tim (ngoại tâm mạc) (*Pericardium*); Hệ dẫn truyền tim (nút SA/AV, bó His) (*Cardiac conduction system*).
 
-### Động mạch (`arterial`) — Độ phủ: **95.0%** (19 đủ / 0 một phần / 1 thiếu trên tổng 20)
+### Động mạch (`arterial`) — Độ phủ: **100.0%** (20 đủ / 0 một phần / 0 thiếu trên tổng 20)
 
-**Đang thiếu (1):** ĐM cảnh ngoài (T/P) (*External carotid artery*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
-### Tĩnh mạch (`venous`) — Độ phủ: **86.7%** (13 đủ / 0 một phần / 2 thiếu trên tổng 15)
+### Tĩnh mạch (`venous`) — Độ phủ: **100.0%** (15 đủ / 0 một phần / 0 thiếu trên tổng 15)
 
-**Đang thiếu (2):** TM cảnh ngoài (T/P) (*External jugular vein*); Xoang TM màng cứng (*Dural venous sinuses*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
-### Hệ bạch huyết (`lymphatic`) — Độ phủ: **25.0%** (2 đủ / 0 một phần / 6 thiếu trên tổng 8)
+### Hệ bạch huyết (`lymphatic`) — Độ phủ: **75.0%** (6 đủ / 0 một phần / 2 thiếu trên tổng 8)
 
-**Đang thiếu (6):** Ống ngực (*Thoracic duct*); Ống bạch huyết phải (*Right lymphatic duct*); Chuỗi hạch cổ (*Cervical lymph nodes*); Hạch nách (*Axillary lymph nodes*); Hạch bẹn (*Inguinal lymph nodes*); Hạch trung thất / mạc treo (*Mediastinal / mesenteric lymph nodes*).
+**Đang thiếu (2):** Ống ngực (*Thoracic duct*); Ống bạch huyết phải (*Right lymphatic duct*).
 
-### Hệ hô hấp (`respiratory`) — Độ phủ: **36.4%** (4 đủ / 0 một phần / 7 thiếu trên tổng 11)
+### Hệ hô hấp (`respiratory`) — Độ phủ: **100.0%** (11 đủ / 0 một phần / 0 thiếu trên tổng 11)
 
-**Đang thiếu (7):** Hầu (tỵ–khẩu–thanh hầu) (*Pharynx*); Phế quản thùy / phân thùy (*Lobar / segmental bronchi*); Thùy trên phổi phải (*Upper lobe of right lung*); Thùy giữa phổi phải (*Middle lobe of right lung*); Thùy dưới phổi phải (*Lower lobe of right lung*); Phổi trái (thùy trên & dưới) (*Left lung lobes*); Màng phổi (tạng / thành) (*Pleura*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
 ### Hệ tiêu hóa (`digestive`) — Độ phủ: **100.0%** (14 đủ / 0 một phần / 0 thiếu trên tổng 14)
 
 **Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
-### Hệ tiết niệu (`urinary`) — Độ phủ: **83.3%** (5 đủ / 0 một phần / 1 thiếu trên tổng 6)
+### Hệ tiết niệu (`urinary`) — Độ phủ: **100.0%** (6 đủ / 0 một phần / 0 thiếu trên tổng 6)
 
-**Đang thiếu (1):** Bể thận & đài thận (*Renal pelvis & calyces*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
 ### Hệ sinh dục (nam) (`reproductive`) — Độ phủ: **75.0%** (6 đủ / 0 một phần / 2 thiếu trên tổng 8)
 
 **Đang thiếu (2):** Tuyến hành–niệu đạo (Cowper) (*Bulbourethral gland*); Thừng tinh (*Spermatic cord*).
 
-### Hệ nội tiết (`endocrine`) — Độ phủ: **71.4%** (5 đủ / 0 một phần / 2 thiếu trên tổng 7)
+### Hệ nội tiết (`endocrine`) — Độ phủ: **100.0%** (7 đủ / 0 một phần / 0 thiếu trên tổng 7)
 
-**Đang thiếu (2):** Tuyến giáp (*Thyroid gland*); Tuyến cận giáp (*Parathyroid glands*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
-### Cơ quan giác quan (`sensory`) — Độ phủ: **45.0%** (4 đủ / 1 một phần / 5 thiếu trên tổng 10)
+### Cơ quan giác quan (`sensory`) — Độ phủ: **90.0%** (8 đủ / 2 một phần / 0 thiếu trên tổng 10)
 
-**Đang thiếu (5):** Tai ngoài / loa tai / ống tai (*External ear / auricle*); Màng nhĩ (*Tympanic membrane*); Xương con tai giữa (búa/đe/bàn đạp) (*Auditory ossicles*); Tai trong (ốc tai / ống bán khuyên / tiền đình) (*Inner ear (cochlea/labyrinth)*); Cơ quan khứu giác / vị giác (*Olfactory / gustatory structures*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
-**Một phần / cần hoàn thiện (1):** Mí mắt / sụn mi (Nằm ở hệ khác: connective (4 mảnh)).
+**Một phần / cần hoàn thiện (2):** Mí mắt / sụn mi (Nằm ở hệ khác: connective (4 mảnh)); Cơ quan khứu giác / vị giác (Nằm ở hệ khác: nervous (2 mảnh)).
 
-### Bề mặt cơ thể (da) (`integumentary`) — Độ phủ: **75.0%** (3 đủ / 0 một phần / 1 thiếu trên tổng 4)
+### Bề mặt cơ thể (da) (`integumentary`) — Độ phủ: **100.0%** (4 đủ / 0 một phần / 0 thiếu trên tổng 4)
 
-**Đang thiếu (1):** Móng tay / móng chân (*Nails*).
+**Đang thiếu:** Không có mục cốt lõi nào thiếu hoàn toàn.
 
 ---
 
@@ -317,13 +322,13 @@
 
 | Vùng giải phẫu | Số mảnh | Tổng tam giác | `< 300` tris | Flat `< 0.12` | Cả 2 lỗi | Tổng gắn cờ | Ví dụ mảnh thô nhất |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **Đầu–Mặt** | 473 | 593,270 | 87 (18.4%) | 22 (4.7%) | 7 | **102** | Interpeduncular fossa (58t, f=0.61), Interpeduncular fossa (76t, f=0.58), Anterior communicating artery (80t, f=0.2) |
-| **Cổ** | 148 | 191,954 | 11 (7.4%) | 10 (6.8%) | 2 | **19** | Left corniculate cartilage (134t, f=0.92), Left common carotid artery (164t, f=0.18), Right cuneiform cartilage (170t, f=0.55) |
-| **Ngực** | 429 | 436,614 | 164 (38.2%) | 14 (3.3%) | 3 | **175** | Left coracoacromial ligament (32t, f=0.51), Right coracoacromial ligament (32t, f=0.52), Superior branch of medial segmental artery (64t, f=0.33) |
-| **Bụng–Chậu** | 408 | 426,388 | 110 (27%) | 24 (5.9%) | 8 | **126** | Posterior cecal artery (74t, f=0.33), Right internal iliac vein (74t, f=0.39), Right epididymis (76t, f=0.39) |
-| **Lưng–Cột sống** | 253 | 265,982 | 97 (38.3%) | 17 (6.7%) | 0 | **114** | Lateral branch of right superior segmental artery (52t, f=0.27), Left superior segmental bronchial tree (58t, f=0.24), Left lateral basal segmental artery (58t, f=0.26) |
-| **Chi trên** | 312 | 205,520 | 80 (25.6%) | 34 (10.9%) | 9 | **105** | Distal phalanx of right ring finger (112t, f=0.53), Proper palmar digital vein of left index finger (126t, f=0.31), Lateral proper palmar digital artery of left little finger (132t, f=0.25) |
-| **Chi dưới** | 307 | 280,510 | 47 (15.3%) | 43 (14%) | 4 | **86** | Sesamoid bone of right foot (80t, f=0.67), Right posterior talofibular ligament (96t, f=0.4), Left posterior talofibular ligament (96t, f=0.42) |
+| **Đầu–Mặt** | 516 | 653,072 | 89 (17.2%) | 25 (4.8%) | 7 | **107** | Interpeduncular fossa (58t, f=0.61), Interpeduncular fossa (76t, f=0.58), Anterior communicating artery (80t, f=0.2) |
+| **Cổ** | 171 | 217,370 | 11 (6.4%) | 12 (7%) | 2 | **21** | Left corniculate cartilage (134t, f=0.92), Left common carotid artery (164t, f=0.18), Right cuneiform cartilage (170t, f=0.55) |
+| **Ngực** | 443 | 464,610 | 164 (37%) | 14 (3.2%) | 3 | **175** | Left coracoacromial ligament (32t, f=0.51), Right coracoacromial ligament (32t, f=0.52), Superior branch of medial segmental artery (64t, f=0.33) |
+| **Bụng–Chậu** | 423 | 449,036 | 110 (26%) | 24 (5.7%) | 8 | **126** | Posterior cecal artery (74t, f=0.33), Right internal iliac vein (74t, f=0.39), Right epididymis (76t, f=0.39) |
+| **Lưng–Cột sống** | 261 | 290,251 | 97 (37.2%) | 20 (7.7%) | 0 | **117** | Lateral branch of right superior segmental artery (52t, f=0.27), Left superior segmental bronchial tree (58t, f=0.24), Left lateral basal segmental artery (58t, f=0.26) |
+| **Chi trên** | 328 | 223,864 | 80 (24.4%) | 38 (11.6%) | 9 | **109** | Distal phalanx of right ring finger (112t, f=0.53), Proper palmar digital vein of left index finger (126t, f=0.31), Lateral proper palmar digital artery of left little finger (132t, f=0.25) |
+| **Chi dưới** | 313 | 285,534 | 47 (15%) | 45 (14.4%) | 4 | **88** | Sesamoid bone of right foot (80t, f=0.67), Right posterior talofibular ligament (96t, f=0.4), Left posterior talofibular ligament (96t, f=0.42) |
 
 ---
 
@@ -331,19 +336,19 @@
 
 | Hệ cơ quan | Concepts | `VERIFIED` | `PROV_SOURCED` | `PROV_TRANSLATED` | Có JSON Pro-Inspect | Có YHN 2025 Facts | Surface / Subpart / Textbook | Chưa có JSON |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
-| **Hệ xương** (`skeletal`) | 529 | 91 (17.2%) | 38 | 400 | 357 | 188 | 2 / 242 / 113 | 172 |
-| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 180 | 31 (17.2%) | 6 | 143 | 48 | 0 | 0 / 48 / 0 | 132 |
-| **Hệ cơ** (`muscular`) | 766 | 308 (40.2%) | 10 | 448 | 585 | 397 | 2 / 340 / 243 | 181 |
-| **Hệ thần kinh** (`nervous`) | 302 | 85 (28.1%) | 31 | 186 | 195 | 42 | 0 / 180 / 15 | 107 |
+| **Hệ xương** (`skeletal`) | 530 | 91 (17.2%) | 38 | 401 | 357 | 188 | 2 / 242 / 113 | 173 |
+| **Khớp / Dây chằng / Mô liên kết** (`connective`) | 184 | 31 (16.8%) | 6 | 147 | 48 | 0 | 0 / 48 / 0 | 136 |
+| **Hệ cơ** (`muscular`) | 769 | 308 (40.1%) | 10 | 451 | 585 | 397 | 2 / 340 / 243 | 184 |
+| **Hệ thần kinh** (`nervous`) | 353 | 85 (24.1%) | 31 | 237 | 195 | 42 | 0 / 180 / 15 | 158 |
 | **Tim** (`cardiac`) | 90 | 1 (1.1%) | 9 | 80 | 60 | 3 | 0 / 60 / 0 | 30 |
-| **Động mạch** (`arterial`) | 825 | 178 (21.6%) | 46 | 601 | 545 | 65 | 1 / 527 / 17 | 280 |
-| **Tĩnh mạch** (`venous`) | 378 | 61 (16.1%) | 32 | 285 | 263 | 52 | 0 / 234 / 29 | 115 |
-| **Hệ bạch huyết** (`lymphatic`) | 9 | 2 (22.2%) | 0 | 7 | 7 | 2 | 0 / 6 / 1 | 2 |
-| **Hệ hô hấp** (`respiratory`) | 132 | 35 (26.5%) | 4 | 93 | 115 | 20 | 0 / 104 / 11 | 17 |
+| **Động mạch** (`arterial`) | 827 | 178 (21.5%) | 46 | 603 | 545 | 65 | 1 / 527 / 17 | 282 |
+| **Tĩnh mạch** (`venous`) | 389 | 61 (15.7%) | 32 | 296 | 263 | 52 | 0 / 234 / 29 | 126 |
+| **Hệ bạch huyết** (`lymphatic`) | 26 | 2 (7.7%) | 0 | 24 | 7 | 2 | 0 / 6 / 1 | 19 |
+| **Hệ hô hấp** (`respiratory`) | 154 | 35 (22.7%) | 4 | 115 | 115 | 20 | 0 / 104 / 11 | 39 |
 | **Hệ tiêu hóa** (`digestive`) | 192 | 19 (9.9%) | 15 | 158 | 118 | 19 | 0 / 107 / 11 | 74 |
-| **Hệ tiết niệu** (`urinary`) | 12 | 2 (16.7%) | 2 | 8 | 11 | 7 | 0 / 6 / 5 | 1 |
+| **Hệ tiết niệu** (`urinary`) | 14 | 2 (14.3%) | 2 | 10 | 11 | 7 | 0 / 6 / 5 | 3 |
 | **Hệ sinh dục (nam)** (`reproductive`) | 21 | 0 (0.0%) | 5 | 16 | 13 | 11 | 0 / 6 / 7 | 8 |
-| **Hệ nội tiết** (`endocrine`) | 8 | 1 (12.5%) | 2 | 5 | 6 | 5 | 0 / 3 / 3 | 2 |
-| **Cơ quan giác quan** (`sensory`) | 86 | 24 (27.9%) | 11 | 51 | 58 | 7 | 0 / 57 / 1 | 28 |
-| **Bề mặt cơ thể (da)** (`integumentary`) | 18 | 3 (16.7%) | 1 | 14 | 5 | 1 | 0 / 5 / 0 | 13 |
-| **Tổng cộng (15 hệ)** | **3,548** | **841 (23.7%)** | **212** | **2,495** | **2,386** | **819** | — | **1,162** |
+| **Hệ nội tiết** (`endocrine`) | 13 | 1 (7.7%) | 2 | 10 | 6 | 5 | 0 / 3 / 3 | 7 |
+| **Cơ quan giác quan** (`sensory`) | 102 | 24 (23.5%) | 11 | 67 | 58 | 7 | 0 / 57 / 1 | 44 |
+| **Bề mặt cơ thể (da)** (`integumentary`) | 22 | 3 (13.6%) | 1 | 18 | 5 | 1 | 0 / 5 / 0 | 17 |
+| **Tổng cộng (15 hệ)** | **3,686** | **841 (22.8%)** | **212** | **2,633** | **2,386** | **819** | — | **1,300** |

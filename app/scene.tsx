@@ -51,7 +51,7 @@ export default function AnatomyScene({atlas,state,theme,ariaLabel,getPartLabel,o
   try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}catch{reportError.current('webgl');return;}
   renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<768?1.5:2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;el.appendChild(renderer.domElement);
   renderer.domElement.setAttribute('aria-label',ariaLabel);
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.005,100),controls=new OrbitControls(camera,renderer.domElement);
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.001,100),controls=new OrbitControls(camera,renderer.domElement);
   scene.background=null;
    camera.position.set(1.4,1.05,3.6);controls.target.set(0,.85,0);controls.dampingFactor=.085;controls.minDistance=.07;controls.maxDistance=40;controls.maxPolarAngle=Math.PI*.96;
    controls.enablePan=true;controls.screenSpacePanning=true;
@@ -388,8 +388,8 @@ partSubHighlight = selState.g;`);
    const isolateKey=s.isolate?s.selected.join(',')+':'+s.reset+':'+s.inspectorOpen+':'+camera.aspect:'';
    if(isolateKey!==lastIsolate||(s.isolate&&moving)){
     if(s.isolate){if(!lastIsolate)fullBodyCameraState=captureFullBodyCameraState(camera,controls,s.view);const box=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))box.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
-     if(!box.isEmpty()){const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());const w=el.clientWidth,h=el.clientHeight,mobile=w<768,landscape=w>h&&h<=600;let left=20,right=w-20,top=mobile?175:110,bottom=h-170;if(s.inspectorOpen){if(landscape){right=w-335;top=100;bottom=h-125;}else if(mobile){const sheet=document.querySelector('.detail-sheet')?.getBoundingClientRect(),header=document.querySelector('.identity')?.getBoundingClientRect();top=(header?.bottom??94)+16;bottom=(sheet?.top??h*.58-139)-16;}else{right=w-370;left=w>1100?285:25;}}const availableWidth=Math.max(150,right-left),availableHeight=Math.max(40,bottom-top);camera.setViewOffset(w,h,w/2-(left+right)/2,h/2-(top+bottom)/2,w,h);const distance=Math.max(.07,Math.max(size.y*h/availableHeight,size.x*w/availableWidth/camera.aspect,size.z)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*1.35);controls.maxDistance=Math.max(40,distance*2);setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;}
-    }else if(lastIsolate){camera.clearViewOffset();if(fullBodyCameraState&&!resetChanged){const restoredView=restoreFullBodyCameraState(camera,controls,cameraDirection,fullBodyCameraState);syncViewIndicator(restoredView);dirty=true;}else if(!presetChanged)fit(amount);fullBodyCameraState=null;}
+     if(!box.isEmpty()){const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());const maxDim=Math.max(size.x,size.y,size.z,.003),minIsoDist=Math.max(.012,maxDim*1.15);const w=el.clientWidth,h=el.clientHeight,mobile=w<768,landscape=w>h&&h<=600;let left=20,right=w-20,top=mobile?175:110,bottom=h-170;if(s.inspectorOpen){if(landscape){right=w-335;top=100;bottom=h-125;}else if(mobile){const sheet=document.querySelector('.detail-sheet')?.getBoundingClientRect(),header=document.querySelector('.identity')?.getBoundingClientRect();top=(header?.bottom??94)+16;bottom=(sheet?.top??h*.58-139)-16;}else{right=w-370;left=w>1100?285:25;}}const availableWidth=Math.max(150,right-left),availableHeight=Math.max(40,bottom-top);camera.setViewOffset(w,h,w/2-(left+right)/2,h/2-(top+bottom)/2,w,h);const distance=Math.max(minIsoDist,Math.max(size.y*h/availableHeight,size.x*w/availableWidth/camera.aspect,size.z)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*1.35);controls.minDistance=Math.min(.07,Math.max(.004,maxDim*.45));controls.maxDistance=Math.max(40,distance*2);setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;}
+    }else if(lastIsolate){camera.clearViewOffset();controls.minDistance=.07;if(fullBodyCameraState&&!resetChanged){const restoredView=restoreFullBodyCameraState(camera,controls,cameraDirection,fullBodyCameraState);syncViewIndicator(restoredView);dirty=true;}else if(!presetChanged)fit(amount);fullBodyCameraState=null;}
     lastIsolate=isolateKey;
    }
     if(s.zoom!==lastZoom){const delta=s.zoom-lastZoom;lastZoom=s.zoom;if(delta!==0){zoomCamera(camera,controls,Math.pow(.85,delta));dirty=true;}}
@@ -422,8 +422,9 @@ partSubHighlight = selState.g;`);
      }).catch(()=>{inspectEngineLoading=false;});
     }else if(inspectEngine){
      inspectEngine.setCallbacks(inspectCallbacks);
-     const sessionSig=`${di.sessionKey}:${lastChunkEpoch}`;
-     const allReady=di.partIds.some(pid=>{const idx=partIndexById.get(pid);return idx!==undefined&&Boolean(pickers[idx]);});
+     const readyPartCount=di.partIds.filter(pid=>{const idx=partIndexById.get(pid);return idx!==undefined&&Boolean(pickers[idx]);}).length;
+     const sessionSig=`${di.sessionKey}:${readyPartCount}`;
+     const allReady=readyPartCount>0;
      if(sessionSig!==lastInspectSession&&allReady){
       lastInspectSession=sessionSig;
       lastInspectMetadata=di.metadataKey;

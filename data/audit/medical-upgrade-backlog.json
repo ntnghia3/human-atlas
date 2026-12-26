@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T08:40:06.187Z",
+  "generatedAt": "2026-12-26T10:39:26.880Z",
   "sourceFiles": [
     "public/models/atlas.json",
     "public/models/body-*.bin",
@@ -9,24 +9,24 @@
     "data/terminology/research/m04b2i/localization-catalog.json"
   ],
   "summary": {
-    "totalParts": 2330,
-    "totalConcepts": 3548,
-    "totalTriangles": 2400238,
+    "totalParts": 2455,
+    "totalConcepts": 3686,
+    "totalTriangles": 2583737,
     "usingTrueVertexCentroids": true,
-    "axialReferenceParts": 47,
-    "midSagittalX": -0.000702,
-    "lateralityPartsScanned": 1830,
+    "axialReferenceParts": 48,
+    "midSagittalX": -0.000698,
+    "lateralityPartsScanned": 1937,
     "p0SomaticFlips": 0,
     "p0PairSwaps": 0,
     "reviewVisceralAsymmetry": 52,
     "reviewMidlineCrossing": 0,
-    "p0OneSidedBilateral": 40,
-    "normalAsymmetricCount": 42,
+    "p0OneSidedBilateral": 42,
+    "normalAsymmetricCount": 43,
     "subpartCountMismatches": 25,
-    "triangleAsymmetriesGt2x": 23,
+    "triangleAsymmetriesGt2x": 24,
     "systemMisclassifications": 23,
-    "lowPolyLt300": 596,
-    "flatLt012": 164,
+    "lowPolyLt300": 598,
+    "flatLt012": 178,
     "terminologyVerified": 841,
     "proInspectDetailedJson": 2386,
     "proInspectStructuredFacts": 819
@@ -238,7 +238,7 @@
         "nameVi": "nhánh bờ phải động mạch vành phải",
         "labeledSide": "right",
         "centroidX": 0.0055,
-        "offsetFromMidMm": 6.3,
+        "offsetFromMidMm": 6.2,
         "boundsX": [
           -0.0143,
           0.026
@@ -403,7 +403,7 @@
         "nameVi": "nhánh gian thất sau động mạch vành phải",
         "labeledSide": "right",
         "centroidX": 0.0425,
-        "offsetFromMidMm": 43.2,
+        "offsetFromMidMm": 43.1,
         "boundsX": [
           0.0395,
           0.0451
@@ -598,7 +598,7 @@
         "nameVi": "Tĩnh mạch bờ phải",
         "labeledSide": "right",
         "centroidX": 0.0211,
-        "offsetFromMidMm": 21.8,
+        "offsetFromMidMm": 21.7,
         "boundsX": [
           0.0125,
           0.0281
@@ -613,7 +613,7 @@
         "nameVi": "nhánh vách thứ nhất động mạch gian thất sau phải",
         "labeledSide": "right",
         "centroidX": 0.0119,
-        "offsetFromMidMm": 12.6,
+        "offsetFromMidMm": 12.5,
         "boundsX": [
           0.0093,
           0.0149
@@ -778,7 +778,7 @@
         "nameVi": "nhánh phân thùy giữa dưới tĩnh mạch cửa trái",
         "labeledSide": "left",
         "centroidX": -0.0084,
-        "offsetFromMidMm": -7.6,
+        "offsetFromMidMm": -7.7,
         "boundsX": [
           -0.0231,
           0.0086
@@ -1258,6 +1258,32 @@
         "totalTris": 2346,
         "partIds": [
           "FJ2539"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "segmental bronchi of <SIDE> middle lobe",
+        "sampleName": "Segmental bronchi of right middle lobe",
+        "sampleVi": "phế quản phân thùy thùy giữa phổi phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 1800,
+        "partIds": [
+          "ZB0122"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> middle lobar bronchus",
+        "sampleName": "Right middle lobar bronchus",
+        "sampleVi": "phế quản thùy giữa phổi phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 352,
+        "partIds": [
+          "ZB0112"
         ]
       },
       {
@@ -2006,6 +2032,19 @@
         "partIds": [
           "FJ3428"
         ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "middle lobe of <SIDE> lung",
+        "sampleName": "Middle lobe of right lung",
+        "sampleVi": "thùy giữa phổi phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 2200,
+        "partIds": [
+          "ZB0102"
+        ]
       }
     ],
     "countMismatches": [
@@ -2723,6 +2762,22 @@
         ]
       },
       {
+        "system": "respiratory",
+        "baseName": "<SIDE> superior lobar bronchus",
+        "sampleName": "(L/R) superior lobar bronchus",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 1100,
+        "rightTris": 352,
+        "ratio": 3.13,
+        "leftIds": [
+          "ZB0114"
+        ],
+        "rightIds": [
+          "ZB0111"
+        ]
+      },
+      {
         "system": "nervous",
         "baseName": "<SIDE> lateral geniculate body",
         "sampleName": "(L/R) lateral geniculate body",
@@ -3157,55 +3212,41 @@
   "curriculumCoverageBySystem": {
     "skeletal": {
       "total": 36,
-      "present": 33,
+      "present": 36,
       "partial": 0,
-      "missingCount": 3,
-      "coveragePct": 91.7,
-      "missingItems": [
-        {
-          "nameVi": "Xương sàng",
-          "nameEn": "Ethmoid bone",
-          "group": "Hộp sọ"
-        },
-        {
-          "nameVi": "Xương cụt",
-          "nameEn": "Coccyx",
-          "group": "Cột sống"
-        },
-        {
-          "nameVi": "Đĩa đệm gian đốt sống",
-          "nameEn": "Intervertebral discs",
-          "group": "Cột sống"
-        }
-      ],
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
       "partialItems": []
     },
     "connective": {
       "total": 20,
       "present": 18,
-      "partial": 0,
-      "missingCount": 2,
-      "coveragePct": 90,
+      "partial": 1,
+      "missingCount": 1,
+      "coveragePct": 92.5,
       "missingItems": [
-        {
-          "nameVi": "Đĩa đệm gian đốt sống",
-          "nameEn": "Intervertebral discs",
-          "group": "Cột sống"
-        },
         {
           "nameVi": "Dây chằng bánh chè",
           "nameEn": "Patellar ligament",
           "group": "Khớp gối"
         }
       ],
-      "partialItems": []
+      "partialItems": [
+        {
+          "nameVi": "Đĩa đệm gian đốt sống",
+          "nameEn": "Intervertebral discs",
+          "group": "Cột sống",
+          "reason": "Nằm ở hệ khác: skeletal (23 mảnh)"
+        }
+      ]
     },
     "muscular": {
       "total": 134,
-      "present": 127,
+      "present": 128,
       "partial": 1,
-      "missingCount": 6,
-      "coveragePct": 95.1,
+      "missingCount": 5,
+      "coveragePct": 95.9,
       "groups": [
         {
           "group": "Thành ngực & hoành",
@@ -3252,9 +3293,9 @@
         {
           "group": "Cơ mặt",
           "total": 5,
-          "present": 4,
+          "present": 5,
           "partial": 0,
-          "missing": 1
+          "missing": 0
         },
         {
           "group": "Cơ nhai",
@@ -3269,11 +3310,6 @@
           "nameVi": "Cơ vuông gan chân",
           "nameEn": "quadratus plantae",
           "group": "Chi dưới"
-        },
-        {
-          "nameVi": "Cơ mút",
-          "nameEn": "buccinator",
-          "group": "Cơ mặt"
         },
         {
           "nameVi": "Cơ hành xốp",
@@ -3307,104 +3343,14 @@
     },
     "nervous": {
       "total": 35,
-      "present": 16,
+      "present": 34,
       "partial": 0,
-      "missingCount": 19,
-      "coveragePct": 45.7,
+      "missingCount": 1,
+      "coveragePct": 97.1,
       "missingItems": [
-        {
-          "nameVi": "CN I — Thần kinh khứu giác",
-          "nameEn": "Olfactory nerve (CN I)",
-          "group": "12 đôi dây TK sọ"
-        },
-        {
-          "nameVi": "CN VI — Thần kinh vận nhãn ngoài",
-          "nameEn": "Abducent nerve (CN VI)",
-          "group": "12 đôi dây TK sọ"
-        },
-        {
-          "nameVi": "CN VII — Thần kinh mặt",
-          "nameEn": "Facial nerve (CN VII)",
-          "group": "12 đôi dây TK sọ"
-        },
-        {
-          "nameVi": "CN VIII — Thần kinh tiền đình–ốc tai",
-          "nameEn": "Vestibulocochlear nerve (CN VIII)",
-          "group": "12 đôi dây TK sọ"
-        },
-        {
-          "nameVi": "CN IX — Thần kinh thiệt hầu",
-          "nameEn": "Glossopharyngeal nerve (CN IX)",
-          "group": "12 đôi dây TK sọ"
-        },
-        {
-          "nameVi": "CN X — Thần kinh lang thang",
-          "nameEn": "Vagus nerve (CN X)",
-          "group": "12 đôi dây TK sọ"
-        },
-        {
-          "nameVi": "CN XI — Thần kinh phụ",
-          "nameEn": "Accessory nerve (CN XI)",
-          "group": "12 đôi dây TK sọ"
-        },
-        {
-          "nameVi": "CN XII — Thần kinh hạ thiệt",
-          "nameEn": "Hypoglossal nerve (CN XII)",
-          "group": "12 đôi dây TK sọ"
-        },
         {
           "nameVi": "Thần kinh hoành / đám rối cổ",
           "nameEn": "Phrenic nerve / cervical plexus",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Đám rối cánh tay",
-          "nameEn": "Brachial plexus",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh giữa",
-          "nameEn": "Median nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh trụ",
-          "nameEn": "Ulnar nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh quay",
-          "nameEn": "Radial nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh nách",
-          "nameEn": "Axillary nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh đùi",
-          "nameEn": "Femoral nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh bịt",
-          "nameEn": "Obturator nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh tọa (ngồi)",
-          "nameEn": "Sciatic nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh chày",
-          "nameEn": "Tibial nerve",
-          "group": "Đám rối & Chi"
-        },
-        {
-          "nameVi": "Thần kinh mác chung",
-          "nameEn": "Common fibular (peroneal) nerve",
           "group": "Đám rối & Chi"
         }
       ],
@@ -3437,45 +3383,28 @@
     },
     "arterial": {
       "total": 20,
-      "present": 19,
+      "present": 20,
       "partial": 0,
-      "missingCount": 1,
-      "coveragePct": 95,
-      "missingItems": [
-        {
-          "nameVi": "ĐM cảnh ngoài (T/P)",
-          "nameEn": "External carotid artery",
-          "group": "Đầu–Cổ"
-        }
-      ],
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
       "partialItems": []
     },
     "venous": {
       "total": 15,
-      "present": 13,
+      "present": 15,
       "partial": 0,
-      "missingCount": 2,
-      "coveragePct": 86.7,
-      "missingItems": [
-        {
-          "nameVi": "TM cảnh ngoài (T/P)",
-          "nameEn": "External jugular vein",
-          "group": "Đầu–Cổ"
-        },
-        {
-          "nameVi": "Xoang TM màng cứng",
-          "nameEn": "Dural venous sinuses",
-          "group": "Nội sọ"
-        }
-      ],
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
       "partialItems": []
     },
     "lymphatic": {
       "total": 8,
-      "present": 2,
+      "present": 6,
       "partial": 0,
-      "missingCount": 6,
-      "coveragePct": 25,
+      "missingCount": 2,
+      "coveragePct": 75,
       "missingItems": [
         {
           "nameVi": "Ống ngực",
@@ -3486,73 +3415,17 @@
           "nameVi": "Ống bạch huyết phải",
           "nameEn": "Right lymphatic duct",
           "group": "Ống bạch huyết"
-        },
-        {
-          "nameVi": "Chuỗi hạch cổ",
-          "nameEn": "Cervical lymph nodes",
-          "group": "Hạch bạch huyết"
-        },
-        {
-          "nameVi": "Hạch nách",
-          "nameEn": "Axillary lymph nodes",
-          "group": "Hạch bạch huyết"
-        },
-        {
-          "nameVi": "Hạch bẹn",
-          "nameEn": "Inguinal lymph nodes",
-          "group": "Hạch bạch huyết"
-        },
-        {
-          "nameVi": "Hạch trung thất / mạc treo",
-          "nameEn": "Mediastinal / mesenteric lymph nodes",
-          "group": "Hạch bạch huyết"
         }
       ],
       "partialItems": []
     },
     "respiratory": {
       "total": 11,
-      "present": 4,
+      "present": 11,
       "partial": 0,
-      "missingCount": 7,
-      "coveragePct": 36.4,
-      "missingItems": [
-        {
-          "nameVi": "Hầu (tỵ–khẩu–thanh hầu)",
-          "nameEn": "Pharynx",
-          "group": "Đường hô hấp trên"
-        },
-        {
-          "nameVi": "Phế quản thùy / phân thùy",
-          "nameEn": "Lobar / segmental bronchi",
-          "group": "Đường hô hấp dưới"
-        },
-        {
-          "nameVi": "Thùy trên phổi phải",
-          "nameEn": "Upper lobe of right lung",
-          "group": "Phổi phải (3 thùy)"
-        },
-        {
-          "nameVi": "Thùy giữa phổi phải",
-          "nameEn": "Middle lobe of right lung",
-          "group": "Phổi phải (3 thùy)"
-        },
-        {
-          "nameVi": "Thùy dưới phổi phải",
-          "nameEn": "Lower lobe of right lung",
-          "group": "Phổi phải (3 thùy)"
-        },
-        {
-          "nameVi": "Phổi trái (thùy trên & dưới)",
-          "nameEn": "Left lung lobes",
-          "group": "Phổi trái (2 thùy)"
-        },
-        {
-          "nameVi": "Màng phổi (tạng / thành)",
-          "nameEn": "Pleura",
-          "group": "Màng phổi"
-        }
-      ],
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
       "partialItems": []
     },
     "digestive": {
@@ -3566,17 +3439,11 @@
     },
     "urinary": {
       "total": 6,
-      "present": 5,
+      "present": 6,
       "partial": 0,
-      "missingCount": 1,
-      "coveragePct": 83.3,
-      "missingItems": [
-        {
-          "nameVi": "Bể thận & đài thận",
-          "nameEn": "Renal pelvis & calyces",
-          "group": "Đường tiết niệu trên"
-        }
-      ],
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
       "partialItems": []
     },
     "reproductive": {
@@ -3601,79 +3468,42 @@
     },
     "endocrine": {
       "total": 7,
-      "present": 5,
+      "present": 7,
       "partial": 0,
-      "missingCount": 2,
-      "coveragePct": 71.4,
-      "missingItems": [
-        {
-          "nameVi": "Tuyến giáp",
-          "nameEn": "Thyroid gland",
-          "group": "Vùng cổ"
-        },
-        {
-          "nameVi": "Tuyến cận giáp",
-          "nameEn": "Parathyroid glands",
-          "group": "Vùng cổ"
-        }
-      ],
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
       "partialItems": []
     },
     "sensory": {
       "total": 10,
-      "present": 4,
-      "partial": 1,
-      "missingCount": 5,
-      "coveragePct": 45,
-      "missingItems": [
-        {
-          "nameVi": "Tai ngoài / loa tai / ống tai",
-          "nameEn": "External ear / auricle",
-          "group": "Thính giác–Thăng bằng"
-        },
-        {
-          "nameVi": "Màng nhĩ",
-          "nameEn": "Tympanic membrane",
-          "group": "Thính giác–Thăng bằng"
-        },
-        {
-          "nameVi": "Xương con tai giữa (búa/đe/bàn đạp)",
-          "nameEn": "Auditory ossicles",
-          "group": "Thính giác–Thăng bằng"
-        },
-        {
-          "nameVi": "Tai trong (ốc tai / ống bán khuyên / tiền đình)",
-          "nameEn": "Inner ear (cochlea/labyrinth)",
-          "group": "Thính giác–Thăng bằng"
-        },
-        {
-          "nameVi": "Cơ quan khứu giác / vị giác",
-          "nameEn": "Olfactory / gustatory structures",
-          "group": "Khứu–Vị giác"
-        }
-      ],
+      "present": 8,
+      "partial": 2,
+      "missingCount": 0,
+      "coveragePct": 90,
+      "missingItems": [],
       "partialItems": [
         {
           "nameVi": "Mí mắt / sụn mi",
           "nameEn": "Eyelids / tarsal plates",
           "group": "Thị giác",
           "reason": "Nằm ở hệ khác: connective (4 mảnh)"
+        },
+        {
+          "nameVi": "Cơ quan khứu giác / vị giác",
+          "nameEn": "Olfactory / gustatory structures",
+          "group": "Khứu–Vị giác",
+          "reason": "Nằm ở hệ khác: nervous (2 mảnh)"
         }
       ]
     },
     "integumentary": {
       "total": 4,
-      "present": 3,
+      "present": 4,
       "partial": 0,
-      "missingCount": 1,
-      "coveragePct": 75,
-      "missingItems": [
-        {
-          "nameVi": "Móng tay / móng chân",
-          "nameEn": "Nails",
-          "group": "Phần phụ da"
-        }
-      ],
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
       "partialItems": []
     }
   },
@@ -3681,14 +3511,14 @@
     {
       "regionId": "head-face",
       "labelVi": "Đầu–Mặt",
-      "totalParts": 473,
-      "totalTris": 593270,
-      "lt300Count": 87,
-      "lt300Pct": 18.4,
-      "flat12Count": 22,
-      "flat12Pct": 4.7,
+      "totalParts": 516,
+      "totalTris": 653072,
+      "lt300Count": 89,
+      "lt300Pct": 17.2,
+      "flat12Count": 25,
+      "flat12Pct": 4.8,
       "bothCount": 7,
-      "flaggedCount": 102,
+      "flaggedCount": 107,
       "worstParts": [
         {
           "partId": "FJ1763",
@@ -3751,14 +3581,14 @@
     {
       "regionId": "neck",
       "labelVi": "Cổ",
-      "totalParts": 148,
-      "totalTris": 191954,
+      "totalParts": 171,
+      "totalTris": 217370,
       "lt300Count": 11,
-      "lt300Pct": 7.4,
-      "flat12Count": 10,
-      "flat12Pct": 6.8,
+      "lt300Pct": 6.4,
+      "flat12Count": 12,
+      "flat12Pct": 7,
       "bothCount": 2,
-      "flaggedCount": 19,
+      "flaggedCount": 21,
       "worstParts": [
         {
           "partId": "FJ2776",
@@ -3821,12 +3651,12 @@
     {
       "regionId": "thorax",
       "labelVi": "Ngực",
-      "totalParts": 429,
-      "totalTris": 436614,
+      "totalParts": 443,
+      "totalTris": 464610,
       "lt300Count": 164,
-      "lt300Pct": 38.2,
+      "lt300Pct": 37,
       "flat12Count": 14,
-      "flat12Pct": 3.3,
+      "flat12Pct": 3.2,
       "bothCount": 3,
       "flaggedCount": 175,
       "worstParts": [
@@ -3891,12 +3721,12 @@
     {
       "regionId": "abdomen-pelvis",
       "labelVi": "Bụng–Chậu",
-      "totalParts": 408,
-      "totalTris": 426388,
+      "totalParts": 423,
+      "totalTris": 449036,
       "lt300Count": 110,
-      "lt300Pct": 27,
+      "lt300Pct": 26,
       "flat12Count": 24,
-      "flat12Pct": 5.9,
+      "flat12Pct": 5.7,
       "bothCount": 8,
       "flaggedCount": 126,
       "worstParts": [
@@ -3961,14 +3791,14 @@
     {
       "regionId": "back-spine",
       "labelVi": "Lưng–Cột sống",
-      "totalParts": 253,
-      "totalTris": 265982,
+      "totalParts": 261,
+      "totalTris": 290251,
       "lt300Count": 97,
-      "lt300Pct": 38.3,
-      "flat12Count": 17,
-      "flat12Pct": 6.7,
+      "lt300Pct": 37.2,
+      "flat12Count": 20,
+      "flat12Pct": 7.7,
       "bothCount": 0,
-      "flaggedCount": 114,
+      "flaggedCount": 117,
       "worstParts": [
         {
           "partId": "FJ2993",
@@ -4031,14 +3861,14 @@
     {
       "regionId": "upper-limb",
       "labelVi": "Chi trên",
-      "totalParts": 312,
-      "totalTris": 205520,
+      "totalParts": 328,
+      "totalTris": 223864,
       "lt300Count": 80,
-      "lt300Pct": 25.6,
-      "flat12Count": 34,
-      "flat12Pct": 10.9,
+      "lt300Pct": 24.4,
+      "flat12Count": 38,
+      "flat12Pct": 11.6,
       "bothCount": 9,
-      "flaggedCount": 105,
+      "flaggedCount": 109,
       "worstParts": [
         {
           "partId": "FJ3197",
@@ -4101,14 +3931,14 @@
     {
       "regionId": "lower-limb",
       "labelVi": "Chi dưới",
-      "totalParts": 307,
-      "totalTris": 280510,
+      "totalParts": 313,
+      "totalTris": 285534,
       "lt300Count": 47,
-      "lt300Pct": 15.3,
-      "flat12Count": 43,
-      "flat12Pct": 14,
+      "lt300Pct": 15,
+      "flat12Count": 45,
+      "flat12Pct": 14.4,
       "bothCount": 4,
-      "flaggedCount": 86,
+      "flaggedCount": 88,
       "worstParts": [
         {
           "partId": "FJ3372",
@@ -4172,55 +4002,55 @@
   "terminologyConfidenceBySystem": {
     "skeletal": {
       "system": "skeletal",
-      "totalConcepts": 529,
+      "totalConcepts": 530,
       "verified": 91,
       "provisionalSourced": 38,
-      "provisionalTranslated": 400,
+      "provisionalTranslated": 401,
       "detailedJson": 357,
       "structuredFacts": 188,
       "surfaceMapped": 2,
       "subpartInteractive": 242,
       "textbookStructured": 113,
-      "uncoveredProInspect": 172
+      "uncoveredProInspect": 173
     },
     "connective": {
       "system": "connective",
-      "totalConcepts": 180,
+      "totalConcepts": 184,
       "verified": 31,
       "provisionalSourced": 6,
-      "provisionalTranslated": 143,
+      "provisionalTranslated": 147,
       "detailedJson": 48,
       "structuredFacts": 0,
       "surfaceMapped": 0,
       "subpartInteractive": 48,
       "textbookStructured": 0,
-      "uncoveredProInspect": 132
+      "uncoveredProInspect": 136
     },
     "muscular": {
       "system": "muscular",
-      "totalConcepts": 766,
+      "totalConcepts": 769,
       "verified": 308,
       "provisionalSourced": 10,
-      "provisionalTranslated": 448,
+      "provisionalTranslated": 451,
       "detailedJson": 585,
       "structuredFacts": 397,
       "surfaceMapped": 2,
       "subpartInteractive": 340,
       "textbookStructured": 243,
-      "uncoveredProInspect": 181
+      "uncoveredProInspect": 184
     },
     "nervous": {
       "system": "nervous",
-      "totalConcepts": 302,
+      "totalConcepts": 353,
       "verified": 85,
       "provisionalSourced": 31,
-      "provisionalTranslated": 186,
+      "provisionalTranslated": 237,
       "detailedJson": 195,
       "structuredFacts": 42,
       "surfaceMapped": 0,
       "subpartInteractive": 180,
       "textbookStructured": 15,
-      "uncoveredProInspect": 107
+      "uncoveredProInspect": 158
     },
     "cardiac": {
       "system": "cardiac",
@@ -4237,55 +4067,55 @@
     },
     "arterial": {
       "system": "arterial",
-      "totalConcepts": 825,
+      "totalConcepts": 827,
       "verified": 178,
       "provisionalSourced": 46,
-      "provisionalTranslated": 601,
+      "provisionalTranslated": 603,
       "detailedJson": 545,
       "structuredFacts": 65,
       "surfaceMapped": 1,
       "subpartInteractive": 527,
       "textbookStructured": 17,
-      "uncoveredProInspect": 280
+      "uncoveredProInspect": 282
     },
     "venous": {
       "system": "venous",
-      "totalConcepts": 378,
+      "totalConcepts": 389,
       "verified": 61,
       "provisionalSourced": 32,
-      "provisionalTranslated": 285,
+      "provisionalTranslated": 296,
       "detailedJson": 263,
       "structuredFacts": 52,
       "surfaceMapped": 0,
       "subpartInteractive": 234,
       "textbookStructured": 29,
-      "uncoveredProInspect": 115
+      "uncoveredProInspect": 126
     },
     "lymphatic": {
       "system": "lymphatic",
-      "totalConcepts": 9,
+      "totalConcepts": 26,
       "verified": 2,
       "provisionalSourced": 0,
-      "provisionalTranslated": 7,
+      "provisionalTranslated": 24,
       "detailedJson": 7,
       "structuredFacts": 2,
       "surfaceMapped": 0,
       "subpartInteractive": 6,
       "textbookStructured": 1,
-      "uncoveredProInspect": 2
+      "uncoveredProInspect": 19
     },
     "respiratory": {
       "system": "respiratory",
-      "totalConcepts": 132,
+      "totalConcepts": 154,
       "verified": 35,
       "provisionalSourced": 4,
-      "provisionalTranslated": 93,
+      "provisionalTranslated": 115,
       "detailedJson": 115,
       "structuredFacts": 20,
       "surfaceMapped": 0,
       "subpartInteractive": 104,
       "textbookStructured": 11,
-      "uncoveredProInspect": 17
+      "uncoveredProInspect": 39
     },
     "digestive": {
       "system": "digestive",
@@ -4302,16 +4132,16 @@
     },
     "urinary": {
       "system": "urinary",
-      "totalConcepts": 12,
+      "totalConcepts": 14,
       "verified": 2,
       "provisionalSourced": 2,
-      "provisionalTranslated": 8,
+      "provisionalTranslated": 10,
       "detailedJson": 11,
       "structuredFacts": 7,
       "surfaceMapped": 0,
       "subpartInteractive": 6,
       "textbookStructured": 5,
-      "uncoveredProInspect": 1
+      "uncoveredProInspect": 3
     },
     "reproductive": {
       "system": "reproductive",
@@ -4328,42 +4158,42 @@
     },
     "endocrine": {
       "system": "endocrine",
-      "totalConcepts": 8,
+      "totalConcepts": 13,
       "verified": 1,
       "provisionalSourced": 2,
-      "provisionalTranslated": 5,
+      "provisionalTranslated": 10,
       "detailedJson": 6,
       "structuredFacts": 5,
       "surfaceMapped": 0,
       "subpartInteractive": 3,
       "textbookStructured": 3,
-      "uncoveredProInspect": 2
+      "uncoveredProInspect": 7
     },
     "sensory": {
       "system": "sensory",
-      "totalConcepts": 86,
+      "totalConcepts": 102,
       "verified": 24,
       "provisionalSourced": 11,
-      "provisionalTranslated": 51,
+      "provisionalTranslated": 67,
       "detailedJson": 58,
       "structuredFacts": 7,
       "surfaceMapped": 0,
       "subpartInteractive": 57,
       "textbookStructured": 1,
-      "uncoveredProInspect": 28
+      "uncoveredProInspect": 44
     },
     "integumentary": {
       "system": "integumentary",
-      "totalConcepts": 18,
+      "totalConcepts": 22,
       "verified": 3,
       "provisionalSourced": 1,
-      "provisionalTranslated": 14,
+      "provisionalTranslated": 18,
       "detailedJson": 5,
       "structuredFacts": 1,
       "surfaceMapped": 0,
       "subpartInteractive": 5,
       "textbookStructured": 0,
-      "uncoveredProInspect": 13
+      "uncoveredProInspect": 17
     }
   },
   "upgradeBacklog": [
@@ -4780,6 +4610,30 @@
     {
       "priority": "P0",
       "category": "bilateral_missing_side",
+      "system": "respiratory",
+      "targetEn": "Segmental bronchi of right middle lobe",
+      "targetVi": "phế quản phân thùy thùy giữa phổi phải",
+      "partIds": [
+        "ZB0122"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 1800 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "respiratory",
+      "targetEn": "Right middle lobar bronchus",
+      "targetVi": "phế quản thùy giữa phổi phải",
+      "partIds": [
+        "ZB0112"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 352 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
       "system": "venous",
       "targetEn": "Posterior vein of left ventricle",
       "targetVi": "tĩnh mạch sau thất trái",
@@ -4924,42 +4778,6 @@
     {
       "priority": "P1",
       "category": "missing_core_structure",
-      "system": "skeletal",
-      "group": "Hộp sọ",
-      "targetEn": "Ethmoid bone",
-      "targetVi": "Xương sàng",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "skeletal",
-      "group": "Cột sống",
-      "targetEn": "Coccyx",
-      "targetVi": "Xương cụt",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "skeletal",
-      "group": "Cột sống",
-      "targetEn": "Intervertebral discs",
-      "targetVi": "Đĩa đệm gian đốt sống",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "connective",
-      "group": "Cột sống",
-      "targetEn": "Intervertebral discs",
-      "targetVi": "Đĩa đệm gian đốt sống",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
       "system": "connective",
       "group": "Khớp gối",
       "targetEn": "Patellar ligament",
@@ -4973,15 +4791,6 @@
       "group": "Chi dưới",
       "targetEn": "quadratus plantae",
       "targetVi": "Cơ vuông gan chân",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "muscular",
-      "group": "Cơ mặt",
-      "targetEn": "buccinator",
-      "targetVi": "Cơ mút",
       "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
     },
     {
@@ -5024,171 +4833,9 @@
       "priority": "P1",
       "category": "missing_core_structure",
       "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Olfactory nerve (CN I)",
-      "targetVi": "CN I — Thần kinh khứu giác",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Abducent nerve (CN VI)",
-      "targetVi": "CN VI — Thần kinh vận nhãn ngoài",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Facial nerve (CN VII)",
-      "targetVi": "CN VII — Thần kinh mặt",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Vestibulocochlear nerve (CN VIII)",
-      "targetVi": "CN VIII — Thần kinh tiền đình–ốc tai",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Glossopharyngeal nerve (CN IX)",
-      "targetVi": "CN IX — Thần kinh thiệt hầu",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Vagus nerve (CN X)",
-      "targetVi": "CN X — Thần kinh lang thang",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Accessory nerve (CN XI)",
-      "targetVi": "CN XI — Thần kinh phụ",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "12 đôi dây TK sọ",
-      "targetEn": "Hypoglossal nerve (CN XII)",
-      "targetVi": "CN XII — Thần kinh hạ thiệt",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
       "group": "Đám rối & Chi",
       "targetEn": "Phrenic nerve / cervical plexus",
       "targetVi": "Thần kinh hoành / đám rối cổ",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Brachial plexus",
-      "targetVi": "Đám rối cánh tay",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Median nerve",
-      "targetVi": "Thần kinh giữa",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Ulnar nerve",
-      "targetVi": "Thần kinh trụ",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Radial nerve",
-      "targetVi": "Thần kinh quay",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Axillary nerve",
-      "targetVi": "Thần kinh nách",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Femoral nerve",
-      "targetVi": "Thần kinh đùi",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Obturator nerve",
-      "targetVi": "Thần kinh bịt",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Sciatic nerve",
-      "targetVi": "Thần kinh tọa (ngồi)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Tibial nerve",
-      "targetVi": "Thần kinh chày",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "nervous",
-      "group": "Đám rối & Chi",
-      "targetEn": "Common fibular (peroneal) nerve",
-      "targetVi": "Thần kinh mác chung",
       "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
     },
     {
@@ -5221,33 +4868,6 @@
     {
       "priority": "P1",
       "category": "missing_core_structure",
-      "system": "arterial",
-      "group": "Đầu–Cổ",
-      "targetEn": "External carotid artery",
-      "targetVi": "ĐM cảnh ngoài (T/P)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "venous",
-      "group": "Đầu–Cổ",
-      "targetEn": "External jugular vein",
-      "targetVi": "TM cảnh ngoài (T/P)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "venous",
-      "group": "Nội sọ",
-      "targetEn": "Dural venous sinuses",
-      "targetVi": "Xoang TM màng cứng",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
       "system": "lymphatic",
       "group": "Ống bạch huyết",
       "targetEn": "Thoracic duct",
@@ -5266,114 +4886,6 @@
     {
       "priority": "P1",
       "category": "missing_core_structure",
-      "system": "lymphatic",
-      "group": "Hạch bạch huyết",
-      "targetEn": "Cervical lymph nodes",
-      "targetVi": "Chuỗi hạch cổ",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "lymphatic",
-      "group": "Hạch bạch huyết",
-      "targetEn": "Axillary lymph nodes",
-      "targetVi": "Hạch nách",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "lymphatic",
-      "group": "Hạch bạch huyết",
-      "targetEn": "Inguinal lymph nodes",
-      "targetVi": "Hạch bẹn",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "lymphatic",
-      "group": "Hạch bạch huyết",
-      "targetEn": "Mediastinal / mesenteric lymph nodes",
-      "targetVi": "Hạch trung thất / mạc treo",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "respiratory",
-      "group": "Đường hô hấp trên",
-      "targetEn": "Pharynx",
-      "targetVi": "Hầu (tỵ–khẩu–thanh hầu)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "respiratory",
-      "group": "Đường hô hấp dưới",
-      "targetEn": "Lobar / segmental bronchi",
-      "targetVi": "Phế quản thùy / phân thùy",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "respiratory",
-      "group": "Phổi phải (3 thùy)",
-      "targetEn": "Upper lobe of right lung",
-      "targetVi": "Thùy trên phổi phải",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "respiratory",
-      "group": "Phổi phải (3 thùy)",
-      "targetEn": "Middle lobe of right lung",
-      "targetVi": "Thùy giữa phổi phải",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "respiratory",
-      "group": "Phổi phải (3 thùy)",
-      "targetEn": "Lower lobe of right lung",
-      "targetVi": "Thùy dưới phổi phải",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "respiratory",
-      "group": "Phổi trái (2 thùy)",
-      "targetEn": "Left lung lobes",
-      "targetVi": "Phổi trái (thùy trên & dưới)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "respiratory",
-      "group": "Màng phổi",
-      "targetEn": "Pleura",
-      "targetVi": "Màng phổi (tạng / thành)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "urinary",
-      "group": "Đường tiết niệu trên",
-      "targetEn": "Renal pelvis & calyces",
-      "targetVi": "Bể thận & đài thận",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
       "system": "reproductive",
       "group": "Tuyến phụ",
       "targetEn": "Bulbourethral gland",
@@ -5387,78 +4899,6 @@
       "group": "Đường dẫn",
       "targetEn": "Spermatic cord",
       "targetVi": "Thừng tinh",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "endocrine",
-      "group": "Vùng cổ",
-      "targetEn": "Thyroid gland",
-      "targetVi": "Tuyến giáp",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "endocrine",
-      "group": "Vùng cổ",
-      "targetEn": "Parathyroid glands",
-      "targetVi": "Tuyến cận giáp",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "sensory",
-      "group": "Thính giác–Thăng bằng",
-      "targetEn": "External ear / auricle",
-      "targetVi": "Tai ngoài / loa tai / ống tai",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "sensory",
-      "group": "Thính giác–Thăng bằng",
-      "targetEn": "Tympanic membrane",
-      "targetVi": "Màng nhĩ",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "sensory",
-      "group": "Thính giác–Thăng bằng",
-      "targetEn": "Auditory ossicles",
-      "targetVi": "Xương con tai giữa (búa/đe/bàn đạp)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "sensory",
-      "group": "Thính giác–Thăng bằng",
-      "targetEn": "Inner ear (cochlea/labyrinth)",
-      "targetVi": "Tai trong (ốc tai / ống bán khuyên / tiền đình)",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "sensory",
-      "group": "Khứu–Vị giác",
-      "targetEn": "Olfactory / gustatory structures",
-      "targetVi": "Cơ quan khứu giác / vị giác",
-      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
-    },
-    {
-      "priority": "P1",
-      "category": "missing_core_structure",
-      "system": "integumentary",
-      "group": "Phần phụ da",
-      "targetEn": "Nails",
-      "targetVi": "Móng tay / móng chân",
       "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
     },
     {
@@ -5623,6 +5063,18 @@
       ],
       "ratio": 3.2,
       "action": "Re-symmetrize L/R mesh density (currently 1066L vs 3410R, ratio 3.2x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "respiratory",
+      "targetEn": "(L/R) superior lobar bronchus",
+      "partIds": [
+        "ZB0114",
+        "ZB0111"
+      ],
+      "ratio": 3.13,
+      "action": "Re-symmetrize L/R mesh density (currently 1100L vs 352R, ratio 3.13x)."
     },
     {
       "priority": "P1",

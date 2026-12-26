@@ -79,7 +79,7 @@ assert.equal(translate('en', 'controls.toggleSystem', {system: 'Urinary system'}
 assert.equal(translate('vi', 'controls.toggleSystem', {system: 'Hệ tiết niệu'}), 'Hiển thị hoặc ẩn Hệ tiết niệu');
 assert.equal(translate('en', 'loading.progress', {progress: 50, count: 12}), '50% · Loading 12 pieces');
 assert.equal(Object.keys(TERMINOLOGY_OVERLAY).length, 0);
-assert.equal(Object.keys(LOCALIZATION_CATALOG).length, 3548);
+assert.equal(Object.keys(LOCALIZATION_CATALOG).length, 3686);
 const terminologyInputPaths = [
   '../data/terminology/entries.json',
   '../data/terminology/release.json',
@@ -244,7 +244,7 @@ const localizationCounts = Object.values(LOCALIZATION_CATALOG).reduce((counts, r
   counts[record.evidenceStatus] = (counts[record.evidenceStatus] ?? 0) + 1;
   return counts;
 }, {});
-assert.deepEqual(localizationCounts, {VERIFIED: 841, PROVISIONAL_SOURCED: 212, PROVISIONAL_TRANSLATED: 2495});
+assert.deepEqual(localizationCounts, {VERIFIED: 841, PROVISIONAL_SOURCED: 212, PROVISIONAL_TRANSLATED: 2633});
 assert.ok(Object.values(LOCALIZATION_CATALOG).every(record => record.vietnamese.trim().length > 0));
 const hmuHeartPresentation = getEvidencePresentation(LOCALIZATION_CATALOG.FMA7088, 'vi', TERMINOLOGY_SOURCES);
 assert.equal(hmuHeartPresentation.evidenceStatus, 'PROVISIONAL_SOURCED');

@@ -11,16 +11,16 @@ const FIX_LOG_PATH = resolve(ROOT, 'docs/en-vi/ATLAS_ANATOMY_FIX_LOG.json');
 const atlas = JSON.parse(readFileSync(ATLAS_PATH, 'utf8'));
 const fixLog = JSON.parse(readFileSync(FIX_LOG_PATH, 'utf8'));
 
-// 1. Structural & bidirectional integrity of 2,330 parts and 3,548 concepts
-assert.equal(atlas.parts.length, 2330, 'atlas must contain exactly 2,330 parts');
-assert.equal(atlas.concepts.length, 3548, 'atlas must contain exactly 3,548 concepts');
+// 1. Structural & bidirectional integrity of 2,455 parts and 3,686 concepts
+assert.equal(atlas.parts.length, 2455, 'atlas must contain exactly 2,455 parts');
+assert.equal(atlas.concepts.length, 3686, 'atlas must contain exactly 3,686 concepts');
 
 const partById = new Map();
 for (const part of atlas.parts) {
   assert.ok(part.id && !partById.has(part.id), `Duplicate or empty part id: ${part.id}`);
   partById.set(part.id, part);
 }
-assert.equal(partById.size, 2330);
+assert.equal(partById.size, 2455);
 
 const conceptById = new Map();
 for (const concept of atlas.concepts) {
@@ -34,7 +34,7 @@ for (const concept of atlas.concepts) {
     seen.add(el);
   }
 }
-assert.equal(conceptById.size, 3548);
+assert.equal(conceptById.size, 3686);
 
 for (const part of atlas.parts) {
   const concept = conceptById.get(part.conceptId);
@@ -46,7 +46,7 @@ for (const part of atlas.parts) {
 }
 
 // 2. Binary chunk metadata remains intact and untouched
-assert.equal(atlas.chunks.length, 16, 'atlas must contain all 16 chunks (15 BodyParts3D + 1 Z-Anatomy Batch 2A)');
+assert.equal(atlas.chunks.length, 17, 'atlas must contain all 17 chunks (15 BodyParts3D + Batch 2A + Batch 2B)');
 for (const chunk of atlas.chunks) {
   const binName = chunk.url.split('/').pop();
   const gzName = chunk.gzip.split('/').pop();
@@ -67,30 +67,44 @@ assert.equal(auditSummary.countsBySeverity.TRANSLATION_TYPE_MISMATCH, 0, 'TRANSL
 assert.equal(auditSummary.bilateralSystemMismatches, 0, 'Bilateral system mismatches must be 0');
 assert.equal(auditSummary.bugDrivenMultiSystemConcepts, 0, 'Bug-driven multi-system concepts must be 0');
 
-// 4. Exact post-fix system counts summing to 2,330
+// 4. Exact post-fix system counts summing to 2,455
 const expectedSystemCounts = {
-  skeletal: 243,
-  muscular: 452,
-  connective: 107,
+  skeletal: 244,
+  muscular: 454,
+  connective: 111,
   cardiac: 23,
-  nervous: 146,
-  sensory: 31,
-  respiratory: 127,
+  nervous: 188,
+  sensory: 47,
+  respiratory: 146,
   digestive: 137,
-  venous: 395,
-  arterial: 639,
-  endocrine: 4,
-  lymphatic: 3,
-  urinary: 6,
+  venous: 406,
+  arterial: 641,
+  endocrine: 9,
+  lymphatic: 20,
+  urinary: 8,
   reproductive: 12,
-  integumentary: 5,
+  integumentary: 9,
 };
 assert.deepEqual(auditSummary.systemCounts, expectedSystemCounts, 'Post-fix system counts must match expected totals');
 assert.equal(
   Object.values(auditSummary.systemCounts).reduce((sum, n) => sum + n, 0),
-  2330,
-  'System counts must sum to 2,330',
+  2455,
+  'System counts must sum to 2,455',
 );
+
+// Batch 2B spot checks: cranial nerves, bronchi/lungs, inner/middle ear, lymph nodes, thyroid, buccinator, nails
+assert.equal(partById.get('ZB0011')?.system, 'nervous', 'ZB0011 (Left vagus nerve) must be nervous');
+assert.equal(partById.get('ZB0012')?.system, 'nervous', 'ZB0012 (Right vagus nerve) must be nervous');
+assert.equal(partById.get('ZB0101')?.system, 'respiratory', 'ZB0101 (Upper lobe of right lung) must be respiratory');
+assert.equal(partById.get('ZB0111')?.system, 'respiratory', 'ZB0111 (Right superior lobar bronchus) must be respiratory');
+assert.equal(partById.get('ZB0134')?.system, 'connective', 'ZB0134 (Median cricothyroid ligament) must be connective');
+assert.equal(partById.get('ZB0203')?.system, 'sensory', 'ZB0203 (Left malleus) must be sensory');
+assert.equal(partById.get('ZB0209')?.system, 'sensory', 'ZB0209 (Left cochlea) must be sensory');
+assert.equal(partById.get('ZB0308')?.system, 'lymphatic', 'ZB0308 (Mediastinal lymph nodes) must be lymphatic');
+assert.equal(partById.get('ZB0401')?.system, 'endocrine', 'ZB0401 (Thyroid gland) must be endocrine');
+assert.equal(partById.get('ZB0411')?.system, 'muscular', 'ZB0411 (Left buccinator) must be muscular');
+assert.equal(partById.get('ZB0421')?.system, 'skeletal', 'ZB0421 (Coccyx) must be skeletal');
+assert.equal(partById.get('ZB0471')?.system, 'integumentary', 'ZB0471 (Left fingernails) must be integumentary');
 
 // Batch 2A spot checks: mirrored right longus colli & Z-Anatomy geometry
 assert.equal(partById.get('FJ1557M')?.system, 'muscular', 'FJ1557M (mirrored inferior oblique right longus colli) must be muscular');
@@ -158,5 +172,5 @@ assert.equal(fixLog.specialMuscularDecisions.length, 15);
 assert.equal(fixLog.summaryCounts.criticalSystemChanges, 70);
 
 console.log(
-  'Atlas anatomy regression tests passed: 2,234 parts, 3,432 concepts, CRITICAL_WRONG_SYSTEM=0, LATERALITY_3D=0, TRANSLATION_TYPE_MISMATCH=0.',
+  'Atlas anatomy regression tests passed: 2,455 parts, 3,686 concepts, CRITICAL_WRONG_SYSTEM=0, LATERALITY_3D=0, TRANSLATION_TYPE_MISMATCH=0.',
 );
