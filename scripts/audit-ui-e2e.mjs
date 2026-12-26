@@ -1,0 +1,1027 @@
+import {spawn, execFileSync} from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import {fileURLToPath} from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_DIR = path.resolve(__dirname, '..');
+const AUDIT_DIR = path.join(os.tmpdir(), 'human-atlas-ui-audit');
+const CHROME_PROFILE = path.join(AUDIT_DIR, 'chrome-profile');
+const PREVIEW_PORT = 4173;
+const DEV_PORT = 4174;
+const DEBUG_PORT = 9223;
+const PREVIEW_URL = `http://127.0.0.1:${PREVIEW_PORT}`;
+const DEV_URL = `http://127.0.0.1:${DEV_PORT}`;
+
+// Clean previous PNGs so only fresh screenshots exist
+fs.mkdirSync(AUDIT_DIR, {recursive: true});
+for (const entry of fs.readdirSync(AUDIT_DIR)) {
+  if (entry.endsWith('.png') || entry === 'audit-report.json') {
+    try { fs.rmSync(path.join(AUDIT_DIR, entry), {force: true}); } catch {}
+  }
+}
+fs.mkdirSync(CHROME_PROFILE, {recursive: true});
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function findBrowserExecutable() {
+  const candidates = process.platform === 'win32'
+    ? [
+        'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+        path.join(process.env.LOCALAPPDATA || '', 'Google\\Chrome\\Application\\chrome.exe'),
+        'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+        'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+      ]
+    : process.platform === 'darwin'
+      ? [
+          '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+          '/Applications/Chromium.app/Contents/MacOS/Chromium',
+        ]
+      : [
+          '/usr/bin/google-chrome',
+          '/usr/bin/chromium',
+          '/usr/bin/chromium-browser',
+        ];
+  for (const p of candidates) {
+    if (p && fs.existsSync(p)) return p;
+  }
+  throw new Error('Could not find Chrome/Chromium/Edge executable. Checked: ' + candidates.join(', '));
+}
+
+// ---------------------------------------------------------------------------
+// Minimal PNG decoder for pixel verification (orbit/pan/explode/3D render)
+// ---------------------------------------------------------------------------
+function paeth(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+  return (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c);
+}
+
+function decodePng(buf) {
+  let offset = 8, width = 0, height = 0, colorType = 0;
+  const idat = [];
+  while (offset < buf.length) {
+    const len = buf.readUInt32BE(offset);
+    const type = buf.subarray(offset + 4, offset + 8).toString('ascii');
+    const data = buf.subarray(offset + 8, offset + 8 + len);
+    offset += 12 + len;
+    if (type === 'IHDR') { width = data.readUInt32BE(0); height = data.readUInt32BE(4); colorType = data[9]; }
+    else if (type === 'IDAT') idat.push(data);
+    else if (type === 'IEND') break;
+  }
+  const bpp = colorType === 6 ? 4 : 3;
+  const stride = width * bpp;
+  const raw = zlib.inflateSync(Buffer.concat(idat));
+  const out = Buffer.alloc(height * stride);
+  let pos = 0;
+  for (let y = 0; y < height; y++) {
+    const f = raw[pos++];
+    const row = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const v = raw[pos++];
+      const a = x >= bpp ? out[row + x - bpp] : 0;
+      const b = y > 0 ? out[row - stride + x] : 0;
+      const c = (x >= bpp && y > 0) ? out[row - stride + x - bpp] : 0;
+      out[row + x] = f === 0 ? v : f === 1 ? (v + a) & 255 : f === 2 ? (v + b) & 255 : f === 3 ? (v + ((a + b) >> 1)) & 255 : (v + paeth(a, b, c)) & 255;
+    }
+  }
+  return {width, height, bpp, data: out};
+}
+
+function diffPngRegion(pngA, pngB, rect) {
+  const a = decodePng(pngA), b = decodePng(pngB);
+  if (a.width !== b.width || a.height !== b.height) return 1;
+  const sx = a.width / rect.vw, sy = a.height / rect.vh;
+  const x0 = Math.max(0, Math.floor(rect.left * sx));
+  const y0 = Math.max(0, Math.floor(rect.top * sy));
+  const x1 = Math.min(a.width, Math.floor(rect.right * sx));
+  const y1 = Math.min(a.height, Math.floor(rect.bottom * sy));
+  const step = Math.max(1, Math.floor(2 * sx));
+  let total = 0, changed = 0;
+  for (let y = y0; y < y1; y += step) {
+    for (let x = x0; x < x1; x += step) {
+      const ia = (y * a.width + x) * a.bpp, ib = (y * b.width + x) * b.bpp;
+      const d = Math.abs(a.data[ia] - b.data[ib]) + Math.abs(a.data[ia + 1] - b.data[ib + 1]) + Math.abs(a.data[ia + 2] - b.data[ib + 2]);
+      total++;
+      if (d > 24) changed++;
+    }
+  }
+  return total ? +(changed / total).toFixed(4) : 0;
+}
+
+function analyzeCanvasCentroid(pngBuf, rect) {
+  const img = decodePng(pngBuf);
+  const sx = img.width / rect.vw, sy = img.height / rect.vh;
+  const x0 = Math.max(0, Math.floor(rect.left * sx));
+  const y0 = Math.max(0, Math.floor(rect.top * sy));
+  const x1 = Math.min(img.width, Math.floor(rect.right * sx));
+  const y1 = Math.min(img.height, Math.floor(rect.bottom * sy));
+  const bi = (y0 * img.width + x0) * img.bpp;
+  const br = img.data[bi], bg = img.data[bi + 1], bb = img.data[bi + 2];
+  const step = Math.max(1, Math.floor(2 * sx));
+  let total = 0, fg = 0, sumY = 0;
+  const colors = new Set();
+  for (let y = y0; y < y1; y += step) {
+    for (let x = x0; x < x1; x += step) {
+      const i = (y * img.width + x) * img.bpp;
+      const r = img.data[i], g = img.data[i + 1], b = img.data[i + 2];
+      total++;
+      colors.add(((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3));
+      if (Math.abs(r - br) + Math.abs(g - bg) + Math.abs(b - bb) > 36) { fg++; sumY += y / sy; }
+    }
+  }
+  return {uniqueColors: colors.size, nonBgRatio: total ? +(fg / total).toFixed(3) : 0, cy: fg ? +(sumY / fg).toFixed(1) : null};
+}
+
+// ---------------------------------------------------------------------------
+// Process & CDP helpers
+// ---------------------------------------------------------------------------
+function killTree(proc) {
+  if (!proc || proc.killed) return;
+  try {
+    if (process.platform === 'win32' && proc.pid) {
+      execFileSync('taskkill', ['/T', '/F', '/PID', String(proc.pid)], {stdio: 'ignore'});
+    } else {
+      proc.kill('SIGKILL');
+    }
+  } catch { try { proc.kill(); } catch {} }
+}
+
+async function waitForHttp(url, timeoutMs = 25000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try { const res = await fetch(url); if (res.ok) return; } catch {}
+    await sleep(250);
+  }
+  throw new Error(`Timed out waiting for ${url}`);
+}
+
+class CDPClient {
+  constructor(wsUrl) { this.wsUrl = wsUrl; this.nextId = 1; this.pending = new Map(); this.listeners = new Map(); }
+  async connect() {
+    await new Promise((resolve, reject) => {
+      this.ws = new WebSocket(this.wsUrl);
+      this.ws.addEventListener('open', resolve, {once: true});
+      this.ws.addEventListener('error', reject, {once: true});
+      this.ws.addEventListener('message', ev => {
+        const msg = JSON.parse(String(ev.data));
+        if (msg.id) {
+          const entry = this.pending.get(msg.id);
+          if (!entry) return;
+          this.pending.delete(msg.id);
+          if (msg.error) entry.reject(new Error(`${entry.method}: ${msg.error.message}`));
+          else entry.resolve(msg.result);
+        } else if (msg.method) {
+          const list = this.listeners.get(msg.method);
+          if (list) for (const fn of list) fn(msg.params);
+        }
+      });
+    });
+  }
+  on(method, fn) { if (!this.listeners.has(method)) this.listeners.set(method, []); this.listeners.get(method).push(fn); }
+  send(method, params = {}) {
+    const id = this.nextId++;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, {method, resolve, reject});
+      this.ws.send(JSON.stringify({id, method, params}));
+    });
+  }
+  async eval(expr) {
+    const res = await this.send('Runtime.evaluate', {expression: expr, returnByValue: true, awaitPromise: true});
+    if (res.exceptionDetails) {
+      throw new Error(`Eval exception: ${res.exceptionDetails.text} ${res.exceptionDetails.exception?.description ?? ''}`);
+    }
+    return res.result?.value;
+  }
+  close() { try { this.ws?.close(); } catch {} }
+}
+
+async function setViewport(cdp, width, height, mobile, touch, dpr) {
+  await cdp.send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: dpr, mobile, screenWidth: width, screenHeight: height});
+  await cdp.send('Emulation.setTouchEmulationEnabled', touch ? {enabled: true, maxTouchPoints: 5} : {enabled: false});
+}
+
+async function capturePng(cdp, filename) {
+  const {data} = await cdp.send('Page.captureScreenshot', {format: 'png'});
+  const buf = Buffer.from(data, 'base64');
+  if (filename) fs.writeFileSync(path.join(AUDIT_DIR, filename), buf);
+  return buf;
+}
+
+async function mouseClick(cdp, x, y) {
+  await cdp.send('Input.dispatchMouseEvent', {type: 'mouseMoved', x, y});
+  await cdp.send('Input.dispatchMouseEvent', {type: 'mousePressed', x, y, button: 'left', clickCount: 1});
+  await sleep(40);
+  await cdp.send('Input.dispatchMouseEvent', {type: 'mouseReleased', x, y, button: 'left', clickCount: 1});
+}
+
+async function touchTap(cdp, x, y) {
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y, id: 1, radiusX: 4, radiusY: 4}]});
+  await sleep(45);
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+}
+
+async function touchSwipe(cdp, x1, y1, x2, y2, steps = 12) {
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x: x1, y: y1, id: 1, radiusX: 4, radiusY: 4}]});
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps;
+    await cdp.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x: x1 + (x2 - x1) * t, y: y1 + (y2 - y1) * t, id: 1, radiusX: 4, radiusY: 4}]});
+    await sleep(18);
+  }
+  await cdp.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});
+}
+
+async function clickEl(cdp, selector, useTouch = false) {
+  const rect = await cdp.eval(`(() => {
+    const el = document.querySelector(${JSON.stringify(selector)});
+    if (!el) return null;
+    el.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || r.width === 0 || r.height === 0) return null;
+    return {x: r.left + r.width / 2, y: r.top + r.height / 2};
+  })()`);
+  if (!rect) throw new Error(`Element not visible for click: ${selector}`);
+  if (useTouch) await touchTap(cdp, rect.x, rect.y);
+  else await mouseClick(cdp, rect.x, rect.y);
+}
+
+async function waitForAtlasLoaded(cdp, timeoutMs = 45000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const st = await cdp.eval(`(() => ({
+      hasCanvas: !!document.querySelector('canvas'),
+      hasLoading: !!document.querySelector('.loading:not(.error)'),
+      hasError: !!document.querySelector('.loading.error'),
+      errorText: document.querySelector('.loading.error')?.textContent?.trim() || '',
+      hasHeader: !!document.querySelector('.studio-header'),
+    }))()`);
+    if (st?.hasError) throw new Error(`App error overlay: ${st.errorText}`);
+    if (st?.hasCanvas && !st?.hasLoading && st?.hasHeader) {
+      await sleep(750);
+      return;
+    }
+    await sleep(300);
+  }
+  throw new Error('Timed out waiting for atlas to load');
+}
+
+async function loadApp(cdp, url, {language = 'vi', theme = 'studio-light', clearPro = true, clearSaved = true, baseOrigin = PREVIEW_URL} = {}) {
+  await cdp.send('Page.navigate', {url: 'about:blank'});
+  await sleep(120);
+  await cdp.send('Page.navigate', {url: baseOrigin + '/'});
+  await sleep(350);
+  await cdp.eval(`(() => {
+    localStorage.setItem('human-atlas.language', ${JSON.stringify(language)});
+    localStorage.setItem('human-atlas.theme', ${JSON.stringify(theme)});
+    ${clearSaved ? "localStorage.removeItem('human-atlas.saved-structures');" : ''}
+    ${clearPro ? "localStorage.removeItem('human-atlas.dev-pro-preview');" : ''}
+  })()`);
+  await cdp.send('Page.navigate', {url});
+  await waitForAtlasLoaded(cdp);
+}
+
+async function openShareConcept(cdp, conceptId, {baseUrl = PREVIEW_URL, keepStorage = true, waitMs = 800} = {}) {
+  const target = `${baseUrl}/#ha=1&c=${conceptId}&view=three-quarter&i=0`;
+  if (!keepStorage) {
+    await loadApp(cdp, target);
+    return;
+  }
+  await cdp.send('Page.navigate', {url: 'about:blank'});
+  await sleep(100);
+  await cdp.send('Page.navigate', {url: target});
+  await waitForAtlasLoaded(cdp);
+  await sleep(waitMs);
+}
+
+async function searchAndSelect(cdp, query, useTouch = true) {
+  await clickEl(cdp, 'button[aria-label="Tìm kiếm giải phẫu"], button[aria-label="Search anatomy"]', useTouch);
+  await sleep(280);
+  await clickEl(cdp, '.search-panel input', useTouch);
+  await sleep(120);
+  await cdp.eval(`(() => {
+    const inp = document.querySelector('.search-panel input');
+    if (inp) {
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+      setter.call(inp, '');
+      inp.dispatchEvent(new Event('input', {bubbles: true}));
+    }
+  })()`);
+  await sleep(80);
+  await cdp.send('Input.insertText', {text: query});
+  await sleep(450);
+  const item = await cdp.eval(`(() => {
+    const items = [...document.querySelectorAll('.anatomy-search-results [data-slot="combobox-item"]')];
+    const first = items[0];
+    if (!first) return null;
+    const r = first.getBoundingClientRect();
+    return {text: first.textContent.trim().replace(/\\s+/g, ' '), count: items.length, x: r.left + r.width / 2, y: r.top + r.height / 2};
+  })()`);
+  if (!item) throw new Error(`No search result for query: ${query}`);
+  if (useTouch) await touchTap(cdp, item.x, item.y);
+  else await mouseClick(cdp, item.x, item.y);
+  await sleep(750);
+  return item;
+}
+
+// ---------------------------------------------------------------------------
+// Autonomous DOM/CSS Invariant Auditor
+// ---------------------------------------------------------------------------
+async function runInvariants(cdp, stateName, opts = {}) {
+  const res = await cdp.eval(`((opts) => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const isMobilePortrait = vw < 768 && vh > vw;
+    const isMobileLandscape = vh <= 600 && vw > vh;
+    const violations = [];
+    const vis = el => {
+      if (!el) return false;
+      const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.01 && r.width > 0.5 && r.height > 0.5;
+    };
+    const isSrOnly = el => {
+      let cur = el;
+      while (cur && cur !== document.body) {
+        if (cur.classList?.contains('sr-only')) return true;
+        const cs = getComputedStyle(cur);
+        if (cs.position === 'absolute' && (parseFloat(cs.width) <= 2 || parseFloat(cs.height) <= 2) && cs.overflow === 'hidden') return true;
+        cur = cur.parentElement;
+      }
+      return false;
+    };
+    const visibleTextInfo = root => {
+      let rawText = '';
+      let visibleRectCount = 0;
+      let visibleText = '';
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const txt = node.nodeValue?.trim();
+        if (!txt) continue;
+        const parent = node.parentElement;
+        if (!parent || isSrOnly(parent)) continue;
+        rawText += (rawText ? ' ' : '') + txt;
+        const cs = getComputedStyle(parent);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0.01) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const rects = [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5);
+        if (rects.length > 0) {
+          visibleRectCount += rects.length;
+          visibleText += (visibleText ? ' ' : '') + txt;
+        }
+      }
+      return {rawText, visibleText, visibleRectCount};
+    };
+
+    // 1. Horizontal page overflow
+    if (document.documentElement.scrollWidth > vw + 1) {
+      violations.push({rule: 'no-horizontal-overflow', detail: {scrollWidth: document.documentElement.scrollWidth, vw}});
+    }
+
+    // 2. Viewport containment for open panels / sheets / popovers
+    const containerSels = [
+      '.mobile-options-popover', '.theme-popover', '.dock-popover',
+      '.detail-sheet', '.about-sheet', '.layers-panel.mobile-open',
+      '.search-panel', '.saved-panel', '.pro-inspect-panel',
+      '.pro-inspect-toolbar', '.landmark-studio-panel', '.pro-orientation-popover',
+    ];
+    const openContainers = [];
+    for (const sel of containerSels) {
+      for (const el of document.querySelectorAll(sel)) {
+        if (!vis(el)) continue;
+        const r = el.getBoundingClientRect();
+        openContainers.push({sel, el, r: {l: +r.left.toFixed(1), t: +r.top.toFixed(1), r: +r.right.toFixed(1), b: +r.bottom.toFixed(1), w: +r.width.toFixed(1), h: +r.height.toFixed(1)}});
+        if (r.left < -1.5 || r.top < -1.5 || r.right > vw + 1.5 || r.bottom > vh + 1.5) {
+          violations.push({rule: 'panel-in-viewport', sel, rect: {l: r.left, t: r.top, r: r.right, b: r.bottom}, vw, vh});
+        }
+      }
+    }
+
+    // 3. No squished / hidden-text buttons inside open popovers/modals/sheets
+    const checkBtnContainers = [
+      '.mobile-options-popover', '.theme-popover', '.dock-popover',
+      '.detail-sheet', '.about-sheet', '.layers-panel.mobile-open',
+      '.search-panel', '.saved-panel', '.anatomy-search-results',
+      '.pro-inspect-panel', '.pro-inspect-toolbar',
+    ];
+    for (const csel of checkBtnContainers) {
+      for (const container of document.querySelectorAll(csel)) {
+        if (!vis(container)) continue;
+        const cr = container.getBoundingClientRect();
+        const buttons = container.querySelectorAll('button, [role="menuitem"], [role="menuitemradio"], [role="option"]');
+        for (const btn of buttons) {
+          if (!vis(btn)) continue;
+          // Ignore buttons scrolled out of sight inside an overflow container
+          const r = btn.getBoundingClientRect();
+          const inScrollParent = (() => {
+            let p = btn.parentElement;
+            while (p && p !== document.body) {
+              const pcs = getComputedStyle(p);
+              if (pcs.overflowY === 'auto' || pcs.overflowY === 'scroll' || pcs.overflowX === 'auto' || pcs.overflowX === 'scroll') {
+                return p;
+              }
+              p = p.parentElement;
+            }
+            return null;
+          })();
+          if (!inScrollParent) {
+            if (r.left < -1.5 || r.top < -1.5 || r.right > vw + 1.5 || r.bottom > vh + 1.5) {
+              violations.push({rule: 'button-in-viewport', container: csel, text: btn.textContent.trim().slice(0, 40), rect: {l: +r.left.toFixed(1), t: +r.top.toFixed(1), r: +r.right.toFixed(1), b: +r.bottom.toFixed(1)}, vw, vh});
+            }
+          }
+          // Check text visibility
+          const ti = visibleTextInfo(btn);
+          if (ti.rawText.length > 0 && ti.visibleRectCount === 0) {
+            violations.push({rule: 'button-hidden-text', container: csel, rawText: ti.rawText.slice(0, 50), rect: {w: +r.width.toFixed(1), h: +r.height.toFixed(1)}});
+          }
+          // Specifically check Options popover buttons are full-width and not squished squares
+          if (csel === '.mobile-options-popover' && (btn.classList.contains('theme-option') || btn.classList.contains('mobile-options-action'))) {
+            if (r.width < 200) {
+              violations.push({rule: 'options-button-squished', text: ti.visibleText, w: +r.width.toFixed(1), h: +r.height.toFixed(1)});
+            }
+            if (btn.classList.contains('theme-option')) {
+              const desc = btn.querySelector('.theme-option-desc');
+              const swatch = btn.querySelector('.theme-swatch-dual');
+              if (!swatch || !vis(swatch)) violations.push({rule: 'theme-swatch-hidden', text: ti.visibleText});
+              if (!desc || !vis(desc)) violations.push({rule: 'theme-desc-hidden', text: ti.visibleText});
+            }
+          }
+        }
+      }
+    }
+
+    // 4. Scroll container height checks
+    const detailSheet = document.querySelector('.detail-sheet');
+    if (vis(detailSheet) && detailSheet.getAttribute('data-detent') === 'expanded' && isMobilePortrait) {
+      const ds = detailSheet.querySelector('.detail-scroll');
+      const da = detailSheet.querySelector('.detail-actions');
+      if (ds) {
+        if (ds.clientHeight < 180) {
+          violations.push({rule: 'detail-scroll-squished', clientHeight: ds.clientHeight, scrollHeight: ds.scrollHeight, minExpected: 180});
+        }
+        if (ds.scrollHeight < ds.clientHeight) {
+          violations.push({rule: 'detail-scroll-invalid', clientHeight: ds.clientHeight, scrollHeight: ds.scrollHeight});
+        }
+      }
+      if (da && da.getBoundingClientRect().height > 116) {
+        violations.push({rule: 'detail-actions-too-tall', height: +da.getBoundingClientRect().height.toFixed(1), maxExpected: 115});
+      }
+    }
+    if (isMobilePortrait) {
+      const layersOpen = document.querySelector('.layers-panel.mobile-open .system-list');
+      if (vis(layersOpen) && layersOpen.clientHeight < 150) {
+        violations.push({rule: 'layers-scroll-squished', clientHeight: layersOpen.clientHeight});
+      }
+      const searchList = document.querySelector('.anatomy-search-results');
+      if (vis(searchList) && searchList.querySelectorAll('[data-slot="combobox-item"]').length >= 3 && searchList.scrollHeight > searchList.clientHeight + 2 && searchList.clientHeight < 150) {
+        violations.push({rule: 'search-results-squished', clientHeight: searchList.clientHeight, scrollHeight: searchList.scrollHeight});
+      }
+      const proPanel = document.querySelector('.pro-inspect-panel[data-detent="expanded"] .pro-inspect-expandable');
+      if (vis(proPanel) && proPanel.clientHeight < 150) {
+        violations.push({rule: 'pro-expandable-squished', clientHeight: proPanel.clientHeight});
+      }
+    }
+
+    // 5. Mobile Bottom Dock exclusivity & 3D clear viewport height
+    const dock = document.querySelector('.bottom-dock');
+    const header = document.querySelector('.studio-header');
+    const anyOverlayOpen = openContainers.some(c => !c.sel.includes('dock-popover'));
+    if ((isMobilePortrait || isMobileLandscape) && anyOverlayOpen && vis(dock)) {
+      violations.push({rule: 'dock-not-hidden-during-overlay', overlays: openContainers.map(c => c.sel)});
+    }
+    let clear3DPct = null;
+    if (isMobilePortrait && header && vis(header)) {
+      const hb = header.getBoundingClientRect().bottom;
+      let bottomTop = vh;
+      if (vis(dock) && !opts.ignoreDockHeight) bottomTop = Math.min(bottomTop, dock.getBoundingClientRect().top);
+      const peekSheet = document.querySelector('.detail-sheet[data-detent="peek"], .pro-inspect-panel[data-detent="peek"]');
+      if (vis(peekSheet)) bottomTop = Math.min(bottomTop, peekSheet.getBoundingClientRect().top);
+      if (opts.checkClear3D) {
+        clear3DPct = +((bottomTop - hb) / vh * 100).toFixed(1);
+        if (clear3DPct < 65) violations.push({rule: 'clear-3d-below-65', clear3DPct});
+      }
+    }
+
+    // 6. Pairwise non-overlap across independent visible panels
+    const indepPanels = [];
+    const indepSels = ['.layers-panel', '.detail-sheet', '.pro-inspect-panel', '.landmark-studio-panel', '.search-panel:not(.saved-panel)', '.saved-panel', '.about-sheet', '.mobile-options-popover', '.theme-popover', '.view-controls'];
+    for (const sel of indepSels) {
+      if (sel === '.layers-panel' && (isMobilePortrait || isMobileLandscape)) {
+        const el = document.querySelector('.layers-panel.mobile-open');
+        if (vis(el)) indepPanels.push({sel, el, r: el.getBoundingClientRect()});
+        continue;
+      }
+      for (const el of document.querySelectorAll(sel)) {
+        if (!vis(el)) continue;
+        // Skip mobile orientation pill when a full-width mobile panel/popover intentionally sits in the top band
+        if (sel === '.view-controls' && (isMobilePortrait || isMobileLandscape) && document.querySelector('.mobile-options-popover, .search-panel, .saved-panel')) continue;
+        indepPanels.push({sel, el, r: el.getBoundingClientRect()});
+      }
+    }
+    for (let i = 0; i < indepPanels.length; i++) {
+      for (let j = i + 1; j < indepPanels.length; j++) {
+        const a = indepPanels[i], b = indepPanels[j];
+        if (a.el === b.el) continue;
+        if (a.sel === '.about-sheet' || b.sel === '.about-sheet') continue;
+        const ox = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+        const oy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        if (ox > 1.5 && oy > 1.5) {
+          violations.push({rule: 'panel-overlap', a: a.sel, b: b.sel, overlapPx: {x: +ox.toFixed(1), y: +oy.toFixed(1)}});
+        }
+      }
+    }
+
+    // 7. Localization integrity in VI mode
+    const lang = document.documentElement.lang;
+    const leaked = [];
+    if (lang === 'vi' && !opts.skipViLeakCheck) {
+      const badExact = new Set(['Close', 'Loading', 'Loading...', 'undefined', 'NaN', '[object Object]', 'Find a structure', 'Source & credits', 'Inspect details', 'Isolate structure', 'Save structure', 'Hide this part', 'Systems', 'Reset', 'Explode anatomy']);
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const txt = node.nodeValue?.trim();
+        if (!txt) continue;
+        const p = node.parentElement;
+        if (!p || isSrOnly(p) || p.classList?.contains('original-english') || p.classList?.contains('search-result-english') || p.classList?.contains('pro-annotation-alt') || p.classList?.contains('pro-detail-row-sub')) continue;
+        if (p.closest('.technical-grid, .about-copy a, .pro-annotation-latin, .pro-facts-value')) continue;
+        const cs = getComputedStyle(p);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0.01) continue;
+        if (badExact.has(txt)) leaked.push(txt);
+      }
+      if (leaked.length) violations.push({rule: 'vi-localization-leak', leaked: [...new Set(leaked)]});
+    }
+
+    return {
+      vw, vh, lang,
+      theme: document.documentElement.getAttribute('data-theme'),
+      clear3DPct,
+      detailScrollH: detailSheet?.querySelector('.detail-scroll')?.clientHeight ?? null,
+      detailActionsH: detailSheet?.querySelector('.detail-actions') ? +detailSheet.querySelector('.detail-actions').getBoundingClientRect().height.toFixed(1) : null,
+      violations,
+    };
+  })(${JSON.stringify(opts)})`);
+
+  return res;
+}
+
+// ---------------------------------------------------------------------------
+// Main Autonomous Crawler
+// ---------------------------------------------------------------------------
+async function main() {
+  const chromePath = findBrowserExecutable();
+  console.log('Using browser:', chromePath);
+  console.log('Audit output directory (outside Git):', AUDIT_DIR);
+
+  const report = {
+    startedAt: new Date().toISOString(),
+    auditDir: AUDIT_DIR,
+    statesChecked: 0,
+    passedStates: 0,
+    failedStates: 0,
+    errors: {consoleErrors: [], pageErrors: [], logErrors: [], httpErrors: [], networkFailures: []},
+    states: [],
+    interactions: [],
+  };
+
+  let previewProc = null, devProc = null, chromeProc = null, cdp = null;
+  let currentPhase = 'init';
+
+  const checkState = async (name, screenshotFile = null, opts = {}) => {
+    await sleep(opts.waitMs ?? 120);
+    const inv = await runInvariants(cdp, name, opts);
+    if (screenshotFile) await capturePng(cdp, screenshotFile);
+    const pass = inv.violations.length === 0;
+    report.statesChecked++;
+    if (pass) report.passedStates++; else report.failedStates++;
+    report.states.push({name, pass, screenshot: screenshotFile, ...inv});
+    const extra = [
+      inv.clear3DPct != null ? `3D=${inv.clear3DPct}%` : null,
+      inv.detailScrollH != null && inv.detailScrollH > 0 ? `scrollH=${inv.detailScrollH}px` : null,
+      inv.detailActionsH != null && inv.detailActionsH > 0 ? `actH=${inv.detailActionsH}px` : null,
+    ].filter(Boolean).join(' ');
+    console.log(`[${pass ? 'PASS' : 'FAIL'}] ${name}${extra ? ' (' + extra + ')' : ''}${pass ? '' : ' -> ' + JSON.stringify(inv.violations)}`);
+    return inv;
+  };
+
+  const recordInteraction = (name, pass, details) => {
+    report.interactions.push({name, pass, details});
+    console.log(`[${pass ? 'PASS' : 'FAIL'}] interaction: ${name} -> ${JSON.stringify(details)}`);
+    if (!pass) report.failedStates++;
+  };
+
+  try {
+    console.log('Starting vite preview on', PREVIEW_URL);
+    previewProc = spawn(
+      process.execPath,
+      [path.join(REPO_DIR, 'node_modules/vite/bin/vite.js'), 'preview', '--host', '127.0.0.1', '--port', String(PREVIEW_PORT), '--strictPort'],
+      {cwd: REPO_DIR, stdio: ['ignore', 'pipe', 'pipe']}
+    );
+    await waitForHttp(PREVIEW_URL, 20000);
+
+    chromeProc = spawn(chromePath, [
+      '--headless=new', '--no-sandbox', '--disable-gpu-sandbox',
+      '--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist',
+      '--disable-dev-shm-usage', '--disable-background-networking',
+      `--remote-debugging-port=${DEBUG_PORT}`,
+      `--user-data-dir=${CHROME_PROFILE}`,
+      '--window-size=1440,900', 'about:blank',
+    ], {stdio: ['ignore', 'pipe', 'pipe']});
+    await waitForHttp(`http://127.0.0.1:${DEBUG_PORT}/json/list`, 15000);
+    const targets = await (await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/list`)).json();
+    const pageTarget = targets.find(t => t.type === 'page') ?? targets[0];
+    cdp = new CDPClient(pageTarget.webSocketDebuggerUrl);
+    await cdp.connect();
+    await cdp.send('Page.enable');
+    await cdp.send('Runtime.enable');
+    await cdp.send('Log.enable');
+    await cdp.send('Network.enable');
+
+    cdp.on('Runtime.consoleAPICalled', p => {
+      if (p.type === 'error') report.errors.consoleErrors.push({phase: currentPhase, text: (p.args || []).map(a => a.value ?? a.description ?? '').join(' ')});
+    });
+    cdp.on('Runtime.exceptionThrown', p => {
+      report.errors.pageErrors.push({phase: currentPhase, text: p.exceptionDetails?.exception?.description || p.exceptionDetails?.text});
+    });
+    cdp.on('Log.entryAdded', p => {
+      if (p.entry?.level === 'error') report.errors.logErrors.push({phase: currentPhase, source: p.entry.source, text: p.entry.text, url: p.entry.url});
+    });
+    cdp.on('Network.responseReceived', p => {
+      if (p.response?.status >= 400) report.errors.httpErrors.push({phase: currentPhase, status: p.response.status, url: p.response.url});
+    });
+    cdp.on('Network.loadingFailed', p => {
+      if (p.errorText === 'net::ERR_ABORTED' || p.canceled) return;
+      report.errors.networkFailures.push({phase: currentPhase, errorText: p.errorText, type: p.type});
+    });
+
+    // =======================================================================
+    // 1. MOBILE PORTRAIT 390x844 (touch: true)
+    // =======================================================================
+    await setViewport(cdp, 390, 844, true, true, 2);
+
+    // 1.1 Default VI light + EN + VI dark
+    currentPhase = '390-default-vi-light';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light'});
+    const defLightPng = await capturePng(cdp);
+    const cCheck = analyzeCanvasCentroid(defLightPng, {left: 0, top: 56, right: 390, bottom: 778, vw: 390, vh: 844});
+    recordInteraction('390x844: real 3D WebGL render', cCheck.uniqueColors > 20 && cCheck.nonBgRatio > 0.02, cCheck);
+    await checkState('390x844: Default VI (studio-light)', 'm390-01-default-light.png', {checkClear3D: true});
+
+    // 1.2 Options popover light (check all 5 themes with swatch + name + desc + check + About button)
+    currentPhase = '390-options-light';
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await checkState('390x844: Options popover (studio-light)', 'm390-02-options-light.png', {waitMs: 250});
+
+    // Switch to EN inside Options popover & verify
+    await clickEl(cdp, '.mobile-options-popover button[aria-label="English"]', true);
+    await sleep(220);
+    await checkState('390x844: Options popover (EN)', null);
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await checkState('390x844: Default EN (studio-light)', 'm390-03-default-en.png', {waitMs: 200});
+
+    // Reopen Options -> switch back VI -> switch cinematic-dark
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+    await clickEl(cdp, '.mobile-options-popover button[aria-label="Tiếng Việt"]', true);
+    await sleep(180);
+    await clickEl(cdp, '.mobile-options-popover .theme-option:nth-of-type(2)', true);
+    await sleep(350);
+    await checkState('390x844: Options popover (cinematic-dark)', 'm390-04-options-dark.png');
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await checkState('390x844: Default VI (cinematic-dark)', 'm390-05-default-dark.png', {checkClear3D: true, waitMs: 250});
+
+    // About sheet in dark theme & light theme
+    currentPhase = '390-about';
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+    await clickEl(cdp, '.mobile-options-popover .mobile-options-action', true);
+    await checkState('390x844: About sheet (cinematic-dark)', 'm390-06-about-dark.png', {waitMs: 400});
+    await clickEl(cdp, '.about-sheet [data-slot="sheet-close"]', true);
+    await sleep(300);
+
+    // Switch back to studio-light
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+    await clickEl(cdp, '.mobile-options-popover .theme-option:nth-of-type(1)', true);
+    await sleep(250);
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(180);
+
+    // 1.3 Layers sheet (presets + toggle + scroll 15 systems)
+    currentPhase = '390-layers';
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await checkState('390x844: Layers sheet open', 'm390-07-layers.png', {waitMs: 320});
+    await clickEl(cdp, '.layers-panel .layer-presets button:nth-of-type(2)', true); // Skeleton
+    await sleep(200);
+    await clickEl(cdp, '.layers-panel .layer-presets button:nth-of-type(3)', true); // Organs
+    await sleep(200);
+    await clickEl(cdp, '.layers-panel .layer-presets button:nth-of-type(1)', true); // All
+    await sleep(200);
+    await clickEl(cdp, '.layers-panel .system-row:first-of-type [data-slot="switch"]', true);
+    await sleep(150);
+    await clickEl(cdp, '.layers-panel .system-row:first-of-type [data-slot="switch"]', true);
+    await cdp.eval(`(() => { const s = document.querySelector('.layers-panel .system-list'); if (s) s.scrollTop = s.scrollHeight; })()`);
+    await checkState('390x844: Layers scrolled to bottom', null, {waitMs: 200});
+    await clickEl(cdp, 'button[aria-label="Đóng các hệ cơ quan"]', true);
+    await sleep(220);
+
+    // 1.4 Explode popover (40% + visible track)
+    currentPhase = '390-explode';
+    await clickEl(cdp, '.bottom-dock button[aria-label="Tách giải phẫu"]', true);
+    await sleep(280);
+    const sliderInfo = await cdp.eval(`(() => {
+      const tr = document.querySelector('.dock-explode-popover [data-slot="slider-track"]')?.getBoundingClientRect();
+      const th = document.querySelector('.dock-explode-popover [data-slot="slider-thumb"]')?.getBoundingClientRect();
+      return tr ? {track: {l: tr.left, y: tr.top + tr.height / 2, w: tr.width, h: tr.height}, thumb: {x: (th?.left ?? tr.left) + (th?.width ?? 16) / 2, y: tr.top + tr.height / 2}} : null;
+    })()`);
+    await touchSwipe(cdp, sliderInfo.thumb.x, sliderInfo.thumb.y, sliderInfo.track.l + sliderInfo.track.w * 0.40, sliderInfo.track.y, 12);
+    await sleep(700);
+    const expPng = await capturePng(cdp);
+    const expOut = await cdp.eval(`document.querySelector('.dock-explode-popover output')?.textContent?.trim()`);
+    const expDiff = diffPngRegion(defLightPng, expPng, {left: 0, top: 60, right: 390, bottom: 580, vw: 390, vh: 844});
+    recordInteraction('390x844: Explode 40% & visible track', sliderInfo.track.h >= 3 && parseInt(expOut, 10) >= 35 && parseInt(expOut, 10) <= 45 && expDiff > 0.02, {trackH: sliderInfo.track.h, out: expOut, diff: expDiff});
+    await checkState('390x844: Explode popover ~40%', 'm390-08-explode.png');
+    await touchSwipe(cdp, sliderInfo.track.l + sliderInfo.track.w * 0.40, sliderInfo.track.y, sliderInfo.track.l + 1, sliderInfo.track.y, 10);
+    await sleep(350);
+    await clickEl(cdp, '.dock-explode-popover .dock-popover-close', true);
+    await sleep(200);
+
+    // 1.5 Camera popover (5 presets + P·T flip + Pan + Reset)
+    currentPhase = '390-camera';
+    await clickEl(cdp, '.bottom-dock button[aria-label="Điều khiển góc nhìn"]', true);
+    await checkState('390x844: Camera popover open', 'm390-09-camera.png', {waitMs: 250});
+    await clickEl(cdp, '.dock-view-presets button[aria-label="Góc nhìn phía trước"]', true);
+    await sleep(650);
+    const orientAnt = await cdp.eval(`[...document.querySelectorAll('.orientation-indicator span')].map(s=>s.textContent.trim()).join('|')`);
+    await clickEl(cdp, '.bottom-dock button[aria-label="Điều khiển góc nhìn"]', true);
+    await sleep(250);
+    await clickEl(cdp, '.dock-view-presets button[aria-label="Góc nhìn phía sau"]', true);
+    let orientPost = '';
+    for (let attempt = 0; attempt < 12; attempt++) {
+      await sleep(200);
+      orientPost = await cdp.eval(`[...document.querySelectorAll('.orientation-indicator span')].map(s=>s.textContent.trim()).join('|')`);
+      if (orientPost === 'T|P') break;
+    }
+    recordInteraction('390x844: Orientation flips P|T -> T|P', orientAnt === 'P|T' && orientPost === 'T|P', {orientAnt, orientPost});
+    await clickEl(cdp, '.bottom-dock button[aria-label="Điều khiển góc nhìn"]', true);
+    await sleep(200);
+    await clickEl(cdp, '.dock-mode-btn', true);
+    await sleep(150);
+    await clickEl(cdp, '.dock-popover-close', true);
+    await sleep(180);
+    const prePan = await capturePng(cdp);
+    await touchSwipe(cdp, 195, 440, 195, 240, 10);
+    await sleep(450);
+    const postPan = await capturePng(cdp);
+    recordInteraction('390x844: Pan moves 3D model', diffPngRegion(prePan, postPan, {left: 0, top: 80, right: 390, bottom: 740, vw: 390, vh: 844}) > 0.02, {diff: diffPngRegion(prePan, postPan, {left: 0, top: 80, right: 390, bottom: 740, vw: 390, vh: 844})});
+    await clickEl(cdp, '.bottom-dock button[aria-label="Đặt lại góc nhìn và các lớp"]', true);
+    await sleep(500);
+
+    // 1.6 Saved empty -> Search VI & EN -> Detail Sheet Peek (single & multi)
+    currentPhase = '390-saved-empty';
+    await clickEl(cdp, 'button[aria-label="Cấu trúc đã lưu"]', true);
+    await checkState('390x844: Saved panel (empty)', 'm390-10-saved-empty.png', {waitMs: 250});
+    await clickEl(cdp, 'button[aria-label="Đóng bảng"]', true);
+    await sleep(200);
+
+    currentPhase = '390-search-vi';
+    await clickEl(cdp, 'button[aria-label="Tìm kiếm giải phẫu"]', true);
+    await sleep(250);
+    await clickEl(cdp, '.search-panel input', true);
+    await cdp.send('Input.insertText', {text: 'xương vai'});
+    await sleep(450);
+    await checkState('390x844: Search VI ("xương vai")', 'm390-11-search-vi.png');
+    const pickedScap = await cdp.eval(`(() => { const el = document.querySelector('.anatomy-search-results [data-slot="combobox-item"]'); if (!el) return null; const r = el.getBoundingClientRect(); return {x: r.left + r.width/2, y: r.top + r.height/2, text: el.textContent.trim()}; })()`);
+    await touchTap(cdp, pickedScap.x, pickedScap.y);
+    await sleep(750);
+    await checkState('390x844: Detail Sheet Peek (single part)', 'm390-12-detail-peek-single.png', {checkClear3D: true});
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Lưu cấu trúc"]', true);
+    await sleep(200);
+
+    // Search EN "femur"
+    currentPhase = '390-search-en';
+    await searchAndSelect(cdp, 'femur', true);
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Lưu cấu trúc"]', true);
+    await sleep(200);
+
+    // Saved with >=2 entries -> open, remove 1, reopen 1
+    currentPhase = '390-saved-filled';
+    await clickEl(cdp, 'button[aria-label="Cấu trúc đã lưu"]', true);
+    await checkState('390x844: Saved panel (2 entries)', 'm390-13-saved-filled.png', {waitMs: 280});
+    await clickEl(cdp, '.saved-structure-row:last-of-type .saved-structure-remove', true);
+    await sleep(200);
+    await clickEl(cdp, '.saved-structure-row:first-of-type .saved-structure-open', true);
+    await sleep(750);
+
+    // Multi-part organ: Heart (FMA7088) Peek + Expanded Free + Pro lock card inside detail-scroll
+    currentPhase = '390-heart-free';
+    await openShareConcept(cdp, 'FMA7088');
+    await checkState('390x844: Detail Sheet Peek (Heart multi-part)', 'm390-14-detail-peek-heart.png', {checkClear3D: true});
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Mở rộng"]', true);
+    await sleep(350);
+    await checkState('390x844: Detail Sheet Expanded (Free)', 'm390-15-detail-expanded-free.png');
+    await clickEl(cdp, '.detail-primary-inspect', true);
+    await sleep(350);
+    const lockInsideScroll = await cdp.eval(`!!document.querySelector('.detail-scroll .pro-lock-card')`);
+    recordInteraction('390x844: Pro upsell card sits inside .detail-scroll', lockInsideScroll, {lockInsideScroll});
+    await checkState('390x844: Detail Sheet Expanded (Free + Pro notice)', 'm390-16-detail-expanded-upsell.png');
+    // Test Isolate button
+    await clickEl(cdp, '.detail-primary-isolate', true);
+    await sleep(350);
+    await checkState('390x844: Detail Sheet Expanded (Isolated)', 'm390-17-detail-isolated.png');
+    await clickEl(cdp, '.detail-primary-isolate', true); // back to surrounding
+    await sleep(250);
+    // Open a member part of Heart to test Hide & Undo Hide
+    await cdp.eval(`(() => { const s = document.querySelector('.detail-scroll'); const btn = s?.querySelector('.member-list button'); if (btn) btn.scrollIntoView({block:'center'}); })()`);
+    await sleep(150);
+    await clickEl(cdp, '.member-list button:first-of-type', true);
+    await sleep(350);
+    await clickEl(cdp, '.detail-actions button[aria-label="Ẩn mảnh này"]', true);
+    await sleep(350);
+    await checkState('390x844: After Hide part (Undo visible)', 'm390-18-detail-after-hide.png');
+    await clickEl(cdp, '.detail-actions button[aria-label="Hoàn tác ẩn"]', true);
+    await sleep(250);
+
+    // 1.7 Production Pro Preview persistence (?pro=1 -> reload bare / -> Options shows "Tắt Pro preview")
+    currentPhase = '390-pro-persistence';
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/`});
+    await waitForAtlasLoaded(cdp);
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(250);
+    const hasDisableBtn = await cdp.eval(`!!document.querySelector('.mobile-options-popover')?.textContent?.includes('Tắt Pro preview')`);
+    recordInteraction('390x844: ?pro=1 persists across reload & Options shows Tắt Pro preview', hasDisableBtn, {hasDisableBtn});
+    await checkState('390x844: Options popover (Pro preview active)', 'm390-19-options-pro.png');
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+
+    // Detail Sheet Expanded in Pro mode (Heart with member list)
+    await openShareConcept(cdp, 'FMA7088');
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Mở rộng"]', true);
+    await sleep(350);
+    await checkState('390x844: Detail Sheet Expanded (Pro mode)', 'm390-20-detail-expanded-pro.png');
+
+    // Pro Inspect 3 archetypes: FMA24474 (bone), FMA34677 (muscle), FMA7088 (multi-part organ)
+    const archetypes = [
+      {id: 'FMA24474', label: 'bone-femur'},
+      {id: 'FMA34677', label: 'muscle-deltoid'},
+      {id: 'FMA7088', label: 'organ-heart'},
+    ];
+    for (const arch of archetypes) {
+      currentPhase = `390-pro-inspect-${arch.label}`;
+      await openShareConcept(cdp, arch.id);
+      await clickEl(cdp, '.detail-peek-primary', true);
+      await sleep(1100);
+      await checkState(`390x844: Pro Inspect Peek (${arch.id} ${arch.label})`, `m390-pro-${arch.label}-peek.png`, {checkClear3D: true});
+      await clickEl(cdp, '.pro-mobile-head-actions button:first-child', true);
+      await sleep(350);
+      await checkState(`390x844: Pro Inspect Expanded (${arch.id} ${arch.label})`, `m390-pro-${arch.label}-expanded.png`);
+      // Toggle pins & related ghosts if present
+      await clickEl(cdp, '.pro-mobile-quick-bar button:first-child', true);
+      await sleep(200);
+      const hasGhostBtn = await cdp.eval(`!!document.querySelector('.pro-ghost-bones-btn')`);
+      if (hasGhostBtn) {
+        await clickEl(cdp, '.pro-ghost-bones-btn', true);
+        await sleep(250);
+      }
+      // Select a row if present
+      const hasRow = await cdp.eval(`!!document.querySelector('.pro-detail-row')`);
+      if (hasRow) {
+        await clickEl(cdp, '.pro-detail-row:first-of-type', true);
+        await sleep(250);
+      }
+      await clickEl(cdp, '.pro-mobile-exit-btn', true);
+      await sleep(350);
+    }
+
+    // Disable Pro preview via Options button & verify reverted to Free
+    await loadApp(cdp, `${PREVIEW_URL}/`, {language: 'vi', theme: 'studio-light', clearPro: false});
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+    await clickEl(cdp, '.mobile-options-popover .mobile-options-action.is-active', true);
+    await sleep(200);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/`});
+    await waitForAtlasLoaded(cdp);
+    const proAfterDisable = await cdp.eval(`localStorage.getItem('human-atlas.dev-pro-preview')`);
+    recordInteraction('390x844: Tắt Pro preview clears persistence', proAfterDisable === '0', {proAfterDisable});
+
+    // Verify ?pro=1 then ?pro=0 clears persistence
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {clearPro: true});
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=0`, {clearPro: false});
+    const proAfterZero = await cdp.eval(`localStorage.getItem('human-atlas.dev-pro-preview')`);
+    recordInteraction('390x844: ?pro=0 turns Pro preview OFF', proAfterZero === '0', {proAfterZero});
+
+    // =======================================================================
+    // 2. MOBILE LANDSCAPE 844x390 (touch: true)
+    // =======================================================================
+    await setViewport(cdp, 844, 390, true, true, 2);
+    currentPhase = '844-landscape';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light'});
+    await checkState('844x390: Default VI (studio-light)', 'm844-01-default.png');
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await checkState('844x390: Options popover', 'm844-02-options.png', {waitMs: 250});
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await checkState('844x390: Layers right drawer', 'm844-03-layers.png', {waitMs: 280});
+    await clickEl(cdp, 'button[aria-label="Đóng các hệ cơ quan"]', true);
+    await sleep(200);
+    await clickEl(cdp, 'button[aria-label="Tìm kiếm giải phẫu"]', true);
+    await sleep(250);
+    await checkState('844x390: Search right drawer', 'm844-04-search.png');
+    await clickEl(cdp, 'button[aria-label="Đóng tìm kiếm"]', true);
+    await sleep(200);
+    await openShareConcept(cdp, 'FMA24474');
+    await checkState('844x390: Detail Sheet drawer (Free)', 'm844-05-detail-free.png');
+    await clickEl(cdp, '.detail-primary-inspect', true);
+    await checkState('844x390: Detail Sheet drawer (Free + Pro notice)', 'm844-06-detail-upsell.png', {waitMs: 250});
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'cinematic-dark'});
+    await openShareConcept(cdp, 'FMA24474', {keepStorage: true});
+    await clickEl(cdp, '.detail-primary-inspect', true);
+    await sleep(1000);
+    await checkState('844x390: Pro Inspect dark (FMA24474)', 'm844-07-pro-dark.png');
+    await clickEl(cdp, '.pro-mobile-exit-btn', true);
+    await sleep(300);
+
+    // =======================================================================
+    // 3. COMPACT DESKTOP 1042x654
+    // =======================================================================
+    await setViewport(cdp, 1042, 654, false, false, 1);
+    currentPhase = '1042-desktop';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light'});
+    await checkState('1042x654: Default VI', 'd1042-01-default.png');
+    await clickEl(cdp, '.theme-picker-trigger', false);
+    await checkState('1042x654: Theme popover', 'd1042-02-theme-popover.png', {waitMs: 220});
+    await clickEl(cdp, '.theme-picker-trigger', false);
+    await sleep(180);
+    await openShareConcept(cdp, 'FMA24474');
+    await checkState('1042x654: Detail Sheet (Free)', 'd1042-03-detail-free.png');
+    await clickEl(cdp, '.detail-primary-inspect', false);
+    await checkState('1042x654: Detail Sheet (Free + Pro notice)', 'd1042-04-detail-upsell.png', {waitMs: 250});
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'cinematic-dark'});
+    await openShareConcept(cdp, 'FMA34677', {keepStorage: true});
+    await clickEl(cdp, '.detail-primary-inspect', false);
+    await sleep(1000);
+    await checkState('1042x654: Pro Inspect dark (FMA34677 muscle)', 'd1042-05-pro-muscle-dark.png');
+
+    // =======================================================================
+    // 4. STANDARD DESKTOP 1440x900 (+ LandmarkStudio ?studio=1 on dev server)
+    // =======================================================================
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    currentPhase = '1440-desktop';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light'});
+    await checkState('1440x900: Default VI', 'd1440-01-default.png');
+    await clickEl(cdp, 'button[aria-label="Giới thiệu atlas"]', false);
+    await checkState('1440x900: About sheet', 'd1440-02-about.png', {waitMs: 700});
+    await clickEl(cdp, '.about-sheet [data-slot="sheet-close"]', false);
+    await sleep(250);
+    await openShareConcept(cdp, 'FMA24474');
+    await checkState('1440x900: Detail Sheet', 'd1440-03-detail.png');
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light'});
+    await openShareConcept(cdp, 'FMA7088', {keepStorage: true});
+    await clickEl(cdp, '.detail-primary-inspect', false);
+    await sleep(1000);
+    await checkState('1440x900: Pro Inspect (FMA7088 heart)', 'd1440-04-pro-heart.png');
+
+    // LandmarkStudio (?studio=1) on short-lived dev server
+    currentPhase = '1440-landmark-studio';
+    console.log('Starting short-lived vite dev server for LandmarkStudio (?studio=1) on', DEV_URL);
+    devProc = spawn(
+      process.execPath,
+      [path.join(REPO_DIR, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1', '--port', String(DEV_PORT), '--strictPort'],
+      {cwd: REPO_DIR, stdio: ['ignore', 'pipe', 'pipe']}
+    );
+    await waitForHttp(DEV_URL, 25000);
+    await loadApp(cdp, `${DEV_URL}/?studio=1`, {language: 'vi', theme: 'studio-light', baseOrigin: DEV_URL});
+    await sleep(1300);
+    await checkState('1440x900: LandmarkStudio (?studio=1)', 'd1440-05-landmark-studio.png', {skipViLeakCheck: true});
+
+    // Final error tally
+    const totalErrors =
+      report.errors.consoleErrors.length +
+      report.errors.pageErrors.length +
+      report.errors.logErrors.length +
+      report.errors.httpErrors.length +
+      report.errors.networkFailures.length;
+    recordInteraction('All viewports: 0 console/page/log/4xx-5xx errors', totalErrors === 0, report.errors);
+
+  } finally {
+    if (cdp) cdp.close();
+    killTree(chromeProc);
+    killTree(devProc);
+    killTree(previewProc);
+  }
+
+  fs.writeFileSync(path.join(AUDIT_DIR, 'audit-report.json'), JSON.stringify(report, null, 2));
+  console.log(`\n=== AUDIT SUMMARY: ${report.passedStates}/${report.statesChecked} states PASS, ${report.failedStates} FAIL ===`);
+  console.log(`Screenshots saved in: ${AUDIT_DIR}`);
+  if (report.failedStates > 0) process.exitCode = 1;
+}
+
+main().catch(err => {
+  console.error('Audit fatal error:', err);
+  process.exit(1);
+});

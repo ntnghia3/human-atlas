@@ -939,9 +939,9 @@
 /* Responsive layouts: 1042x654 compact laptop, 390x844 mobile portrait, 844x390 landscape */
 @media (max-width: 1180px) and (min-width: 768px) {
   .pro-inspect-panel {
-    right: 80px;
+    right: 96px;
     top: 86px;
-    bottom: 72px;
+    bottom: 86px;
     width: 282px;
     padding: 14px;
   }

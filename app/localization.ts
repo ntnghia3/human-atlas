@@ -378,6 +378,10 @@ const englishMessages = {
   'sheet.collapse': 'Collapse',
   'sheet.dragHandle': 'Toggle sheet height',
   'saved.countAria': '{count} saved structures',
+  'proInspect.disablePreview': 'Disable Pro preview',
+  'controls.shareShort': 'Share',
+  'controls.clearShort': 'Clear',
+  'controls.undoShort': 'Undo',
 } as const;
 
 const vietnameseMessages = {
@@ -754,6 +758,10 @@ const vietnameseMessages = {
   'sheet.collapse': 'Thu gọn',
   'sheet.dragHandle': 'Chuyển đổi chiều cao bảng',
   'saved.countAria': '{count} cấu trúc đã lưu',
+  'proInspect.disablePreview': 'Tắt Pro preview',
+  'controls.shareShort': 'Chia sẻ',
+  'controls.clearShort': 'Bỏ chọn',
+  'controls.undoShort': 'Hoàn tác',
 } satisfies Record<keyof typeof englishMessages, string>;
 
 const messages = {en: englishMessages, vi: vietnameseMessages};

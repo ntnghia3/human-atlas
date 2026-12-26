@@ -10,6 +10,7 @@ import {Sheet, SheetContent, SheetTitle, SheetDescription} from '@/components/ui
 import {Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty} from '@/components/ui/combobox';
 import AnatomyScene, {MAX_CHUNK_ATTEMPTS, type ChunkFailure, type DetailInspectSceneBridge, type SceneError} from './scene';
 import {
+  clearProQueryParam,
   isDevEnvironment,
   isStudioUrlEnabled,
   readDevProPreview,
@@ -807,8 +808,9 @@ export default function Home() {
     const next = !devProPreview;
     setDevProPreview(next);
     writeDevProPreview(next);
-    if (!next && detailInspectActive) {
-      exitDetailInspect();
+    if (!next) {
+      clearProQueryParam();
+      if (detailInspectActive) exitDetailInspect();
     }
   };
 
@@ -833,7 +835,13 @@ export default function Home() {
   const handleEnterDetailInspect = () => {
     if (!chosen) return;
     if (!devProPreview) {
-      setProLockNotice(open => !open);
+      setProLockNotice(open => {
+        const next = !open;
+        if (next) {
+          requestAnimationFrame(() => detailScroll.current?.scrollTo({top: 0, behavior: 'smooth'}));
+        }
+        return next;
+      });
       setDetailDetent('expanded');
       return;
     }
@@ -1062,7 +1070,7 @@ export default function Home() {
         </header>
         <div className="header-controls">
           <div className="header-desktop-controls">
-            {isDevMode && (
+            {isDevMode ? (
               <Button
                 variant="ghost"
                 className={`dev-pro-toggle ${devProPreview ? 'is-pro' : ''}`}
@@ -1074,7 +1082,18 @@ export default function Home() {
                 <Sparkles size={13}/>
                 <span>{t(devProPreview ? 'proInspect.devModePro' : 'proInspect.devModeFree')}</span>
               </Button>
-            )}
+            ) : devProPreview ? (
+              <Button
+                variant="ghost"
+                className="dev-pro-toggle is-pro"
+                aria-label={t('proInspect.disablePreview')}
+                title={t('proInspect.disablePreview')}
+                onClick={toggleDevProPreview}
+              >
+                <Sparkles size={13}/>
+                <span>{t('proInspect.disablePreview')}</span>
+              </Button>
+            ) : null}
             <div className="language-switcher" role="group" aria-label={t('language.label')}>
               {LANGUAGES.map(code => <Button key={code} variant="ghost" className={language === code ? 'active' : ''} aria-pressed={language === code} aria-label={t(code === 'en' ? 'language.english' : 'language.vietnamese')} title={t(code === 'en' ? 'language.english' : 'language.vietnamese')} onClick={() => setLanguage(code)}>{code.toUpperCase()}</Button>)}
             </div>
@@ -1186,6 +1205,7 @@ export default function Home() {
                           />
                           <span className="theme-option-text">
                             <span className="theme-option-name">{t(item.labelKey)}</span>
+                            <span className="theme-option-desc">{t(item.descriptionKey)}</span>
                           </span>
                           {selectedTheme && <Check size={14} className="theme-option-check" aria-hidden="true"/>}
                         </button>
@@ -1222,7 +1242,7 @@ export default function Home() {
                       <Info size={16}/>
                       <span>{t('controls.sourceCredits')}</span>
                     </button>
-                    {isDevMode && (
+                    {isDevMode ? (
                       <button
                         type="button"
                         className={`mobile-options-action ${devProPreview ? 'is-active' : ''}`}
@@ -1232,7 +1252,19 @@ export default function Home() {
                         <Sparkles size={16}/>
                         <span>{t(devProPreview ? 'proInspect.devModePro' : 'proInspect.devModeFree')}</span>
                       </button>
-                    )}
+                    ) : devProPreview ? (
+                      <button
+                        type="button"
+                        className="mobile-options-action is-active"
+                        onClick={() => {
+                          toggleDevProPreview();
+                          setOptionsMenuOpen(false);
+                        }}
+                      >
+                        <Sparkles size={16}/>
+                        <span>{t('proInspect.disablePreview')}</span>
+                      </button>
+                    ) : null}
                   </div>
                 </div>
               )}
@@ -1480,6 +1512,30 @@ export default function Home() {
             </div>
           )}
           <div className="detail-scroll" key={`${chosen?.id}-${state.isolate}`} ref={detailScroll}>
+            {proLockNotice && !devProPreview && (
+              <div className="pro-lock-card" role="region" aria-label={t('proInspect.lockTitle')}>
+                <strong>{t('proInspect.lockTitle')}</strong>
+                <span>{t('proInspect.lockDescription')}</span>
+                <div className="pro-lock-card-actions">
+                  {isDevMode && (
+                    <Button
+                      variant="ghost"
+                      className="secondary-action"
+                      onClick={() => {
+                        setDevProPreview(true);
+                        writeDevProPreview(true);
+                        startOneTapDetailInspect();
+                      }}
+                    >
+                      {t('proInspect.lockEnableDev')}
+                    </Button>
+                  )}
+                  <Button variant="ghost" className="secondary-action" onClick={() => setProLockNotice(false)}>
+                    {t('proInspect.lockClose')}
+                  </Button>
+                </div>
+              </div>
+            )}
             {memberReturnContext && <Button variant="ghost" className="member-list-return" onClick={returnToMemberConcept}>{t('detail.returnToConcept', {concept: resolveConceptName(memberReturnContext.concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES)})}</Button>}
             <SheetDescription className="structure-description">{chosen && selected ? localizedExplanation(chosen.name, selected.system) : ''}</SheetDescription>
             {chosen && !STRUCTURE_DESCRIPTION_KEYS[chosen.name.toLowerCase()] && <span className="context-note">{t('detail.systemOverview')}</span>}
@@ -1519,22 +1575,76 @@ export default function Home() {
             </div>}
             <a className="source-link" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">{t('detail.viewSource')} <ArrowUpRight size={14}/></a>
           </div>
-          <div className="detail-actions">{state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && <Button variant="ghost" className="secondary-action" onClick={hideSelectedPart}>{t('detail.hidePart')}</Button>}{state.manuallyHidden.length > 0 && <Button variant="ghost" className="secondary-action" onClick={undoLastHide}><Undo2 size={16}/>{t('controls.undoHide')}</Button>}{chosen && (() => {
-            const idxEntry = inspectIndex?.concepts[chosen.id];
-            const tierKey = idxEntry?.coverageTier
-              ? (`proInspect.tier.${idxEntry.coverageTier}` as MessageKey)
-              : idxEntry?.tierBAutoEnabled
-                ? 'proInspect.tier.subpart_interactive'
-                : null;
-            return (
-              <Button className="primary-action" onClick={handleEnterDetailInspect}>
-                {devProPreview ? <Sparkles size={17}/> : <Lock size={16}/>}
-                {t('proInspect.trigger')}
-                <span className="pro-badge-pill">{tierKey ? t(tierKey) : t('proInspect.proBadge')}</span>
-                <ChevronRight size={16}/>
+          <div className="detail-actions">
+            <div className="detail-actions-primary-row">
+              {chosen && (() => {
+                const idxEntry = inspectIndex?.concepts[chosen.id];
+                const tierKey = idxEntry?.coverageTier
+                  ? (`proInspect.tier.${idxEntry.coverageTier}` as MessageKey)
+                  : idxEntry?.tierBAutoEnabled
+                    ? 'proInspect.tier.subpart_interactive'
+                    : null;
+                return (
+                  <Button className="primary-action detail-primary-inspect" onClick={handleEnterDetailInspect}>
+                    {devProPreview ? <Sparkles size={16}/> : <Lock size={15}/>}
+                    <span className="detail-action-label-full">{t('proInspect.trigger')}</span>
+                    <span className="pro-badge-pill">{tierKey ? t(tierKey) : t('proInspect.proBadge')}</span>
+                    <ChevronRight size={15} className="detail-action-chevron"/>
+                  </Button>
+                );
+              })()}
+              <Button
+                className={`primary-action detail-primary-isolate ${state.isolate ? 'active' : ''}`}
+                aria-label={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
+                title={t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}
+                onClick={() => {setProLockNotice(false); setState(current => ({...current, isolate: !current.isolate, explode: 0}));}}
+              >
+                <Focus size={16}/>
+                <span className="detail-action-label-full">{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}</span>
+                <span className="detail-action-label-short">{t(state.isolate ? 'controls.surroundingShort' : 'controls.isolateShort')}</span>
+                <ChevronRight size={15} className="detail-action-chevron"/>
               </Button>
-            );
-          })()}{proLockNotice && !devProPreview && <div className="pro-lock-card" role="region" aria-label={t('proInspect.lockTitle')}><strong>{t('proInspect.lockTitle')}</strong><span>{t('proInspect.lockDescription')}</span><div className="pro-lock-card-actions">{isDevMode && <Button variant="ghost" className="secondary-action" onClick={() => {setDevProPreview(true); writeDevProPreview(true); startOneTapDetailInspect();}}>{t('proInspect.lockEnableDev')}</Button>}<Button variant="ghost" className="secondary-action" onClick={() => setProLockNotice(false)}>{t('proInspect.lockClose')}</Button></div></div>}<Button className={`primary-action ${state.isolate ? 'active' : ''}`} onClick={() => {setProLockNotice(false); setState(current => ({...current, isolate: !current.isolate, explode: 0}));}}><Focus size={18}/>{t(state.isolate ? 'detail.showSurrounding' : 'detail.isolate')}<ChevronRight size={16}/></Button><div className="saved-share-actions"><Button variant="ghost" className="secondary-action" onClick={toggleSavedTarget} aria-pressed={savedTargetIsSaved} title={t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}><Bookmark size={15}/><span>{t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}</span></Button><Button variant="ghost" className="secondary-action" onClick={copyShareLink} title={t('share.copy')}><Copy size={15}/><span>{t('share.copy')}</span></Button></div><div className="detail-actions-footer-row"><Button variant="ghost" className="secondary-action detail-clear-btn" onClick={() => {clearMemberBrowsing(); preInspectSnapshotRef.current = null; exitDetailInspect(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>{t('detail.clearSelection')}</Button><Button variant="ghost" className="secondary-action mobile-only detail-collapse-btn" onClick={() => setDetailDetent('peek')} aria-label={t('sheet.collapse')} title={t('sheet.collapse')}><ChevronDown size={15}/><span>{t('sheet.collapse')}</span></Button></div></div>
+            </div>
+            <div className="detail-actions-utility-row">
+              {state.individualSelection === selected?.id && !state.isolate && !state.manuallyHidden.includes(selected.id) && (
+                <Button variant="ghost" className="secondary-action detail-utility-btn" aria-label={t('detail.hidePart')} title={t('detail.hidePart')} onClick={hideSelectedPart}>
+                  <EyeOff size={15}/>
+                  <span className="detail-action-label-full">{t('detail.hidePart')}</span>
+                  <span className="detail-action-label-short">{t('controls.hideShort')}</span>
+                </Button>
+              )}
+              {state.manuallyHidden.length > 0 && (
+                <Button variant="ghost" className="secondary-action detail-utility-btn" aria-label={t('controls.undoHide')} title={t('controls.undoHide')} onClick={undoLastHide}>
+                  <Undo2 size={15}/>
+                  <span className="detail-action-label-full">{t('controls.undoHide')}</span>
+                  <span className="detail-action-label-short">{t('controls.undoShort')}</span>
+                </Button>
+              )}
+              <div className="saved-share-actions">
+                <Button variant="ghost" className={`secondary-action detail-utility-btn ${savedTargetIsSaved ? 'active' : ''}`} onClick={toggleSavedTarget} aria-pressed={savedTargetIsSaved} aria-label={t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')} title={t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}>
+                  <Bookmark size={15}/>
+                  <span className="detail-action-label-full">{t(savedTargetIsSaved ? 'saved.remove' : 'saved.save')}</span>
+                  <span className="detail-action-label-short">{t(savedTargetIsSaved ? 'controls.savedShort' : 'controls.saveShort')}</span>
+                </Button>
+                <Button variant="ghost" className="secondary-action detail-utility-btn" onClick={copyShareLink} aria-label={t('share.copy')} title={t('share.copy')}>
+                  <Copy size={15}/>
+                  <span className="detail-action-label-full">{t('share.copy')}</span>
+                  <span className="detail-action-label-short">{t('controls.shareShort')}</span>
+                </Button>
+              </div>
+              <div className="detail-actions-footer-row">
+                <Button variant="ghost" className="secondary-action detail-clear-btn detail-utility-btn" aria-label={t('detail.clearSelection')} title={t('detail.clearSelection')} onClick={() => {clearMemberBrowsing(); preInspectSnapshotRef.current = null; exitDetailInspect(); setState(current => ({...current, selected: [], individualSelection: null, isolate: false})); setDetails(false);}}>
+                  <X size={15} className="detail-clear-icon"/>
+                  <span className="detail-action-label-full">{t('detail.clearSelection')}</span>
+                  <span className="detail-action-label-short">{t('controls.clearShort')}</span>
+                </Button>
+                <Button variant="ghost" className="secondary-action mobile-only detail-collapse-btn detail-utility-btn" onClick={() => setDetailDetent('peek')} aria-label={t('sheet.collapse')} title={t('sheet.collapse')}>
+                  <ChevronDown size={15}/>
+                  <span>{t('sheet.collapse')}</span>
+                </Button>
+              </div>
+            </div>
+          </div>
         </SheetContent>
       </Sheet>
       <Sheet open={about} onOpenChange={setAbout}>

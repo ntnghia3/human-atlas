@@ -15,6 +15,7 @@
     "build:vercel": "npm run build",
     "check": "tsc --noEmit",
     "test:localization": "node scripts/validate-localization.mjs",
+    "test:ui-e2e": "node scripts/audit-ui-e2e.mjs",
     "test:atlas-anatomy": "node scripts/test-atlas-anatomy.mjs",
     "test:pro-inspect": "node scripts/test-pro-inspect.mjs",
     "pro-inspect:populate": "node scripts/populate-pro-inspect-from-hmu2025.mjs",

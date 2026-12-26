@@ -377,7 +377,7 @@ assert.match(pageSource,/action-badge/,'saved button must render count badge whe
 assert.match(pageSource,/const mobileOverlayOpen = panel !== null \|\| detailSheetOpen \|\| detailInspectActive \|\| studioMode \|\| about;/,'page must compute mutually exclusive mobileOverlayOpen state');
 assert.match(pageSource,/has-mobile-overlay/,'studio root must apply has-mobile-overlay class when overlay is open');
 assert.match(pageSource,/is-mobile-hidden/,'bottom dock must receive is-mobile-hidden class when overlay is open');
-assert.match(globalsCssSource,/\.studio\.has-mobile-overlay \.bottom-dock,\s*\.bottom-dock\.is-mobile-hidden,\s*body:has\(\.detail-sheet\) \.bottom-dock\s*\{\s*display:\s*none !important;/,'bottom dock must hide cleanly when any mobile sheet/overlay opens');
+assert.match(globalsCssSource,/\.studio\.has-mobile-overlay \.bottom-dock,\s*\.bottom-dock\.is-mobile-hidden,\s*body:has\(\.detail-sheet\) \.bottom-dock,\s*body:has\(\.mobile-options-popover\) \.bottom-dock\s*\{\s*display:\s*none !important;/,'bottom dock must hide cleanly when any mobile sheet/overlay opens');
 assert.match(pageSource,/mobile-dock-bar/,'mobile bottom dock must render compact 1-row 4-button pill bar');
 assert.match(pageSource,/dock-popover/,'mobile bottom dock must render floating Explode/View popovers');
 assert.match(pageSource,/useState<'peek' \| 'expanded'>\('peek'\)/,'Detail Sheet must default to peek detent');
@@ -385,7 +385,7 @@ assert.match(pageSource,/data-detent=\{detailDetent\}/,'Detail Sheet must expose
 assert.match(pageSource,/sheet-drag-handle/,'Detail Sheet must render accessible drag handle');
 assert.match(pageSource,/detail-peek-bar/,'Detail Sheet must render compact peek action bar');
 assert.match(globalsCssSource,/\.detail-sheet\[data-detent="peek"\][\s\S]*?max-height:\s*185px !important;/,'Detail Sheet peek detent must stay compact <= 185px');
-assert.match(globalsCssSource,/\.detail-sheet\[data-detent="expanded"\][\s\S]*?max-height:\s*68dvh !important;/,'Detail Sheet expanded detent must cap at 68dvh');
+assert.match(globalsCssSource,/\.detail-sheet\[data-detent="expanded"\][\s\S]*?max-height:\s*76dvh !important;/,'Detail Sheet expanded detent must cap at 76dvh');
 assert.match(globalsCssSource,/\.detail-sheet\[data-detent="expanded"\] \.detail-scroll\s*\{[\s\S]*?overflow-y:\s*auto;\s*overscroll-behavior:\s*contain;/,'Detail Sheet expanded body must scroll independently');
 assert.match(globalsCssSource,/max-height:\s*calc\(100dvh - 150px\) !important;/,'Desktop Detail Sheet must constrain max-height to avoid overlap');
 assert.match(globalsCssSource,/width:\s*300px !important;/,'Mobile landscape Detail Sheet must use 300px right side drawer');

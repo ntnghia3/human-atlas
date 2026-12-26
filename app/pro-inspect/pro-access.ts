@@ -21,11 +21,30 @@ export function readDevProPreview(): boolean {
   if (typeof window === 'undefined') return false;
   try {
     const param = new URLSearchParams(window.location.search).get('pro');
-    if (param === '1' || param === 'true') return true;
-    if (param === '0' || param === 'false') return false;
+    if (param === '1' || param === 'true') {
+      writeDevProPreview(true);
+      return true;
+    }
+    if (param === '0' || param === 'false') {
+      writeDevProPreview(false);
+      return false;
+    }
     return window.localStorage.getItem(DEV_PRO_STORAGE_KEY) === '1';
   } catch {
     return false;
+  }
+}
+
+export function clearProQueryParam(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('pro')) return;
+    url.searchParams.delete('pro');
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState(null, '', next);
+  } catch {
+    // Ignore history API errors in restricted environments.
   }
 }
 
