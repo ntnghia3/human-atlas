@@ -6,7 +6,7 @@ export type OspeSourceType = 'region' | 'system' | 'deck' | 'saved' | 'mistakes'
 export type OspeMode = 'mcq' | 'recall' | 'theory';
 export type OspeQuestionCount = 5 | 10 | 20;
 export type OspeTimerSeconds = 0 | 30 | 60;
-export type OspePhase = 'idle' | 'setup' | 'loading' | 'active' | 'summary';
+export type OspePhase = 'idle' | 'setup' | 'challenge' | 'loading' | 'active' | 'summary';
 export type OspeViewMode = 'xray' | 'isolate';
 export type OspeAnswerStatus = 'correct' | 'wrong' | 'timeout';
 

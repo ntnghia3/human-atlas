@@ -323,7 +323,7 @@ async function loadApp(cdp, url, {language = 'vi', theme = 'studio-light', clear
     localStorage.setItem('human-atlas.language', ${JSON.stringify(language)});
     localStorage.setItem('human-atlas.theme', ${JSON.stringify(theme)});
     ${clearSaved ? "localStorage.removeItem('human-atlas.saved-structures');" : ''}
-    ${clearPro ? "localStorage.removeItem('human-atlas.dev-pro-preview');" : ''}
+    ${clearPro ? "localStorage.removeItem('human-atlas.dev-pro-preview'); localStorage.removeItem('human-atlas.pro-license');" : ''}
   })()`);
   await cdp.send('Page.navigate', {url});
   await waitForAtlasLoaded(cdp);
@@ -453,6 +453,7 @@ async function runInvariants(cdp, stateName, opts = {}) {
       '.search-panel', '.saved-panel', '.pro-inspect-panel',
       '.pro-inspect-toolbar', '.landmark-studio-panel', '.pro-orientation-popover',
       '.ospe-setup-card', '.ospe-hud-bar', '.ospe-stage-card', '.ospe-summary-card',
+      '.ospe-challenge-card', '.pro-activation-modal', '.offline-banner',
     ];
     const openContainers = [];
     for (const sel of containerSels) {
@@ -473,6 +474,7 @@ async function runInvariants(cdp, stateName, opts = {}) {
       '.search-panel', '.saved-panel', '.anatomy-search-results',
       '.pro-inspect-panel', '.pro-inspect-toolbar', '.peel-pill',
       '.ospe-setup-card', '.ospe-hud-bar', '.ospe-stage-card', '.ospe-summary-card',
+      '.ospe-challenge-card', '.pro-activation-modal',
     ];
     for (const csel of checkBtnContainers) {
       for (const container of document.querySelectorAll(csel)) {
@@ -2090,10 +2092,17 @@ async function main() {
     if (confirmShown) await clickEl(cdp, '.ospe-confirm-leave', true);
     await sleep(260);
 
-    // 6.4 Theory (structuredFacts) on 1440x900 (VI) + Keyboard 1/Enter + Summary + EN dark 1042x654
+    // 6.4 Theory (structuredFacts) on 1440x900 (VI) — verify Free lock card first, then full Pro flow via ?pro=1
     await setViewport(cdp, 1440, 900, false, false, 1);
     currentPhase = 'g3b-theory-1440';
     await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.ospe-trigger-btn', false);
+    await sleep(350);
+    await clickEl(cdp, '.ospe-mode-card:nth-of-type(3)', false); // Theory
+    await sleep(160);
+    const theoryLockedOk = await cdp.eval(`!!document.querySelector('.ospe-pro-lock-card .ospe-pro-lock-btn')`);
+    recordInteraction('G4B OSPE Free Gate 1440x900: Theory shows Pro lock card with Enter key button', theoryLockedOk, {theoryLockedOk});
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
     await clickEl(cdp, '.ospe-trigger-btn', false);
     await sleep(450);
     await clickEl(cdp, '.ospe-mode-card:nth-of-type(3)', false); // Theory
@@ -2179,7 +2188,7 @@ async function main() {
     recordInteraction('G3B OSPE 844x390: drawer<=325px leaving >=60% 3D width', landMetrics.cardW <= 325 && landMetrics.left3DPct >= 60, landMetrics);
     await checkState('844x390: G3B OSPE Active MCQ (landscape)', 'ospe-active-844-landscape.png');
 
-    // 6.6 Saved -> Quiz this list Entry (390x844) & Clean Exit Restoration
+    // 6.6 Saved -> Quiz this list Entry (390x844) — verify Free lock card, then run full Pro flow via ?pro=1
     await setViewport(cdp, 390, 844, true, true, 2);
     currentPhase = 'g3b-saved-entry-390';
     await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
@@ -2190,6 +2199,16 @@ async function main() {
     await sleep(300);
     const hasSavedOspeBtn = await cdp.eval(`!!document.querySelector('.saved-ospe-btn')`);
     await checkState('390x844: G3B Saved panel with OSPE launch button', 'ospe-saved-entry-390.png');
+    await clickEl(cdp, '.saved-ospe-btn', true);
+    await sleep(280);
+    const savedLockedOk = await cdp.eval(`!!document.querySelector('.ospe-pro-lock-card .ospe-pro-lock-btn')`);
+    recordInteraction('G4B OSPE Free Gate 390x844: Saved quiz shows Pro lock card', savedLockedOk, {savedLockedOk});
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.eval(`localStorage.setItem('human-atlas.saved-structures', JSON.stringify({version: 1, entries: [{conceptId: 'FMA7088'}, {conceptId: 'FMA7148'}]}));`);
+    await cdp.send('Page.navigate', {url: PREVIEW_URL});
+    await waitForAtlasLoaded(cdp);
+    await clickEl(cdp, '.saved-trigger-btn', true);
+    await sleep(280);
     await clickEl(cdp, '.saved-ospe-btn', true);
     await sleep(280);
     await clickEl(cdp, '.ospe-start-btn', true);
@@ -2500,6 +2519,181 @@ async function main() {
     await clickEl(cdp, '.layers-mode-tabs .layers-mode-tab:nth-of-type(2)', false);
     await sleep(220);
     await checkState('1042x654: G4A High-Yield Decks in Layers panel', null);
+
+    // =======================================================================
+    // 8. BATCH 4B DEEP E2E: PWA & SW, Seeded OSPE Challenge, Pro Gate Modal
+    // =======================================================================
+
+    // 8.1 PWA Manifest, Icons, Service Worker & Offline Banner (390x844)
+    currentPhase = 'g4b-pwa-390';
+    await setViewport(cdp, 390, 844, true, true, 2);
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    const manifestRes = await fetch(`${PREVIEW_URL}/manifest.webmanifest`);
+    const manifestJson = manifestRes.ok ? await manifestRes.json() : null;
+    const swRes = await fetch(`${PREVIEW_URL}/sw.js`);
+    const icon192Res = await fetch(`${PREVIEW_URL}/icon-192.png`);
+    const icon512Res = await fetch(`${PREVIEW_URL}/icon-512.png`);
+    recordInteraction(
+      'G4B PWA: manifest.webmanifest, sw.js & 192/512 PNG icons return 200 OK',
+      manifestRes.status === 200 && manifestJson?.display === 'standalone' && swRes.status === 200 && icon192Res.status === 200 && icon512Res.status === 200,
+      {manifestStatus: manifestRes.status, display: manifestJson?.display, swStatus: swRes.status, i192: icon192Res.status, i512: icon512Res.status},
+    );
+
+    const swState = await cdp.eval(`(async () => {
+      if (!('serviceWorker' in navigator)) return {supported: false};
+      try {
+        const reg = await Promise.race([
+          navigator.serviceWorker.ready,
+          new Promise(res => setTimeout(() => res(null), 6000)),
+        ]);
+        return {supported: true, registered: Boolean(reg), active: Boolean(reg?.active), scope: reg?.scope || ''};
+      } catch (e) {
+        return {supported: true, error: String(e)};
+      }
+    })()`);
+    recordInteraction('G4B PWA: Service Worker registers & activates cleanly', Boolean(swState?.registered && swState?.active), swState);
+
+    // Settings popover shows PWA Offline status cleanly on 390x844
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(280);
+    const pwaStatusText = await cdp.eval(`document.querySelector('.pwa-status-box')?.textContent?.trim() || ''`);
+    recordInteraction('G4B PWA 390x844: Settings popover shows Offline status & chunk count', pwaStatusText.length > 5 && /offline|gói 3D/i.test(pwaStatusText), {pwaStatusText});
+    await checkState('390x844: G4B Settings popover with PWA offline status', 'g4b-settings-pwa-390.png');
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(200);
+
+    // Simulate offline/online event toggle for banner
+    await cdp.eval(`window.dispatchEvent(new Event('offline'));`);
+    await sleep(220);
+    const offlineBannerCheck = await cdp.eval(`(() => {
+      const b = document.querySelector('.offline-banner');
+      if (!b) return {visible: false};
+      const r = b.getBoundingClientRect();
+      return {visible: r.height > 10 && r.width > 80, text: b.textContent.trim(), top: +r.top.toFixed(1), bottom: +r.bottom.toFixed(1)};
+    })()`);
+    // Note: navigator.onLine stays true unless overridden, so verify event wiring safely via CDP offline emulation
+    await cdp.send('Network.emulateNetworkConditions', {offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0});
+    await cdp.eval(`window.dispatchEvent(new Event('offline'));`);
+    await sleep(220);
+    const offlineBannerActive = await cdp.eval(`!!document.querySelector('.offline-banner')`);
+    await cdp.send('Network.emulateNetworkConditions', {offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1});
+    await cdp.eval(`window.dispatchEvent(new Event('online'));`);
+    await sleep(220);
+    const offlineBannerHidden = await cdp.eval(`!document.querySelector('.offline-banner')`);
+    recordInteraction('G4B PWA 390x844: Offline banner shows offline & auto-hides online', offlineBannerActive && offlineBannerHidden, {offlineBannerActive, offlineBannerHidden, offlineBannerCheck});
+
+    // 8.2 Seeded OSPE Challenge (#ospe=1&...): identical Q1 & 4 options across reload/device
+    currentPhase = 'g4b-ospe-challenge';
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.ospe-trigger-btn', false);
+    await waitOspeStart();
+    await clickEl(cdp, '.ospe-chip-grid .ospe-chip:nth-of-type(2)', false); // Đầu & Cổ
+    await sleep(120);
+    await clickEl(cdp, '.ospe-start-btn', false); // Free default: 5 Qs MCQ
+    await sleep(800);
+    await waitForRafs(cdp, 3);
+    const firstRunQ1 = await cdp.eval(`[...document.querySelectorAll('.ospe-option-btn .ospe-option-label')].map(el => el.textContent.trim())`);
+    for (let qi = 0; qi < 5; qi++) {
+      await clickEl(cdp, '.ospe-option-btn:nth-of-type(1)', false);
+      await sleep(180);
+      await clickEl(cdp, '.ospe-next-btn', false);
+      await sleep(260);
+    }
+    const shareUrl = await cdp.eval(`document.querySelector('.ospe-summary-btn--share')?.getAttribute('data-challenge-url') || ''`);
+    await cdp.send('Browser.grantPermissions', {permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite'], origin: PREVIEW_URL}).catch(() => {});
+    await clickEl(cdp, '.ospe-summary-btn--share', false);
+    await sleep(260);
+    const shareBtnText = await cdp.eval(`document.querySelector('.ospe-summary-btn--share')?.textContent?.trim() || ''`);
+    await checkState('1440x900: G4B OSPE Summary with Share Challenge button', 'g4b-ospe-challenge-summary-share-1440.png');
+    recordInteraction(
+      'G4B Seeded OSPE 1440x900: Summary exposes valid #ospe=1&... share URL',
+      shareUrl.includes('#ospe=1&') && shareUrl.includes('seed=') && !shareUrl.includes('pro='),
+      {shareUrl, shareBtnText, firstRunQ1},
+    );
+
+    // Open challenge link on mobile 390x844
+    await setViewport(cdp, 390, 844, true, true, 2);
+    await loadApp(cdp, shareUrl, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await sleep(450);
+    const landingInfo = await cdp.eval(`(() => ({
+      open: !!document.querySelector('.ospe-challenge-card'),
+      title: document.querySelector('.ospe-challenge-card h2')?.textContent?.trim() || '',
+      target: document.querySelector('.ospe-challenge-target-card')?.textContent?.trim() || '',
+    }))()`);
+    await checkState('390x844: G4B OSPE Challenge landing card', 'g4b-ospe-challenge-landing-390.png');
+    await clickEl(cdp, '.ospe-challenge-start-btn', true);
+    await sleep(750);
+    await waitForRafs(cdp, 3);
+    const secondRunQ1 = await cdp.eval(`[...document.querySelectorAll('.ospe-option-btn .ospe-option-label')].map(el => el.textContent.trim())`);
+    const identicalQ1 = firstRunQ1.length === 4 && secondRunQ1.length === 4 && firstRunQ1.join('|') === secondRunQ1.join('|');
+    recordInteraction(
+      'G4B Seeded OSPE Challenge 390x844: Landing & 100% identical Q1 + 4 options',
+      landingInfo.open && landingInfo.target.includes('/5') && identicalQ1,
+      {landingInfo, firstRunQ1, secondRunQ1},
+    );
+
+    // 8.3 Free/Pro Gate & ProActivationModal (390x844 light/dark + 1440x900)
+    currentPhase = 'g4b-pro-modal';
+    await setViewport(cdp, 390, 844, true, true, 2);
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(220);
+    await clickEl(cdp, '.pro-settings-action', true);
+    await sleep(280);
+    await checkState('390x844: G4B ProActivationModal (studio-light, Free)', 'g4b-pro-modal-390-light.png');
+
+    // Submit invalid key -> clear error, no break
+    await clickEl(cdp, '#pro-license-key-input', true);
+    await cdp.send('Input.insertText', {text: 'HA-PRO-TEST-ZZZZ'});
+    await sleep(100);
+    await clickEl(cdp, '.pro-activation-submit', true);
+    await sleep(220);
+    const invalidErr = await cdp.eval(`document.querySelector('.pro-activation-error')?.textContent?.trim() || ''`);
+    recordInteraction('G4B Pro Modal 390x844: invalid key displays error cleanly', invalidErr.length > 5, {invalidErr});
+
+    // Clear input and enter valid beta key
+    await cdp.eval(`(() => {
+      const inp = document.querySelector('#pro-license-key-input');
+      if (inp) {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+        setter.call(inp, '');
+        inp.dispatchEvent(new Event('input', {bubbles: true}));
+      }
+    })()`);
+    await cdp.send('Input.insertText', {text: 'HA-PRO-BETA-YHRW'});
+    await sleep(100);
+    await clickEl(cdp, '.pro-activation-submit', true);
+    await sleep(260);
+    const proUnlocked = await cdp.eval(`!!document.querySelector('.pro-active-status')`);
+    recordInteraction('G4B Pro Modal 390x844: valid Beta Key unlocks Pro immediately', proUnlocked, {proUnlocked});
+
+    // Reload and verify license persists + inspect Dark theme modal
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: false});
+    await clickEl(cdp, '.mobile-options-trigger', true);
+    await sleep(220);
+    await clickEl(cdp, '.pro-settings-action', true);
+    await sleep(280);
+    const persistedPro = await cdp.eval(`!!document.querySelector('.pro-active-status .pro-active-key')`);
+    await checkState('390x844: G4B ProActivationModal (cinematic-dark, Active)', 'g4b-pro-modal-390-dark.png');
+
+    // Deactivate cleanly back to Free
+    await clickEl(cdp, '.pro-deactivate-btn', true);
+    await sleep(240);
+    const licAfterDeact = await cdp.eval(`localStorage.getItem('human-atlas.pro-license')`);
+    recordInteraction('G4B Pro Modal 390x844: persists across reload & Deactivate clears cleanly', persistedPro && licAfterDeact === null, {persistedPro, licAfterDeact});
+
+    // Desktop 1440x900 Settings -> ProActivationModal check
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.mobile-options-trigger', false);
+    await sleep(220);
+    await checkState('1440x900: G4B Desktop Settings popover', 'g4b-settings-desktop-1440.png');
+    await clickEl(cdp, '.pro-settings-action', false);
+    await sleep(260);
+    await checkState('1440x900: G4B ProActivationModal (Free)', null);
+    await clickEl(cdp, '.pro-activation-close', false);
+    await sleep(180);
 
     // Final error tally
     const totalErrors =

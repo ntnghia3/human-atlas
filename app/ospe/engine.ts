@@ -43,9 +43,32 @@ export const DEFAULT_OSPE_CONFIG: OspeConfig = {
   systemId: 'skeletal',
   deckId: 'heart-coronaries',
   mode: 'mcq',
-  questionCount: 10,
+  questionCount: 5,
   timerSeconds: 0,
 };
+
+export function createMulberry32(seed: number): () => number {
+  let state = (Math.floor(seed) >>> 0) || 1;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function generateRandomOspeSeed(): number {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      return 100000 + (buf[0] % 99900000);
+    }
+  } catch {
+    // Fall back to Math.random when crypto is unavailable.
+  }
+  return 100000 + Math.floor(Math.random() * 99900000);
+}
 
 export function resolveOspeOptionLabel(option: OspeOption, language: Language): string {
   return (language === 'vi' ? option.labelVi : option.labelEn) || option.label;
@@ -522,7 +545,7 @@ export function selectSpatialDistractors(
     const sameSystem = pool
       .filter(item => item.system === target.system)
       .map(item => ({item, dist: centroidDistance(target, item)}))
-      .sort((a, b) => a.dist - b.dist);
+      .sort((a, b) => a.dist - b.dist || a.item.key.localeCompare(b.item.key));
     for (const {item} of sameSystem) {
       if (tryAdd(item) && chosen.length >= count) break;
     }
@@ -533,7 +556,7 @@ export function selectSpatialDistractors(
     const sameRegion = pool
       .filter(item => item.region === target.region)
       .map(item => ({item, dist: centroidDistance(target, item)}))
-      .sort((a, b) => a.dist - b.dist);
+      .sort((a, b) => a.dist - b.dist || a.item.key.localeCompare(b.item.key));
     for (const {item} of sameRegion) {
       if (tryAdd(item) && chosen.length >= count) break;
     }
@@ -543,7 +566,7 @@ export function selectSpatialDistractors(
   if (chosen.length < count) {
     const rest = pool
       .map(item => ({item, dist: centroidDistance(target, item)}))
-      .sort((a, b) => a.dist - b.dist);
+      .sort((a, b) => a.dist - b.dist || a.item.key.localeCompare(b.item.key));
     for (const {item} of rest) {
       if (tryAdd(item) && chosen.length >= count) break;
     }
@@ -676,9 +699,10 @@ export function generateSpotterQuestions(params: {
   mistakes: readonly OspeMistakeEntry[];
   inspectIndex?: ProInspectIndex | null;
   customTargets?: readonly OspeTargetRef[] | null;
+  seed?: number;
   rng?: () => number;
 }): OspeQuestion[] {
-  const rng = params.rng ?? Math.random;
+  const rng = params.rng ?? createMulberry32(params.seed ?? generateRandomOspeSeed());
   const pool = getSourceCandidatePool(
     params.config,
     params.catalog,
@@ -764,9 +788,10 @@ export async function generateTheoryQuestions(params: {
   mistakes: readonly OspeMistakeEntry[];
   inspectIndex: ProInspectIndex;
   fetchConcept?: (conceptId: string) => Promise<ProInspectConceptData | null>;
+  seed?: number;
   rng?: () => number;
 }): Promise<OspeQuestion[]> {
-  const rng = params.rng ?? Math.random;
+  const rng = params.rng ?? createMulberry32(params.seed ?? generateRandomOspeSeed());
   const fetchConcept = params.fetchConcept ?? (async (conceptId: string) => {
     try {
       const res = await fetch(`/pro-inspect/${encodeURIComponent(conceptId)}.json`);
@@ -795,9 +820,9 @@ export async function generateTheoryQuestions(params: {
   // Build distractor donor pool from the same systems (plus general fallback)
   const targetIds = new Set(targetSample.map(i => i.conceptId));
   const donorCandidates = shuffleInPlace(
-    Object.values(params.inspectIndex.concepts).filter(
-      c => c.hasStructuredFacts && !targetIds.has(c.conceptId),
-    ),
+    Object.values(params.inspectIndex.concepts)
+      .filter(c => c.hasStructuredFacts && !targetIds.has(c.conceptId))
+      .sort((a, b) => a.conceptId.localeCompare(b.conceptId)),
     rng,
   );
   const sameSysDonors = donorCandidates.filter(c => targetSystems.has(c.system)).slice(0, 28);
@@ -934,4 +959,33 @@ export async function generateTheoryQuestions(params: {
   }
 
   return questions;
+}
+
+export async function generateOspeQuestions(params: {
+  config: OspeConfig;
+  catalog: readonly OspeCatalogItem[];
+  atlas: Atlas;
+  regionIndex: AtlasRegionIndex;
+  language: Language;
+  savedStructures: readonly SavedAnatomyEntry[];
+  mistakes: readonly OspeMistakeEntry[];
+  inspectIndex?: ProInspectIndex | null;
+  customTargets?: readonly OspeTargetRef[] | null;
+  fetchConcept?: (conceptId: string) => Promise<ProInspectConceptData | null>;
+  seed?: number;
+}): Promise<{seed: number; questions: OspeQuestion[]}> {
+  const seed = params.seed ?? generateRandomOspeSeed();
+  if (params.config.mode === 'theory' && !params.customTargets && params.inspectIndex) {
+    const questions = await generateTheoryQuestions({
+      ...params,
+      inspectIndex: params.inspectIndex,
+      seed,
+    });
+    return {seed, questions};
+  }
+  const questions = generateSpotterQuestions({
+    ...params,
+    seed,
+  });
+  return {seed, questions};
 }

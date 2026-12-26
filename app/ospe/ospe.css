@@ -1537,3 +1537,192 @@
     padding: 0;
   }
 }
+
+/* =========================================================================
+   Batch 4B: Seeded OSPE Challenge Landing, Share Button & Free/Pro Lock Card
+   ========================================================================= */
+.ospe-inline-lock {
+  display: inline-block;
+  margin-left: 5px;
+  vertical-align: -1px;
+  opacity: 0.72;
+}
+
+.ospe-setup-card .ospe-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ospe-pro-lock-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+.ospe-pro-lock-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+
+.ospe-pro-lock-card p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.ospe-setup-card .ospe-pro-lock-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--action-bg);
+  background: var(--action-bg);
+  color: var(--action-fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ospe-challenge-target-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--ospe-warn-border);
+  background: var(--ospe-warn-bg);
+  color: var(--ospe-warn-fg);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ospe-challenge-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.ospe-challenge-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+
+.ospe-challenge-meta-row:last-child {
+  border-bottom: none;
+}
+
+.ospe-challenge-meta-row dt {
+  color: var(--text-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.ospe-challenge-meta-row dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ospe-challenge-meta-row code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ospe-challenge-footer {
+  gap: 8px;
+}
+
+.ospe-setup-card .ospe-challenge-atlas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ospe-setup-card .ospe-challenge-atlas-btn:hover {
+  background: var(--surface-subtle-hover);
+}
+
+.ospe-summary-card .ospe-summary-btn--share {
+  border: 1px solid var(--action-soft-border);
+  background: var(--action-soft-bg);
+  color: var(--action-soft-fg);
+}
+
+.ospe-summary-card .ospe-summary-btn--share.is-copied {
+  border-color: var(--ospe-correct-border);
+  background: var(--ospe-correct-bg);
+  color: var(--ospe-correct-fg);
+}
+
+.ospe-challenge-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ospe-challenge-outcome.is-beat {
+  border: 1px solid var(--ospe-correct-border);
+  background: var(--ospe-correct-bg);
+  color: var(--ospe-correct-fg);
+}
+
+.ospe-challenge-outcome.is-tied {
+  border: 1px solid var(--ospe-warn-border);
+  background: var(--ospe-warn-bg);
+  color: var(--ospe-warn-fg);
+}
+
+.ospe-challenge-outcome.is-missed {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .ospe-setup-card .ospe-pro-lock-btn {
+    min-height: 44px;
+    width: 100%;
+  }
+}

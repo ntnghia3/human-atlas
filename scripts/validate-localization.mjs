@@ -324,6 +324,8 @@ const detailPanelSource = await readFile(new URL('../app/pro-inspect/DetailInspe
 assert.doesNotMatch(detailPanelSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)=["'][^"']+["']/, 'UI attributes in DetailInspectPanel.tsx must not use hardcoded literal strings');
 const ospePanelSource = await readFile(new URL('../app/ospe/OspePanel.tsx', import.meta.url), 'utf8');
 assert.doesNotMatch(ospePanelSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)=["'][^"']+["']/, 'UI attributes in OspePanel.tsx must not use hardcoded literal strings');
+const proModalSource = await readFile(new URL('../app/pro-inspect/ProActivationModal.tsx', import.meta.url), 'utf8');
+assert.doesNotMatch(proModalSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)=["'][^"']+["']/, 'UI attributes in ProActivationModal.tsx must not use hardcoded literal strings');
 
 const registeredKeys = new Set(MESSAGE_KEYS);
 for (const match of pageSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
@@ -334,6 +336,9 @@ for (const match of detailPanelSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
 }
 for (const match of ospePanelSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
   assert.equal(registeredKeys.has(match[1]), true, `rendered UI key in OspePanel must be registered: ${match[1]}`);
+}
+for (const match of proModalSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
+  assert.equal(registeredKeys.has(match[1]), true, `rendered UI key in ProActivationModal must be registered: ${match[1]}`);
 }
 
 for (const theme of STUDIO_THEMES) {

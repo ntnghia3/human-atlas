@@ -14,6 +14,7 @@ import {getStudioTheme,type StudioThemeId} from './theme';
 import {computeMuscleFiberFrame} from './muscle-fiber';
 import {classifyTissueKind,deterministicTissueSeed,getSystemBaseMaterialParams,getTissueShaderSnippets,tissueThemeDarkFactor,usesFiberFrameForSystem} from './tissue-shading';
 import type {SystemId} from './anatomy';
+import {resolveModelAssetUrl} from './asset-url';
 import type {DetailInspectCallbacks,DetailInspectEngine} from './pro-inspect/engine';
 import type {DetailInspectEngineHandle,DetailInspectLayers,ProInspectConceptData,ProjectedPin,StudioPinCapture,StudioToolConfig} from './pro-inspect/types';
 export type SceneError = 'webgl'|'atlasLoad'|'chunkLoad'|'contextLost';
@@ -346,7 +347,7 @@ partXrayFocus = step(0.2, selState.g);`);
   const chunkByPartId=new Map(atlas.parts.map(part=>[part.id,part.chunk]));
   const publishChunkState=()=>chunkStateReport.current([...loadedChunks].sort((a,b)=>a-b),chunkStatus.flatMap((status,chunk)=>status==='failed'?[{chunk,attempts:chunkAttempts[chunk]}]:[]));
   const loadChunk=async(ci:number)=>{
-   const chunk=atlas.chunks[ci],compressed=!!chunk.gzip&&typeof DecompressionStream!=='undefined';const response=await fetch(compressed?chunk.gzip!:chunk.url,{signal:abort.signal});const buffer=await decodeModelResponse(response,chunk.bytes,compressed);if(disposed)return;
+   const chunk=atlas.chunks[ci],compressed=!!chunk.gzip&&typeof DecompressionStream!=='undefined';const response=await fetch(resolveModelAssetUrl(compressed?chunk.gzip!:chunk.url),{signal:abort.signal});const buffer=await decodeModelResponse(response,chunk.bytes,compressed);if(disposed)return;
    const groups=new Map<string,T.BufferGeometry[]>(),partGeometries:T.BufferGeometry[]=[],mergedGeometries:T.BufferGeometry[]=[],chunkPickers:{index:number;mesh:T.Mesh}[]=[],chunkMeshes:T.Mesh[]=[];
    try{
     let hasMuscleInChunk=false;
