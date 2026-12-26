@@ -1,7 +1,8 @@
 import type {SystemId, View} from '../anatomy.ts';
+import type {HighYieldDeckId} from '../high-yield-decks.ts';
 import type {RegionId} from '../regions.ts';
 
-export type OspeSourceType = 'region' | 'system' | 'saved' | 'mistakes';
+export type OspeSourceType = 'region' | 'system' | 'deck' | 'saved' | 'mistakes';
 export type OspeMode = 'mcq' | 'recall' | 'theory';
 export type OspeQuestionCount = 5 | 10 | 20;
 export type OspeTimerSeconds = 0 | 30 | 60;
@@ -25,6 +26,7 @@ export interface OspeConfig {
   sourceType: OspeSourceType;
   regionId: RegionId | 'all';
   systemId: SystemId;
+  deckId: HighYieldDeckId;
   mode: OspeMode;
   questionCount: OspeQuestionCount;
   timerSeconds: OspeTimerSeconds;
@@ -65,6 +67,8 @@ export interface OspeCatalogItem {
 export interface OspeOption {
   id: string;
   label: string;
+  labelEn?: string;
+  labelVi?: string;
   isCorrect: boolean;
   conceptId?: string;
 }
@@ -83,6 +87,8 @@ export interface OspeQuestion {
   options?: OspeOption[];
   theoryFactKey?: OspeTheoryFactKey;
   theoryAnswerText?: string;
+  theoryAnswerTextEn?: string;
+  theoryAnswerTextVi?: string;
 }
 
 export interface OspeAnswerRecord {

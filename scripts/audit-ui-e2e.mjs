@@ -2205,6 +2205,302 @@ async function main() {
     const normalTapWorks = await cdp.eval(`!!document.querySelector('.detail-sheet')`);
     recordInteraction('G3B OSPE Exit: restores full Atlas chrome & tap-to-inspect', restored && normalTapWorks, {restored, normalTapWorks});
 
+    // =======================================================================
+    // 7. BATCH 4A DEEP E2E: Clipping Plane, Controls, 8 High-Yield Decks, Notes, OSPE Edge Cases
+    // =======================================================================
+
+    // 7.1 Explode / Clipping 2-tab popover on 390x844 + Axial cut & inner pick + flip + reset
+    await setViewport(cdp, 390, 844, true, true, 2);
+    currentPhase = 'g4a-clip-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    const beforeClip390Png = await capturePng(cdp);
+    await clickEl(cdp, '.mobile-dock-bar .dock-tab-btn:nth-of-type(2)', true); // Tách
+    await sleep(250);
+    await clickEl(cdp, '.dock-explode-popover .explode-clip-tab:nth-of-type(2)', true); // Mặt cắt
+    await sleep(250);
+    const clipPopoverInfo = await cdp.eval(`(() => {
+      const pop = document.querySelector('.dock-explode-popover');
+      const tabs = pop ? pop.querySelectorAll('.explode-clip-tab').length : 0;
+      const axes = pop ? pop.querySelectorAll('.clip-axis-btn').length : 0;
+      const dockBtns = document.querySelectorAll('.mobile-dock-bar .dock-tab-btn').length;
+      const r = pop?.getBoundingClientRect();
+      return {tabs, axes, dockBtns, overflowX: pop ? pop.scrollWidth > pop.clientWidth + 1 : true, right: r ? +r.right.toFixed(1) : 0, left: r ? +r.left.toFixed(1) : 999};
+    })()`);
+    recordInteraction(
+      'G4A Clip Popover 390x844: 2 tabs, 4 axes, 4-button dock preserved, no overflow',
+      clipPopoverInfo.tabs === 2 && clipPopoverInfo.axes === 4 && clipPopoverInfo.dockBtns === 4 && !clipPopoverInfo.overflowX && clipPopoverInfo.left >= -1 && clipPopoverInfo.right <= 391,
+      clipPopoverInfo,
+    );
+    await checkState('390x844: G4A Explode/Clip 2-tab popover', 'g4a-explode-clip-popover-390.png');
+
+    await clickEl(cdp, '.dock-explode-popover .clip-axis-btn:nth-of-type(2)', true); // Ngang (Axial)
+    await sleep(450);
+    await waitForRafs(cdp, 3);
+    const axial390Png = await capturePng(cdp);
+    const axial390Diff = diffPngRegion(beforeClip390Png, axial390Png, {left: 40, top: 80, right: 350, bottom: 520, vw: 390, vh: 844});
+    const clipAxisAttr = await cdp.eval(`document.querySelector('canvas')?.dataset.clipAxis || 'off'`);
+    recordInteraction('G4A Clip 390x844: Axial cut changes canvas significantly (pixelDiff>0.08)', axial390Diff > 0.08 && clipAxisAttr === 'axial', {axial390Diff, clipAxisAttr});
+
+    await clickEl(cdp, '.dock-explode-popover .clip-action-btn:nth-of-type(1)', true); // Đảo chiều cắt
+    await sleep(400);
+    await waitForRafs(cdp, 3);
+    const flipped390Png = await capturePng(cdp);
+    const flipClipDiff = diffPngRegion(axial390Png, flipped390Png, {left: 40, top: 80, right: 350, bottom: 520, vw: 390, vh: 844});
+    recordInteraction('G4A Clip 390x844: Flip side reverses clipped half', flipClipDiff > 0.05, {flipClipDiff});
+
+    await clickEl(cdp, '.dock-explode-popover .clip-action-btn:nth-of-type(2)', true); // Đặt lại cắt
+    await sleep(400);
+    await waitForRafs(cdp, 3);
+    const resetAxisAttr = await cdp.eval(`document.querySelector('canvas')?.dataset.clipAxis || 'off'`);
+    recordInteraction('G4A Clip 390x844: Reset cut restores full body', resetAxisAttr === 'off', {resetAxisAttr});
+    await clickEl(cdp, '.dock-explode-popover .dock-popover-close', true);
+    await sleep(200);
+
+    // 7.1b Axial Thorax Light & Sagittal Head Dark screenshots + live FPS on 1440x900
+    await setViewport(cdp, 1440, 900, false, false, 1);
+    currentPhase = 'g4a-clip-axial-light-1440';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.region-chip:nth-of-type(2)', false); // Ngực
+    await sleep(600);
+    await clickEl(cdp, '.desktop-dock-main .explode-clip-tab:nth-of-type(2)', false); // Mặt cắt
+    await sleep(160);
+    await clickEl(cdp, '.desktop-dock-main .clip-axis-btn:nth-of-type(2)', false); // Ngang (Axial)
+    await sleep(500);
+    await waitForRafs(cdp, 3);
+    // Measure approximate live FPS while rendering with active clipping (SwiftShader budget >= 2 frames / 1500ms)
+    const fpsStart = await cdp.eval(`new Promise(resolve => {
+      let frames = 0; const t0 = performance.now();
+      const step = () => { frames++; if (performance.now() - t0 >= 1500) resolve({frames, ms: Math.round(performance.now() - t0), fps: +(frames * 1000 / (performance.now() - t0)).toFixed(1)}); else requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    })`);
+    recordInteraction('G4A Clip 1440x900: Live rAF smoothness check', fpsStart.frames >= 2, fpsStart);
+    await checkState('1440x900: G4A Axial Thorax Clip (studio-light)', 'g4a-clip-axial-thorax-light.png');
+
+    // Click inside clipped thorax to verify picking inner structure works
+    await mouseClick(cdp, 720, 460);
+    await sleep(450);
+    const pickedInsideClip = await cdp.eval(`!!document.querySelector('.detail-sheet')`);
+    recordInteraction('G4A Clip 1440x900: Picking inside clipped thorax selects structure', pickedInsideClip, {pickedInsideClip});
+
+    currentPhase = 'g4a-clip-sagittal-dark-1440';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await clickEl(cdp, '.region-chip:nth-of-type(1)', false); // Đầu & Cổ
+    await sleep(600);
+    const headBeforeClip = await capturePng(cdp);
+    await clickEl(cdp, '.desktop-dock-main .explode-clip-tab:nth-of-type(2)', false); // Mặt cắt
+    await sleep(160);
+    await clickEl(cdp, '.desktop-dock-main .clip-axis-btn:nth-of-type(3)', false); // Đứng dọc (Sagittal)
+    await sleep(550);
+    await waitForRafs(cdp, 3);
+    const headSagPng = await capturePng(cdp, 'g4a-clip-sagittal-head-dark.png');
+    const headSagDiff = diffPngRegion(headBeforeClip, headSagPng, {left: 400, top: 80, right: 1120, bottom: 680, vw: 1440, vh: 900});
+    recordInteraction('G4A Clip 1440x900 Dark: Sagittal head cut changes canvas', headSagDiff > 0.08, {headSagDiff});
+    await checkState('1440x900: G4A Sagittal Head Clip (cinematic-dark)', null);
+
+    // 7.2 180° Camera Flip & Double-tap / Double-click Smooth Focus
+    await setViewport(cdp, 390, 844, true, true, 2);
+    currentPhase = 'g4a-controls-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.mobile-dock-bar .dock-tab-btn:nth-of-type(3)', true); // Góc nhìn
+    await sleep(220);
+    const before180Png = await capturePng(cdp);
+    await clickEl(cdp, '.dock-flip180-btn', true);
+    await sleep(450);
+    await waitForRafs(cdp, 3);
+    const after180Png = await capturePng(cdp);
+    const diff180 = diffPngRegion(before180Png, after180Png, {left: 60, top: 100, right: 330, bottom: 520, vw: 390, vh: 844});
+    recordInteraction('G4A Controls 390x844: 180° flip rotates view to opposite side', diff180 > 0.06, {diff180});
+    await clickEl(cdp, '.dock-view-popover .dock-popover-close', true);
+    await sleep(200);
+
+    // Double-tap smooth focus on 390x844 (dispatch two genuine PointerEvent tap pairs inside one eval to avoid SwiftShader's ~1.3s CDP commit gap between touchEnd #1 and touchStart #2)
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    const beforeDblPng = await capturePng(cdp);
+    await cdp.eval(`(async () => {
+      const c = document.querySelector('canvas');
+      if (!c) return;
+      const origSet = c.setPointerCapture.bind(c);
+      const origRel = c.releasePointerCapture.bind(c);
+      c.setPointerCapture = () => {};
+      c.releasePointerCapture = () => {};
+      try {
+        const fire = (type, pointerId) => c.dispatchEvent(new PointerEvent(type, {
+          bubbles: true, cancelable: true, pointerId, pointerType: 'touch', isPrimary: true, button: 0, clientX: 195, clientY: 290,
+        }));
+        fire('pointerdown', 101);
+        fire('pointerup', 101);
+        await new Promise(r => setTimeout(r, 30));
+        fire('pointerdown', 102);
+        fire('pointerup', 102);
+      } finally {
+        c.setPointerCapture = origSet;
+        c.releasePointerCapture = origRel;
+      }
+    })()`);
+    await waitForRafs(cdp, 14);
+    await sleep(250);
+    const afterDblPng = await capturePng(cdp);
+    const dblDiff = diffPngRegion(beforeDblPng, afterDblPng, {left: 40, top: 80, right: 350, bottom: 520, vw: 390, vh: 844});
+    const dblInfo = await cdp.eval(`({dblSheetOpen: !!document.querySelector('.detail-sheet'), doubleTapFocus: document.querySelector('canvas')?.dataset.doubleTapFocus || ''})`);
+    recordInteraction('G4A Controls 390x844: Double-tap opens Detail Peek & glides camera closer', dblInfo.dblSheetOpen && dblInfo.doubleTapFocus.length > 0 && dblDiff > 0.04, {...dblInfo, dblDiff});
+
+    // 7.3 8 High-Yield Decks in Layers Sheet + X-Ray 3D + 1-Tap OSPE Launch
+    currentPhase = 'g4a-highyield-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await sleep(280);
+    await clickEl(cdp, '.layers-mode-tabs .layers-mode-tab:nth-of-type(2)', true); // Chuyên đề thi
+    await sleep(280);
+    const hyCount = await cdp.eval(`document.querySelectorAll('.high-yield-card').length`);
+    recordInteraction('G4A High-Yield 390x844: 8 deck cards rendered cleanly in Layers', hyCount === 8, {hyCount});
+    await checkState('390x844: G4A Layers High-Yield 8 Decks', 'g4a-layers-highyield-390.png');
+
+    // View 3D Heart & Coronaries (card #3)
+    await clickEl(cdp, '.high-yield-card:nth-of-type(3) .high-yield-card-main', true);
+    await sleep(750);
+    await waitForRafs(cdp, 3);
+    await checkState('390x844: G4A High-Yield Heart & Coronaries 3D', 'g4a-highyield-heart-3d.png');
+
+    // View 3D Cranial Nerves (card #1)
+    const heartDeckPng = await capturePng(cdp);
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await sleep(240);
+    await clickEl(cdp, '.high-yield-card:nth-of-type(1) .high-yield-card-main', true);
+    await sleep(750);
+    await waitForRafs(cdp, 3);
+    const cnDeckPng = await capturePng(cdp);
+    const deckSwitchDiff = diffPngRegion(heartDeckPng, cnDeckPng, {left: 40, top: 80, right: 350, bottom: 520, vw: 390, vh: 844});
+    recordInteraction('G4A High-Yield 390x844: Switching Heart -> Cranial Nerves reframes 3D', deckSwitchDiff > 0.04, {deckSwitchDiff});
+
+    // 1-Tap Quiz button on Heart & Coronaries
+    await clickEl(cdp, 'button[aria-label="Mở các lớp hệ cơ quan"]', true);
+    await sleep(240);
+    await clickEl(cdp, '.high-yield-card:nth-of-type(3) .high-yield-quiz-btn', true);
+    await sleep(320);
+    const deckOspeReady = await cdp.eval(`(() => ({
+      setupOpen: !!document.querySelector('.ospe-setup-card'),
+      activeDeckChip: document.querySelector('.ospe-chip--deck.is-active .ospe-chip-deck-title')?.textContent?.trim() || '',
+    }))()`);
+    recordInteraction('G4A High-Yield 390x844: 1-tap Quiz opens OSPE pre-selected on Heart deck', deckOspeReady.setupOpen && deckOspeReady.activeDeckChip.includes('Tim'), deckOspeReady);
+    await clickEl(cdp, '.ospe-icon-close', true);
+    await sleep(200);
+
+    // 7.4 Personal Study Notes Persistence & 1-Tap Anatomy Issue Report (390x844)
+    currentPhase = 'g4a-notes-390';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.eval(`localStorage.removeItem('human-atlas.study-notes');`);
+    await openShareConcept(cdp, 'FMA7088', {keepStorage: true, waitMs: 300});
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Mở rộng"]', true);
+    await sleep(320);
+    await clickEl(cdp, '.study-note-trigger', true);
+    await sleep(200);
+    await clickEl(cdp, '.study-note-textarea', true);
+    await cdp.send('Input.insertText', {text: 'Liệt TK quay -> bàn tay rũ'});
+    await sleep(160);
+    await clickEl(cdp, '.study-note-save-btn', true);
+    await sleep(260);
+    await clickEl(cdp, '.anatomy-report-trigger', true);
+    await sleep(220);
+    await checkState('390x844: G4A Detail Expanded with Study Note + Report box', 'g4a-detail-notes-390.png');
+
+    // Reload and verify note persists in localStorage and renders inside Detail Sheet
+    await openShareConcept(cdp, 'FMA7088', {keepStorage: true, waitMs: 300});
+    await clickEl(cdp, '.detail-peek-bar button[aria-label="Mở rộng"]', true);
+    await sleep(280);
+    const persistedNote = await cdp.eval(`document.querySelector('.study-note-text')?.textContent?.trim() || ''`);
+    recordInteraction('G4A Study Notes 390x844: persists across reload in localStorage', persistedNote === 'Liệt TK quay -> bàn tay rũ', {persistedNote});
+
+    // Save Heart & verify has-note dot appears in Saved panel
+    await clickEl(cdp, '.detail-actions button[aria-label="Lưu cấu trúc"]', true);
+    await sleep(200);
+    await clickEl(cdp, '.detail-sheet [data-slot="sheet-close"]', true);
+    await sleep(200);
+    await clickEl(cdp, '.saved-trigger-btn', true);
+    await sleep(260);
+    const hasNoteDotInSaved = await cdp.eval(`!!document.querySelector('.saved-structure-open .has-note-dot')`);
+    recordInteraction('G4A Study Notes 390x844: dot indicator visible in Saved panel', hasNoteDotInSaved, {hasNoteDotInSaved});
+    await clickEl(cdp, '.saved-panel button[aria-label="Đóng bảng"]', true);
+    await sleep(180);
+
+    // 7.5 OSPE Edge Cases: Timer = 0s Timeout & Mid-Quiz VI <-> EN Switch
+    currentPhase = 'g4a-ospe-timeout-390';
+    await loadApp(cdp, `${PREVIEW_URL}/?ospeQuickTimer=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.eval(`localStorage.removeItem('human-atlas.ospe-mistakes');`);
+    await clickEl(cdp, '.ospe-trigger-btn', true);
+    await waitOspeStart();
+    await clickEl(cdp, '.ospe-options-row-2col .ospe-section:nth-of-type(2) .ospe-pill-btn:nth-of-type(2)', true); // 30s (quickTimer=2s)
+    await sleep(120);
+    await clickEl(cdp, '.ospe-options-row-2col .ospe-section:first-child .ospe-pill-btn:nth-of-type(1)', true); // 5 Qs
+    await sleep(120);
+    await clickEl(cdp, '.ospe-start-btn', true);
+    // Wait up to 6s for real 2s -> 1s -> 0s countdown to trigger timeout
+    const timeoutStart = Date.now();
+    let timedOut = false;
+    while (Date.now() - timeoutStart < 6000) {
+      timedOut = await cdp.eval(`!!document.querySelector('.ospe-status-pill.is-timeout')`);
+      if (timedOut) break;
+      await sleep(250);
+    }
+    const timeoutInfo = await cdp.eval(`(() => ({
+      timedOut: !!document.querySelector('.ospe-status-pill.is-timeout'),
+      statusText: document.querySelector('.ospe-status-pill')?.textContent?.trim() || '',
+      disabledOpts: [...document.querySelectorAll('.ospe-option-btn')].filter(b => b.disabled).length,
+      hasNext: !!document.querySelector('.ospe-next-btn'),
+      mistakes: (() => { try { return JSON.parse(localStorage.getItem('human-atlas.ospe-mistakes') || '{}').entries?.length || 0; } catch { return -1; } })(),
+    }))()`);
+    recordInteraction(
+      'G4A OSPE Timer 390x844: reaching 0s locks 4 options, shows timeout, logs mistake',
+      timeoutInfo.timedOut && timeoutInfo.disabledOpts === 4 && timeoutInfo.hasNext && timeoutInfo.mistakes >= 1,
+      timeoutInfo,
+    );
+    await checkState('390x844: G4A OSPE Timer Timeout', 'g4a-ospe-timeout-390.png');
+
+    // Move to Q2 and test instant VI <-> EN language switch mid-quiz
+    await clickEl(cdp, '.ospe-next-btn', true);
+    await sleep(400);
+    const q2Vi = await cdp.eval(`({
+      progress: document.querySelector('.ospe-hud-progress')?.textContent?.trim() || '',
+      opts: [...document.querySelectorAll('.ospe-option-label')].map(e => e.textContent.trim()),
+    })`);
+    await clickEl(cdp, '.ospe-hud-lang-btn', true); // VI -> EN
+    await sleep(260);
+    const q2En = await cdp.eval(`({
+      progress: document.querySelector('.ospe-hud-progress')?.textContent?.trim() || '',
+      opts: [...document.querySelectorAll('.ospe-option-label')].map(e => e.textContent.trim()),
+    })`);
+    const changedToEn = q2Vi.opts.length === 4 && q2En.opts.length === 4 && q2En.progress.includes('2/5') && q2Vi.opts.some((t, i) => t !== q2En.opts[i]);
+    await clickEl(cdp, '.ospe-hud-lang-btn', true); // EN -> VI
+    await sleep(220);
+    const q2ViBack = await cdp.eval(`[...document.querySelectorAll('.ospe-option-label')].map(e => e.textContent.trim())`);
+    recordInteraction(
+      'G4A OSPE Mid-Quiz VI<->EN 390x844: updates all 4 options immediately without losing question',
+      changedToEn && q2ViBack.join('|') === q2Vi.opts.join('|'),
+      {q2Vi, q2En},
+    );
+    await clickEl(cdp, '.ospe-hud-exit', true);
+    await sleep(160);
+    const confirmLeave = await cdp.eval(`!!document.querySelector('.ospe-confirm-leave')`);
+    if (confirmLeave) await clickEl(cdp, '.ospe-confirm-leave', true);
+    await sleep(200);
+
+    // 7.6 Responsive invariant spot checks on 844x390 & 1042x654 for new tabs/decks
+    await setViewport(cdp, 844, 390, true, true, 2);
+    currentPhase = 'g4a-landscape-844';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.mobile-dock-bar .dock-tab-btn:nth-of-type(2)', true);
+    await sleep(220);
+    await clickEl(cdp, '.dock-explode-popover .explode-clip-tab:nth-of-type(2)', true);
+    await sleep(220);
+    await checkState('844x390: G4A Explode/Clip popover (landscape)', null);
+    await clickEl(cdp, '.dock-explode-popover .dock-popover-close', true);
+
+    await setViewport(cdp, 1042, 654, false, false, 1);
+    currentPhase = 'g4a-laptop-1042';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await clickEl(cdp, '.layers-mode-tabs .layers-mode-tab:nth-of-type(2)', false);
+    await sleep(220);
+    await checkState('1042x654: G4A High-Yield Decks in Layers panel', null);
+
     // Final error tally
     const totalErrors =
       report.errors.consoleErrors.length +

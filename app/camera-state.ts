@@ -108,6 +108,18 @@ export function setCameraPose(camera:PerspectiveCamera,controls:CameraControlsSt
  });
 }
 
+export function flipCamera180(camera:PerspectiveCamera,controls:CameraControlsState,cameraDirection:Vector3):View|null{
+ withStableOrbitControls(controls,()=>{
+  const offset=camera.position.clone().sub(controls.target);
+  if(offset.lengthSq()===0)return;
+  offset.x=-offset.x;
+  offset.z=-offset.z;
+  camera.position.copy(controls.target).add(offset);
+  cameraDirection.copy(offset).normalize();
+ });
+ return presetViewForDirection(cameraDirection);
+}
+
 export function resolveControlsMode(userMode:NavigationMode,explodeAmount:number,temporaryPan=false):EffectiveControlsMode{
  const forcedByExplode=explodeAmount>0.8;
  const effectiveMode:NavigationMode=forcedByExplode||temporaryPan||userMode==='pan'?'pan':'orbit';

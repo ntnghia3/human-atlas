@@ -1,4 +1,5 @@
 import type {Atlas, Part, SystemId, View} from '../anatomy.ts';
+import {buildHighYieldDeckIndex, type HighYieldDeckId} from '../high-yield-decks.ts';
 import type {Language} from '../localization.ts';
 import {buildAtlasRegionIndex, isFullBodySurfacePart, type AtlasRegionIndex, type RegionId} from '../regions.ts';
 import type {SavedAnatomyEntry} from '../saved-anatomy.ts';
@@ -40,10 +41,34 @@ export const DEFAULT_OSPE_CONFIG: OspeConfig = {
   sourceType: 'region',
   regionId: 'all',
   systemId: 'skeletal',
+  deckId: 'heart-coronaries',
   mode: 'mcq',
   questionCount: 10,
   timerSeconds: 0,
 };
+
+export function resolveOspeOptionLabel(option: OspeOption, language: Language): string {
+  return (language === 'vi' ? option.labelVi : option.labelEn) || option.label;
+}
+
+export function arePartsLoaded(
+  partIds: readonly string[],
+  partChunkById: ReadonlyMap<string, number>,
+  loadedChunks: ReadonlySet<number>,
+): boolean {
+  if (!partIds.length) return true;
+  for (const pid of partIds) {
+    const chunk = partChunkById.get(pid);
+    if (chunk !== undefined && !loadedChunks.has(chunk)) return false;
+  }
+  return true;
+}
+
+export function stepOspeTimer(remaining: number | null): {next: number | null; timedOut: boolean} {
+  if (remaining === null) return {next: null, timedOut: false};
+  if (remaining <= 0) return {next: 0, timedOut: true};
+  return {next: Math.max(0, remaining - 1), timedOut: false};
+}
 
 export const THEORY_FACT_PRIORITY: readonly OspeTheoryFactKey[] = [
   'innervation',
@@ -528,12 +553,16 @@ export function selectSpatialDistractors(
     {
       id: `opt:${target.key}`,
       label: targetDisplay,
+      labelEn: target.nameEn,
+      labelVi: target.nameVi,
       isCorrect: true,
       conceptId: target.conceptId,
     },
     ...chosen.map(item => ({
       id: `opt:${item.key}`,
       label: labelForItem(item, language),
+      labelEn: item.nameEn,
+      labelVi: item.nameVi,
       isCorrect: false,
       conceptId: item.conceptId,
     })),
@@ -543,7 +572,7 @@ export function selectSpatialDistractors(
 }
 
 export function getSourceCandidatePool(
-  config: Pick<OspeConfig, 'sourceType' | 'regionId' | 'systemId'>,
+  config: Pick<OspeConfig, 'sourceType' | 'regionId' | 'systemId'> & {deckId?: HighYieldDeckId},
   catalog: readonly OspeCatalogItem[],
   atlas: Atlas,
   regionIndex: AtlasRegionIndex,
@@ -560,6 +589,21 @@ export function getSourceCandidatePool(
     for (const t of customTargets) {
       const item = resolveTargetCatalogItem(t, atlas, catalogByConceptId, regionIndex, inspectIndex);
       if (!item || seen.has(item.key)) continue;
+      seen.add(item.key);
+      out.push(item);
+    }
+    return out;
+  }
+
+  if (config.sourceType === 'deck') {
+    const deckId = config.deckId ?? 'heart-coronaries';
+    const deck = buildHighYieldDeckIndex(atlas)[deckId];
+    if (!deck) return [];
+    const seen = new Set<string>();
+    const out: OspeCatalogItem[] = [];
+    for (const conceptId of deck.conceptIds) {
+      const item = resolveTargetCatalogItem({conceptId}, atlas, catalogByConceptId, regionIndex, inspectIndex);
+      if (!item || item.isFullBodySkin || !hasCleanLabel(item.nameVi, item.nameEn) || seen.has(item.key)) continue;
       seen.add(item.key);
       out.push(item);
     }
@@ -608,7 +652,7 @@ export function getSourceCandidatePool(
 }
 
 export function countEligibleStructures(
-  config: Pick<OspeConfig, 'sourceType' | 'regionId' | 'systemId' | 'mode'>,
+  config: Pick<OspeConfig, 'sourceType' | 'regionId' | 'systemId' | 'mode'> & {deckId?: HighYieldDeckId},
   catalog: readonly OspeCatalogItem[],
   atlas: Atlas,
   regionIndex: AtlasRegionIndex,
@@ -777,19 +821,23 @@ export async function generateTheoryQuestions(params: {
     if (data?.structuredFacts) loadedMap.set(id, data);
   }
 
-  // Index cleaned facts by key -> list of {conceptId, system, text}
-  const factBank = new Map<OspeTheoryFactKey, {conceptId: string; system: SystemId; text: string; norm: string; prefix: string}[]>();
+  // Index cleaned bilingual facts by key -> list of {conceptId, system, text, textVi, textEn, norm, prefix}
+  const factBank = new Map<OspeTheoryFactKey, {conceptId: string; system: SystemId; text: string; textVi: string; textEn: string; norm: string; prefix: string}[]>();
   for (const key of THEORY_FACT_PRIORITY) factBank.set(key, []);
   for (const [conceptId, data] of loadedMap.entries()) {
     const facts = data.structuredFacts;
     if (!facts) continue;
     for (const key of THEORY_FACT_PRIORITY) {
-      const cleaned = extractFactText(facts[key], params.language);
+      const cleanedVi = extractFactText(facts[key], 'vi');
+      const cleanedEn = extractFactText(facts[key], 'en');
+      const cleaned = params.language === 'vi' ? cleanedVi : cleanedEn;
       if (!cleaned) continue;
       factBank.get(key)!.push({
         conceptId,
         system: data.system,
         text: cleaned,
+        textVi: cleanedVi ?? cleaned,
+        textEn: cleanedEn ?? cleaned,
         norm: normalizeOptionLabel(cleaned),
         prefix: factPrefixKey(cleaned),
       });
@@ -807,15 +855,19 @@ export async function generateTheoryQuestions(params: {
     const candidateKeys = shuffleInPlace([...THEORY_FACT_PRIORITY], rng);
     let pickedKey: OspeTheoryFactKey | null = null;
     let pickedCorrectText: string | null = null;
-    let pickedDistractors: {conceptId: string; text: string}[] = [];
+    let pickedCorrectVi: string | null = null;
+    let pickedCorrectEn: string | null = null;
+    let pickedDistractors: {conceptId: string; text: string; textVi: string; textEn: string}[] = [];
 
     for (const key of candidateKeys) {
-      const correctText = extractFactText(facts[key], params.language);
+      const correctVi = extractFactText(facts[key], 'vi');
+      const correctEn = extractFactText(facts[key], 'en');
+      const correctText = params.language === 'vi' ? correctVi : correctEn;
       if (!correctText) continue;
       const bank = factBank.get(key) ?? [];
       const usedNorm = new Set<string>([normalizeOptionLabel(correctText)]);
       const usedPrefix = new Set<string>([factPrefixKey(correctText)]);
-      const distractors: {conceptId: string; text: string}[] = [];
+      const distractors: {conceptId: string; text: string; textVi: string; textEn: string}[] = [];
 
       const sameSys = shuffleInPlace(bank.filter(b => b.conceptId !== item.conceptId && b.system === item.system), rng);
       const otherSys = shuffleInPlace(bank.filter(b => b.conceptId !== item.conceptId && b.system !== item.system), rng);
@@ -824,13 +876,15 @@ export async function generateTheoryQuestions(params: {
         if (usedNorm.has(entry.norm) || usedPrefix.has(entry.prefix)) continue;
         usedNorm.add(entry.norm);
         usedPrefix.add(entry.prefix);
-        distractors.push({conceptId: entry.conceptId, text: entry.text});
+        distractors.push({conceptId: entry.conceptId, text: entry.text, textVi: entry.textVi, textEn: entry.textEn});
         if (distractors.length >= 3) break;
       }
 
       if (distractors.length === 3) {
         pickedKey = key;
         pickedCorrectText = correctText;
+        pickedCorrectVi = correctVi ?? correctText;
+        pickedCorrectEn = correctEn ?? correctText;
         pickedDistractors = distractors;
         break;
       }
@@ -843,12 +897,16 @@ export async function generateTheoryQuestions(params: {
         {
           id: `topt:${item.key}:${pickedKey}:ok`,
           label: pickedCorrectText,
+          labelVi: pickedCorrectVi ?? pickedCorrectText,
+          labelEn: pickedCorrectEn ?? pickedCorrectText,
           isCorrect: true,
           conceptId: item.conceptId,
         },
         ...pickedDistractors.map((d, idx) => ({
           id: `topt:${item.key}:${pickedKey}:${idx}:${d.conceptId}`,
           label: d.text,
+          labelVi: d.textVi,
+          labelEn: d.textEn,
           isCorrect: false,
           conceptId: d.conceptId,
         })),
@@ -870,6 +928,8 @@ export async function generateTheoryQuestions(params: {
       options,
       theoryFactKey: pickedKey,
       theoryAnswerText: pickedCorrectText,
+      theoryAnswerTextVi: pickedCorrectVi ?? pickedCorrectText,
+      theoryAnswerTextEn: pickedCorrectEn ?? pickedCorrectText,
     });
   }
 

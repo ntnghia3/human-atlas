@@ -19,9 +19,10 @@ import {
   XCircle,
 } from 'lucide-react';
 import {SYSTEMS, type SystemId} from '../anatomy';
+import {HIGH_YIELD_DECKS, type HighYieldDeckId} from '../high-yield-decks';
 import {ANATOMICAL_REGIONS} from '../regions';
 import {SYSTEM_MESSAGE_KEYS, type Language, type MessageKey} from '../localization';
-import {OSPE_SYSTEM_ORDER} from './engine';
+import {OSPE_SYSTEM_ORDER, resolveOspeOptionLabel} from './engine';
 import type {
   OspeAnswerRecord,
   OspeConfig,
@@ -42,9 +43,12 @@ export interface OspePanelProps {
   t: Translator;
   config: OspeConfig;
   availableCount: number;
+  deckCounts: Record<HighYieldDeckId, number>;
   savedCount: number;
   mistakesCount: number;
   inspectIndexLoaded: boolean;
+  questionGeometryReady: boolean;
+  setupErrorNotice: string | null;
   questions: OspeQuestion[];
   currentIndex: number;
   answers: OspeAnswerRecord[];
@@ -54,6 +58,7 @@ export interface OspePanelProps {
   recallInput: string;
   summaryFocusIndex: number;
   onChangeConfig: (patch: Partial<OspeConfig>) => void;
+  onToggleLanguage: () => void;
   onStartQuiz: (overrideConfig?: Partial<OspeConfig>) => void;
   onCloseSetup: () => void;
   onAnswerOption: (optionId: string) => void;
@@ -85,9 +90,12 @@ export default function OspePanel(props: OspePanelProps) {
     t,
     config,
     availableCount,
+    deckCounts,
     savedCount,
     mistakesCount,
     inspectIndexLoaded,
+    questionGeometryReady,
+    setupErrorNotice,
     questions,
     currentIndex,
     answers,
@@ -97,6 +105,7 @@ export default function OspePanel(props: OspePanelProps) {
     recallInput,
     summaryFocusIndex,
     onChangeConfig,
+    onToggleLanguage,
     onStartQuiz,
     onCloseSetup,
     onAnswerOption,
@@ -244,16 +253,27 @@ export default function OspePanel(props: OspePanelProps) {
               </div>
               <p>{t('ospe.setupSubtitle')}</p>
             </div>
-            <button
-              type="button"
-              className="ospe-icon-close"
-              onClick={onCloseSetup}
-              disabled={isLoading}
-              aria-label={t('controls.closePanel')}
-              title={t('controls.closePanel')}
-            >
-              <X size={18}/>
-            </button>
+            <div className="ospe-setup-header-actions">
+              <button
+                type="button"
+                className="ospe-lang-toggle"
+                onClick={onToggleLanguage}
+                aria-label={t('ospe.toggleLanguage')}
+                title={t('ospe.toggleLanguage')}
+              >
+                {language.toUpperCase()}
+              </button>
+              <button
+                type="button"
+                className="ospe-icon-close"
+                onClick={onCloseSetup}
+                disabled={isLoading}
+                aria-label={t('controls.closePanel')}
+                title={t('controls.closePanel')}
+              >
+                <X size={18}/>
+              </button>
+            </div>
           </div>
 
           <div className="ospe-setup-body">
@@ -306,6 +326,7 @@ export default function OspePanel(props: OspePanelProps) {
                 {([
                   {id: 'region', key: 'ospe.source.region' as MessageKey, badge: null},
                   {id: 'system', key: 'ospe.source.system' as MessageKey, badge: null},
+                  {id: 'deck', key: 'ospe.source.deck' as MessageKey, badge: null},
                   {id: 'saved', key: 'ospe.source.saved' as MessageKey, badge: savedCount},
                   {id: 'mistakes', key: 'ospe.source.mistakes' as MessageKey, badge: mistakesCount},
                 ] as {id: OspeSourceType; key: MessageKey; badge: number | null}[]).map(tab => (
@@ -324,6 +345,23 @@ export default function OspePanel(props: OspePanelProps) {
                   </button>
                 ))}
               </div>
+
+              {config.sourceType === 'deck' && (
+                <div className="ospe-chip-grid ospe-chip-grid--decks">
+                  {HIGH_YIELD_DECKS.map(deck => (
+                    <button
+                      key={deck.id}
+                      type="button"
+                      className={`ospe-chip ospe-chip--deck ${config.deckId === deck.id ? 'is-active' : ''}`}
+                      aria-pressed={config.deckId === deck.id}
+                      onClick={() => onChangeConfig({deckId: deck.id})}
+                    >
+                      <span className="ospe-chip-deck-title">{t(deck.titleKey)}</span>
+                      <span className="ospe-chip-deck-count">{deckCounts[deck.id] ?? 0}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
 
               {config.sourceType === 'region' && (
                 <div className="ospe-chip-grid">
@@ -380,6 +418,27 @@ export default function OspePanel(props: OspePanelProps) {
                 </p>
               )}
             </div>
+
+            {config.mode === 'theory' && inspectIndexLoaded && availableCount === 0 && (
+              <div className="ospe-theory-notice is-empty" role="alert">
+                <AlertCircle size={15} aria-hidden="true"/>
+                <span>{t('ospe.theoryZeroNotice')}</span>
+              </div>
+            )}
+
+            {config.mode === 'theory' && inspectIndexLoaded && availableCount > 0 && availableCount < config.questionCount && (
+              <div className="ospe-theory-notice is-low" role="status">
+                <AlertCircle size={15} aria-hidden="true"/>
+                <span>{t('ospe.theoryLowNotice', {available: availableCount, requested: config.questionCount})}</span>
+              </div>
+            )}
+
+            {setupErrorNotice && (
+              <div className="ospe-theory-notice is-empty" role="alert">
+                <AlertCircle size={15} aria-hidden="true"/>
+                <span>{setupErrorNotice}</span>
+              </div>
+            )}
 
             <div className="ospe-options-row-2col">
               <div className="ospe-section">
@@ -440,7 +499,13 @@ export default function OspePanel(props: OspePanelProps) {
               disabled={isLoading || (availableCount === 0 && !(config.mode === 'theory' && !inspectIndexLoaded))}
               onClick={() => onStartQuiz()}
             >
-              <span>{isLoading ? t('ospe.building') : t('ospe.start')}</span>
+              <span>
+                {isLoading
+                  ? t('ospe.building')
+                  : availableCount > 0 && clampedCount < config.questionCount
+                    ? t('ospe.startCount', {count: clampedCount})
+                    : t('ospe.start')}
+              </span>
               <ChevronRight size={16} aria-hidden="true"/>
             </button>
           </div>
@@ -492,9 +557,9 @@ export default function OspePanel(props: OspePanelProps) {
               <span>{correctCount}</span>
             </span>
             {config.timerSeconds > 0 && timerRemaining !== null && (
-              <span className={`ospe-hud-timer ${timerRemaining <= 5 ? 'is-warning' : ''}`}>
+              <span className={`ospe-hud-timer ${timerRemaining <= 5 ? 'is-warning' : ''} ${!questionGeometryReady ? 'is-paused' : ''}`}>
                 <Timer size={13} aria-hidden="true"/>
-                <span>{t('ospe.timerSeconds', {seconds: Math.max(0, timerRemaining)})}</span>
+                <span>{!questionGeometryReady ? t('ospe.timerPaused') : t('ospe.timerSeconds', {seconds: Math.max(0, timerRemaining)})}</span>
               </span>
             )}
           </>
@@ -507,6 +572,15 @@ export default function OspePanel(props: OspePanelProps) {
       </div>
 
       <div className="ospe-hud-right">
+        <button
+          type="button"
+          className="ospe-hud-btn ospe-hud-lang-btn"
+          aria-label={t('ospe.toggleLanguage')}
+          title={t('ospe.toggleLanguage')}
+          onClick={onToggleLanguage}
+        >
+          <span>{language.toUpperCase()}</span>
+        </button>
         <button
           type="button"
           className={`ospe-hud-btn ospe-hud-view-btn ${viewMode === 'isolate' ? 'is-active' : ''}`}
@@ -558,6 +632,13 @@ export default function OspePanel(props: OspePanelProps) {
             <h2 className="ospe-question-prompt">{promptText}</h2>
           </div>
 
+          {!questionGeometryReady && (
+            <div className="ospe-chunk-wait-banner" role="status">
+              <Clock size={14} aria-hidden="true"/>
+              <span>{t('ospe.chunkWaiting')}</span>
+            </div>
+          )}
+
           <div className="ospe-card-body">
             {(currentQuestion.mode === 'mcq' || currentQuestion.mode === 'theory') && currentQuestion.options && (
               <div className="ospe-options-list">
@@ -575,7 +656,7 @@ export default function OspePanel(props: OspePanelProps) {
                       onClick={() => onAnswerOption(opt.id)}
                     >
                       <span className="ospe-option-key" aria-hidden="true">{idx + 1}</span>
-                      <span className="ospe-option-label">{opt.label}</span>
+                      <span className="ospe-option-label">{resolveOspeOptionLabel(opt, language)}</span>
                       {showCorrect && <CheckCircle2 size={16} className="ospe-option-icon" aria-hidden="true"/>}
                       {showWrong && <XCircle size={16} className="ospe-option-icon" aria-hidden="true"/>}
                     </button>

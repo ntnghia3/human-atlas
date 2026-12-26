@@ -22,7 +22,9 @@ export interface Concept {id:string;name:string;elements:string[]}
 export interface Atlas {version:string;sex?:'male';source?:string;scope?:string;parts:Part[];concepts:Concept[];chunks:{url:string;bytes:number;gzip?:string;gzipBytes?:number}[];triangles:number}
 export type View = 'three-quarter'|'anterior'|'posterior'|'left-lateral'|'right-lateral'|'front'|'back'|'side';
 export type NavigationMode = 'orbit'|'pan';
-export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];individualSelection:string|null;manuallyHidden:string[];isolate:boolean;xray?:boolean;activeRegion?:RegionId|null;regionPartIds?:ReadonlySet<string>|null;cameraFrameInset?:{top:number;bottom:number;left:number;right:number}|null;view:View|null;navigationMode?:NavigationMode;rotate:boolean;reset:number;zoom:number;focus:number}
+export type ClipAxis = 'off'|'axial'|'sagittal'|'coronal';
+export interface ClippingState {axis:ClipAxis;position:number;flip:boolean}
+export interface SceneState {inspectorOpen?:boolean;explode:number;visible:SystemId[];selected:string[];individualSelection:string|null;manuallyHidden:string[];isolate:boolean;xray?:boolean;activeRegion?:RegionId|null;regionPartIds?:ReadonlySet<string>|null;cameraFrameInset?:{top:number;bottom:number;left:number;right:number}|null;clip?:ClippingState;flip180?:number;view:View|null;navigationMode?:NavigationMode;rotate:boolean;reset:number;zoom:number;focus:number}
 export function createPartVisibility(state:SceneState):(part:Part)=>boolean{
  const visibleSystems=new Set(state.visible),selected=new Set(state.selected),manuallyHidden=new Set(state.manuallyHidden);
  const activeRegion=state.activeRegion??null,regionPartIds=state.regionPartIds??null;
