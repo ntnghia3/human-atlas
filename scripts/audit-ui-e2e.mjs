@@ -136,6 +136,51 @@ function analyzeCanvasCentroid(pngBuf, rect) {
   return {uniqueColors: colors.size, nonBgRatio: total ? +(fg / total).toFixed(3) : 0, cy: fg ? +(sumY / fg).toFixed(1) : null};
 }
 
+function analyzeIsolatedTissueColor(pngBuf, rect) {
+  const img = decodePng(pngBuf);
+  const sx = img.width / rect.vw, sy = img.height / rect.vh;
+  const x0 = Math.max(0, Math.floor(rect.left * sx));
+  const y0 = Math.max(0, Math.floor(rect.top * sy));
+  const x1 = Math.min(img.width - 1, Math.floor(rect.right * sx));
+  const y1 = Math.min(img.height - 1, Math.floor(rect.bottom * sy));
+  // Estimate background color from safe-area corners
+  const corners = [
+    [x0, y0], [x1, y0], [x0, y1], [x1, y1],
+  ];
+  let br = 0, bg = 0, bb = 0;
+  for (const [cx, cy] of corners) {
+    const idx = (cy * img.width + cx) * img.bpp;
+    br += img.data[idx];
+    bg += img.data[idx + 1];
+    bb += img.data[idx + 2];
+  }
+  br /= corners.length; bg /= corners.length; bb /= corners.length;
+
+  const step = Math.max(1, Math.floor(2 * sx));
+  let fgCount = 0, sumR = 0, sumG = 0, sumB = 0, warmRed = 0;
+  let sumL = 0, sumL2 = 0;
+  for (let y = y0; y <= y1; y += step) {
+    for (let x = x0; x <= x1; x += step) {
+      const i = (y * img.width + x) * img.bpp;
+      const r = img.data[i], g = img.data[i + 1], b = img.data[i + 2];
+      const diff = Math.abs(r - br) + Math.abs(g - bg) + Math.abs(b - bb);
+      if (diff <= 26) continue;
+      fgCount++;
+      sumR += r; sumG += g; sumB += b;
+      if (r > g + 14 && r > b + 16) warmRed++;
+      const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      sumL += l; sumL2 += l * l;
+    }
+  }
+  const meanR = fgCount ? +(sumR / fgCount).toFixed(1) : 0;
+  const meanG = fgCount ? +(sumG / fgCount).toFixed(1) : 0;
+  const meanB = fgCount ? +(sumB / fgCount).toFixed(1) : 0;
+  const warmRedRatio = fgCount ? +(warmRed / fgCount).toFixed(3) : 0;
+  const meanL = fgCount ? sumL / fgCount : 0;
+  const lumaStd = fgCount ? +Math.sqrt(Math.max(0, sumL2 / fgCount - meanL * meanL)).toFixed(1) : 0;
+  return {fgCount, meanR, meanG, meanB, warmRedRatio, lumaStd, bg: [+br.toFixed(0), +bg.toFixed(0), +bb.toFixed(0)]};
+}
+
 // ---------------------------------------------------------------------------
 // Process & CDP helpers
 // ---------------------------------------------------------------------------
@@ -641,7 +686,11 @@ async function main() {
     await cdp.send('Network.enable');
 
     cdp.on('Runtime.consoleAPICalled', p => {
-      if (p.type === 'error') report.errors.consoleErrors.push({phase: currentPhase, text: (p.args || []).map(a => a.value ?? a.description ?? '').join(' ')});
+      const text = (p.args || []).map(a => a.value ?? a.description ?? '').join(' ');
+      if (p.type === 'error') report.errors.consoleErrors.push({phase: currentPhase, text});
+      else if (p.type === 'warning' && /THREE\.WebGLProgram|Shader Error|GL_INVALID|INVALID_OPERATION|WebGL/i.test(text)) {
+        report.errors.consoleErrors.push({phase: currentPhase, severity: 'webgl-warning', text});
+      }
     });
     cdp.on('Runtime.exceptionThrown', p => {
       report.errors.pageErrors.push({phase: currentPhase, text: p.exceptionDetails?.exception?.description || p.exceptionDetails?.text});
@@ -985,6 +1034,201 @@ async function main() {
     await clickEl(cdp, '.detail-primary-inspect', false);
     await sleep(1000);
     await checkState('1440x900: Pro Inspect (FMA7088 heart)', 'd1440-04-pro-heart.png');
+
+    // Isolate true-tissue-color & neck muscle close-up verification (light & dark themes)
+    currentPhase = '1440-neck-isolate-light';
+    // Crop strictly to the 3D viewport center, excluding Layers panel, Detail Sheet, and Bottom Dock
+    const neckSampleRect = {left: 420, top: 160, right: 860, bottom: 630, vw: 1440, vh: 900};
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await openShareConcept(cdp, 'FMA13408', {keepStorage: true, waitMs: 900});
+    await capturePng(cdp, 'd1440-06-neck-before-isolate-light.png');
+    await clickEl(cdp, '.detail-primary-isolate', false);
+    await sleep(750);
+    const neckIsoLightPng = await capturePng(cdp, 'd1440-07-neck-isolated-light.png');
+    const neckIsoLightStats = analyzeIsolatedTissueColor(neckIsoLightPng, neckSampleRect);
+    recordInteraction(
+      '1440x900: Isolated neck muscle (studio-light) preserves true red-brown tissue color',
+      neckIsoLightStats.fgCount > 200 && neckIsoLightStats.meanR > neckIsoLightStats.meanG + 18 && neckIsoLightStats.meanR > neckIsoLightStats.meanB + 20 && neckIsoLightStats.warmRedRatio > 0.55,
+      neckIsoLightStats,
+    );
+
+    currentPhase = '1440-neck-isolate-dark';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await openShareConcept(cdp, 'FMA13408', {keepStorage: true, waitMs: 900});
+    await capturePng(cdp, 'd1440-08-neck-before-isolate-dark.png');
+    await clickEl(cdp, '.detail-primary-isolate', false);
+    await sleep(750);
+    const neckIsoDarkPng = await capturePng(cdp, 'd1440-09-neck-isolated-dark.png');
+    const neckIsoDarkStats = analyzeIsolatedTissueColor(neckIsoDarkPng, neckSampleRect);
+    recordInteraction(
+      '1440x900: Isolated neck muscle (cinematic-dark) preserves true red-brown tissue color',
+      neckIsoDarkStats.fgCount > 200 && neckIsoDarkStats.meanR > neckIsoDarkStats.meanG + 14 && neckIsoDarkStats.meanR > neckIsoDarkStats.meanB + 16 && neckIsoDarkStats.warmRedRatio > 0.50,
+      neckIsoDarkStats,
+    );
+    // Exit isolate and confirm clean transition back
+    await clickEl(cdp, '.detail-primary-isolate', false);
+    await sleep(500);
+
+    // Transition straight from Isolate into Pro Inspect (dark theme)
+    currentPhase = '1440-neck-pro-inspect-dark';
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(100);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA13408&view=anterior&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(700);
+    await clickEl(cdp, '.detail-primary-inspect', false);
+    await sleep(1100);
+    const neckProDarkPng = await capturePng(cdp, 'd1440-10-neck-pro-inspect-dark.png');
+    const neckProDarkStats = analyzeIsolatedTissueColor(neckProDarkPng, neckSampleRect);
+    recordInteraction(
+      '1440x900: Pro Inspect from Isolate (cinematic-dark) preserves true red-brown muscle color',
+      neckProDarkStats.fgCount > 200 && neckProDarkStats.meanR > neckProDarkStats.meanG + 14 && neckProDarkStats.meanR > neckProDarkStats.meanB + 16 && neckProDarkStats.warmRedRatio > 0.45,
+      neckProDarkStats,
+    );
+
+    // =======================================================================
+    // 4B. MULTI-REGION BIOLOGICAL PBR VISUAL AUDIT (6 anatomical regions)
+    // =======================================================================
+    const regionRect = {left: 360, top: 130, right: 1000, bottom: 720, vw: 1440, vh: 900};
+
+    // Region 1: Skull (light & dark)
+    currentPhase = 'region-01-skull-light';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA46565&view=three-quarter&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(900);
+    const skullLightPng = await capturePng(cdp, 'region-01a-skull-light.png');
+    const skullLightStats = analyzeIsolatedTissueColor(skullLightPng, regionRect);
+
+    currentPhase = 'region-01-skull-dark';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA46565&view=three-quarter&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(900);
+    await capturePng(cdp, 'region-01b-skull-dark.png');
+
+    // Region 2: Thorax — Costal Cartilage vs Ribs (light) & Heart + Lungs (light)
+    currentPhase = 'region-02a-thorax-cartilage';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA7591&view=anterior&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(850);
+    const cartIsoPng = await capturePng(cdp, 'region-02a-costal-cartilage-iso.png');
+    const cartIsoStats = analyzeIsolatedTissueColor(cartIsoPng, regionRect);
+    // Region 2B: ribs + costal cartilages together in Skeleton preset focused on costal cartilage
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA7591&view=three-quarter&i=0`});
+    await waitForAtlasLoaded(cdp);
+    await clickEl(cdp, '.layers-panel .layer-presets button:nth-of-type(2)', false); // Skeleton preset
+    await sleep(300);
+    await clickEl(cdp, 'button[aria-label="Đưa phần đang chọn vào giữa khung nhìn"]', false);
+    await sleep(350);
+    for (let k = 0; k < 6; k++) { await clickEl(cdp, 'button[aria-label="Phóng to"]', false); await sleep(60); }
+    await sleep(450);
+    await capturePng(cdp, 'region-02b-thorax-ribs-cartilage-light.png');
+
+    // Region 2C: Thorax — Heart + Lungs (Organs preset, light)
+    currentPhase = 'region-02c-thorax-heart-lungs';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA7088&view=anterior&i=0`});
+    await waitForAtlasLoaded(cdp);
+    await clickEl(cdp, '.layers-panel .layer-presets button:nth-of-type(3)', false); // Organs preset
+    await sleep(300);
+    await clickEl(cdp, 'button[aria-label="Đưa phần đang chọn vào giữa khung nhìn"]', false);
+    await sleep(300);
+    for (let k = 0; k < 6; k++) { await clickEl(cdp, 'button[aria-label="Phóng to"]', false); await sleep(60); }
+    await sleep(450);
+    await capturePng(cdp, 'region-02c-thorax-heart-lungs-light.png');
+
+    // Region 3: Brain (light) & Nervous System (dark)
+    currentPhase = 'region-03a-brain-light';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA50801&view=three-quarter&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(900);
+    const brainLightPng = await capturePng(cdp, 'region-03a-brain-light.png');
+    const brainLightStats = analyzeIsolatedTissueColor(brainLightPng, regionRect);
+
+    currentPhase = 'region-03b-nervous-dark';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA7157&view=three-quarter&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(900);
+    await capturePng(cdp, 'region-03b-nervous-dark.png');
+
+    // Region 4: Abdomen — Liver (light) & Stomach/Organs (dark)
+    currentPhase = 'region-04a-liver-light';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA7197&view=anterior&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(900);
+    await capturePng(cdp, 'region-04a-abdomen-liver-light.png');
+
+    currentPhase = 'region-04b-abdomen-dark';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA7148&view=anterior&i=0`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(500);
+    await clickEl(cdp, '.layers-panel .layer-presets button:nth-of-type(3)', false);
+    await sleep(300);
+    await clickEl(cdp, 'button[aria-label="Đưa phần đang chọn vào giữa khung nhìn"]', false);
+    await sleep(300);
+    for (let k = 0; k < 5; k++) { await clickEl(cdp, 'button[aria-label="Phóng to"]', false); await sleep(60); }
+    await sleep(450);
+    await capturePng(cdp, 'region-04b-abdomen-viscera-dark.png');
+
+    // Region 5: Joint & Limb — Femur Pro Inspect (light) & Connective Tendon (light)
+    currentPhase = 'region-05a-femur-pro-light';
+    await loadApp(cdp, `${PREVIEW_URL}/?pro=1`, {language: 'vi', theme: 'studio-light', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA24474&view=three-quarter&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(700);
+    const femurIsoLightPng = await capturePng(cdp, 'region-05a-femur-iso-light.png');
+    const femurIsoStats = analyzeIsolatedTissueColor(femurIsoLightPng, regionRect);
+    await clickEl(cdp, '.detail-primary-inspect', false);
+    await sleep(1050);
+    await capturePng(cdp, 'region-05b-femur-pro-light.png');
+
+    currentPhase = 'region-05c-connective-dark';
+    await loadApp(cdp, PREVIEW_URL, {language: 'vi', theme: 'cinematic-dark', clearPro: true});
+    await cdp.send('Page.navigate', {url: 'about:blank'});
+    await sleep(80);
+    await cdp.send('Page.navigate', {url: `${PREVIEW_URL}/#ha=1&c=FMA7145&view=three-quarter&i=1`});
+    await waitForAtlasLoaded(cdp);
+    await sleep(900);
+    await capturePng(cdp, 'region-05c-connective-dark.png');
+
+    // Quantitative check: Costal cartilage must read cooler (higher B-R delta) than cortical bone (femur / skull)
+    const cartCool = cartIsoStats.meanB - cartIsoStats.meanR;
+    const boneCool = femurIsoStats.meanB - femurIsoStats.meanR;
+    recordInteraction(
+      '1440x900: PBR Cartilage separates cooler than cortical Bone',
+      cartIsoStats.fgCount > 200 && femurIsoStats.fgCount > 200 && cartCool > boneCool + 12,
+      {cartCool: +cartCool.toFixed(1), boneCool: +boneCool.toFixed(1), cartRgb: [cartIsoStats.meanR, cartIsoStats.meanG, cartIsoStats.meanB], boneRgb: [femurIsoStats.meanR, femurIsoStats.meanG, femurIsoStats.meanB], skullFg: skullLightStats.fgCount, brainFg: brainLightStats.fgCount},
+    );
+
+    // Quick RAF responsiveness check (10 frames)
+    const rafCheck = await cdp.eval(`new Promise(resolve => {
+      const ts = [];
+      const step = now => { ts.push(now); if (ts.length >= 11) { const d = ts.slice(1).map((t, i) => t - ts[i]); resolve({frames: d.length, avgMs: +(d.reduce((a,b)=>a+b,0)/d.length).toFixed(1), maxMs: +Math.max(...d).toFixed(1)}); } else requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    })`);
+    recordInteraction('1440x900: RAF loop responsive (10 frames)', rafCheck.frames === 10 && rafCheck.maxMs < 2000, rafCheck);
 
     // LandmarkStudio (?studio=1) on short-lived dev server
     currentPhase = '1440-landmark-studio';

@@ -1,0 +1,6602 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-26T07:14:20.202Z",
+  "sourceFiles": [
+    "public/models/atlas.json",
+    "public/models/body-*.bin",
+    "data/pro-inspect/index.json",
+    "data/pro-inspect/curated-muscle-tables.json",
+    "data/terminology/research/m04b2i/localization-catalog.json"
+  ],
+  "summary": {
+    "totalParts": 2234,
+    "totalConcepts": 3432,
+    "totalTriangles": 2288268,
+    "usingTrueVertexCentroids": true,
+    "axialReferenceParts": 47,
+    "midSagittalX": -0.000702,
+    "lateralityPartsScanned": 1739,
+    "p0SomaticFlips": 0,
+    "p0PairSwaps": 0,
+    "reviewVisceralAsymmetry": 52,
+    "reviewMidlineCrossing": 0,
+    "p0OneSidedBilateral": 43,
+    "normalAsymmetricCount": 42,
+    "subpartCountMismatches": 25,
+    "triangleAsymmetriesGt2x": 23,
+    "systemMisclassifications": 23,
+    "lowPolyLt300": 580,
+    "flatLt012": 156,
+    "terminologyVerified": 841,
+    "proInspectDetailedJson": 2386,
+    "proInspectStructuredFacts": 819
+  },
+  "p0Laterality": {
+    "somaticFlips": [],
+    "pairSwaps": [],
+    "visceralAsymmetryReview": [
+      {
+        "partId": "FJ1874",
+        "conceptId": "FMA71710",
+        "system": "arterial",
+        "nameEn": "Left lobe branch of left hepatic artery",
+        "nameVi": "nhánh thùy trái động mạch gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0233,
+        "offsetFromMidMm": -22.6,
+        "boundsX": [
+          -0.0257,
+          -0.0177
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ1883",
+        "conceptId": "FMA71889",
+        "system": "digestive",
+        "nameEn": "Caudate lobe tributary of left hepatic biliary tree",
+        "nameVi": "nhánh thùy đuôi của cây mật gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0059,
+        "offsetFromMidMm": -5.2,
+        "boundsX": [
+          -0.0176,
+          0.0014
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ2404",
+        "conceptId": "FMA15415",
+        "system": "venous",
+        "nameEn": "Left portal vein",
+        "nameVi": "tĩnh mạch cửa trái",
+        "labeledSide": "left",
+        "centroidX": -0.02,
+        "offsetFromMidMm": -19.3,
+        "boundsX": [
+          -0.087,
+          0.0507
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ2419",
+        "conceptId": "FMA7260",
+        "system": "cardiac",
+        "nameEn": "Anterior papillary muscle of right ventricle",
+        "nameVi": "cơ nhú trước tâm thất phải",
+        "labeledSide": "right",
+        "centroidX": 0.028,
+        "offsetFromMidMm": 28.7,
+        "boundsX": [
+          0.0121,
+          0.0471
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2423",
+        "conceptId": "FMA9291",
+        "system": "cardiac",
+        "nameEn": "Cavity of right ventricle",
+        "nameVi": "buồng tâm thất phải",
+        "labeledSide": "right",
+        "centroidX": 0.0191,
+        "offsetFromMidMm": 19.8,
+        "boundsX": [
+          -0.0188,
+          0.0527
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ2430",
+        "conceptId": "FMA7261",
+        "system": "cardiac",
+        "nameEn": "Posterior papillary muscle of right ventricle",
+        "nameVi": "cơ nhú sau thất phải",
+        "labeledSide": "right",
+        "centroidX": 0.0207,
+        "offsetFromMidMm": 21.4,
+        "boundsX": [
+          0.0072,
+          0.0368
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2431",
+        "conceptId": "FMA7252",
+        "system": "cardiac",
+        "nameEn": "Right posterior cusp of aortic valve",
+        "nameVi": "lá sau phải của van động mạch chủ",
+        "labeledSide": "right",
+        "centroidX": 0.0139,
+        "offsetFromMidMm": 14.6,
+        "boundsX": [
+          0.0057,
+          0.0232
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2434",
+        "conceptId": "FMA7249",
+        "system": "cardiac",
+        "nameEn": "Right anterior cusp of pulmonary valve",
+        "nameVi": "lá trước phải của van động mạch phổi",
+        "labeledSide": "right",
+        "centroidX": 0.0175,
+        "offsetFromMidMm": 18.2,
+        "boundsX": [
+          0.0088,
+          0.0275
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2437",
+        "conceptId": "FMA7262",
+        "system": "cardiac",
+        "nameEn": "Septal papillary muscle of right ventricle",
+        "nameVi": "cơ nhú vách thất phải",
+        "labeledSide": "right",
+        "centroidX": 0.0207,
+        "offsetFromMidMm": 21.4,
+        "boundsX": [
+          0.0129,
+          0.0322
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2667",
+        "conceptId": "FMA3818",
+        "system": "arterial",
+        "nameEn": "Marginal branch of right coronary artery",
+        "nameVi": "nhánh bờ phải động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0248,
+        "offsetFromMidMm": 25.5,
+        "boundsX": [
+          0.0133,
+          0.034
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2668",
+        "conceptId": "FMA3818",
+        "system": "arterial",
+        "nameEn": "Marginal branch of right coronary artery",
+        "nameVi": "nhánh bờ phải động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0303,
+        "offsetFromMidMm": 31,
+        "boundsX": [
+          0.0238,
+          0.0357
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2670",
+        "conceptId": "FMA3807",
+        "system": "arterial",
+        "nameEn": "Right conus artery",
+        "nameVi": "động mạch nón phải",
+        "labeledSide": "right",
+        "centroidX": 0.0172,
+        "offsetFromMidMm": 17.9,
+        "boundsX": [
+          0.007,
+          0.0269
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2671",
+        "conceptId": "FMA3815",
+        "system": "arterial",
+        "nameEn": "First anterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất trước thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0117,
+        "offsetFromMidMm": 12.4,
+        "boundsX": [
+          0.0004,
+          0.0245
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2672",
+        "conceptId": "FMA3818",
+        "system": "arterial",
+        "nameEn": "Marginal branch of right coronary artery",
+        "nameVi": "nhánh bờ phải động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0055,
+        "offsetFromMidMm": 6.3,
+        "boundsX": [
+          -0.0143,
+          0.026
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ2673",
+        "conceptId": "FMA3815",
+        "system": "arterial",
+        "nameEn": "First anterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất trước thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0237,
+        "offsetFromMidMm": 24.4,
+        "boundsX": [
+          0.0113,
+          0.0336
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2674",
+        "conceptId": "FMA3818",
+        "system": "arterial",
+        "nameEn": "Marginal branch of right coronary artery",
+        "nameVi": "nhánh bờ phải động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0093,
+        "offsetFromMidMm": 10,
+        "boundsX": [
+          0.0039,
+          0.0156
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2676",
+        "conceptId": "FMA3807",
+        "system": "arterial",
+        "nameEn": "Right conus artery",
+        "nameVi": "động mạch nón phải",
+        "labeledSide": "right",
+        "centroidX": 0.0253,
+        "offsetFromMidMm": 26,
+        "boundsX": [
+          0.0184,
+          0.0327
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2677",
+        "conceptId": "FMA3815",
+        "system": "arterial",
+        "nameEn": "First anterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất trước thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0276,
+        "offsetFromMidMm": 28.3,
+        "boundsX": [
+          0.0209,
+          0.0342
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2692",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0356,
+        "offsetFromMidMm": 36.3,
+        "boundsX": [
+          -0.0009,
+          0.0656
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ2693",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0279,
+        "offsetFromMidMm": 28.6,
+        "boundsX": [
+          -0.0008,
+          0.0576
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ2694",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0259,
+        "offsetFromMidMm": 26.6,
+        "boundsX": [
+          0.0177,
+          0.0345
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2695",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.042,
+        "offsetFromMidMm": 42.7,
+        "boundsX": [
+          0.0376,
+          0.0465
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2696",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0239,
+        "offsetFromMidMm": 24.6,
+        "boundsX": [
+          0.0175,
+          0.0316
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2697",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.04,
+        "offsetFromMidMm": 40.7,
+        "boundsX": [
+          0.0388,
+          0.0416
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2698",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0425,
+        "offsetFromMidMm": 43.2,
+        "boundsX": [
+          0.0395,
+          0.0451
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2699",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0641,
+        "offsetFromMidMm": 64.8,
+        "boundsX": [
+          0.0604,
+          0.0669
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2700",
+        "conceptId": "FMA3840",
+        "system": "arterial",
+        "nameEn": "Posterior interventricular branch of right coronary artery",
+        "nameVi": "nhánh gian thất sau động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0586,
+        "offsetFromMidMm": 59.3,
+        "boundsX": [
+          0.0564,
+          0.0627
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2714",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.048,
+        "offsetFromMidMm": 48.7,
+        "boundsX": [
+          0.0193,
+          0.0683
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2715",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0711,
+        "offsetFromMidMm": 71.8,
+        "boundsX": [
+          0.0676,
+          0.0736
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2716",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0696,
+        "offsetFromMidMm": 70.3,
+        "boundsX": [
+          0.0676,
+          0.0721
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2717",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0341,
+        "offsetFromMidMm": 34.8,
+        "boundsX": [
+          0.0262,
+          0.0423
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2718",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0418,
+        "offsetFromMidMm": 42.5,
+        "boundsX": [
+          0.0388,
+          0.0449
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2719",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.045,
+        "offsetFromMidMm": 45.7,
+        "boundsX": [
+          0.0429,
+          0.0464
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2720",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0592,
+        "offsetFromMidMm": 59.9,
+        "boundsX": [
+          0.0534,
+          0.0652
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2721",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0671,
+        "offsetFromMidMm": 67.8,
+        "boundsX": [
+          0.0618,
+          0.0723
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2722",
+        "conceptId": "FMA3837",
+        "system": "arterial",
+        "nameEn": "First posterior ventricular branch of right coronary artery",
+        "nameVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "labeledSide": "right",
+        "centroidX": 0.0622,
+        "offsetFromMidMm": 62.9,
+        "boundsX": [
+          0.061,
+          0.0635
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2727",
+        "conceptId": "FMA4716",
+        "system": "venous",
+        "nameEn": "Right marginal vein",
+        "nameVi": "Tĩnh mạch bờ phải",
+        "labeledSide": "right",
+        "centroidX": 0.013,
+        "offsetFromMidMm": 13.7,
+        "boundsX": [
+          -0.0208,
+          0.0548
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ2729",
+        "conceptId": "FMA4716",
+        "system": "venous",
+        "nameEn": "Right marginal vein",
+        "nameVi": "Tĩnh mạch bờ phải",
+        "labeledSide": "right",
+        "centroidX": 0.0211,
+        "offsetFromMidMm": 21.8,
+        "boundsX": [
+          0.0125,
+          0.0281
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2735",
+        "conceptId": "FMA3847",
+        "system": "arterial",
+        "nameEn": "First septal branch of right posterior interventricular artery",
+        "nameVi": "nhánh vách thứ nhất động mạch gian thất sau phải",
+        "labeledSide": "right",
+        "centroidX": 0.0119,
+        "offsetFromMidMm": 12.6,
+        "boundsX": [
+          0.0093,
+          0.0149
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ2736",
+        "conceptId": "FMA3848",
+        "system": "arterial",
+        "nameEn": "Second septal branch of right posterior interventricular artery",
+        "nameVi": "nhánh vách thứ hai động mạch gian thất sau phải",
+        "labeledSide": "right",
+        "centroidX": 0.0272,
+        "offsetFromMidMm": 27.9,
+        "boundsX": [
+          0.0227,
+          0.03
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ3077",
+        "conceptId": "FMA70455",
+        "system": "arterial",
+        "nameEn": "Caudate lobe branch of left hepatic artery",
+        "nameVi": "nhánh thùy đuôi động mạch gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0064,
+        "offsetFromMidMm": -5.7,
+        "boundsX": [
+          -0.0185,
+          0.0019
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3094",
+        "conceptId": "FMA76903",
+        "system": "digestive",
+        "nameEn": "Left duct of caudate lobe of liver",
+        "nameVi": "ống thùy đuôi của gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0059,
+        "offsetFromMidMm": -5.2,
+        "boundsX": [
+          -0.0176,
+          0.0014
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3095",
+        "conceptId": "FMA70457",
+        "system": "arterial",
+        "nameEn": "Trunk of left hepatic artery",
+        "nameVi": "thân động mạch gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0101,
+        "offsetFromMidMm": -9.4,
+        "boundsX": [
+          -0.022,
+          0.0052
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3096",
+        "conceptId": "FMA14670",
+        "system": "digestive",
+        "nameEn": "Left hepatic duct",
+        "nameVi": "Ống gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0129,
+        "offsetFromMidMm": -12.2,
+        "boundsX": [
+          -0.0258,
+          0.0074
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3102",
+        "conceptId": "FMA82697",
+        "system": "venous",
+        "nameEn": "Trunk of left portal vein",
+        "nameVi": "thân tĩnh mạch cửa trái",
+        "labeledSide": "left",
+        "centroidX": -0.0088,
+        "offsetFromMidMm": -8.1,
+        "boundsX": [
+          -0.0212,
+          0.0082
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3103",
+        "conceptId": "FMA71886",
+        "system": "digestive",
+        "nameEn": "Medial inferior tributary of left hepatic biliary tree",
+        "nameVi": "nhánh đổ vào giữa dưới của cây đường mật gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0072,
+        "offsetFromMidMm": -6.5,
+        "boundsX": [
+          -0.0224,
+          0.0078
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3104",
+        "conceptId": "FMA71885",
+        "system": "digestive",
+        "nameEn": "Medial superior tributary of left hepatic biliary tree",
+        "nameVi": "nhánh đổ vào giữa trên của cây đường mật gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0183,
+        "offsetFromMidMm": -17.6,
+        "boundsX": [
+          -0.0318,
+          -0.0007
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3105",
+        "conceptId": "FMA71885",
+        "system": "digestive",
+        "nameEn": "Medial superior tributary of left hepatic biliary tree",
+        "nameVi": "nhánh đổ vào giữa trên của cây đường mật gan trái",
+        "labeledSide": "left",
+        "centroidX": -0.0215,
+        "offsetFromMidMm": -20.8,
+        "boundsX": [
+          -0.0247,
+          -0.0172
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ3127",
+        "conceptId": "FMA15428",
+        "system": "venous",
+        "nameEn": "Medial superior segmental branch of left portal vein",
+        "nameVi": "nhánh phân thùy giữa trên tĩnh mạch cửa trái",
+        "labeledSide": "left",
+        "centroidX": -0.0213,
+        "offsetFromMidMm": -20.6,
+        "boundsX": [
+          -0.0323,
+          -0.0031
+        ],
+        "crossesMidline": false
+      },
+      {
+        "partId": "FJ3128",
+        "conceptId": "FMA15429",
+        "system": "venous",
+        "nameEn": "Medial inferior segmental branch of left portal vein",
+        "nameVi": "nhánh phân thùy giữa dưới tĩnh mạch cửa trái",
+        "labeledSide": "left",
+        "centroidX": -0.0084,
+        "offsetFromMidMm": -7.6,
+        "boundsX": [
+          -0.0231,
+          0.0086
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3596",
+        "conceptId": "FMA14781",
+        "system": "arterial",
+        "nameEn": "Right gastro-epiploic artery",
+        "nameVi": "động mạch vị - mạc nối phải",
+        "labeledSide": "right",
+        "centroidX": 0.007,
+        "offsetFromMidMm": 7.7,
+        "boundsX": [
+          -0.0182,
+          0.0584
+        ],
+        "crossesMidline": true
+      },
+      {
+        "partId": "FJ3597",
+        "conceptId": "FMA15397",
+        "system": "venous",
+        "nameEn": "Right gastroepiploic vein",
+        "nameVi": "tĩnh mạch vị mạc nối phải",
+        "labeledSide": "right",
+        "centroidX": 0.0065,
+        "offsetFromMidMm": 7.2,
+        "boundsX": [
+          -0.0171,
+          0.0607
+        ],
+        "crossesMidline": true
+      }
+    ],
+    "midlineCrossingReview": []
+  },
+  "p0Symmetry": {
+    "oneSidedMissing": [
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> superior segmental artery",
+        "sampleName": "Left superior segmental artery",
+        "sampleVi": "Động mạch phân thuỳ trên trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 7,
+        "totalTris": 1744,
+        "partIds": [
+          "FJ2888",
+          "FJ2889",
+          "FJ2890",
+          "FJ2891",
+          "FJ2893",
+          "FJ2894",
+          "FJ2895"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> posterior basal segmental artery",
+        "sampleName": "Left posterior basal segmental artery",
+        "sampleVi": "động mạch phân thùy đáy sau trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 6,
+        "totalTris": 1590,
+        "partIds": [
+          "FJ2881",
+          "FJ2892",
+          "FJ2903",
+          "FJ2914",
+          "FJ2919",
+          "FJ2920"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "lateral branch of <SIDE> lateral basal segmental artery",
+        "sampleName": "Lateral branch of right lateral basal segmental artery",
+        "sampleVi": "nhánh ngoài động mạch phân thùy đáy bên phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 4,
+        "totalTris": 1098,
+        "partIds": [
+          "FJ3004",
+          "FJ3005",
+          "FJ3006",
+          "FJ3007"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "apical part of <SIDE> posterior segmental artery",
+        "sampleName": "Apical part of right posterior segmental artery",
+        "sampleVi": "phần đỉnh động mạch phân thùy sau phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 1014,
+        "partIds": [
+          "FJ2968",
+          "FJ2969",
+          "FJ3018"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "superior branch of <SIDE> superior segmental artery",
+        "sampleName": "Superior branch of right superior segmental artery",
+        "sampleVi": "nhánh trên động mạch phân thùy trên phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 976,
+        "partIds": [
+          "FJ2997",
+          "FJ2998",
+          "FJ2999"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "anterior part of <SIDE> apical segmental artery",
+        "sampleName": "Anterior part of right apical segmental artery",
+        "sampleVi": "phần trước động mạch phân thùy đỉnh phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 4,
+        "totalTris": 974,
+        "partIds": [
+          "FJ2978",
+          "FJ2989",
+          "FJ3000",
+          "FJ3011"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "apical part of <SIDE> apical segmental artery",
+        "sampleName": "Apical part of right apical segmental artery",
+        "sampleVi": "phần đỉnh động mạch phân thùy đỉnh phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 4,
+        "totalTris": 956,
+        "partIds": [
+          "FJ2967",
+          "FJ3015",
+          "FJ3016",
+          "FJ3017"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "medial branch of <SIDE> superior segmental artery",
+        "sampleName": "Medial branch of right superior segmental artery",
+        "sampleVi": "nhánh trong động mạch phân thùy trên phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 914,
+        "partIds": [
+          "FJ2994",
+          "FJ2995",
+          "FJ2996"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> apical segmental artery",
+        "sampleName": "Left apical segmental artery",
+        "sampleVi": "Động mạch phân thuỳ đỉnh trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 4,
+        "totalTris": 906,
+        "partIds": [
+          "FJ2915",
+          "FJ2916",
+          "FJ2917",
+          "FJ2918"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> lateral basal segmental artery",
+        "sampleName": "Left lateral basal segmental artery",
+        "sampleVi": "Động mạch phân thuỳ đáy bên trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 4,
+        "totalTris": 860,
+        "partIds": [
+          "FJ2882",
+          "FJ2921",
+          "FJ2922",
+          "FJ2923"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "posterior part of <SIDE> posterior segmental artery",
+        "sampleName": "Posterior part of right posterior segmental artery",
+        "sampleVi": "phần sau động mạch phân thùy sau phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 758,
+        "partIds": [
+          "FJ2970",
+          "FJ2971",
+          "FJ2972"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> anterior basal segmental artery",
+        "sampleName": "Left anterior basal segmental artery",
+        "sampleVi": "Động mạch phân thuỳ đáy trước trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 3,
+        "totalTris": 752,
+        "partIds": [
+          "FJ2883",
+          "FJ2886",
+          "FJ2887"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "laterobasal branch of <SIDE> posterior basal segmental artery",
+        "sampleName": "Laterobasal branch of right posterior basal segmental artery",
+        "sampleVi": "nhánh đáy bên động mạch phân thùy đáy sau phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 744,
+        "partIds": [
+          "FJ3013",
+          "FJ3014"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "posterior branch of <SIDE> anterior segmental artery",
+        "sampleName": "Posterior branch of right anterior segmental artery",
+        "sampleVi": "nhánh sau động mạch phân thùy trước phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 716,
+        "partIds": [
+          "FJ2974",
+          "FJ2980",
+          "FJ2981"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> medial basal segmental artery",
+        "sampleName": "Left medial basal segmental artery",
+        "sampleVi": "Động mạch phân thuỳ đáy giữa trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 2,
+        "totalTris": 650,
+        "partIds": [
+          "FJ2884",
+          "FJ2885"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> posterior segmental artery",
+        "sampleName": "Left posterior segmental artery",
+        "sampleVi": "Động mạch phân thuỳ sau trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 3,
+        "totalTris": 638,
+        "partIds": [
+          "FJ2911",
+          "FJ2912",
+          "FJ2913"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "anterior branch of <SIDE> anterior segmental artery",
+        "sampleName": "Anterior branch of right anterior segmental artery",
+        "sampleVi": "nhánh trước động mạch phân thùy trước phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 4,
+        "totalTris": 596,
+        "partIds": [
+          "FJ2975",
+          "FJ2976",
+          "FJ2977",
+          "FJ2979"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "lateral branch of <SIDE> superior segmental artery",
+        "sampleName": "Lateral branch of right superior segmental artery",
+        "sampleVi": "nhánh ngoài động mạch phân thùy trên phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 520,
+        "partIds": [
+          "FJ2991",
+          "FJ2992",
+          "FJ2993"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> upper lobar artery",
+        "sampleName": "Right upper lobar artery",
+        "sampleVi": "động mạch thùy trên phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 400,
+        "partIds": [
+          "FJ2973"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "basal branch of <SIDE> anterior basal segmental artery",
+        "sampleName": "Basal branch of right anterior basal segmental artery",
+        "sampleVi": "nhánh đáy động mạch phân thùy đáy trước phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 384,
+        "partIds": [
+          "FJ3002",
+          "FJ3003"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "lateral branch of <SIDE> anterior basal segmental artery",
+        "sampleName": "Lateral branch of right anterior basal segmental artery",
+        "sampleVi": "nhánh ngoài động mạch phân thùy đáy trước phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 382,
+        "partIds": [
+          "FJ3001"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "mediobasal branch of <SIDE> posterior basal segmental artery",
+        "sampleName": "Mediobasal branch of right posterior basal segmental artery",
+        "sampleVi": "nhánh đáy giữa động mạch phân thùy đáy sau phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 322,
+        "partIds": [
+          "FJ3008",
+          "FJ3012"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "accessory subsuperior branch of <SIDE> posterior basal segmental artery",
+        "sampleName": "Accessory subsuperior branch of right posterior basal segmental artery",
+        "sampleVi": "nhánh phụ dưới đỉnh động mạch phân thùy đáy sau phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 206,
+        "partIds": [
+          "FJ3009",
+          "FJ3010"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "medial proper palmar digital artery of <SIDE> middle finger",
+        "sampleName": "Medial proper palmar digital artery of right middle finger",
+        "sampleVi": "động mạch gan ngón tay riêng trong của ngón giữa phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 180,
+        "partIds": [
+          "FJ2367"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "medial proper palmar digital artery of <SIDE> ring finger",
+        "sampleName": "Medial proper palmar digital artery of right ring finger",
+        "sampleVi": "động mạch gan ngón tay riêng trong của ngón áp út phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 158,
+        "partIds": [
+          "FJ2369"
+        ]
+      },
+      {
+        "system": "connective",
+        "baseName": "tendon of <SIDE> levator palpebrae superioris",
+        "sampleName": "Tendon of right levator palpebrae superioris",
+        "sampleVi": "gân cơ nâng mi trên phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 1674,
+        "partIds": [
+          "FJ1343"
+        ]
+      },
+      {
+        "system": "connective",
+        "baseName": "<SIDE> intermediate tendon",
+        "sampleName": "Right intermediate tendon",
+        "sampleVi": "Gân trung gian phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 448,
+        "partIds": [
+          "FJ1581"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "superior oblique part of <SIDE> longus colli",
+        "sampleName": "Superior oblique part of left longus colli",
+        "sampleVi": "phần chéo trên cơ dài cổ trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 950,
+        "partIds": [
+          "FJ1600"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "vertical intermediate part of <SIDE> longus colli",
+        "sampleName": "Vertical intermediate part of left longus colli",
+        "sampleVi": "phần thẳng cơ dài cổ trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 660,
+        "partIds": [
+          "FJ1601"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "inferior oblique part of <SIDE> longus colli",
+        "sampleName": "Inferior oblique part of left longus colli",
+        "sampleVi": "phần chéo dưới cơ dài cổ trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 498,
+        "partIds": [
+          "FJ1557"
+        ]
+      },
+      {
+        "system": "nervous",
+        "baseName": "<SIDE> stria terminalis",
+        "sampleName": "Left stria terminalis",
+        "sampleVi": "Vân tận cùng trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 648,
+        "partIds": [
+          "FJ1778"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> main bronchus",
+        "sampleName": "Left main bronchus",
+        "sampleVi": "Phế quản chính trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 2594,
+        "partIds": [
+          "FJ2450"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> main bronchus proper",
+        "sampleName": "Right main bronchus proper",
+        "sampleVi": "phế quản chính phải riêng",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 2346,
+        "partIds": [
+          "FJ2539"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "posterior vein of <SIDE> ventricle",
+        "sampleName": "Posterior vein of left ventricle",
+        "sampleVi": "tĩnh mạch sau thất trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 10,
+        "totalTris": 3270,
+        "partIds": [
+          "FJ2701",
+          "FJ2702",
+          "FJ2706",
+          "FJ2707",
+          "FJ2708",
+          "FJ2709",
+          "FJ2710",
+          "FJ2711",
+          "FJ2712",
+          "FJ2713"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> apical segmental vein",
+        "sampleName": "Left apical segmental vein",
+        "sampleVi": "tĩnh mạch phân thùy đỉnh trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 7,
+        "totalTris": 1344,
+        "partIds": [
+          "FJ2936",
+          "FJ2947",
+          "FJ2958",
+          "FJ2961",
+          "FJ2962",
+          "FJ2963",
+          "FJ2964"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> superior segmental vein",
+        "sampleName": "Right superior segmental vein",
+        "sampleVi": "tĩnh mạch phân thùy trên phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 6,
+        "totalTris": 1164,
+        "partIds": [
+          "FJ3050",
+          "FJ3051",
+          "FJ3052",
+          "FJ3063",
+          "FJ3065",
+          "FJ3066"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> internal thoracic vein",
+        "sampleName": "Right internal thoracic vein",
+        "sampleVi": "tĩnh mạch ngực trong phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 668,
+        "partIds": [
+          "FJ1993"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "apical part of <SIDE> apical segmental vein",
+        "sampleName": "Apical part of right apical segmental vein",
+        "sampleVi": "phần đỉnh tĩnh mạch phân thùy đỉnh phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 532,
+        "partIds": [
+          "FJ3064",
+          "FJ3067",
+          "FJ3068"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "anterior part of <SIDE> apical segmental vein",
+        "sampleName": "Anterior part of right apical segmental vein",
+        "sampleVi": "phần trước tĩnh mạch phân thùy đỉnh phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 366,
+        "partIds": [
+          "FJ3042",
+          "FJ3053"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "superior part of <SIDE> anterior segmental vein",
+        "sampleName": "Superior part of right anterior segmental vein",
+        "sampleVi": "phần trên tĩnh mạch phân thùy trước phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 298,
+        "partIds": [
+          "FJ3027"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> medial basal segmental vein",
+        "sampleName": "Right medial basal segmental vein",
+        "sampleVi": "tĩnh mạch phân thùy đáy giữa phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 286,
+        "partIds": [
+          "FJ3054",
+          "FJ3055"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "trunk of <SIDE> apical segmental vein",
+        "sampleName": "Trunk of right apical segmental vein",
+        "sampleVi": "thân tĩnh mạch phân thùy đỉnh phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 264,
+        "partIds": [
+          "FJ3031"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "inferior part of <SIDE> anterior segmental vein",
+        "sampleName": "Inferior part of right anterior segmental vein",
+        "sampleVi": "phần dưới tĩnh mạch phân thùy trước phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 252,
+        "partIds": [
+          "FJ3021"
+        ]
+      }
+    ],
+    "normalAsymmetricReview": [
+      {
+        "system": "digestive",
+        "baseName": "caudate lobe tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Caudate lobe tributary of left hepatic biliary tree",
+        "sampleVi": "nhánh thùy đuôi của cây mật gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 348,
+        "partIds": [
+          "FJ1883"
+        ]
+      },
+      {
+        "system": "cardiac",
+        "baseName": "anterolateral head of lateral papillary muscle of <SIDE> ventricle",
+        "sampleName": "Anterolateral head of lateral papillary muscle of left ventricle",
+        "sampleVi": "đầu trước-bên cơ nhú bên tâm thất trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 776,
+        "partIds": [
+          "FJ2418"
+        ]
+      },
+      {
+        "system": "cardiac",
+        "baseName": "anterior papillary muscle of <SIDE> ventricle",
+        "sampleName": "Anterior papillary muscle of right ventricle",
+        "sampleVi": "cơ nhú trước tâm thất phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 820,
+        "partIds": [
+          "FJ2419"
+        ]
+      },
+      {
+        "system": "cardiac",
+        "baseName": "lateral papillary muscle of <SIDE> ventricle",
+        "sampleName": "Lateral papillary muscle of left ventricle",
+        "sampleVi": "cơ nhú bên tâm thất trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 722,
+        "partIds": [
+          "FJ2429"
+        ]
+      },
+      {
+        "system": "cardiac",
+        "baseName": "posterior papillary muscle of <SIDE> ventricle",
+        "sampleName": "Posterior papillary muscle of right ventricle",
+        "sampleVi": "cơ nhú sau thất phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 654,
+        "partIds": [
+          "FJ2430"
+        ]
+      },
+      {
+        "system": "cardiac",
+        "baseName": "septal papillary muscle of <SIDE> ventricle",
+        "sampleName": "Septal papillary muscle of right ventricle",
+        "sampleVi": "cơ nhú vách thất phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 790,
+        "partIds": [
+          "FJ2437"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "trunk of anterior interventricular branch of <SIDE> coronary artery",
+        "sampleName": "Trunk of anterior interventricular branch of left coronary artery",
+        "sampleVi": "thân nhánh gian thất trước động mạch vành trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 666,
+        "partIds": [
+          "FJ2631"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "diagonal branch of anterior descending branch of <SIDE> coronary artery",
+        "sampleName": "Diagonal branch of anterior descending branch of left coronary artery",
+        "sampleVi": "nhánh chéo của nhánh xuống trước động mạch vành trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 10,
+        "totalTris": 3264,
+        "partIds": [
+          "FJ2633",
+          "FJ2634",
+          "FJ2635",
+          "FJ2636",
+          "FJ2637",
+          "FJ2638",
+          "FJ2639",
+          "FJ2640",
+          "FJ2642",
+          "FJ2648"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "conus branch of anterior interventricular branch of <SIDE> coronary artery",
+        "sampleName": "Conus branch of anterior interventricular branch of left coronary artery",
+        "sampleVi": "nhánh nón của nhánh gian thất trước động mạch vành trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 2,
+        "totalTris": 716,
+        "partIds": [
+          "FJ2643",
+          "FJ2644"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "circumflex branch of <SIDE> coronary artery",
+        "sampleName": "Circumflex branch of left coronary artery",
+        "sampleVi": "nhánh mũ động mạch vành trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 6,
+        "totalTris": 2180,
+        "partIds": [
+          "FJ2649",
+          "FJ2650",
+          "FJ2651",
+          "FJ2652",
+          "FJ2653",
+          "FJ2654"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "marginal branch of <SIDE> coronary artery",
+        "sampleName": "Marginal branch of right coronary artery",
+        "sampleVi": "nhánh bờ phải động mạch vành phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 5,
+        "totalTris": 1592,
+        "partIds": [
+          "FJ2667",
+          "FJ2668",
+          "FJ2672",
+          "FJ2674",
+          "FJ2675"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> conus artery",
+        "sampleName": "Right conus artery",
+        "sampleVi": "động mạch nón phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 718,
+        "partIds": [
+          "FJ2670",
+          "FJ2676"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "first anterior ventricular branch of <SIDE> coronary artery",
+        "sampleName": "First anterior ventricular branch of right coronary artery",
+        "sampleVi": "nhánh thất trước thứ nhất động mạch vành phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 3,
+        "totalTris": 1008,
+        "partIds": [
+          "FJ2671",
+          "FJ2673",
+          "FJ2677"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "posterior interventricular branch of <SIDE> coronary artery",
+        "sampleName": "Posterior interventricular branch of right coronary artery",
+        "sampleVi": "nhánh gian thất sau động mạch vành phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 9,
+        "totalTris": 2628,
+        "partIds": [
+          "FJ2692",
+          "FJ2693",
+          "FJ2694",
+          "FJ2695",
+          "FJ2696",
+          "FJ2697",
+          "FJ2698",
+          "FJ2699",
+          "FJ2700"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "first posterior ventricular branch of <SIDE> coronary artery",
+        "sampleName": "First posterior ventricular branch of right coronary artery",
+        "sampleVi": "nhánh thất sau thứ nhất động mạch vành phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 9,
+        "totalTris": 2712,
+        "partIds": [
+          "FJ2714",
+          "FJ2715",
+          "FJ2716",
+          "FJ2717",
+          "FJ2718",
+          "FJ2719",
+          "FJ2720",
+          "FJ2721",
+          "FJ2722"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "first septal branch of <SIDE> posterior interventricular artery",
+        "sampleName": "First septal branch of right posterior interventricular artery",
+        "sampleVi": "nhánh vách thứ nhất động mạch gian thất sau phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 324,
+        "partIds": [
+          "FJ2735"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "second septal branch of <SIDE> posterior interventricular artery",
+        "sampleName": "Second septal branch of right posterior interventricular artery",
+        "sampleVi": "nhánh vách thứ hai động mạch gian thất sau phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 318,
+        "partIds": [
+          "FJ2736"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "anterior superior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Anterior superior tributary of right hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào trước trên của cây đường mật gan phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 466,
+        "partIds": [
+          "FJ3071"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "anterior inferior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Anterior inferior tributary of right hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào trước dưới của cây đường mật gan phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 846,
+        "partIds": [
+          "FJ3072"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "anterior superior segmental branch of <SIDE> portal vein",
+        "sampleName": "Anterior superior segmental branch of right portal vein",
+        "sampleVi": "nhánh phân thùy trước trên tĩnh mạch cửa phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 492,
+        "partIds": [
+          "FJ3073"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "anterior inferior segmental branch of <SIDE> portal vein",
+        "sampleName": "Anterior inferior segmental branch of right portal vein",
+        "sampleVi": "nhánh phân thùy trước dưới tĩnh mạch cửa phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 800,
+        "partIds": [
+          "FJ3074"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "lateral superior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Lateral superior tributary of left hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào bên trên của cây đường mật gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 2,
+        "totalTris": 870,
+        "partIds": [
+          "FJ3088",
+          "FJ3090"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "lateral inferior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Lateral inferior tributary of left hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào bên dưới của cây đường mật gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 520,
+        "partIds": [
+          "FJ3089"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "<SIDE> duct of caudate lobe of liver",
+        "sampleName": "Left duct of caudate lobe of liver",
+        "sampleVi": "ống thùy đuôi của gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 342,
+        "partIds": [
+          "FJ3094"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "lateral inferior segmental tributary of <SIDE> hepatic vein",
+        "sampleName": "Lateral inferior segmental tributary of left hepatic vein",
+        "sampleVi": "nhánh phân thùy bên dưới đổ vào tĩnh mạch gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 3,
+        "totalTris": 1368,
+        "partIds": [
+          "FJ3097",
+          "FJ3099",
+          "FJ3100"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "lateral superior segmental tributary of <SIDE> hepatic vein",
+        "sampleName": "Lateral superior segmental tributary of left hepatic vein",
+        "sampleVi": "nhánh phân thùy bên trên đổ vào tĩnh mạch gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 566,
+        "partIds": [
+          "FJ3098"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "medial superior segmental tributary of <SIDE> hepatic vein",
+        "sampleName": "Medial superior segmental tributary of left hepatic vein",
+        "sampleVi": "nhánh phân thùy giữa trên đổ vào tĩnh mạch gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 554,
+        "partIds": [
+          "FJ3101"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "medial inferior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Medial inferior tributary of left hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào giữa dưới của cây đường mật gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 592,
+        "partIds": [
+          "FJ3103"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "medial superior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Medial superior tributary of left hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào giữa trên của cây đường mật gan trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 2,
+        "totalTris": 954,
+        "partIds": [
+          "FJ3104",
+          "FJ3105"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "posterior inferior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Posterior inferior tributary of right hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào sau dưới của cây đường mật gan phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 618,
+        "partIds": [
+          "FJ3108"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "posterior superior tributary of <SIDE> hepatic biliary tree",
+        "sampleName": "Posterior superior tributary of right hepatic biliary tree",
+        "sampleVi": "nhánh đổ vào sau trên của cây đường mật gan phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 790,
+        "partIds": [
+          "FJ3109",
+          "FJ3110"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "posterior inferior segmental branch of <SIDE> portal vein",
+        "sampleName": "Posterior inferior segmental branch of right portal vein",
+        "sampleVi": "nhánh phân thùy sau dưới tĩnh mạch cửa phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 646,
+        "partIds": [
+          "FJ3111"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "posterior superior segmental branch of <SIDE> portal vein",
+        "sampleName": "Posterior superior segmental branch of right portal vein",
+        "sampleVi": "nhánh phân thùy sau trên tĩnh mạch cửa phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 822,
+        "partIds": [
+          "FJ3112",
+          "FJ3113"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "posterior inferior segmental tributary of <SIDE> hepatic vein",
+        "sampleName": "Posterior inferior segmental tributary of right hepatic vein",
+        "sampleVi": "nhánh phân thùy sau dưới đổ vào tĩnh mạch gan phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 2,
+        "totalTris": 1024,
+        "partIds": [
+          "FJ3118",
+          "FJ3120"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "posterior superior segmental tributary of <SIDE> hepatic vein",
+        "sampleName": "Posterior superior segmental tributary of right hepatic vein",
+        "sampleVi": "nhánh phân thùy sau trên đổ vào tĩnh mạch gan phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 558,
+        "partIds": [
+          "FJ3119"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "anterior superior segmental tributary of <SIDE> hepatic vein",
+        "sampleName": "Anterior superior segmental tributary of right hepatic vein",
+        "sampleVi": "nhánh phân thùy trước trên đổ vào tĩnh mạch gan phải",
+        "presentSide": "right",
+        "missingSide": "left",
+        "partCount": 1,
+        "totalTris": 818,
+        "partIds": [
+          "FJ3121"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "lateral inferior segmental branch of <SIDE> portal vein",
+        "sampleName": "Lateral inferior segmental branch of left portal vein",
+        "sampleVi": "nhánh phân thùy bên dưới tĩnh mạch cửa trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 850,
+        "partIds": [
+          "FJ3125"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "lateral superior segmental branch of <SIDE> portal vein",
+        "sampleName": "Lateral superior segmental branch of left portal vein",
+        "sampleVi": "nhánh phân thùy bên trên tĩnh mạch cửa trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 716,
+        "partIds": [
+          "FJ3126"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "medial superior segmental branch of <SIDE> portal vein",
+        "sampleName": "Medial superior segmental branch of left portal vein",
+        "sampleVi": "nhánh phân thùy giữa trên tĩnh mạch cửa trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 950,
+        "partIds": [
+          "FJ3127"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "medial inferior segmental branch of <SIDE> portal vein",
+        "sampleName": "Medial inferior segmental branch of left portal vein",
+        "sampleVi": "nhánh phân thùy giữa dưới tĩnh mạch cửa trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 844,
+        "partIds": [
+          "FJ3128"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "ascending branch of <SIDE> colic artery",
+        "sampleName": "Ascending branch of left colic artery",
+        "sampleVi": "nhánh lên động mạch đại tràng trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 320,
+        "partIds": [
+          "FJ3399"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "descending branch of <SIDE> colic artery",
+        "sampleName": "Descending branch of left colic artery",
+        "sampleVi": "nhánh xuống động mạch đại tràng trái",
+        "presentSide": "left",
+        "missingSide": "right",
+        "partCount": 1,
+        "totalTris": 464,
+        "partIds": [
+          "FJ3428"
+        ]
+      }
+    ],
+    "countMismatches": [
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> anterior segmental artery",
+        "sampleName": "(L/R) anterior segmental artery",
+        "leftCount": 8,
+        "rightCount": 2,
+        "leftTris": 2400,
+        "rightTris": 564,
+        "leftIds": [
+          "FJ2902",
+          "FJ2904",
+          "FJ2905",
+          "FJ2906",
+          "FJ2907",
+          "FJ2908",
+          "FJ2909",
+          "FJ2910"
+        ],
+        "rightIds": [
+          "FJ2041",
+          "FJ2044"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> lobe branch of <SIDE> hepatic artery",
+        "sampleName": "(L/R) lobe branch of left hepatic artery",
+        "leftCount": 1,
+        "rightCount": 2,
+        "leftTris": 482,
+        "rightTris": 900,
+        "leftIds": [
+          "FJ1874"
+        ],
+        "rightIds": [
+          "FJ1924",
+          "FJ2394"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "caudate lobe branch of <SIDE> hepatic artery",
+        "sampleName": "Caudate lobe branch of (L/R) hepatic artery",
+        "leftCount": 1,
+        "rightCount": 2,
+        "leftTris": 344,
+        "rightTris": 704,
+        "leftIds": [
+          "FJ3077"
+        ],
+        "rightIds": [
+          "FJ1916",
+          "FJ2386"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "posterior segmental branch of <SIDE> renal artery",
+        "sampleName": "Posterior segmental branch of (L/R) renal artery",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 766,
+        "rightTris": 474,
+        "leftIds": [
+          "FJ2053",
+          "FJ2054"
+        ],
+        "rightIds": [
+          "FJ2045"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "ureteric segment of <SIDE> renal artery",
+        "sampleName": "Ureteric segment of (L/R) renal artery",
+        "leftCount": 1,
+        "rightCount": 2,
+        "leftTris": 514,
+        "rightTris": 582,
+        "leftIds": [
+          "FJ3481"
+        ],
+        "rightIds": [
+          "FJ3581",
+          "FJ3582"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> inferior phrenic artery",
+        "sampleName": "(L/R) inferior phrenic artery",
+        "leftCount": 7,
+        "rightCount": 8,
+        "leftTris": 2412,
+        "rightTris": 2624,
+        "leftIds": [
+          "FJ3514",
+          "FJ3515",
+          "FJ3516",
+          "FJ3517",
+          "FJ3518",
+          "FJ3519",
+          "FJ3520"
+        ],
+        "rightIds": [
+          "FJ3619",
+          "FJ3620",
+          "FJ3621",
+          "FJ3622",
+          "FJ3623",
+          "FJ3624",
+          "FJ3625",
+          "FJ3626"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "<SIDE> coccygeus",
+        "sampleName": "(L/R) coccygeus",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 2772,
+        "rightTris": 1396,
+        "leftIds": [
+          "FJ1449M",
+          "FJ2542"
+        ],
+        "rightIds": [
+          "FJ2547"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "<SIDE> iliococcygeus",
+        "sampleName": "(L/R) iliococcygeus",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 4098,
+        "rightTris": 1812,
+        "leftIds": [
+          "FJ1453M",
+          "FJ2544"
+        ],
+        "rightIds": [
+          "FJ2549"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "<SIDE> pubococcygeus",
+        "sampleName": "(L/R) pubococcygeus",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 3458,
+        "rightTris": 1906,
+        "leftIds": [
+          "FJ1457M",
+          "FJ2545"
+        ],
+        "rightIds": [
+          "FJ2550"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "<SIDE> puborectalis",
+        "sampleName": "(L/R) puborectalis",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 3854,
+        "rightTris": 2172,
+        "leftIds": [
+          "FJ1458M",
+          "FJ2546"
+        ],
+        "rightIds": [
+          "FJ2551"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "<SIDE> digastric",
+        "sampleName": "(L/R) digastric",
+        "leftCount": 3,
+        "rightCount": 2,
+        "leftTris": 1578,
+        "rightTris": 1350,
+        "leftIds": [
+          "FJ1555",
+          "FJ1560",
+          "FJ1578"
+        ],
+        "rightIds": [
+          "FJ1556",
+          "FJ1579"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> posterior segmental bronchial tree",
+        "sampleName": "(L/R) posterior segmental bronchial tree",
+        "leftCount": 3,
+        "rightCount": 6,
+        "leftTris": 416,
+        "rightTris": 1980,
+        "leftIds": [
+          "FJ2447",
+          "FJ2465",
+          "FJ2466"
+        ],
+        "rightIds": [
+          "FJ2458",
+          "FJ2515",
+          "FJ2516",
+          "FJ2517",
+          "FJ2518",
+          "FJ2519"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> apical segmental bronchial tree",
+        "sampleName": "(L/R) apical segmental bronchial tree",
+        "leftCount": 6,
+        "rightCount": 8,
+        "leftTris": 990,
+        "rightTris": 2112,
+        "leftIds": [
+          "FJ2444",
+          "FJ2460",
+          "FJ2461",
+          "FJ2462",
+          "FJ2463",
+          "FJ2464"
+        ],
+        "rightIds": [
+          "FJ2454",
+          "FJ2520",
+          "FJ2521",
+          "FJ2522",
+          "FJ2523",
+          "FJ2524",
+          "FJ2525",
+          "FJ2526"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> superior segmental bronchial tree",
+        "sampleName": "(L/R) superior segmental bronchial tree",
+        "leftCount": 7,
+        "rightCount": 9,
+        "leftTris": 1066,
+        "rightTris": 3410,
+        "leftIds": [
+          "FJ2448",
+          "FJ2479",
+          "FJ2480",
+          "FJ2482",
+          "FJ2483",
+          "FJ2484",
+          "FJ2485"
+        ],
+        "rightIds": [
+          "FJ2459",
+          "FJ2495",
+          "FJ2496",
+          "FJ2497",
+          "FJ2498",
+          "FJ2499",
+          "FJ2500",
+          "FJ2501",
+          "FJ2502"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> anterior segmental bronchial tree",
+        "sampleName": "(L/R) anterior segmental bronchial tree",
+        "leftCount": 8,
+        "rightCount": 7,
+        "leftTris": 1474,
+        "rightTris": 2686,
+        "leftIds": [
+          "FJ2443",
+          "FJ2467",
+          "FJ2468",
+          "FJ2469",
+          "FJ2471",
+          "FJ2472",
+          "FJ2473",
+          "FJ2474"
+        ],
+        "rightIds": [
+          "FJ2453",
+          "FJ2509",
+          "FJ2510",
+          "FJ2511",
+          "FJ2512",
+          "FJ2513",
+          "FJ2514"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> posterior basal segmental vein",
+        "sampleName": "(L/R) posterior basal segmental vein",
+        "leftCount": 4,
+        "rightCount": 9,
+        "leftTris": 776,
+        "rightTris": 1712,
+        "leftIds": [
+          "FJ2945",
+          "FJ2946",
+          "FJ2948",
+          "FJ2949"
+        ],
+        "rightIds": [
+          "FJ3041",
+          "FJ3043",
+          "FJ3044",
+          "FJ3045",
+          "FJ3046",
+          "FJ3047",
+          "FJ3048",
+          "FJ3057",
+          "FJ3058"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> posterior segmental vein",
+        "sampleName": "(L/R) posterior segmental vein",
+        "leftCount": 10,
+        "rightCount": 7,
+        "leftTris": 2240,
+        "rightTris": 1418,
+        "leftIds": [
+          "FJ2926",
+          "FJ2927",
+          "FJ2928",
+          "FJ2929",
+          "FJ2939",
+          "FJ2940",
+          "FJ2941",
+          "FJ2942",
+          "FJ2943",
+          "FJ2965"
+        ],
+        "rightIds": [
+          "FJ3022",
+          "FJ3023",
+          "FJ3024",
+          "FJ3025",
+          "FJ3026",
+          "FJ3069",
+          "FJ3070"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> internal iliac vein",
+        "sampleName": "(L/R) internal iliac vein",
+        "leftCount": 3,
+        "rightCount": 6,
+        "leftTris": 546,
+        "rightTris": 950,
+        "leftIds": [
+          "FJ3469",
+          "FJ3470",
+          "FJ3471"
+        ],
+        "rightIds": [
+          "FJ3570",
+          "FJ3571",
+          "FJ3572",
+          "FJ3607",
+          "FJ3608",
+          "FJ3609"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> external iliac vein",
+        "sampleName": "(L/R) external iliac vein",
+        "leftCount": 4,
+        "rightCount": 1,
+        "leftTris": 1044,
+        "rightTris": 594,
+        "leftIds": [
+          "FJ3484",
+          "FJ3522",
+          "FJ3523",
+          "FJ3524"
+        ],
+        "rightIds": [
+          "FJ3568"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> inferior pulmonary vein",
+        "sampleName": "(L/R) inferior pulmonary vein",
+        "leftCount": 3,
+        "rightCount": 1,
+        "leftTris": 1156,
+        "rightTris": 196,
+        "leftIds": [
+          "FJ2944",
+          "FJ2950",
+          "FJ2955"
+        ],
+        "rightIds": [
+          "FJ3040"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> anterior basal segmental vein",
+        "sampleName": "(L/R) anterior basal segmental vein",
+        "leftCount": 4,
+        "rightCount": 2,
+        "leftTris": 882,
+        "rightTris": 554,
+        "leftIds": [
+          "FJ2956",
+          "FJ2957",
+          "FJ2959",
+          "FJ2960"
+        ],
+        "rightIds": [
+          "FJ3049",
+          "FJ3056"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> colic vein",
+        "sampleName": "(L/R) colic vein",
+        "leftCount": 3,
+        "rightCount": 1,
+        "leftTris": 844,
+        "rightTris": 992,
+        "leftIds": [
+          "FJ3400",
+          "FJ3429",
+          "FJ3495"
+        ],
+        "rightIds": [
+          "FJ3591"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> fibular vein",
+        "sampleName": "(L/R) fibular vein",
+        "leftCount": 3,
+        "rightCount": 2,
+        "leftTris": 2920,
+        "rightTris": 2688,
+        "leftIds": [
+          "FJ2184",
+          "FJ2187",
+          "FJ2190"
+        ],
+        "rightIds": [
+          "FJ2194",
+          "FJ2200"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> superior pulmonary vein",
+        "sampleName": "(L/R) superior pulmonary vein",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 862,
+        "rightTris": 324,
+        "leftIds": [
+          "FJ2925",
+          "FJ2933"
+        ],
+        "rightIds": [
+          "FJ3020"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> anterior segmental vein",
+        "sampleName": "(L/R) anterior segmental vein",
+        "leftCount": 3,
+        "rightCount": 2,
+        "leftTris": 728,
+        "rightTris": 318,
+        "leftIds": [
+          "FJ2930",
+          "FJ2931",
+          "FJ2932"
+        ],
+        "rightIds": [
+          "FJ3028",
+          "FJ3029"
+        ]
+      }
+    ],
+    "triangleAsymmetriesGt2x": [
+      {
+        "system": "venous",
+        "baseName": "<SIDE> inferior pulmonary vein",
+        "sampleName": "(L/R) inferior pulmonary vein",
+        "leftCount": 3,
+        "rightCount": 1,
+        "leftTris": 1156,
+        "rightTris": 196,
+        "ratio": 5.9,
+        "leftIds": [
+          "FJ2944",
+          "FJ2950",
+          "FJ2955"
+        ],
+        "rightIds": [
+          "FJ3040"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "<SIDE> stylopharyngeus",
+        "sampleName": "(L/R) stylopharyngeus",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 978,
+        "rightTris": 5664,
+        "ratio": 5.79,
+        "leftIds": [
+          "FJ2746"
+        ],
+        "rightIds": [
+          "FJ2758"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "trunk of <SIDE> coronary artery",
+        "sampleName": "Trunk of (L/R) coronary artery",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 204,
+        "rightTris": 990,
+        "ratio": 4.85,
+        "leftIds": [
+          "FJ2737"
+        ],
+        "rightIds": [
+          "FJ2723"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> posterior segmental bronchial tree",
+        "sampleName": "(L/R) posterior segmental bronchial tree",
+        "leftCount": 3,
+        "rightCount": 6,
+        "leftTris": 416,
+        "rightTris": 1980,
+        "ratio": 4.76,
+        "leftIds": [
+          "FJ2447",
+          "FJ2465",
+          "FJ2466"
+        ],
+        "rightIds": [
+          "FJ2458",
+          "FJ2515",
+          "FJ2516",
+          "FJ2517",
+          "FJ2518",
+          "FJ2519"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> colic artery",
+        "sampleName": "(L/R) colic artery",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 180,
+        "rightTris": 854,
+        "ratio": 4.74,
+        "leftIds": [
+          "FJ3494"
+        ],
+        "rightIds": [
+          "FJ3590"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> ascending lumbar vein",
+        "sampleName": "(L/R) ascending lumbar vein",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 1734,
+        "rightTris": 388,
+        "ratio": 4.47,
+        "leftIds": [
+          "FJ3589"
+        ],
+        "rightIds": [
+          "FJ3493"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> anterior segmental artery",
+        "sampleName": "(L/R) anterior segmental artery",
+        "leftCount": 8,
+        "rightCount": 2,
+        "leftTris": 2400,
+        "rightTris": 564,
+        "ratio": 4.26,
+        "leftIds": [
+          "FJ2902",
+          "FJ2904",
+          "FJ2905",
+          "FJ2906",
+          "FJ2907",
+          "FJ2908",
+          "FJ2909",
+          "FJ2910"
+        ],
+        "rightIds": [
+          "FJ2041",
+          "FJ2044"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> common carotid artery",
+        "sampleName": "(L/R) common carotid artery",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 164,
+        "rightTris": 688,
+        "ratio": 4.2,
+        "leftIds": [
+          "FJ3483"
+        ],
+        "rightIds": [
+          "FJ3564"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "trunk of <SIDE> portal vein",
+        "sampleName": "Trunk of (L/R) portal vein",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 704,
+        "rightTris": 206,
+        "ratio": 3.42,
+        "leftIds": [
+          "FJ3102"
+        ],
+        "rightIds": [
+          "FJ3122"
+        ]
+      },
+      {
+        "system": "digestive",
+        "baseName": "<SIDE> hepatic duct",
+        "sampleName": "(L/R) hepatic duct",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 736,
+        "rightTris": 226,
+        "ratio": 3.26,
+        "leftIds": [
+          "FJ3096"
+        ],
+        "rightIds": [
+          "FJ3123"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> superior segmental bronchial tree",
+        "sampleName": "(L/R) superior segmental bronchial tree",
+        "leftCount": 7,
+        "rightCount": 9,
+        "leftTris": 1066,
+        "rightTris": 3410,
+        "ratio": 3.2,
+        "leftIds": [
+          "FJ2448",
+          "FJ2479",
+          "FJ2480",
+          "FJ2482",
+          "FJ2483",
+          "FJ2484",
+          "FJ2485"
+        ],
+        "rightIds": [
+          "FJ2459",
+          "FJ2495",
+          "FJ2496",
+          "FJ2497",
+          "FJ2498",
+          "FJ2499",
+          "FJ2500",
+          "FJ2501",
+          "FJ2502"
+        ]
+      },
+      {
+        "system": "nervous",
+        "baseName": "<SIDE> lateral geniculate body",
+        "sampleName": "(L/R) lateral geniculate body",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 196,
+        "rightTris": 604,
+        "ratio": 3.08,
+        "leftIds": [
+          "FJ1766"
+        ],
+        "rightIds": [
+          "FJ1813"
+        ]
+      },
+      {
+        "system": "reproductive",
+        "baseName": "<SIDE> epididymis",
+        "sampleName": "(L/R) epididymis",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 230,
+        "rightTris": 76,
+        "ratio": 3.03,
+        "leftIds": [
+          "FJ3136"
+        ],
+        "rightIds": [
+          "FJ3141"
+        ]
+      },
+      {
+        "system": "cardiac",
+        "baseName": "<SIDE> posterior cusp of aortic valve",
+        "sampleName": "(L/R) posterior cusp of aortic valve",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 906,
+        "rightTris": 314,
+        "ratio": 2.89,
+        "leftIds": [
+          "FJ2426"
+        ],
+        "rightIds": [
+          "FJ2431"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> superior pulmonary vein",
+        "sampleName": "(L/R) superior pulmonary vein",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 862,
+        "rightTris": 324,
+        "ratio": 2.66,
+        "leftIds": [
+          "FJ2925",
+          "FJ2933"
+        ],
+        "rightIds": [
+          "FJ3020"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> anterior segmental vein",
+        "sampleName": "(L/R) anterior segmental vein",
+        "leftCount": 3,
+        "rightCount": 2,
+        "leftTris": 728,
+        "rightTris": 318,
+        "ratio": 2.29,
+        "leftIds": [
+          "FJ2930",
+          "FJ2931",
+          "FJ2932"
+        ],
+        "rightIds": [
+          "FJ3028",
+          "FJ3029"
+        ]
+      },
+      {
+        "system": "muscular",
+        "baseName": "<SIDE> iliococcygeus",
+        "sampleName": "(L/R) iliococcygeus",
+        "leftCount": 2,
+        "rightCount": 1,
+        "leftTris": 4098,
+        "rightTris": 1812,
+        "ratio": 2.26,
+        "leftIds": [
+          "FJ1453M",
+          "FJ2544"
+        ],
+        "rightIds": [
+          "FJ2549"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> posterior basal segmental vein",
+        "sampleName": "(L/R) posterior basal segmental vein",
+        "leftCount": 4,
+        "rightCount": 9,
+        "leftTris": 776,
+        "rightTris": 1712,
+        "ratio": 2.21,
+        "leftIds": [
+          "FJ2945",
+          "FJ2946",
+          "FJ2948",
+          "FJ2949"
+        ],
+        "rightIds": [
+          "FJ3041",
+          "FJ3043",
+          "FJ3044",
+          "FJ3045",
+          "FJ3046",
+          "FJ3047",
+          "FJ3048",
+          "FJ3057",
+          "FJ3058"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> hepatic vein",
+        "sampleName": "(L/R) hepatic vein",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 884,
+        "rightTris": 1936,
+        "ratio": 2.19,
+        "leftIds": [
+          "FJ2415"
+        ],
+        "rightIds": [
+          "FJ2416"
+        ]
+      },
+      {
+        "system": "venous",
+        "baseName": "<SIDE> gastric vein",
+        "sampleName": "(L/R) gastric vein",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 986,
+        "rightTris": 456,
+        "ratio": 2.16,
+        "leftIds": [
+          "FJ3500"
+        ],
+        "rightIds": [
+          "FJ3595"
+        ]
+      },
+      {
+        "system": "respiratory",
+        "baseName": "<SIDE> apical segmental bronchial tree",
+        "sampleName": "(L/R) apical segmental bronchial tree",
+        "leftCount": 6,
+        "rightCount": 8,
+        "leftTris": 990,
+        "rightTris": 2112,
+        "ratio": 2.13,
+        "leftIds": [
+          "FJ2444",
+          "FJ2460",
+          "FJ2461",
+          "FJ2462",
+          "FJ2463",
+          "FJ2464"
+        ],
+        "rightIds": [
+          "FJ2454",
+          "FJ2520",
+          "FJ2521",
+          "FJ2522",
+          "FJ2523",
+          "FJ2524",
+          "FJ2525",
+          "FJ2526"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "caudate lobe branch of <SIDE> hepatic artery",
+        "sampleName": "Caudate lobe branch of (L/R) hepatic artery",
+        "leftCount": 1,
+        "rightCount": 2,
+        "leftTris": 344,
+        "rightTris": 704,
+        "ratio": 2.05,
+        "leftIds": [
+          "FJ3077"
+        ],
+        "rightIds": [
+          "FJ1916",
+          "FJ2386"
+        ]
+      },
+      {
+        "system": "arterial",
+        "baseName": "<SIDE> gastric artery",
+        "sampleName": "(L/R) gastric artery",
+        "leftCount": 1,
+        "rightCount": 1,
+        "leftTris": 904,
+        "rightTris": 448,
+        "ratio": 2.02,
+        "leftIds": [
+          "FJ3499"
+        ],
+        "rightIds": [
+          "FJ3594"
+        ]
+      }
+    ]
+  },
+  "systemMisclassifications": [
+    {
+      "partId": "FJ2440",
+      "conceptId": "FMA9615",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Cricoid cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2556",
+      "conceptId": "FMA59513",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Left lateral nasal cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2557",
+      "conceptId": "FMA59503",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Septal nasal cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2558",
+      "conceptId": "FMA59512",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Right lateral nasal cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2769",
+      "conceptId": "FMA9615",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Cricoid cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2770",
+      "conceptId": "FMA55130",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Epiglottis",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2775",
+      "conceptId": "FMA55114",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Left arytenoid cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2792",
+      "conceptId": "FMA55113",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Right arytenoid cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ2808",
+      "conceptId": "FMA55099",
+      "currentSystem": "respiratory",
+      "expectedSystem": "respiratory / connective-cartilage",
+      "severity": "P2",
+      "nameEn": "Thyroid cartilage",
+      "reason": "Sụn thanh quản/mũi nằm trong hệ hô hấp (đã tách shader sụn riêng)."
+    },
+    {
+      "partId": "FJ3239",
+      "conceptId": "FMA8005",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Left first costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3242",
+      "conceptId": "FMA8031",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Left second costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3245",
+      "conceptId": "FMA8058",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Left third costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3248",
+      "conceptId": "FMA8167",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Left fourth costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3251",
+      "conceptId": "FMA8112",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Left fifth costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3254",
+      "conceptId": "FMA8221",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Left sixth costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3255",
+      "conceptId": "FMA8275",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Left seventh costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3333",
+      "conceptId": "FMA7875",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Right first costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3335",
+      "conceptId": "FMA7886",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Right second costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3337",
+      "conceptId": "FMA7913",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Right third costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3339",
+      "conceptId": "FMA7976",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Right fourth costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3341",
+      "conceptId": "FMA8070",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Right fifth costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3343",
+      "conceptId": "FMA8194",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Right sixth costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    },
+    {
+      "partId": "FJ3345",
+      "conceptId": "FMA8248",
+      "currentSystem": "skeletal",
+      "expectedSystem": "connective / skeletal-cartilage",
+      "severity": "P2",
+      "nameEn": "Right seventh costal cartilage",
+      "reason": "Sụn sườn đang nằm trong hệ xương (cần tách material/nhóm sụn riêng)."
+    }
+  ],
+  "curriculumCoverageBySystem": {
+    "skeletal": {
+      "total": 36,
+      "present": 33,
+      "partial": 0,
+      "missingCount": 3,
+      "coveragePct": 91.7,
+      "missingItems": [
+        {
+          "nameVi": "Xương sàng",
+          "nameEn": "Ethmoid bone",
+          "group": "Hộp sọ"
+        },
+        {
+          "nameVi": "Xương cụt",
+          "nameEn": "Coccyx",
+          "group": "Cột sống"
+        },
+        {
+          "nameVi": "Đĩa đệm gian đốt sống",
+          "nameEn": "Intervertebral discs",
+          "group": "Cột sống"
+        }
+      ],
+      "partialItems": []
+    },
+    "connective": {
+      "total": 20,
+      "present": 9,
+      "partial": 0,
+      "missingCount": 11,
+      "coveragePct": 45,
+      "missingItems": [
+        {
+          "nameVi": "Đĩa đệm gian đốt sống",
+          "nameEn": "Intervertebral discs",
+          "group": "Cột sống"
+        },
+        {
+          "nameVi": "Dây chằng cột sống (ALL/PLL/vàng)",
+          "nameEn": "Spinal ligaments (ALL/PLL/flavum)",
+          "group": "Cột sống"
+        },
+        {
+          "nameVi": "Bao khớp & dây chằng vai",
+          "nameEn": "Shoulder joint capsule & ligaments",
+          "group": "Khớp vai"
+        },
+        {
+          "nameVi": "Dây chằng bên khuỷu / vòng quay",
+          "nameEn": "Elbow collateral & annular ligaments",
+          "group": "Khớp khuỷu"
+        },
+        {
+          "nameVi": "Bao khớp & dây chằng chậu–đùi",
+          "nameEn": "Hip capsule & iliofemoral ligament",
+          "group": "Khớp háng"
+        },
+        {
+          "nameVi": "Dây chằng chéo trước (ACL)",
+          "nameEn": "Anterior cruciate ligament",
+          "group": "Khớp gối"
+        },
+        {
+          "nameVi": "Dây chằng chéo sau (PCL)",
+          "nameEn": "Posterior cruciate ligament",
+          "group": "Khớp gối"
+        },
+        {
+          "nameVi": "Dây chằng bên chày / bên mác (MCL/LCL)",
+          "nameEn": "Tibial & fibular collateral ligaments",
+          "group": "Khớp gối"
+        },
+        {
+          "nameVi": "Sụn chêm trong & ngoài",
+          "nameEn": "Medial & lateral menisci",
+          "group": "Khớp gối"
+        },
+        {
+          "nameVi": "Dây chằng bánh chè",
+          "nameEn": "Patellar ligament",
+          "group": "Khớp gối"
+        },
+        {
+          "nameVi": "Dây chằng cổ chân (deltoid/ATFL)",
+          "nameEn": "Ankle ligaments (deltoid/talofibular)",
+          "group": "Khớp cổ chân"
+        }
+      ],
+      "partialItems": []
+    },
+    "muscular": {
+      "total": 134,
+      "present": 113,
+      "partial": 1,
+      "missingCount": 20,
+      "coveragePct": 84.7,
+      "groups": [
+        {
+          "group": "Thành ngực & hoành",
+          "total": 4,
+          "present": 4,
+          "partial": 0,
+          "missing": 0
+        },
+        {
+          "group": "Vùng lưng",
+          "total": 6,
+          "present": 5,
+          "partial": 0,
+          "missing": 1
+        },
+        {
+          "group": "Chi trên",
+          "total": 32,
+          "present": 31,
+          "partial": 0,
+          "missing": 1
+        },
+        {
+          "group": "Cơ cổ",
+          "total": 45,
+          "present": 37,
+          "partial": 1,
+          "missing": 7
+        },
+        {
+          "group": "Chi dưới",
+          "total": 36,
+          "present": 35,
+          "partial": 0,
+          "missing": 1
+        },
+        {
+          "group": "Thành bụng",
+          "total": 2,
+          "present": 1,
+          "partial": 0,
+          "missing": 1
+        },
+        {
+          "group": "Cơ mặt",
+          "total": 5,
+          "present": 0,
+          "partial": 0,
+          "missing": 5
+        },
+        {
+          "group": "Cơ nhai",
+          "total": 4,
+          "present": 0,
+          "partial": 0,
+          "missing": 4
+        }
+      ],
+      "missingItems": [
+        {
+          "nameVi": "Cơ lưng rộng",
+          "nameEn": "latissimus dorsi",
+          "group": "Vùng lưng"
+        },
+        {
+          "nameVi": "Cơ vuông gan chân",
+          "nameEn": "quadratus plantae",
+          "group": "Chi dưới"
+        },
+        {
+          "nameVi": "Cơ duỗi các ngón chân ngắn",
+          "nameEn": "extensor digitorum brevis",
+          "group": "Chi trên"
+        },
+        {
+          "nameVi": "Cơ chẩm - trán",
+          "nameEn": "occipitofrontalis",
+          "group": "Cơ mặt"
+        },
+        {
+          "nameVi": "Cơ vòng mắt",
+          "nameEn": "orbicularis oculi",
+          "group": "Cơ mặt"
+        },
+        {
+          "nameVi": "Cơ vòng miệng",
+          "nameEn": "orbicularis oris",
+          "group": "Cơ mặt"
+        },
+        {
+          "nameVi": "Cơ mút",
+          "nameEn": "buccinator",
+          "group": "Cơ mặt"
+        },
+        {
+          "nameVi": "Cơ gò má lớn",
+          "nameEn": "zygomaticus major",
+          "group": "Cơ mặt"
+        },
+        {
+          "nameVi": "Cơ cắn",
+          "nameEn": "masseter",
+          "group": "Cơ nhai"
+        },
+        {
+          "nameVi": "Cơ thái dương",
+          "nameEn": "temporalis",
+          "group": "Cơ nhai"
+        },
+        {
+          "nameVi": "Cơ chân bướm trong",
+          "nameEn": "medial pterygoid",
+          "group": "Cơ nhai"
+        },
+        {
+          "nameVi": "Cơ chân bướm ngoài",
+          "nameEn": "lateral pterygoid",
+          "group": "Cơ nhai"
+        },
+        {
+          "nameVi": "Cơ vuông thắt lưng",
+          "nameEn": "quadratus lumborum",
+          "group": "Thành bụng"
+        },
+        {
+          "nameVi": "Cơ thẳng bụng",
+          "nameEn": "rectus abdominis",
+          "group": "Cơ cổ"
+        },
+        {
+          "nameVi": "Cơ chéo bụng trong",
+          "nameEn": "internal oblique",
+          "group": "Cơ cổ"
+        },
+        {
+          "nameVi": "Cơ ngang bụng",
+          "nameEn": "transversus abdominis",
+          "group": "Cơ cổ"
+        },
+        {
+          "nameVi": "Cơ hành xốp",
+          "nameEn": "bulbospongiosus",
+          "group": "Cơ cổ"
+        },
+        {
+          "nameVi": "Cơ ngồi - hang",
+          "nameEn": "ischiocavernosus",
+          "group": "Cơ cổ"
+        },
+        {
+          "nameVi": "Cơ ngang đáy chậu sâu",
+          "nameEn": "deep transverse perineal muscle",
+          "group": "Cơ cổ"
+        },
+        {
+          "nameVi": "Cơ thắt niệu đạo ngoài",
+          "nameEn": "external urethral sphincter",
+          "group": "Cơ cổ"
+        }
+      ],
+      "partialItems": [
+        {
+          "nameVi": "Cơ ngang đáy chậu nông",
+          "nameEn": "superficial transverse perineal muscle",
+          "group": "Cơ cổ",
+          "reason": "Bị gộp 1 mảnh"
+        }
+      ]
+    },
+    "nervous": {
+      "total": 35,
+      "present": 16,
+      "partial": 0,
+      "missingCount": 19,
+      "coveragePct": 45.7,
+      "missingItems": [
+        {
+          "nameVi": "CN I — Thần kinh khứu giác",
+          "nameEn": "Olfactory nerve (CN I)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "CN VI — Thần kinh vận nhãn ngoài",
+          "nameEn": "Abducent nerve (CN VI)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "CN VII — Thần kinh mặt",
+          "nameEn": "Facial nerve (CN VII)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "CN VIII — Thần kinh tiền đình–ốc tai",
+          "nameEn": "Vestibulocochlear nerve (CN VIII)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "CN IX — Thần kinh thiệt hầu",
+          "nameEn": "Glossopharyngeal nerve (CN IX)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "CN X — Thần kinh lang thang",
+          "nameEn": "Vagus nerve (CN X)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "CN XI — Thần kinh phụ",
+          "nameEn": "Accessory nerve (CN XI)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "CN XII — Thần kinh hạ thiệt",
+          "nameEn": "Hypoglossal nerve (CN XII)",
+          "group": "12 đôi dây TK sọ"
+        },
+        {
+          "nameVi": "Thần kinh hoành / đám rối cổ",
+          "nameEn": "Phrenic nerve / cervical plexus",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Đám rối cánh tay",
+          "nameEn": "Brachial plexus",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh giữa",
+          "nameEn": "Median nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh trụ",
+          "nameEn": "Ulnar nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh quay",
+          "nameEn": "Radial nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh nách",
+          "nameEn": "Axillary nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh đùi",
+          "nameEn": "Femoral nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh bịt",
+          "nameEn": "Obturator nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh tọa (ngồi)",
+          "nameEn": "Sciatic nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh chày",
+          "nameEn": "Tibial nerve",
+          "group": "Đám rối & Chi"
+        },
+        {
+          "nameVi": "Thần kinh mác chung",
+          "nameEn": "Common fibular (peroneal) nerve",
+          "group": "Đám rối & Chi"
+        }
+      ],
+      "partialItems": []
+    },
+    "cardiac": {
+      "total": 12,
+      "present": 9,
+      "partial": 0,
+      "missingCount": 3,
+      "coveragePct": 75,
+      "missingItems": [
+        {
+          "nameVi": "Vách liên thất / liên nhĩ",
+          "nameEn": "Interventricular / interatrial septum",
+          "group": "Buồng tim"
+        },
+        {
+          "nameVi": "Màng ngoài tim (ngoại tâm mạc)",
+          "nameEn": "Pericardium",
+          "group": "Màng ngoài tim"
+        },
+        {
+          "nameVi": "Hệ dẫn truyền tim (nút SA/AV, bó His)",
+          "nameEn": "Cardiac conduction system",
+          "group": "Dẫn truyền"
+        }
+      ],
+      "partialItems": []
+    },
+    "arterial": {
+      "total": 20,
+      "present": 19,
+      "partial": 0,
+      "missingCount": 1,
+      "coveragePct": 95,
+      "missingItems": [
+        {
+          "nameVi": "ĐM cảnh ngoài (T/P)",
+          "nameEn": "External carotid artery",
+          "group": "Đầu–Cổ"
+        }
+      ],
+      "partialItems": []
+    },
+    "venous": {
+      "total": 15,
+      "present": 13,
+      "partial": 0,
+      "missingCount": 2,
+      "coveragePct": 86.7,
+      "missingItems": [
+        {
+          "nameVi": "TM cảnh ngoài (T/P)",
+          "nameEn": "External jugular vein",
+          "group": "Đầu–Cổ"
+        },
+        {
+          "nameVi": "Xoang TM màng cứng",
+          "nameEn": "Dural venous sinuses",
+          "group": "Nội sọ"
+        }
+      ],
+      "partialItems": []
+    },
+    "lymphatic": {
+      "total": 8,
+      "present": 2,
+      "partial": 0,
+      "missingCount": 6,
+      "coveragePct": 25,
+      "missingItems": [
+        {
+          "nameVi": "Ống ngực",
+          "nameEn": "Thoracic duct",
+          "group": "Ống bạch huyết"
+        },
+        {
+          "nameVi": "Ống bạch huyết phải",
+          "nameEn": "Right lymphatic duct",
+          "group": "Ống bạch huyết"
+        },
+        {
+          "nameVi": "Chuỗi hạch cổ",
+          "nameEn": "Cervical lymph nodes",
+          "group": "Hạch bạch huyết"
+        },
+        {
+          "nameVi": "Hạch nách",
+          "nameEn": "Axillary lymph nodes",
+          "group": "Hạch bạch huyết"
+        },
+        {
+          "nameVi": "Hạch bẹn",
+          "nameEn": "Inguinal lymph nodes",
+          "group": "Hạch bạch huyết"
+        },
+        {
+          "nameVi": "Hạch trung thất / mạc treo",
+          "nameEn": "Mediastinal / mesenteric lymph nodes",
+          "group": "Hạch bạch huyết"
+        }
+      ],
+      "partialItems": []
+    },
+    "respiratory": {
+      "total": 11,
+      "present": 4,
+      "partial": 0,
+      "missingCount": 7,
+      "coveragePct": 36.4,
+      "missingItems": [
+        {
+          "nameVi": "Hầu (tỵ–khẩu–thanh hầu)",
+          "nameEn": "Pharynx",
+          "group": "Đường hô hấp trên"
+        },
+        {
+          "nameVi": "Phế quản thùy / phân thùy",
+          "nameEn": "Lobar / segmental bronchi",
+          "group": "Đường hô hấp dưới"
+        },
+        {
+          "nameVi": "Thùy trên phổi phải",
+          "nameEn": "Upper lobe of right lung",
+          "group": "Phổi phải (3 thùy)"
+        },
+        {
+          "nameVi": "Thùy giữa phổi phải",
+          "nameEn": "Middle lobe of right lung",
+          "group": "Phổi phải (3 thùy)"
+        },
+        {
+          "nameVi": "Thùy dưới phổi phải",
+          "nameEn": "Lower lobe of right lung",
+          "group": "Phổi phải (3 thùy)"
+        },
+        {
+          "nameVi": "Phổi trái (thùy trên & dưới)",
+          "nameEn": "Left lung lobes",
+          "group": "Phổi trái (2 thùy)"
+        },
+        {
+          "nameVi": "Màng phổi (tạng / thành)",
+          "nameEn": "Pleura",
+          "group": "Màng phổi"
+        }
+      ],
+      "partialItems": []
+    },
+    "digestive": {
+      "total": 14,
+      "present": 14,
+      "partial": 0,
+      "missingCount": 0,
+      "coveragePct": 100,
+      "missingItems": [],
+      "partialItems": []
+    },
+    "urinary": {
+      "total": 6,
+      "present": 5,
+      "partial": 0,
+      "missingCount": 1,
+      "coveragePct": 83.3,
+      "missingItems": [
+        {
+          "nameVi": "Bể thận & đài thận",
+          "nameEn": "Renal pelvis & calyces",
+          "group": "Đường tiết niệu trên"
+        }
+      ],
+      "partialItems": []
+    },
+    "reproductive": {
+      "total": 8,
+      "present": 6,
+      "partial": 0,
+      "missingCount": 2,
+      "coveragePct": 75,
+      "missingItems": [
+        {
+          "nameVi": "Tuyến hành–niệu đạo (Cowper)",
+          "nameEn": "Bulbourethral gland",
+          "group": "Tuyến phụ"
+        },
+        {
+          "nameVi": "Thừng tinh",
+          "nameEn": "Spermatic cord",
+          "group": "Đường dẫn"
+        }
+      ],
+      "partialItems": []
+    },
+    "endocrine": {
+      "total": 7,
+      "present": 5,
+      "partial": 0,
+      "missingCount": 2,
+      "coveragePct": 71.4,
+      "missingItems": [
+        {
+          "nameVi": "Tuyến giáp",
+          "nameEn": "Thyroid gland",
+          "group": "Vùng cổ"
+        },
+        {
+          "nameVi": "Tuyến cận giáp",
+          "nameEn": "Parathyroid glands",
+          "group": "Vùng cổ"
+        }
+      ],
+      "partialItems": []
+    },
+    "sensory": {
+      "total": 10,
+      "present": 4,
+      "partial": 1,
+      "missingCount": 5,
+      "coveragePct": 45,
+      "missingItems": [
+        {
+          "nameVi": "Tai ngoài / loa tai / ống tai",
+          "nameEn": "External ear / auricle",
+          "group": "Thính giác–Thăng bằng"
+        },
+        {
+          "nameVi": "Màng nhĩ",
+          "nameEn": "Tympanic membrane",
+          "group": "Thính giác–Thăng bằng"
+        },
+        {
+          "nameVi": "Xương con tai giữa (búa/đe/bàn đạp)",
+          "nameEn": "Auditory ossicles",
+          "group": "Thính giác–Thăng bằng"
+        },
+        {
+          "nameVi": "Tai trong (ốc tai / ống bán khuyên / tiền đình)",
+          "nameEn": "Inner ear (cochlea/labyrinth)",
+          "group": "Thính giác–Thăng bằng"
+        },
+        {
+          "nameVi": "Cơ quan khứu giác / vị giác",
+          "nameEn": "Olfactory / gustatory structures",
+          "group": "Khứu–Vị giác"
+        }
+      ],
+      "partialItems": [
+        {
+          "nameVi": "Mí mắt / sụn mi",
+          "nameEn": "Eyelids / tarsal plates",
+          "group": "Thị giác",
+          "reason": "Nằm ở hệ khác: connective (4 mảnh)"
+        }
+      ]
+    },
+    "integumentary": {
+      "total": 4,
+      "present": 3,
+      "partial": 0,
+      "missingCount": 1,
+      "coveragePct": 75,
+      "missingItems": [
+        {
+          "nameVi": "Móng tay / móng chân",
+          "nameEn": "Nails",
+          "group": "Phần phụ da"
+        }
+      ],
+      "partialItems": []
+    }
+  },
+  "meshFidelityByRegion": [
+    {
+      "regionId": "head-face",
+      "labelVi": "Đầu–Mặt",
+      "totalParts": 449,
+      "totalTris": 566756,
+      "lt300Count": 85,
+      "lt300Pct": 18.9,
+      "flat12Count": 22,
+      "flat12Pct": 4.9,
+      "bothCount": 7,
+      "flaggedCount": 100,
+      "worstParts": [
+        {
+          "partId": "FJ1763",
+          "system": "nervous",
+          "nameEn": "Interpeduncular fossa",
+          "tris": 58,
+          "flatness": 0.61
+        },
+        {
+          "partId": "FJ1811",
+          "system": "nervous",
+          "nameEn": "Interpeduncular fossa",
+          "tris": 76,
+          "flatness": 0.58
+        },
+        {
+          "partId": "FJ1655",
+          "system": "arterial",
+          "nameEn": "Anterior communicating artery",
+          "tris": 80,
+          "flatness": 0.2
+        },
+        {
+          "partId": "FJ1707",
+          "system": "arterial",
+          "nameEn": "Right posterior inferior cerebellar artery",
+          "tris": 84,
+          "flatness": 0.5
+        },
+        {
+          "partId": "FJ1707M",
+          "system": "arterial",
+          "nameEn": "Left posterior inferior cerebellar artery",
+          "tris": 84,
+          "flatness": 0.5
+        },
+        {
+          "partId": "FJ1708",
+          "system": "arterial",
+          "nameEn": "Right posterior inferior cerebellar artery",
+          "tris": 86,
+          "flatness": 0.56
+        },
+        {
+          "partId": "FJ1708M",
+          "system": "arterial",
+          "nameEn": "Left posterior inferior cerebellar artery",
+          "tris": 86,
+          "flatness": 0.56
+        },
+        {
+          "partId": "FJ2712",
+          "system": "venous",
+          "nameEn": "Posterior vein of left ventricle",
+          "tris": 126,
+          "flatness": 0.63
+        }
+      ]
+    },
+    {
+      "regionId": "neck",
+      "labelVi": "Cổ",
+      "totalParts": 145,
+      "totalTris": 189846,
+      "lt300Count": 11,
+      "lt300Pct": 7.6,
+      "flat12Count": 9,
+      "flat12Pct": 6.2,
+      "bothCount": 2,
+      "flaggedCount": 18,
+      "worstParts": [
+        {
+          "partId": "FJ2776",
+          "system": "respiratory",
+          "nameEn": "Left corniculate cartilage",
+          "tris": 134,
+          "flatness": 0.92
+        },
+        {
+          "partId": "FJ3483",
+          "system": "arterial",
+          "nameEn": "Left common carotid artery",
+          "tris": 164,
+          "flatness": 0.18
+        },
+        {
+          "partId": "FJ2795",
+          "system": "respiratory",
+          "nameEn": "Right cuneiform cartilage",
+          "tris": 170,
+          "flatness": 0.55
+        },
+        {
+          "partId": "FJ2793",
+          "system": "respiratory",
+          "nameEn": "Right corniculate cartilage",
+          "tris": 172,
+          "flatness": 0.96
+        },
+        {
+          "partId": "FJ2773",
+          "system": "respiratory",
+          "nameEn": "Left cuneiform cartilage",
+          "tris": 174,
+          "flatness": 0.54
+        },
+        {
+          "partId": "FJ3585",
+          "system": "venous",
+          "nameEn": "Right internal jugular vein",
+          "tris": 226,
+          "flatness": 0.22
+        },
+        {
+          "partId": "FJ2788",
+          "system": "muscular",
+          "nameEn": "Left vocalis",
+          "tris": 252,
+          "flatness": 0.1
+        },
+        {
+          "partId": "FJ2806",
+          "system": "muscular",
+          "nameEn": "Right vocalis",
+          "tris": 252,
+          "flatness": 0.1
+        }
+      ]
+    },
+    {
+      "regionId": "thorax",
+      "labelVi": "Ngực",
+      "totalParts": 416,
+      "totalTris": 424782,
+      "lt300Count": 162,
+      "lt300Pct": 38.9,
+      "flat12Count": 13,
+      "flat12Pct": 3.1,
+      "bothCount": 3,
+      "flaggedCount": 172,
+      "worstParts": [
+        {
+          "partId": "FJ2986",
+          "system": "arterial",
+          "nameEn": "Superior branch of medial segmental artery",
+          "tris": 64,
+          "flatness": 0.33
+        },
+        {
+          "partId": "FJ2984",
+          "system": "arterial",
+          "nameEn": "Posterior branch of lateral segmental artery",
+          "tris": 66,
+          "flatness": 0.61
+        },
+        {
+          "partId": "FJ2477",
+          "system": "respiratory",
+          "nameEn": "Superior lingular bronchial tree",
+          "tris": 70,
+          "flatness": 0.56
+        },
+        {
+          "partId": "FJ2985",
+          "system": "arterial",
+          "nameEn": "Anterior branch of lateral segmental artery",
+          "tris": 74,
+          "flatness": 0.59
+        },
+        {
+          "partId": "FJ2469",
+          "system": "respiratory",
+          "nameEn": "Left anterior segmental bronchial tree",
+          "tris": 82,
+          "flatness": 0.83
+        },
+        {
+          "partId": "FJ2899",
+          "system": "arterial",
+          "nameEn": "Superior lingular artery",
+          "tris": 84,
+          "flatness": 0.52
+        },
+        {
+          "partId": "FJ2537",
+          "system": "respiratory",
+          "nameEn": "Left medial basal segmental bronchial tree",
+          "tris": 88,
+          "flatness": 0.64
+        },
+        {
+          "partId": "FJ2478",
+          "system": "respiratory",
+          "nameEn": "Superior lingular bronchial tree",
+          "tris": 88,
+          "flatness": 0.73
+        }
+      ]
+    },
+    {
+      "regionId": "abdomen-pelvis",
+      "labelVi": "Bụng–Chậu",
+      "totalParts": 394,
+      "totalTris": 400792,
+      "lt300Count": 110,
+      "lt300Pct": 27.9,
+      "flat12Count": 22,
+      "flat12Pct": 5.6,
+      "bothCount": 8,
+      "flaggedCount": 124,
+      "worstParts": [
+        {
+          "partId": "FJ3553",
+          "system": "arterial",
+          "nameEn": "Posterior cecal artery",
+          "tris": 74,
+          "flatness": 0.33
+        },
+        {
+          "partId": "FJ3609",
+          "system": "venous",
+          "nameEn": "Right internal iliac vein",
+          "tris": 74,
+          "flatness": 0.39
+        },
+        {
+          "partId": "FJ3141",
+          "system": "reproductive",
+          "nameEn": "Right epididymis",
+          "tris": 76,
+          "flatness": 0.39
+        },
+        {
+          "partId": "FJ3607",
+          "system": "venous",
+          "nameEn": "Right internal iliac vein",
+          "tris": 94,
+          "flatness": 0.36
+        },
+        {
+          "partId": "FJ2034",
+          "system": "arterial",
+          "nameEn": "Ileal branch of inferior branch of ileocolic artery",
+          "tris": 100,
+          "flatness": 0.46
+        },
+        {
+          "partId": "FJ3495",
+          "system": "venous",
+          "nameEn": "Left colic vein",
+          "tris": 102,
+          "flatness": 0.43
+        },
+        {
+          "partId": "FJ3524",
+          "system": "venous",
+          "nameEn": "Left external iliac vein",
+          "tris": 112,
+          "flatness": 0.39
+        },
+        {
+          "partId": "FJ3406",
+          "system": "arterial",
+          "nameEn": "Anterior cecal artery",
+          "tris": 118,
+          "flatness": 0.22
+        }
+      ]
+    },
+    {
+      "regionId": "back-spine",
+      "labelVi": "Lưng–Cột sống",
+      "totalParts": 245,
+      "totalTris": 246246,
+      "lt300Count": 97,
+      "lt300Pct": 39.6,
+      "flat12Count": 13,
+      "flat12Pct": 5.3,
+      "bothCount": 0,
+      "flaggedCount": 110,
+      "worstParts": [
+        {
+          "partId": "FJ2993",
+          "system": "arterial",
+          "nameEn": "Lateral branch of right superior segmental artery",
+          "tris": 52,
+          "flatness": 0.27
+        },
+        {
+          "partId": "FJ2485",
+          "system": "respiratory",
+          "nameEn": "Left superior segmental bronchial tree",
+          "tris": 58,
+          "flatness": 0.24
+        },
+        {
+          "partId": "FJ2882",
+          "system": "arterial",
+          "nameEn": "Left lateral basal segmental artery",
+          "tris": 58,
+          "flatness": 0.26
+        },
+        {
+          "partId": "FJ2531",
+          "system": "respiratory",
+          "nameEn": "Left posterior basal segmental bronchial tree",
+          "tris": 58,
+          "flatness": 0.39
+        },
+        {
+          "partId": "FJ2534",
+          "system": "respiratory",
+          "nameEn": "Left lateral basal segmental bronchial tree",
+          "tris": 64,
+          "flatness": 0.28
+        },
+        {
+          "partId": "FJ2466",
+          "system": "respiratory",
+          "nameEn": "Left posterior segmental bronchial tree",
+          "tris": 64,
+          "flatness": 0.32
+        },
+        {
+          "partId": "FJ2464",
+          "system": "respiratory",
+          "nameEn": "Left apical segmental bronchial tree",
+          "tris": 64,
+          "flatness": 0.43
+        },
+        {
+          "partId": "FJ3010",
+          "system": "arterial",
+          "nameEn": "Accessory subsuperior branch of right posterior basal segmental artery",
+          "tris": 68,
+          "flatness": 0.15
+        }
+      ]
+    },
+    {
+      "regionId": "upper-limb",
+      "labelVi": "Chi trên",
+      "totalParts": 300,
+      "totalTris": 199616,
+      "lt300Count": 76,
+      "lt300Pct": 25.3,
+      "flat12Count": 34,
+      "flat12Pct": 11.3,
+      "bothCount": 9,
+      "flaggedCount": 101,
+      "worstParts": [
+        {
+          "partId": "FJ3197",
+          "system": "skeletal",
+          "nameEn": "Distal phalanx of right ring finger",
+          "tris": 112,
+          "flatness": 0.53
+        },
+        {
+          "partId": "FJ2324",
+          "system": "venous",
+          "nameEn": "Proper palmar digital vein of left index finger",
+          "tris": 126,
+          "flatness": 0.31
+        },
+        {
+          "partId": "FJ2336",
+          "system": "arterial",
+          "nameEn": "Lateral proper palmar digital artery of left little finger",
+          "tris": 132,
+          "flatness": 0.25
+        },
+        {
+          "partId": "FJ2368",
+          "system": "arterial",
+          "nameEn": "Lateral proper palmar digital artery of right little finger",
+          "tris": 134,
+          "flatness": 0.25
+        },
+        {
+          "partId": "FJ2354",
+          "system": "venous",
+          "nameEn": "Proper palmar digital vein of right index finger",
+          "tris": 146,
+          "flatness": 0.31
+        },
+        {
+          "partId": "FJ2366",
+          "system": "arterial",
+          "nameEn": "Lateral proper palmar digital artery of right ring finger",
+          "tris": 158,
+          "flatness": 0.03
+        },
+        {
+          "partId": "FJ2369",
+          "system": "arterial",
+          "nameEn": "Medial proper palmar digital artery of right ring finger",
+          "tris": 158,
+          "flatness": 0.13
+        },
+        {
+          "partId": "FJ2335",
+          "system": "arterial",
+          "nameEn": "Lateral proper palmar digital artery of left ring finger",
+          "tris": 162,
+          "flatness": 0.03
+        }
+      ]
+    },
+    {
+      "regionId": "lower-limb",
+      "labelVi": "Chi dưới",
+      "totalParts": 285,
+      "totalTris": 260230,
+      "lt300Count": 39,
+      "lt300Pct": 13.7,
+      "flat12Count": 43,
+      "flat12Pct": 15.1,
+      "bothCount": 4,
+      "flaggedCount": 78,
+      "worstParts": [
+        {
+          "partId": "FJ3372",
+          "system": "skeletal",
+          "nameEn": "Sesamoid bone of right foot",
+          "tris": 80,
+          "flatness": 0.67
+        },
+        {
+          "partId": "FJ3266",
+          "system": "skeletal",
+          "nameEn": "Sesamoid bone of left foot",
+          "tris": 100,
+          "flatness": 0.7
+        },
+        {
+          "partId": "FJ3305",
+          "system": "skeletal",
+          "nameEn": "Middle phalanx of right little toe",
+          "tris": 136,
+          "flatness": 0.74
+        },
+        {
+          "partId": "FJ3270",
+          "system": "skeletal",
+          "nameEn": "Sesamoid bone of left foot",
+          "tris": 142,
+          "flatness": 0.57
+        },
+        {
+          "partId": "FJ3376",
+          "system": "skeletal",
+          "nameEn": "Sesamoid bone of right foot",
+          "tris": 156,
+          "flatness": 0.59
+        },
+        {
+          "partId": "FJ1399",
+          "system": "muscular",
+          "nameEn": "Opponens digiti minimi of right foot",
+          "tris": 182,
+          "flatness": 0.3
+        },
+        {
+          "partId": "FJ1399M",
+          "system": "muscular",
+          "nameEn": "Opponens digiti minimi of left foot",
+          "tris": 182,
+          "flatness": 0.3
+        },
+        {
+          "partId": "FJ1385",
+          "system": "muscular",
+          "nameEn": "Second lumbrical of right foot",
+          "tris": 194,
+          "flatness": 0.23
+        }
+      ]
+    }
+  ],
+  "terminologyConfidenceBySystem": {
+    "skeletal": {
+      "system": "skeletal",
+      "totalConcepts": 529,
+      "verified": 91,
+      "provisionalSourced": 38,
+      "provisionalTranslated": 400,
+      "detailedJson": 357,
+      "structuredFacts": 188,
+      "surfaceMapped": 2,
+      "subpartInteractive": 242,
+      "textbookStructured": 113,
+      "uncoveredProInspect": 172
+    },
+    "connective": {
+      "system": "connective",
+      "totalConcepts": 117,
+      "verified": 31,
+      "provisionalSourced": 6,
+      "provisionalTranslated": 80,
+      "detailedJson": 48,
+      "structuredFacts": 0,
+      "surfaceMapped": 0,
+      "subpartInteractive": 48,
+      "textbookStructured": 0,
+      "uncoveredProInspect": 69
+    },
+    "muscular": {
+      "system": "muscular",
+      "totalConcepts": 713,
+      "verified": 308,
+      "provisionalSourced": 10,
+      "provisionalTranslated": 395,
+      "detailedJson": 585,
+      "structuredFacts": 397,
+      "surfaceMapped": 2,
+      "subpartInteractive": 340,
+      "textbookStructured": 243,
+      "uncoveredProInspect": 128
+    },
+    "nervous": {
+      "system": "nervous",
+      "totalConcepts": 302,
+      "verified": 85,
+      "provisionalSourced": 31,
+      "provisionalTranslated": 186,
+      "detailedJson": 195,
+      "structuredFacts": 42,
+      "surfaceMapped": 0,
+      "subpartInteractive": 180,
+      "textbookStructured": 15,
+      "uncoveredProInspect": 107
+    },
+    "cardiac": {
+      "system": "cardiac",
+      "totalConcepts": 90,
+      "verified": 1,
+      "provisionalSourced": 9,
+      "provisionalTranslated": 80,
+      "detailedJson": 60,
+      "structuredFacts": 3,
+      "surfaceMapped": 0,
+      "subpartInteractive": 60,
+      "textbookStructured": 0,
+      "uncoveredProInspect": 30
+    },
+    "arterial": {
+      "system": "arterial",
+      "totalConcepts": 825,
+      "verified": 178,
+      "provisionalSourced": 46,
+      "provisionalTranslated": 601,
+      "detailedJson": 545,
+      "structuredFacts": 65,
+      "surfaceMapped": 1,
+      "subpartInteractive": 527,
+      "textbookStructured": 17,
+      "uncoveredProInspect": 280
+    },
+    "venous": {
+      "system": "venous",
+      "totalConcepts": 378,
+      "verified": 61,
+      "provisionalSourced": 32,
+      "provisionalTranslated": 285,
+      "detailedJson": 263,
+      "structuredFacts": 52,
+      "surfaceMapped": 0,
+      "subpartInteractive": 234,
+      "textbookStructured": 29,
+      "uncoveredProInspect": 115
+    },
+    "lymphatic": {
+      "system": "lymphatic",
+      "totalConcepts": 9,
+      "verified": 2,
+      "provisionalSourced": 0,
+      "provisionalTranslated": 7,
+      "detailedJson": 7,
+      "structuredFacts": 2,
+      "surfaceMapped": 0,
+      "subpartInteractive": 6,
+      "textbookStructured": 1,
+      "uncoveredProInspect": 2
+    },
+    "respiratory": {
+      "system": "respiratory",
+      "totalConcepts": 132,
+      "verified": 35,
+      "provisionalSourced": 4,
+      "provisionalTranslated": 93,
+      "detailedJson": 115,
+      "structuredFacts": 20,
+      "surfaceMapped": 0,
+      "subpartInteractive": 104,
+      "textbookStructured": 11,
+      "uncoveredProInspect": 17
+    },
+    "digestive": {
+      "system": "digestive",
+      "totalConcepts": 192,
+      "verified": 19,
+      "provisionalSourced": 15,
+      "provisionalTranslated": 158,
+      "detailedJson": 118,
+      "structuredFacts": 19,
+      "surfaceMapped": 0,
+      "subpartInteractive": 107,
+      "textbookStructured": 11,
+      "uncoveredProInspect": 74
+    },
+    "urinary": {
+      "system": "urinary",
+      "totalConcepts": 12,
+      "verified": 2,
+      "provisionalSourced": 2,
+      "provisionalTranslated": 8,
+      "detailedJson": 11,
+      "structuredFacts": 7,
+      "surfaceMapped": 0,
+      "subpartInteractive": 6,
+      "textbookStructured": 5,
+      "uncoveredProInspect": 1
+    },
+    "reproductive": {
+      "system": "reproductive",
+      "totalConcepts": 21,
+      "verified": 0,
+      "provisionalSourced": 5,
+      "provisionalTranslated": 16,
+      "detailedJson": 13,
+      "structuredFacts": 11,
+      "surfaceMapped": 0,
+      "subpartInteractive": 6,
+      "textbookStructured": 7,
+      "uncoveredProInspect": 8
+    },
+    "endocrine": {
+      "system": "endocrine",
+      "totalConcepts": 8,
+      "verified": 1,
+      "provisionalSourced": 2,
+      "provisionalTranslated": 5,
+      "detailedJson": 6,
+      "structuredFacts": 5,
+      "surfaceMapped": 0,
+      "subpartInteractive": 3,
+      "textbookStructured": 3,
+      "uncoveredProInspect": 2
+    },
+    "sensory": {
+      "system": "sensory",
+      "totalConcepts": 86,
+      "verified": 24,
+      "provisionalSourced": 11,
+      "provisionalTranslated": 51,
+      "detailedJson": 58,
+      "structuredFacts": 7,
+      "surfaceMapped": 0,
+      "subpartInteractive": 57,
+      "textbookStructured": 1,
+      "uncoveredProInspect": 28
+    },
+    "integumentary": {
+      "system": "integumentary",
+      "totalConcepts": 18,
+      "verified": 3,
+      "provisionalSourced": 1,
+      "provisionalTranslated": 14,
+      "detailedJson": 5,
+      "structuredFacts": 1,
+      "surfaceMapped": 0,
+      "subpartInteractive": 5,
+      "textbookStructured": 0,
+      "uncoveredProInspect": 13
+    }
+  },
+  "upgradeBacklog": [
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Left superior segmental artery",
+      "targetVi": "Động mạch phân thuỳ trên trái",
+      "partIds": [
+        "FJ2888",
+        "FJ2889",
+        "FJ2890",
+        "FJ2891",
+        "FJ2893",
+        "FJ2894",
+        "FJ2895"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (7 part(s), 1744 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Left posterior basal segmental artery",
+      "targetVi": "động mạch phân thùy đáy sau trái",
+      "partIds": [
+        "FJ2881",
+        "FJ2892",
+        "FJ2903",
+        "FJ2914",
+        "FJ2919",
+        "FJ2920"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (6 part(s), 1590 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Lateral branch of right lateral basal segmental artery",
+      "targetVi": "nhánh ngoài động mạch phân thùy đáy bên phải",
+      "partIds": [
+        "FJ3004",
+        "FJ3005",
+        "FJ3006",
+        "FJ3007"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (4 part(s), 1098 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Apical part of right posterior segmental artery",
+      "targetVi": "phần đỉnh động mạch phân thùy sau phải",
+      "partIds": [
+        "FJ2968",
+        "FJ2969",
+        "FJ3018"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (3 part(s), 1014 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Superior branch of right superior segmental artery",
+      "targetVi": "nhánh trên động mạch phân thùy trên phải",
+      "partIds": [
+        "FJ2997",
+        "FJ2998",
+        "FJ2999"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (3 part(s), 976 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Anterior part of right apical segmental artery",
+      "targetVi": "phần trước động mạch phân thùy đỉnh phải",
+      "partIds": [
+        "FJ2978",
+        "FJ2989",
+        "FJ3000",
+        "FJ3011"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (4 part(s), 974 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Apical part of right apical segmental artery",
+      "targetVi": "phần đỉnh động mạch phân thùy đỉnh phải",
+      "partIds": [
+        "FJ2967",
+        "FJ3015",
+        "FJ3016",
+        "FJ3017"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (4 part(s), 956 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Medial branch of right superior segmental artery",
+      "targetVi": "nhánh trong động mạch phân thùy trên phải",
+      "partIds": [
+        "FJ2994",
+        "FJ2995",
+        "FJ2996"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (3 part(s), 914 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Left apical segmental artery",
+      "targetVi": "Động mạch phân thuỳ đỉnh trái",
+      "partIds": [
+        "FJ2915",
+        "FJ2916",
+        "FJ2917",
+        "FJ2918"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (4 part(s), 906 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Left lateral basal segmental artery",
+      "targetVi": "Động mạch phân thuỳ đáy bên trái",
+      "partIds": [
+        "FJ2882",
+        "FJ2921",
+        "FJ2922",
+        "FJ2923"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (4 part(s), 860 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Posterior part of right posterior segmental artery",
+      "targetVi": "phần sau động mạch phân thùy sau phải",
+      "partIds": [
+        "FJ2970",
+        "FJ2971",
+        "FJ2972"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (3 part(s), 758 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Left anterior basal segmental artery",
+      "targetVi": "Động mạch phân thuỳ đáy trước trái",
+      "partIds": [
+        "FJ2883",
+        "FJ2886",
+        "FJ2887"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (3 part(s), 752 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Laterobasal branch of right posterior basal segmental artery",
+      "targetVi": "nhánh đáy bên động mạch phân thùy đáy sau phải",
+      "partIds": [
+        "FJ3013",
+        "FJ3014"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (2 part(s), 744 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Posterior branch of right anterior segmental artery",
+      "targetVi": "nhánh sau động mạch phân thùy trước phải",
+      "partIds": [
+        "FJ2974",
+        "FJ2980",
+        "FJ2981"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (3 part(s), 716 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Left medial basal segmental artery",
+      "targetVi": "Động mạch phân thuỳ đáy giữa trái",
+      "partIds": [
+        "FJ2884",
+        "FJ2885"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (2 part(s), 650 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Left posterior segmental artery",
+      "targetVi": "Động mạch phân thuỳ sau trái",
+      "partIds": [
+        "FJ2911",
+        "FJ2912",
+        "FJ2913"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (3 part(s), 638 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Anterior branch of right anterior segmental artery",
+      "targetVi": "nhánh trước động mạch phân thùy trước phải",
+      "partIds": [
+        "FJ2975",
+        "FJ2976",
+        "FJ2977",
+        "FJ2979"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (4 part(s), 596 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Lateral branch of right superior segmental artery",
+      "targetVi": "nhánh ngoài động mạch phân thùy trên phải",
+      "partIds": [
+        "FJ2991",
+        "FJ2992",
+        "FJ2993"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (3 part(s), 520 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Right upper lobar artery",
+      "targetVi": "động mạch thùy trên phải",
+      "partIds": [
+        "FJ2973"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 400 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Basal branch of right anterior basal segmental artery",
+      "targetVi": "nhánh đáy động mạch phân thùy đáy trước phải",
+      "partIds": [
+        "FJ3002",
+        "FJ3003"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (2 part(s), 384 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Lateral branch of right anterior basal segmental artery",
+      "targetVi": "nhánh ngoài động mạch phân thùy đáy trước phải",
+      "partIds": [
+        "FJ3001"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 382 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Mediobasal branch of right posterior basal segmental artery",
+      "targetVi": "nhánh đáy giữa động mạch phân thùy đáy sau phải",
+      "partIds": [
+        "FJ3008",
+        "FJ3012"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (2 part(s), 322 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Accessory subsuperior branch of right posterior basal segmental artery",
+      "targetVi": "nhánh phụ dưới đỉnh động mạch phân thùy đáy sau phải",
+      "partIds": [
+        "FJ3009",
+        "FJ3010"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (2 part(s), 206 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Medial proper palmar digital artery of right middle finger",
+      "targetVi": "động mạch gan ngón tay riêng trong của ngón giữa phải",
+      "partIds": [
+        "FJ2367"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 180 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "arterial",
+      "targetEn": "Medial proper palmar digital artery of right ring finger",
+      "targetVi": "động mạch gan ngón tay riêng trong của ngón áp út phải",
+      "partIds": [
+        "FJ2369"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 158 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "connective",
+      "targetEn": "Tendon of right levator palpebrae superioris",
+      "targetVi": "gân cơ nâng mi trên phải",
+      "partIds": [
+        "FJ1343"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 1674 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "connective",
+      "targetEn": "Right intermediate tendon",
+      "targetVi": "Gân trung gian phải",
+      "partIds": [
+        "FJ1581"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 448 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "muscular",
+      "targetEn": "Superior oblique part of left longus colli",
+      "targetVi": "phần chéo trên cơ dài cổ trái",
+      "partIds": [
+        "FJ1600"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (1 part(s), 950 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "muscular",
+      "targetEn": "Vertical intermediate part of left longus colli",
+      "targetVi": "phần thẳng cơ dài cổ trái",
+      "partIds": [
+        "FJ1601"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (1 part(s), 660 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "muscular",
+      "targetEn": "Inferior oblique part of left longus colli",
+      "targetVi": "phần chéo dưới cơ dài cổ trái",
+      "partIds": [
+        "FJ1557"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (1 part(s), 498 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "nervous",
+      "targetEn": "Left stria terminalis",
+      "targetVi": "Vân tận cùng trái",
+      "partIds": [
+        "FJ1778"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (1 part(s), 648 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "respiratory",
+      "targetEn": "Left main bronchus",
+      "targetVi": "Phế quản chính trái",
+      "partIds": [
+        "FJ2450"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (1 part(s), 2594 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "respiratory",
+      "targetEn": "Right main bronchus proper",
+      "targetVi": "phế quản chính phải riêng",
+      "partIds": [
+        "FJ2539"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 2346 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Posterior vein of left ventricle",
+      "targetVi": "tĩnh mạch sau thất trái",
+      "partIds": [
+        "FJ2701",
+        "FJ2702",
+        "FJ2706",
+        "FJ2707",
+        "FJ2708",
+        "FJ2709",
+        "FJ2710",
+        "FJ2711",
+        "FJ2712",
+        "FJ2713"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (10 part(s), 3270 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Left apical segmental vein",
+      "targetVi": "tĩnh mạch phân thùy đỉnh trái",
+      "partIds": [
+        "FJ2936",
+        "FJ2947",
+        "FJ2958",
+        "FJ2961",
+        "FJ2962",
+        "FJ2963",
+        "FJ2964"
+      ],
+      "missingSide": "right",
+      "action": "Mirror X from left side (7 part(s), 1344 tris) or import Z-Anatomy right mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Right superior segmental vein",
+      "targetVi": "tĩnh mạch phân thùy trên phải",
+      "partIds": [
+        "FJ3050",
+        "FJ3051",
+        "FJ3052",
+        "FJ3063",
+        "FJ3065",
+        "FJ3066"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (6 part(s), 1164 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Right internal thoracic vein",
+      "targetVi": "tĩnh mạch ngực trong phải",
+      "partIds": [
+        "FJ1993"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 668 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Apical part of right apical segmental vein",
+      "targetVi": "phần đỉnh tĩnh mạch phân thùy đỉnh phải",
+      "partIds": [
+        "FJ3064",
+        "FJ3067",
+        "FJ3068"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (3 part(s), 532 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Anterior part of right apical segmental vein",
+      "targetVi": "phần trước tĩnh mạch phân thùy đỉnh phải",
+      "partIds": [
+        "FJ3042",
+        "FJ3053"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (2 part(s), 366 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Superior part of right anterior segmental vein",
+      "targetVi": "phần trên tĩnh mạch phân thùy trước phải",
+      "partIds": [
+        "FJ3027"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 298 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Right medial basal segmental vein",
+      "targetVi": "tĩnh mạch phân thùy đáy giữa phải",
+      "partIds": [
+        "FJ3054",
+        "FJ3055"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (2 part(s), 286 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Trunk of right apical segmental vein",
+      "targetVi": "thân tĩnh mạch phân thùy đỉnh phải",
+      "partIds": [
+        "FJ3031"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 264 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P0",
+      "category": "bilateral_missing_side",
+      "system": "venous",
+      "targetEn": "Inferior part of right anterior segmental vein",
+      "targetVi": "phần dưới tĩnh mạch phân thùy trước phải",
+      "partIds": [
+        "FJ3021"
+      ],
+      "missingSide": "left",
+      "action": "Mirror X from right side (1 part(s), 252 tris) or import Z-Anatomy left mesh."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "skeletal",
+      "group": "Hộp sọ",
+      "targetEn": "Ethmoid bone",
+      "targetVi": "Xương sàng",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "skeletal",
+      "group": "Cột sống",
+      "targetEn": "Coccyx",
+      "targetVi": "Xương cụt",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "skeletal",
+      "group": "Cột sống",
+      "targetEn": "Intervertebral discs",
+      "targetVi": "Đĩa đệm gian đốt sống",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Cột sống",
+      "targetEn": "Intervertebral discs",
+      "targetVi": "Đĩa đệm gian đốt sống",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Cột sống",
+      "targetEn": "Spinal ligaments (ALL/PLL/flavum)",
+      "targetVi": "Dây chằng cột sống (ALL/PLL/vàng)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp vai",
+      "targetEn": "Shoulder joint capsule & ligaments",
+      "targetVi": "Bao khớp & dây chằng vai",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp khuỷu",
+      "targetEn": "Elbow collateral & annular ligaments",
+      "targetVi": "Dây chằng bên khuỷu / vòng quay",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp háng",
+      "targetEn": "Hip capsule & iliofemoral ligament",
+      "targetVi": "Bao khớp & dây chằng chậu–đùi",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp gối",
+      "targetEn": "Anterior cruciate ligament",
+      "targetVi": "Dây chằng chéo trước (ACL)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp gối",
+      "targetEn": "Posterior cruciate ligament",
+      "targetVi": "Dây chằng chéo sau (PCL)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp gối",
+      "targetEn": "Tibial & fibular collateral ligaments",
+      "targetVi": "Dây chằng bên chày / bên mác (MCL/LCL)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp gối",
+      "targetEn": "Medial & lateral menisci",
+      "targetVi": "Sụn chêm trong & ngoài",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp gối",
+      "targetEn": "Patellar ligament",
+      "targetVi": "Dây chằng bánh chè",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "connective",
+      "group": "Khớp cổ chân",
+      "targetEn": "Ankle ligaments (deltoid/talofibular)",
+      "targetVi": "Dây chằng cổ chân (deltoid/ATFL)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Vùng lưng",
+      "targetEn": "latissimus dorsi",
+      "targetVi": "Cơ lưng rộng",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Chi dưới",
+      "targetEn": "quadratus plantae",
+      "targetVi": "Cơ vuông gan chân",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Chi trên",
+      "targetEn": "extensor digitorum brevis",
+      "targetVi": "Cơ duỗi các ngón chân ngắn",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ mặt",
+      "targetEn": "occipitofrontalis",
+      "targetVi": "Cơ chẩm - trán",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ mặt",
+      "targetEn": "orbicularis oculi",
+      "targetVi": "Cơ vòng mắt",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ mặt",
+      "targetEn": "orbicularis oris",
+      "targetVi": "Cơ vòng miệng",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ mặt",
+      "targetEn": "buccinator",
+      "targetVi": "Cơ mút",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ mặt",
+      "targetEn": "zygomaticus major",
+      "targetVi": "Cơ gò má lớn",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ nhai",
+      "targetEn": "masseter",
+      "targetVi": "Cơ cắn",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ nhai",
+      "targetEn": "temporalis",
+      "targetVi": "Cơ thái dương",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ nhai",
+      "targetEn": "medial pterygoid",
+      "targetVi": "Cơ chân bướm trong",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ nhai",
+      "targetEn": "lateral pterygoid",
+      "targetVi": "Cơ chân bướm ngoài",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Thành bụng",
+      "targetEn": "quadratus lumborum",
+      "targetVi": "Cơ vuông thắt lưng",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ cổ",
+      "targetEn": "rectus abdominis",
+      "targetVi": "Cơ thẳng bụng",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ cổ",
+      "targetEn": "internal oblique",
+      "targetVi": "Cơ chéo bụng trong",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ cổ",
+      "targetEn": "transversus abdominis",
+      "targetVi": "Cơ ngang bụng",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ cổ",
+      "targetEn": "bulbospongiosus",
+      "targetVi": "Cơ hành xốp",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ cổ",
+      "targetEn": "ischiocavernosus",
+      "targetVi": "Cơ ngồi - hang",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ cổ",
+      "targetEn": "deep transverse perineal muscle",
+      "targetVi": "Cơ ngang đáy chậu sâu",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "muscular",
+      "group": "Cơ cổ",
+      "targetEn": "external urethral sphincter",
+      "targetVi": "Cơ thắt niệu đạo ngoài",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Olfactory nerve (CN I)",
+      "targetVi": "CN I — Thần kinh khứu giác",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Abducent nerve (CN VI)",
+      "targetVi": "CN VI — Thần kinh vận nhãn ngoài",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Facial nerve (CN VII)",
+      "targetVi": "CN VII — Thần kinh mặt",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Vestibulocochlear nerve (CN VIII)",
+      "targetVi": "CN VIII — Thần kinh tiền đình–ốc tai",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Glossopharyngeal nerve (CN IX)",
+      "targetVi": "CN IX — Thần kinh thiệt hầu",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Vagus nerve (CN X)",
+      "targetVi": "CN X — Thần kinh lang thang",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Accessory nerve (CN XI)",
+      "targetVi": "CN XI — Thần kinh phụ",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "12 đôi dây TK sọ",
+      "targetEn": "Hypoglossal nerve (CN XII)",
+      "targetVi": "CN XII — Thần kinh hạ thiệt",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Phrenic nerve / cervical plexus",
+      "targetVi": "Thần kinh hoành / đám rối cổ",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Brachial plexus",
+      "targetVi": "Đám rối cánh tay",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Median nerve",
+      "targetVi": "Thần kinh giữa",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Ulnar nerve",
+      "targetVi": "Thần kinh trụ",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Radial nerve",
+      "targetVi": "Thần kinh quay",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Axillary nerve",
+      "targetVi": "Thần kinh nách",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Femoral nerve",
+      "targetVi": "Thần kinh đùi",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Obturator nerve",
+      "targetVi": "Thần kinh bịt",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Sciatic nerve",
+      "targetVi": "Thần kinh tọa (ngồi)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Tibial nerve",
+      "targetVi": "Thần kinh chày",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "nervous",
+      "group": "Đám rối & Chi",
+      "targetEn": "Common fibular (peroneal) nerve",
+      "targetVi": "Thần kinh mác chung",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "cardiac",
+      "group": "Buồng tim",
+      "targetEn": "Interventricular / interatrial septum",
+      "targetVi": "Vách liên thất / liên nhĩ",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "cardiac",
+      "group": "Màng ngoài tim",
+      "targetEn": "Pericardium",
+      "targetVi": "Màng ngoài tim (ngoại tâm mạc)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "cardiac",
+      "group": "Dẫn truyền",
+      "targetEn": "Cardiac conduction system",
+      "targetVi": "Hệ dẫn truyền tim (nút SA/AV, bó His)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "arterial",
+      "group": "Đầu–Cổ",
+      "targetEn": "External carotid artery",
+      "targetVi": "ĐM cảnh ngoài (T/P)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "venous",
+      "group": "Đầu–Cổ",
+      "targetEn": "External jugular vein",
+      "targetVi": "TM cảnh ngoài (T/P)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "venous",
+      "group": "Nội sọ",
+      "targetEn": "Dural venous sinuses",
+      "targetVi": "Xoang TM màng cứng",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "lymphatic",
+      "group": "Ống bạch huyết",
+      "targetEn": "Thoracic duct",
+      "targetVi": "Ống ngực",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "lymphatic",
+      "group": "Ống bạch huyết",
+      "targetEn": "Right lymphatic duct",
+      "targetVi": "Ống bạch huyết phải",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "lymphatic",
+      "group": "Hạch bạch huyết",
+      "targetEn": "Cervical lymph nodes",
+      "targetVi": "Chuỗi hạch cổ",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "lymphatic",
+      "group": "Hạch bạch huyết",
+      "targetEn": "Axillary lymph nodes",
+      "targetVi": "Hạch nách",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "lymphatic",
+      "group": "Hạch bạch huyết",
+      "targetEn": "Inguinal lymph nodes",
+      "targetVi": "Hạch bẹn",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "lymphatic",
+      "group": "Hạch bạch huyết",
+      "targetEn": "Mediastinal / mesenteric lymph nodes",
+      "targetVi": "Hạch trung thất / mạc treo",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "respiratory",
+      "group": "Đường hô hấp trên",
+      "targetEn": "Pharynx",
+      "targetVi": "Hầu (tỵ–khẩu–thanh hầu)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "respiratory",
+      "group": "Đường hô hấp dưới",
+      "targetEn": "Lobar / segmental bronchi",
+      "targetVi": "Phế quản thùy / phân thùy",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "respiratory",
+      "group": "Phổi phải (3 thùy)",
+      "targetEn": "Upper lobe of right lung",
+      "targetVi": "Thùy trên phổi phải",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "respiratory",
+      "group": "Phổi phải (3 thùy)",
+      "targetEn": "Middle lobe of right lung",
+      "targetVi": "Thùy giữa phổi phải",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "respiratory",
+      "group": "Phổi phải (3 thùy)",
+      "targetEn": "Lower lobe of right lung",
+      "targetVi": "Thùy dưới phổi phải",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "respiratory",
+      "group": "Phổi trái (2 thùy)",
+      "targetEn": "Left lung lobes",
+      "targetVi": "Phổi trái (thùy trên & dưới)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "respiratory",
+      "group": "Màng phổi",
+      "targetEn": "Pleura",
+      "targetVi": "Màng phổi (tạng / thành)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "urinary",
+      "group": "Đường tiết niệu trên",
+      "targetEn": "Renal pelvis & calyces",
+      "targetVi": "Bể thận & đài thận",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "reproductive",
+      "group": "Tuyến phụ",
+      "targetEn": "Bulbourethral gland",
+      "targetVi": "Tuyến hành–niệu đạo (Cowper)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "reproductive",
+      "group": "Đường dẫn",
+      "targetEn": "Spermatic cord",
+      "targetVi": "Thừng tinh",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "endocrine",
+      "group": "Vùng cổ",
+      "targetEn": "Thyroid gland",
+      "targetVi": "Tuyến giáp",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "endocrine",
+      "group": "Vùng cổ",
+      "targetEn": "Parathyroid glands",
+      "targetVi": "Tuyến cận giáp",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "sensory",
+      "group": "Thính giác–Thăng bằng",
+      "targetEn": "External ear / auricle",
+      "targetVi": "Tai ngoài / loa tai / ống tai",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "sensory",
+      "group": "Thính giác–Thăng bằng",
+      "targetEn": "Tympanic membrane",
+      "targetVi": "Màng nhĩ",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "sensory",
+      "group": "Thính giác–Thăng bằng",
+      "targetEn": "Auditory ossicles",
+      "targetVi": "Xương con tai giữa (búa/đe/bàn đạp)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "sensory",
+      "group": "Thính giác–Thăng bằng",
+      "targetEn": "Inner ear (cochlea/labyrinth)",
+      "targetVi": "Tai trong (ốc tai / ống bán khuyên / tiền đình)",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "sensory",
+      "group": "Khứu–Vị giác",
+      "targetEn": "Olfactory / gustatory structures",
+      "targetVi": "Cơ quan khứu giác / vị giác",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "missing_core_structure",
+      "system": "integumentary",
+      "group": "Phần phụ da",
+      "targetEn": "Nails",
+      "targetVi": "Móng tay / móng chân",
+      "action": "Import high-LOD anatomically verified Z-Anatomy mesh (both L/R if paired)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "(L/R) inferior pulmonary vein",
+      "partIds": [
+        "FJ2944",
+        "FJ2950",
+        "FJ2955",
+        "FJ3040"
+      ],
+      "ratio": 5.9,
+      "action": "Re-symmetrize L/R mesh density (currently 1156L vs 196R, ratio 5.9x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "muscular",
+      "targetEn": "(L/R) stylopharyngeus",
+      "partIds": [
+        "FJ2746",
+        "FJ2758"
+      ],
+      "ratio": 5.79,
+      "action": "Re-symmetrize L/R mesh density (currently 978L vs 5664R, ratio 5.79x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "arterial",
+      "targetEn": "Trunk of (L/R) coronary artery",
+      "partIds": [
+        "FJ2737",
+        "FJ2723"
+      ],
+      "ratio": 4.85,
+      "action": "Re-symmetrize L/R mesh density (currently 204L vs 990R, ratio 4.85x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "respiratory",
+      "targetEn": "(L/R) posterior segmental bronchial tree",
+      "partIds": [
+        "FJ2447",
+        "FJ2465",
+        "FJ2466",
+        "FJ2458",
+        "FJ2515",
+        "FJ2516",
+        "FJ2517",
+        "FJ2518",
+        "FJ2519"
+      ],
+      "ratio": 4.76,
+      "action": "Re-symmetrize L/R mesh density (currently 416L vs 1980R, ratio 4.76x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "arterial",
+      "targetEn": "(L/R) colic artery",
+      "partIds": [
+        "FJ3494",
+        "FJ3590"
+      ],
+      "ratio": 4.74,
+      "action": "Re-symmetrize L/R mesh density (currently 180L vs 854R, ratio 4.74x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "(L/R) ascending lumbar vein",
+      "partIds": [
+        "FJ3589",
+        "FJ3493"
+      ],
+      "ratio": 4.47,
+      "action": "Re-symmetrize L/R mesh density (currently 1734L vs 388R, ratio 4.47x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "arterial",
+      "targetEn": "(L/R) anterior segmental artery",
+      "partIds": [
+        "FJ2902",
+        "FJ2904",
+        "FJ2905",
+        "FJ2906",
+        "FJ2907",
+        "FJ2908",
+        "FJ2909",
+        "FJ2910",
+        "FJ2041",
+        "FJ2044"
+      ],
+      "ratio": 4.26,
+      "action": "Re-symmetrize L/R mesh density (currently 2400L vs 564R, ratio 4.26x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "arterial",
+      "targetEn": "(L/R) common carotid artery",
+      "partIds": [
+        "FJ3483",
+        "FJ3564"
+      ],
+      "ratio": 4.2,
+      "action": "Re-symmetrize L/R mesh density (currently 164L vs 688R, ratio 4.2x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "Trunk of (L/R) portal vein",
+      "partIds": [
+        "FJ3102",
+        "FJ3122"
+      ],
+      "ratio": 3.42,
+      "action": "Re-symmetrize L/R mesh density (currently 704L vs 206R, ratio 3.42x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "digestive",
+      "targetEn": "(L/R) hepatic duct",
+      "partIds": [
+        "FJ3096",
+        "FJ3123"
+      ],
+      "ratio": 3.26,
+      "action": "Re-symmetrize L/R mesh density (currently 736L vs 226R, ratio 3.26x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "respiratory",
+      "targetEn": "(L/R) superior segmental bronchial tree",
+      "partIds": [
+        "FJ2448",
+        "FJ2479",
+        "FJ2480",
+        "FJ2482",
+        "FJ2483",
+        "FJ2484",
+        "FJ2485",
+        "FJ2459",
+        "FJ2495",
+        "FJ2496",
+        "FJ2497",
+        "FJ2498",
+        "FJ2499",
+        "FJ2500",
+        "FJ2501",
+        "FJ2502"
+      ],
+      "ratio": 3.2,
+      "action": "Re-symmetrize L/R mesh density (currently 1066L vs 3410R, ratio 3.2x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "nervous",
+      "targetEn": "(L/R) lateral geniculate body",
+      "partIds": [
+        "FJ1766",
+        "FJ1813"
+      ],
+      "ratio": 3.08,
+      "action": "Re-symmetrize L/R mesh density (currently 196L vs 604R, ratio 3.08x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "reproductive",
+      "targetEn": "(L/R) epididymis",
+      "partIds": [
+        "FJ3136",
+        "FJ3141"
+      ],
+      "ratio": 3.03,
+      "action": "Re-symmetrize L/R mesh density (currently 230L vs 76R, ratio 3.03x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "cardiac",
+      "targetEn": "(L/R) posterior cusp of aortic valve",
+      "partIds": [
+        "FJ2426",
+        "FJ2431"
+      ],
+      "ratio": 2.89,
+      "action": "Re-symmetrize L/R mesh density (currently 906L vs 314R, ratio 2.89x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "(L/R) superior pulmonary vein",
+      "partIds": [
+        "FJ2925",
+        "FJ2933",
+        "FJ3020"
+      ],
+      "ratio": 2.66,
+      "action": "Re-symmetrize L/R mesh density (currently 862L vs 324R, ratio 2.66x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "(L/R) anterior segmental vein",
+      "partIds": [
+        "FJ2930",
+        "FJ2931",
+        "FJ2932",
+        "FJ3028",
+        "FJ3029"
+      ],
+      "ratio": 2.29,
+      "action": "Re-symmetrize L/R mesh density (currently 728L vs 318R, ratio 2.29x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "muscular",
+      "targetEn": "(L/R) iliococcygeus",
+      "partIds": [
+        "FJ1453M",
+        "FJ2544",
+        "FJ2549"
+      ],
+      "ratio": 2.26,
+      "action": "Re-symmetrize L/R mesh density (currently 4098L vs 1812R, ratio 2.26x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "(L/R) posterior basal segmental vein",
+      "partIds": [
+        "FJ2945",
+        "FJ2946",
+        "FJ2948",
+        "FJ2949",
+        "FJ3041",
+        "FJ3043",
+        "FJ3044",
+        "FJ3045",
+        "FJ3046",
+        "FJ3047",
+        "FJ3048",
+        "FJ3057",
+        "FJ3058"
+      ],
+      "ratio": 2.21,
+      "action": "Re-symmetrize L/R mesh density (currently 776L vs 1712R, ratio 2.21x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "(L/R) hepatic vein",
+      "partIds": [
+        "FJ2415",
+        "FJ2416"
+      ],
+      "ratio": 2.19,
+      "action": "Re-symmetrize L/R mesh density (currently 884L vs 1936R, ratio 2.19x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "venous",
+      "targetEn": "(L/R) gastric vein",
+      "partIds": [
+        "FJ3500",
+        "FJ3595"
+      ],
+      "ratio": 2.16,
+      "action": "Re-symmetrize L/R mesh density (currently 986L vs 456R, ratio 2.16x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "respiratory",
+      "targetEn": "(L/R) apical segmental bronchial tree",
+      "partIds": [
+        "FJ2444",
+        "FJ2460",
+        "FJ2461",
+        "FJ2462",
+        "FJ2463",
+        "FJ2464",
+        "FJ2454",
+        "FJ2520",
+        "FJ2521",
+        "FJ2522",
+        "FJ2523",
+        "FJ2524",
+        "FJ2525",
+        "FJ2526"
+      ],
+      "ratio": 2.13,
+      "action": "Re-symmetrize L/R mesh density (currently 990L vs 2112R, ratio 2.13x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "arterial",
+      "targetEn": "Caudate lobe branch of (L/R) hepatic artery",
+      "partIds": [
+        "FJ3077",
+        "FJ1916",
+        "FJ2386"
+      ],
+      "ratio": 2.05,
+      "action": "Re-symmetrize L/R mesh density (currently 344L vs 704R, ratio 2.05x)."
+    },
+    {
+      "priority": "P1",
+      "category": "triangle_asymmetry_gt_2x",
+      "system": "arterial",
+      "targetEn": "(L/R) gastric artery",
+      "partIds": [
+        "FJ3499",
+        "FJ3594"
+      ],
+      "ratio": 2.02,
+      "action": "Re-symmetrize L/R mesh density (currently 904L vs 448R, ratio 2.02x)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "arterial",
+      "targetEn": "(L/R) anterior segmental artery",
+      "partIds": [
+        "FJ2902",
+        "FJ2904",
+        "FJ2905",
+        "FJ2906",
+        "FJ2907",
+        "FJ2908",
+        "FJ2909",
+        "FJ2910",
+        "FJ2041",
+        "FJ2044"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 8L vs 2R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "arterial",
+      "targetEn": "(L/R) lobe branch of left hepatic artery",
+      "partIds": [
+        "FJ1874",
+        "FJ1924",
+        "FJ2394"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 1L vs 2R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "arterial",
+      "targetEn": "Caudate lobe branch of (L/R) hepatic artery",
+      "partIds": [
+        "FJ3077",
+        "FJ1916",
+        "FJ2386"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 1L vs 2R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "arterial",
+      "targetEn": "Posterior segmental branch of (L/R) renal artery",
+      "partIds": [
+        "FJ2053",
+        "FJ2054",
+        "FJ2045"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 2L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "arterial",
+      "targetEn": "Ureteric segment of (L/R) renal artery",
+      "partIds": [
+        "FJ3481",
+        "FJ3581",
+        "FJ3582"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 1L vs 2R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "arterial",
+      "targetEn": "(L/R) inferior phrenic artery",
+      "partIds": [
+        "FJ3514",
+        "FJ3515",
+        "FJ3516",
+        "FJ3517",
+        "FJ3518",
+        "FJ3519",
+        "FJ3520",
+        "FJ3619",
+        "FJ3620",
+        "FJ3621",
+        "FJ3622",
+        "FJ3623",
+        "FJ3624",
+        "FJ3625",
+        "FJ3626"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 7L vs 8R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "muscular",
+      "targetEn": "(L/R) coccygeus",
+      "partIds": [
+        "FJ1449M",
+        "FJ2542",
+        "FJ2547"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 2L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "muscular",
+      "targetEn": "(L/R) iliococcygeus",
+      "partIds": [
+        "FJ1453M",
+        "FJ2544",
+        "FJ2549"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 2L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "muscular",
+      "targetEn": "(L/R) pubococcygeus",
+      "partIds": [
+        "FJ1457M",
+        "FJ2545",
+        "FJ2550"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 2L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "muscular",
+      "targetEn": "(L/R) puborectalis",
+      "partIds": [
+        "FJ1458M",
+        "FJ2546",
+        "FJ2551"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 2L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "muscular",
+      "targetEn": "(L/R) digastric",
+      "partIds": [
+        "FJ1555",
+        "FJ1560",
+        "FJ1578",
+        "FJ1556",
+        "FJ1579"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 3L vs 2R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "respiratory",
+      "targetEn": "(L/R) posterior segmental bronchial tree",
+      "partIds": [
+        "FJ2447",
+        "FJ2465",
+        "FJ2466",
+        "FJ2458",
+        "FJ2515",
+        "FJ2516",
+        "FJ2517",
+        "FJ2518",
+        "FJ2519"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 3L vs 6R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "respiratory",
+      "targetEn": "(L/R) apical segmental bronchial tree",
+      "partIds": [
+        "FJ2444",
+        "FJ2460",
+        "FJ2461",
+        "FJ2462",
+        "FJ2463",
+        "FJ2464",
+        "FJ2454",
+        "FJ2520",
+        "FJ2521",
+        "FJ2522",
+        "FJ2523",
+        "FJ2524",
+        "FJ2525",
+        "FJ2526"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 6L vs 8R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "respiratory",
+      "targetEn": "(L/R) superior segmental bronchial tree",
+      "partIds": [
+        "FJ2448",
+        "FJ2479",
+        "FJ2480",
+        "FJ2482",
+        "FJ2483",
+        "FJ2484",
+        "FJ2485",
+        "FJ2459",
+        "FJ2495",
+        "FJ2496",
+        "FJ2497",
+        "FJ2498",
+        "FJ2499",
+        "FJ2500",
+        "FJ2501",
+        "FJ2502"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 7L vs 9R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "respiratory",
+      "targetEn": "(L/R) anterior segmental bronchial tree",
+      "partIds": [
+        "FJ2443",
+        "FJ2467",
+        "FJ2468",
+        "FJ2469",
+        "FJ2471",
+        "FJ2472",
+        "FJ2473",
+        "FJ2474",
+        "FJ2453",
+        "FJ2509",
+        "FJ2510",
+        "FJ2511",
+        "FJ2512",
+        "FJ2513",
+        "FJ2514"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 8L vs 7R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) posterior basal segmental vein",
+      "partIds": [
+        "FJ2945",
+        "FJ2946",
+        "FJ2948",
+        "FJ2949",
+        "FJ3041",
+        "FJ3043",
+        "FJ3044",
+        "FJ3045",
+        "FJ3046",
+        "FJ3047",
+        "FJ3048",
+        "FJ3057",
+        "FJ3058"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 4L vs 9R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) posterior segmental vein",
+      "partIds": [
+        "FJ2926",
+        "FJ2927",
+        "FJ2928",
+        "FJ2929",
+        "FJ2939",
+        "FJ2940",
+        "FJ2941",
+        "FJ2942",
+        "FJ2943",
+        "FJ2965",
+        "FJ3022",
+        "FJ3023",
+        "FJ3024",
+        "FJ3025",
+        "FJ3026",
+        "FJ3069",
+        "FJ3070"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 10L vs 7R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) internal iliac vein",
+      "partIds": [
+        "FJ3469",
+        "FJ3470",
+        "FJ3471",
+        "FJ3570",
+        "FJ3571",
+        "FJ3572",
+        "FJ3607",
+        "FJ3608",
+        "FJ3609"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 3L vs 6R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) external iliac vein",
+      "partIds": [
+        "FJ3484",
+        "FJ3522",
+        "FJ3523",
+        "FJ3524",
+        "FJ3568"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 4L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) inferior pulmonary vein",
+      "partIds": [
+        "FJ2944",
+        "FJ2950",
+        "FJ2955",
+        "FJ3040"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 3L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) anterior basal segmental vein",
+      "partIds": [
+        "FJ2956",
+        "FJ2957",
+        "FJ2959",
+        "FJ2960",
+        "FJ3049",
+        "FJ3056"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 4L vs 2R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) colic vein",
+      "partIds": [
+        "FJ3400",
+        "FJ3429",
+        "FJ3495",
+        "FJ3591"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 3L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) fibular vein",
+      "partIds": [
+        "FJ2184",
+        "FJ2187",
+        "FJ2190",
+        "FJ2194",
+        "FJ2200"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 3L vs 2R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) superior pulmonary vein",
+      "partIds": [
+        "FJ2925",
+        "FJ2933",
+        "FJ3020"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 2L vs 1R)."
+    },
+    {
+      "priority": "P2",
+      "category": "subpart_count_mismatch",
+      "system": "venous",
+      "targetEn": "(L/R) anterior segmental vein",
+      "partIds": [
+        "FJ2930",
+        "FJ2931",
+        "FJ2932",
+        "FJ3028",
+        "FJ3029"
+      ],
+      "action": "Harmonize L/R sub-part segmentation (currently 3L vs 2R)."
+    }
+  ]
+}

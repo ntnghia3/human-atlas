@@ -1,6 +1,17 @@
 import * as T from 'three';
 import type {SystemId} from '../anatomy';
 import type {StudioThemeConfig} from '../theme';
+import {
+  muscleThemeDarkFactor,
+  type MuscleFiberFrame,
+} from '../muscle-fiber';
+import {
+  classifyTissueKind,
+  deterministicTissueSeed,
+  getInspectTissueOverrides,
+  getTissueShaderSnippets,
+  type TissueKindCode,
+} from '../tissue-shading';
 import type {DetailCategory} from './types';
 
 export interface TissueMaterialPreset {
@@ -30,14 +41,14 @@ export const TISSUE_MATERIAL_PRESETS: Record<SystemId, TissueMaterialPreset> = {
     borderColor: '#1e6e78',
   },
   muscular: {
-    color: '#a34d46',
-    roughness: 0.36,
+    color: '#9b443d',
+    roughness: 0.46,
     metalness: 0.03,
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.34,
-    sheen: 0.42,
-    sheenRoughness: 0.48,
-    sheenColor: '#db897e',
+    clearcoat: 0.20,
+    clearcoatRoughness: 0.44,
+    sheen: 0.22,
+    sheenRoughness: 0.56,
+    sheenColor: '#cf7d72',
     highlightTint: '#ebb54b',
     borderColor: '#ffd478',
   },
@@ -223,6 +234,13 @@ export interface InspectMaterialUniforms {
   uBorderStrength: {value: number};
   uDimColor: {value: T.Color};
   uRegionMetaTex: {value: T.DataTexture};
+  uMuscleThemeDark: {value: number};
+  uTissueThemeDark: {value: number};
+  uTissueKind: {value: number};
+  uTissueSeed: {value: number};
+  uFiberAxis?: {value: T.Vector4};
+  uFiberOrigin?: {value: T.Vector4};
+  uFiberWide?: {value: T.Vector4};
 }
 
 export function createRegionMetaTexture(): T.DataTexture {
@@ -283,6 +301,10 @@ export function createDetailInspectMaterial(
     isGhost?: boolean;
     regionMetaTex?: T.DataTexture;
     theme?: StudioThemeConfig;
+    muscleFiber?: MuscleFiberFrame;
+    partName?: string;
+    tissueKind?: TissueKindCode;
+    tissueSeed?: number;
   },
 ): T.MeshPhysicalMaterial {
   const preset = TISSUE_MATERIAL_PRESETS[system] ?? TISSUE_MATERIAL_PRESETS.skeletal;
@@ -301,21 +323,33 @@ export function createDetailInspectMaterial(
     return ghostMaterial;
   }
 
+  const tissueKind = options.tissueKind ?? classifyTissueKind(options.partName ?? '', system);
+  const tissueSeed = options.tissueSeed ?? deterministicTissueSeed(options.partName ?? system);
+  const overrides = getInspectTissueOverrides(tissueKind);
+
   const material = new T.MeshPhysicalMaterial({
-    color: preset.color,
-    roughness: preset.roughness,
+    color: overrides.color ?? preset.color,
+    roughness: overrides.roughness ?? preset.roughness,
     metalness: preset.metalness,
-    clearcoat: preset.clearcoat,
-    clearcoatRoughness: preset.clearcoatRoughness,
-    sheen: preset.sheen,
+    clearcoat: overrides.clearcoat ?? preset.clearcoat,
+    clearcoatRoughness: overrides.clearcoatRoughness ?? preset.clearcoatRoughness,
+    sheen: overrides.sheen ?? preset.sheen,
     sheenRoughness: preset.sheenRoughness,
-    sheenColor: new T.Color(preset.sheenColor),
+    sheenColor: new T.Color(overrides.sheenColor ?? preset.sheenColor),
     side: T.DoubleSide,
   });
 
   const sharedTex = options.regionMetaTex ?? createRegionMetaTexture();
   const visuals = options.theme?.lighting.inspectVisuals;
   const dimRgb = visuals?.dimSiblingColor ?? [0.68, 0.71, 0.74];
+  const snippets = getTissueShaderSnippets(system);
+  const isMuscle = system === 'muscular';
+  const hasTissueShader = system !== 'integumentary';
+  const hasFiberFrame = snippets.needsFiberFrame && Boolean(options.muscleFiber);
+  const darkFactor = options.theme
+    ? muscleThemeDarkFactor(options.theme.polarity, options.theme.id)
+    : 0;
+  const darkUniform = {value: darkFactor};
   const uniforms: InspectMaterialUniforms = {
     uHoveredRegion: {value: 0},
     uSelectedRegion: {value: 0},
@@ -327,10 +361,81 @@ export function createDetailInspectMaterial(
     uBorderStrength: {value: visuals?.borderStrength ?? 0.45},
     uDimColor: {value: new T.Color(dimRgb[0], dimRgb[1], dimRgb[2])},
     uRegionMetaTex: {value: sharedTex},
+    uMuscleThemeDark: darkUniform,
+    uTissueThemeDark: darkUniform,
+    uTissueKind: {value: tissueKind},
+    uTissueSeed: {value: tissueSeed},
+    ...(hasFiberFrame && options.muscleFiber
+      ? {
+          uFiberAxis: {
+            value: new T.Vector4(
+              options.muscleFiber.axis[0],
+              options.muscleFiber.axis[1],
+              options.muscleFiber.axis[2],
+              options.muscleFiber.tendonStrength,
+            ),
+          },
+          uFiberOrigin: {
+            value: new T.Vector4(
+              options.muscleFiber.origin[0],
+              options.muscleFiber.origin[1],
+              options.muscleFiber.origin[2],
+              options.muscleFiber.invLength,
+            ),
+          },
+          uFiberWide: {
+            value: new T.Vector4(
+              options.muscleFiber.wide[0],
+              options.muscleFiber.wide[1],
+              options.muscleFiber.wide[2],
+              options.muscleFiber.seed,
+            ),
+          },
+        }
+      : {}),
   };
   material.userData.inspectUniforms = uniforms;
   material.customProgramCacheKey = () =>
-    options.hasFaceRegions ? 'detail-inspect-face-v2' : 'detail-inspect-submesh-v2';
+    `${options.hasFaceRegions ? 'detail-inspect-face-v4' : 'detail-inspect-submesh-v4'}-${system}${hasFiberFrame ? '-fiber' : ''}`;
+
+  const useTissueVert = hasTissueShader && !isMuscle;
+  const fiberVertPars = hasFiberFrame
+    ? `uniform vec4 uFiberAxis;\nuniform vec4 uFiberOrigin;\nuniform vec4 uFiberWide;\nvarying vec3 vFiberCoord;\nvarying vec3 vFiberMeta;\nvarying vec3 vFiberAcrossView;\n`
+    : '';
+  const tissueVertPars = useTissueVert
+    ? `uniform float uTissueKind;\nuniform float uTissueSeed;\nvarying float vTissueKind;\nvarying float vTissueSeed;\nvarying vec3 vTissueObjPos;\n`
+    : '';
+  const fiberVertBody = hasFiberFrame
+    ? `
+    vec3 mfAxis = normalize(uFiberAxis.xyz);
+    vec3 mfWide = normalize(uFiberWide.xyz);
+    vec3 mfThin = normalize(cross(mfAxis, mfWide));
+    vec3 mfRel = position - uFiberOrigin.xyz;
+    float mfAxialV = clamp(dot(mfRel, mfAxis) * uFiberOrigin.w, 0.0, 1.0);
+    vFiberCoord = vec3(dot(mfRel, mfWide), dot(mfRel, mfThin), mfAxialV);
+    float mfNw = abs(dot(objectNormal, mfWide));
+    float mfNt = abs(dot(objectNormal, mfThin));
+    float mfBlendWV = smoothstep(0.18, 0.82, mfNt / max(mfNw + mfNt, 1e-4));
+    vFiberMeta = vec3(mfBlendWV, uFiberAxis.w, uFiberWide.w);
+    vec3 mfAcrossObj = normalize(mix(mfThin, mfWide, mfBlendWV));
+    vFiberAcrossView = normalMatrix * mfAcrossObj;`
+    : '';
+  const tissueVertBody = useTissueVert
+    ? `\nvTissueKind = uTissueKind;\nvTissueSeed = uTissueSeed;\nvTissueObjPos = position;`
+    : '';
+  const extraVertPars = `${fiberVertPars}${tissueVertPars}`;
+  const extraVertBody = `${fiberVertBody}${tissueVertBody}`;
+  const activeFragPars = (hasTissueShader && (!snippets.needsFiberFrame || hasFiberFrame))
+    ? snippets.fragPars
+    : '';
+  const activeColor = activeFragPars ? snippets.colorSnippet : '';
+  const activeRoughness = activeFragPars ? snippets.roughnessSnippet : '';
+  const activeNormal = activeFragPars ? snippets.normalSnippet : '';
+  const activeEmissive = activeFragPars
+    ? isMuscle
+      ? `${snippets.emissiveSnippet}\ntotalEmissiveRadiance += mfRimCol * mfRim * mfRimScale;`
+      : `float tsPartSelectedMask = 0.0;\n${snippets.emissiveSnippet}`
+    : '';
 
   material.onBeforeCompile = shader => {
     shader.uniforms.uHoveredRegion = uniforms.uHoveredRegion;
@@ -343,23 +448,33 @@ export function createDetailInspectMaterial(
     shader.uniforms.uBorderStrength = uniforms.uBorderStrength;
     shader.uniforms.uDimColor = uniforms.uDimColor;
     shader.uniforms.uRegionMetaTex = uniforms.uRegionMetaTex;
+    shader.uniforms.uMuscleThemeDark = uniforms.uMuscleThemeDark;
+    shader.uniforms.uTissueThemeDark = uniforms.uTissueThemeDark;
+    shader.uniforms.uTissueKind = uniforms.uTissueKind;
+    shader.uniforms.uTissueSeed = uniforms.uTissueSeed;
+    if (hasFiberFrame && uniforms.uFiberAxis && uniforms.uFiberOrigin && uniforms.uFiberWide) {
+      shader.uniforms.uFiberAxis = uniforms.uFiberAxis;
+      shader.uniforms.uFiberOrigin = uniforms.uFiberOrigin;
+      shader.uniforms.uFiberWide = uniforms.uFiberWide;
+    }
 
     if (options.hasFaceRegions) {
       shader.vertexShader =
-        `attribute float aRegionId;\nattribute vec3 aBarycentric;\nattribute vec3 aBorderEdges;\nvarying float vRegionId;\nvarying vec3 vBarycentric;\nvarying vec3 vBorderEdges;\n` +
+        `attribute float aRegionId;\nattribute vec3 aBarycentric;\nattribute vec3 aBorderEdges;\nvarying float vRegionId;\nvarying vec3 vBarycentric;\nvarying vec3 vBorderEdges;\n${extraVertPars}` +
         shader.vertexShader;
       shader.vertexShader = shader.vertexShader.replace(
         '#include <begin_vertex>',
-        `#include <begin_vertex>\nvRegionId = aRegionId;\nvBarycentric = aBarycentric;\nvBorderEdges = aBorderEdges;`,
+        `#include <begin_vertex>\nvRegionId = aRegionId;\nvBarycentric = aBarycentric;\nvBorderEdges = aBorderEdges;${extraVertBody}`,
       );
 
       shader.fragmentShader =
-        `uniform float uHoveredRegion;\nuniform float uSelectedRegion;\nuniform float uShowAttachments;\nuniform float uShowStudioRegions;\nuniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\nuniform float uBorderStrength;\nuniform vec3 uDimColor;\nuniform sampler2D uRegionMetaTex;\nvarying float vRegionId;\nvarying vec3 vBarycentric;\nvarying vec3 vBorderEdges;\n` +
+        `uniform float uHoveredRegion;\nuniform float uSelectedRegion;\nuniform float uShowAttachments;\nuniform float uShowStudioRegions;\nuniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\nuniform float uBorderStrength;\nuniform vec3 uDimColor;\nuniform sampler2D uRegionMetaTex;\nvarying float vRegionId;\nvarying vec3 vBarycentric;\nvarying vec3 vBorderEdges;\n${activeFragPars}` +
         shader.fragmentShader;
 
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <color_fragment>',
         `#include <color_fragment>
+        ${activeColor}
         float rCode = floor(vRegionId + 0.5);
         vec4 rMeta = texture2D(uRegionMetaTex, vec2((rCode + 0.5) / 256.0, 0.5));
         float isHovered = (uHoveredRegion > 0.5 && abs(rCode - uHoveredRegion) < 0.25) ? 1.0 : 0.0;
@@ -375,19 +490,33 @@ export function createDetailInspectMaterial(
           }
         }
         if (isHovered > 0.5 && isSelected < 0.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.28);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.22);
         }
         if (isSelected > 0.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.38);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.30);
         }
         if (uSubMeshState > 2.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, uDimColor, 0.42);
+          diffuseColor.rgb = mix(diffuseColor.rgb * 0.78, uDimColor, 0.12);
         }`,
       );
+
+      if (activeRoughness) {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <roughnessmap_fragment>',
+          `#include <roughnessmap_fragment>\n${activeRoughness}`,
+        );
+      }
+      if (activeNormal) {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <normal_fragment_maps>',
+          `#include <normal_fragment_maps>\n${activeNormal}`,
+        );
+      }
 
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
+        ${activeEmissive}
         float rCodeE = floor(vRegionId + 0.5);
         float isHoveredE = (uHoveredRegion > 0.5 && abs(rCodeE - uHoveredRegion) < 0.25) ? 1.0 : 0.0;
         float isSelectedE = (uSelectedRegion > 0.5 && abs(rCodeE - uSelectedRegion) < 0.25) ? 1.0 : 0.0;
@@ -414,29 +543,53 @@ export function createDetailInspectMaterial(
         }`,
       );
     } else {
+      if (extraVertPars) {
+        shader.vertexShader = extraVertPars + shader.vertexShader;
+        shader.vertexShader = shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>${extraVertBody}`,
+        );
+      }
+
       shader.fragmentShader =
-        `uniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\nuniform vec3 uDimColor;\n` +
+        `uniform float uSubMeshState;\nuniform vec3 uHighlightTint;\nuniform vec3 uBorderColor;\nuniform vec3 uDimColor;\n${activeFragPars}` +
         shader.fragmentShader;
 
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <color_fragment>',
         `#include <color_fragment>
+        ${activeColor}
         if (uSubMeshState > 0.5 && uSubMeshState < 1.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.30);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.03);
         } else if (uSubMeshState > 1.5 && uSubMeshState < 2.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.42);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uHighlightTint, 0.04);
         } else if (uSubMeshState > 2.5) {
-          diffuseColor.rgb = mix(diffuseColor.rgb, uDimColor, 0.48);
+          diffuseColor.rgb = mix(diffuseColor.rgb * 0.78, uDimColor, 0.12);
         }`,
       );
+
+      if (activeRoughness) {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <roughnessmap_fragment>',
+          `#include <roughnessmap_fragment>\n${activeRoughness}`,
+        );
+      }
+      if (activeNormal) {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <normal_fragment_maps>',
+          `#include <normal_fragment_maps>\n${activeNormal}`,
+        );
+      }
 
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
+        ${activeEmissive}
         if (uSubMeshState > 0.5 && uSubMeshState < 2.5) {
           float fresnelSub = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.3);
-          float strength = uSubMeshState > 1.5 ? 0.32 : 0.20;
-          totalEmissiveRadiance += mix(uHighlightTint, uBorderColor, 0.5) * fresnelSub * strength;
+          float rimStrength = uSubMeshState > 1.5 ? 0.36 : 0.22;
+          float liftStrength = uSubMeshState > 1.5 ? 0.14 : 0.08;
+          totalEmissiveRadiance += diffuseColor.rgb * liftStrength + mix(uHighlightTint, uBorderColor, 0.5) * fresnelSub * rimStrength;
         }`,
       );
     }
