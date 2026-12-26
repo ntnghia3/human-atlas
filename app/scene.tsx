@@ -39,10 +39,10 @@ export interface DetailInspectSceneBridge {
  onHandleReady?:(handle:DetailInspectEngineHandle|null)=>void;
  onHighLodLoadingChange?:(loading:boolean)=>void;
 }
-interface Props {atlas:Atlas;state:SceneState;theme:StudioThemeId;ariaLabel:string;peelMode?:boolean;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;onOrientationChange:(orientation:CameraOrientation)=>void;onTemporaryPanChange?:(active:boolean)=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void;detailInspect?:DetailInspectSceneBridge}
-export default function AnatomyScene({atlas,state,theme,ariaLabel,peelMode=false,getPartLabel,onSelect,onViewChange,onOrientationChange,onTemporaryPanChange,retryRequests,onChunkState,onError,detailInspect}:Props){
- const host=useRef<HTMLDivElement>(null),latest=useRef(state),themeRef=useRef<StudioThemeId>(theme),peelModeRef=useRef(peelMode),applyThemeRef=useRef<(id:StudioThemeId)=>void>(()=>{}),detailInspectRef=useRef(detailInspect),select=useRef(onSelect),viewChange=useRef(onViewChange),orientationChange=useRef(onOrientationChange),temporaryPanChange=useRef(onTemporaryPanChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
- latest.current=state;themeRef.current=theme;peelModeRef.current=peelMode;detailInspectRef.current=detailInspect;select.current=onSelect;viewChange.current=onViewChange;orientationChange.current=onOrientationChange;temporaryPanChange.current=onTemporaryPanChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
+interface Props {atlas:Atlas;state:SceneState;theme:StudioThemeId;ariaLabel:string;peelMode?:boolean;disableKeyboardShortcuts?:boolean;getPartLabel:(part:Part)=>string;onSelect:(id:string)=>void;onViewChange:(view:SceneState['view'])=>void;onOrientationChange:(orientation:CameraOrientation)=>void;onTemporaryPanChange?:(active:boolean)=>void;retryRequests:Readonly<Record<number,number>>;onChunkState:(loaded:number[],failed:ChunkFailure[])=>void;onError:(error:SceneError)=>void;detailInspect?:DetailInspectSceneBridge}
+export default function AnatomyScene({atlas,state,theme,ariaLabel,peelMode=false,disableKeyboardShortcuts=false,getPartLabel,onSelect,onViewChange,onOrientationChange,onTemporaryPanChange,retryRequests,onChunkState,onError,detailInspect}:Props){
+ const host=useRef<HTMLDivElement>(null),latest=useRef(state),themeRef=useRef<StudioThemeId>(theme),peelModeRef=useRef(peelMode),disableKeyboardRef=useRef(disableKeyboardShortcuts),applyThemeRef=useRef<(id:StudioThemeId)=>void>(()=>{}),detailInspectRef=useRef(detailInspect),select=useRef(onSelect),viewChange=useRef(onViewChange),orientationChange=useRef(onOrientationChange),temporaryPanChange=useRef(onTemporaryPanChange),labelForPart=useRef(getPartLabel),reportError=useRef(onError),chunkStateReport=useRef(onChunkState),retryChunk=useRef<(chunk:number)=>void>(()=>{}),handledRetryRequests=useRef<Record<number,number>>({});
+ latest.current=state;themeRef.current=theme;peelModeRef.current=peelMode;disableKeyboardRef.current=disableKeyboardShortcuts;detailInspectRef.current=detailInspect;select.current=onSelect;viewChange.current=onViewChange;orientationChange.current=onOrientationChange;temporaryPanChange.current=onTemporaryPanChange;labelForPart.current=getPartLabel;reportError.current=onError;chunkStateReport.current=onChunkState;
  useEffect(()=>{for(const [chunk,value] of Object.entries(retryRequests)){const index=Number(chunk);if(value<=(handledRetryRequests.current[index]??0))continue;handledRetryRequests.current[index]=value;retryChunk.current(index);}},[retryRequests]);
  useEffect(()=>{
    const el=host.current!;let disposed=false,frame=0,dirty=true,lastView:SceneState['view']|''='',lastReset=-1,lastIsolate='',lastXray='',lastRegion:RegionId|null=null,layoutKey='',amount=0,indicatedView=latest.current.view,lastZoom=latest.current.zoom,lastFocus=latest.current.focus;
@@ -417,6 +417,7 @@ partXrayFocus = step(0.2, selState.g);`);
   };
   const releaseSpacePan=()=>{if(!spacePanActive)return;spacePanActive=false;applyNavigationControls();temporaryPanChange.current?.(false);dirty=true;};
   const onWindowKeyDown=(e:KeyboardEvent)=>{
+   if(disableKeyboardRef.current)return;
    if(e.altKey||e.ctrlKey||e.metaKey)return;
    if(e.code==='Space'||e.key===' '){
     if(isKeyboardShortcutBlocked(e.target,false))return;
@@ -465,23 +466,34 @@ partXrayFocus = step(0.2, selState.g);`);
    const presetChanged=s.view!==lastView||s.reset!==lastReset,resetChanged=s.reset!==lastReset;
    if(presetChanged){if(s.view!==null){setViewDirection(s.view);fit(amount);}lastView=s.view;indicatedView=s.view;lastReset=s.reset;}
     if(moving&&!s.isolate){if(amount>.5)setViewDirection('anterior');else if(s.view!==null)setViewDirection(s.view);fit(Math.max(0,(amount-.3)/.7));}
-   const isolateKey=s.isolate?s.selected.join(',')+':'+s.reset+':'+s.inspectorOpen+':'+camera.aspect:'';
+   const insetKey=s.cameraFrameInset?`${s.cameraFrameInset.top},${s.cameraFrameInset.bottom},${s.cameraFrameInset.left},${s.cameraFrameInset.right}`:'';
+   const isolateKey=s.isolate?s.selected.join(',')+':'+s.reset+':'+s.inspectorOpen+':'+camera.aspect+':'+insetKey:'';
    if(isolateKey!==lastIsolate||(s.isolate&&moving)){
     if(s.isolate){if(!lastIsolate&&!lastXray)fullBodyCameraState=captureFullBodyCameraState(camera,controls,s.view);const box=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))box.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
-     if(!box.isEmpty()){const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());const maxDim=Math.max(size.x,size.y,size.z,.003),minIsoDist=Math.max(.012,maxDim*1.15);const w=el.clientWidth,h=el.clientHeight,mobile=w<768,landscape=w>h&&h<=600;let left=20,right=w-20,top=mobile?175:110,bottom=h-170;if(s.inspectorOpen){if(landscape){right=w-335;top=100;bottom=h-125;}else if(mobile){const sheet=document.querySelector('.detail-sheet')?.getBoundingClientRect(),header=document.querySelector('.identity')?.getBoundingClientRect();top=(header?.bottom??94)+16;bottom=(sheet?.top??h*.58-139)-16;}else{right=w-370;left=w>1100?285:25;}}const availableWidth=Math.max(150,right-left),availableHeight=Math.max(40,bottom-top);camera.setViewOffset(w,h,w/2-(left+right)/2,h/2-(top+bottom)/2,w,h);const distance=Math.max(minIsoDist,Math.max(size.y*h/availableHeight,size.x*w/availableWidth/camera.aspect,size.z)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*1.35);controls.minDistance=Math.min(.07,Math.max(.004,maxDim*.45));controls.maxDistance=Math.max(40,distance*2);setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;}
+     if(!box.isEmpty()){const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());const maxDim=Math.max(size.x,size.y,size.z,.003),minIsoDist=Math.max(.012,maxDim*1.15);const w=el.clientWidth,h=el.clientHeight,mobile=w<768,landscape=w>h&&h<=600;let left=20,right=w-20,top=mobile?175:110,bottom=h-170;if(s.cameraFrameInset){left=s.cameraFrameInset.left;right=w-s.cameraFrameInset.right;top=s.cameraFrameInset.top;bottom=h-s.cameraFrameInset.bottom;}else if(s.inspectorOpen){if(landscape){right=w-335;top=100;bottom=h-125;}else if(mobile){const sheet=document.querySelector('.detail-sheet')?.getBoundingClientRect(),header=document.querySelector('.identity')?.getBoundingClientRect();top=(header?.bottom??94)+16;bottom=(sheet?.top??h*.58-139)-16;}else{right=w-370;left=w>1100?285:25;}}const availableWidth=Math.max(150,right-left),availableHeight=Math.max(40,bottom-top);camera.setViewOffset(w,h,w/2-(left+right)/2,h/2-(top+bottom)/2,w,h);const distance=Math.max(minIsoDist,Math.max(size.y*h/availableHeight,size.x*w/availableWidth/camera.aspect,size.z)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*1.35);controls.minDistance=Math.min(.07,Math.max(.004,maxDim*.45));controls.maxDistance=Math.max(40,distance*2);setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;}
     }else if(lastIsolate){camera.clearViewOffset();controls.minDistance=.07;if(!xrayActive){if(fullBodyCameraState&&!resetChanged){const restoredView=restoreFullBodyCameraState(camera,controls,cameraDirection,fullBodyCameraState);syncViewIndicator(restoredView);dirty=true;}else if(!presetChanged)fit(amount);fullBodyCameraState=null;}}
     lastIsolate=isolateKey;
    }
-   const xrayKey=xrayActive?s.selected.join(',')+':'+s.reset+':'+camera.aspect:'';
+   const xrayKey=xrayActive?s.selected.join(',')+':'+s.reset+':'+camera.aspect+':'+insetKey:'';
    if(xrayKey!==lastXray){
     if(xrayActive){
      if(!fullBodyCameraState&&!lastXray)fullBodyCameraState=captureFullBodyCameraState(camera,controls,s.view);
      const box=new T.Box3();atlas.parts.forEach((p,i)=>{if(s.selected.includes(p.id))box.union(bounds[i].clone().translate(new T.Vector3(data[i*4],data[i*4+1],data[i*4+2])));});
      if(!box.isEmpty()){
-      const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),maxDim=Math.max(size.x,size.y,size.z,.03),mobile=el.clientWidth<768;
-      const distance=T.MathUtils.clamp(maxDim*7.2,.95,2.25)*(mobile?1.15:1);
-      camera.clearViewOffset();controls.minDistance=.07;
-      setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;
+      const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),maxDim=Math.max(size.x,size.y,size.z,.03),w=el.clientWidth,h=el.clientHeight,mobile=w<768;
+      if(s.cameraFrameInset){
+       const left=s.cameraFrameInset.left,right=w-s.cameraFrameInset.right,top=s.cameraFrameInset.top,bottom=h-s.cameraFrameInset.bottom;
+       const availableWidth=Math.max(140,right-left),availableHeight=Math.max(140,bottom-top);
+       camera.setViewOffset(w,h,w/2-(left+right)/2,h/2-(top+bottom)/2,w,h);
+       const fitDist=Math.max(size.y*h/availableHeight,size.x*w/availableWidth/camera.aspect,size.z)/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))*1.4;
+       const distance=Math.max(fitDist,T.MathUtils.clamp(maxDim*5.8,.62,2.15));
+       controls.minDistance=.07;
+       setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;
+      }else{
+       const distance=T.MathUtils.clamp(maxDim*7.2,.95,2.25)*(mobile?1.15:1);
+       camera.clearViewOffset();controls.minDistance=.07;
+       setCameraPose(camera,controls,center,isolatePosition.copy(center).addScaledVector(cameraDirection,distance));dirty=true;
+      }
      }
     }else if(lastXray&&!s.isolate){
      camera.clearViewOffset();controls.minDistance=.07;

@@ -1,7 +1,7 @@
 import {flushSync} from 'react-dom';
 import {registerAtlasTools} from './agent-tools';
 import {lazy, Suspense, useEffect, useMemo, useRef, useState} from 'react';
-import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, EyeOff, Focus, Hand, Info, Layers2, Layers3, Lock, Pause, RotateCcw, RotateCw, ScanEye, Search, Settings, SlidersHorizontal, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
+import {Activity, ArrowUpRight, Bookmark, Camera, Check, ChevronDown, ChevronRight, ChevronUp, Copy, Eye, EyeOff, Focus, GraduationCap, Hand, Info, Layers2, Layers3, Lock, Pause, RotateCcw, RotateCw, ScanEye, Search, Settings, SlidersHorizontal, Sparkles, Undo2, X, ZoomIn, ZoomOut} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {Slider} from '@/components/ui/slider';
@@ -34,6 +34,27 @@ import type {
 
 const DetailInspectPanel = lazy(() => import('./pro-inspect/DetailInspectPanel'));
 const LandmarkStudio = lazy(() => import('./pro-inspect/LandmarkStudio'));
+const OspePanel = lazy(() => import('./ospe/OspePanel'));
+import {
+  buildOspeCatalog,
+  clearOspeMistake,
+  countEligibleStructures,
+  DEFAULT_OSPE_CONFIG,
+  generateSpotterQuestions,
+  generateTheoryQuestions,
+  readOspeMistakes,
+  recordOspeMistake,
+  writeOspeMistakes,
+} from './ospe/engine';
+import type {
+  OspeAnswerRecord,
+  OspeConfig,
+  OspeMistakeEntry,
+  OspePhase,
+  OspeQuestion,
+  OspeTargetRef,
+  OspeViewMode,
+} from './ospe/types';
 import {createPartVisibility, DEFAULT_VISIBLE, SYSTEMS, type Atlas, type Concept, type NavigationMode, type Part, type SceneState, type SystemId, type View} from './anatomy';
 import {ANATOMICAL_REGIONS, buildAtlasRegionIndex, type RegionId} from './regions';
 import type {CameraOrientation} from './camera-state';
@@ -321,6 +342,23 @@ export default function Home() {
     angleThresholdDeg: 28,
   });
   const [lastPinCapture, setLastPinCapture] = useState<StudioPinCapture | null>(null);
+  const [ospePhase, setOspePhase] = useState<OspePhase>('idle');
+  const [ospeConfig, setOspeConfig] = useState<OspeConfig>(DEFAULT_OSPE_CONFIG);
+  const [ospeMistakes, setOspeMistakes] = useState<OspeMistakeEntry[]>([]);
+  const [ospeQuestions, setOspeQuestions] = useState<OspeQuestion[]>([]);
+  const [ospeIndex, setOspeIndex] = useState(0);
+  const [ospeAnswers, setOspeAnswers] = useState<OspeAnswerRecord[]>([]);
+  const [ospeViewMode, setOspeViewMode] = useState<OspeViewMode>('xray');
+  const [ospeTimerRemaining, setOspeTimerRemaining] = useState<number | null>(null);
+  const [ospeRecallRevealed, setOspeRecallRevealed] = useState(false);
+  const [ospeRecallInput, setOspeRecallInput] = useState('');
+  const [ospeSummaryFocusIdx, setOspeSummaryFocusIdx] = useState(0);
+  const [viewportSize, setViewportSize] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 1440,
+    h: typeof window !== 'undefined' ? window.innerHeight : 900,
+  }));
+  const ospeQuestionStartedAtRef = useRef(0);
+  const preOspeSnapshotRef = useRef<{state: SceneState; chosen: Concept | null; details: boolean; peelMode: boolean} | null>(null);
   const engineHandleRef = useRef<DetailInspectEngineHandle | null>(null);
   const [engineHandleState, setEngineHandleState] = useState<DetailInspectEngineHandle | null>(null);
   const preInspectSnapshotRef = useRef<{isolate: boolean; explode: number; details: boolean} | null>(null);
@@ -461,8 +499,33 @@ export default function Home() {
   }, [language]);
 
   useEffect(() => {
+    const onResize = () => setViewportSize({w: window.innerWidth, h: window.innerHeight});
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
     if (atlas) writeSavedAnatomy(savedStructures);
   }, [atlas, savedStructures]);
+
+  useEffect(() => {
+    if (atlas) writeOspeMistakes(ospeMistakes);
+  }, [atlas, ospeMistakes]);
+
+  useEffect(() => {
+    if (ospePhase !== 'setup' || inspectIndex) return;
+    let active = true;
+    loadProInspectIndex()
+      .then(idx => {
+        if (active) setInspectIndex(idx);
+      })
+      .catch(() => {
+        // Ignore optional index prefetch failures.
+      });
+    return () => {
+      active = false;
+    };
+  }, [inspectIndex, ospePhase]);
 
   useEffect(() => {
     if (previousPanel.current !== null && panel === null) {
@@ -515,6 +578,7 @@ export default function Home() {
       .then(data => {
         const loadedAtlas = data as Atlas;
         setSavedStructures(readSavedAnatomy(loadedAtlas));
+        setOspeMistakes(readOspeMistakes(loadedAtlas));
         const shared = parseShareHash(window.location.hash, loadedAtlas);
         if (shared.status === 'valid') {
           setChosen(shared.concept);
@@ -563,6 +627,16 @@ export default function Home() {
   const parts = useMemo(() => new Map(atlas?.parts.map(part => [part.id, part])), [atlas]);
   const concepts = useMemo(() => new Map(atlas?.concepts.map(concept => [concept.id, concept])), [atlas]);
   const regionIndex = useMemo(() => atlas ? buildAtlasRegionIndex(atlas) : null, [atlas]);
+  const ospeCatalog = useMemo(
+    () => (atlas && ospePhase !== 'idle' ? buildOspeCatalog(atlas, regionIndex, inspectIndex) : []),
+    [atlas, inspectIndex, ospePhase, regionIndex],
+  );
+  const ospeAvailableCount = useMemo(
+    () => (atlas && regionIndex && ospePhase !== 'idle'
+      ? countEligibleStructures(ospeConfig, ospeCatalog, atlas, regionIndex, savedStructures, ospeMistakes, inspectIndex)
+      : 0),
+    [atlas, inspectIndex, ospeCatalog, ospeConfig, ospeMistakes, ospePhase, regionIndex, savedStructures],
+  );
   const conceptSystemsMap = useMemo(() => {
     const map = new Map<string, Set<SystemId>>();
     if (!atlas) return map;
@@ -1122,9 +1196,246 @@ export default function Home() {
       return {...current, navigationMode: nextMode, rotate: nextMode === 'pan' ? false : current.rotate};
     });
   };
-  const detailSheetOpen = details && selectedParts.length > 0 && !detailInspectActive && !studioMode;
+  const ospeOpen = ospePhase !== 'idle';
+  const ospeStageActive = ospePhase === 'active' || ospePhase === 'summary';
+  const ospeCameraInset = useMemo(() => {
+    if (!ospeStageActive) return null;
+    const {w, h} = viewportSize;
+    if (h <= 600 && w > h) {
+      return {top: 52, bottom: 10, left: 10, right: 326};
+    }
+    if (w < 768) {
+      return {top: 54, bottom: Math.round(h * 0.42), left: 10, right: 10};
+    }
+    return {top: 72, bottom: 20, left: 20, right: 400};
+  }, [ospeStageActive, viewportSize]);
+
+  const applyOspeQuestionToScene = (q: OsPeFocusInput, mode: OspeViewMode) => {
+    setState(current => ({
+      ...current,
+      visible: DEFAULT_VISIBLE,
+      manuallyHidden: [],
+      activeRegion: null,
+      explode: 0,
+      rotate: false,
+      selected: q.partIds,
+      individualSelection: q.partIds.length === 1 ? q.partIds[0] : null,
+      xray: mode === 'xray',
+      isolate: mode === 'isolate',
+      view: q.preferredView,
+      reset: current.reset + 1,
+    }));
+  };
+
+  type OsPeFocusInput = Pick<OspeQuestion, 'partIds' | 'preferredView'>;
+
+  const openOspeSetup = (patch?: Partial<OspeConfig>) => {
+    if (ospePhase === 'idle' && !preOspeSnapshotRef.current) {
+      preOspeSnapshotRef.current = {state, chosen, details, peelMode};
+    }
+    setPeelMode(false);
+    setPanel(null);
+    setDetails(false);
+    setAbout(false);
+    setThemeMenuOpen(false);
+    setOptionsMenuOpen(false);
+    setDockPopover(null);
+    closeCameraMenu(false);
+    setShareNotice(null);
+    if (patch) setOspeConfig(curr => ({...curr, ...patch}));
+    setOspePhase('setup');
+  };
+
+  const exitOspeSession = () => {
+    const snap = preOspeSnapshotRef.current;
+    preOspeSnapshotRef.current = null;
+    setOspePhase('idle');
+    setOspeQuestions([]);
+    setOspeIndex(0);
+    setOspeAnswers([]);
+    setOspeTimerRemaining(null);
+    setOspeRecallRevealed(false);
+    setOspeRecallInput('');
+    setOspeSummaryFocusIdx(0);
+    setOspeViewMode('xray');
+    if (snap) {
+      setState(curr => ({...snap.state, reset: curr.reset + 1}));
+      setChosen(snap.chosen);
+      setDetails(snap.details);
+      setPeelMode(snap.peelMode);
+    }
+  };
+
+  const beginOspeWithQuestions = (questions: OspeQuestion[], cfg: OspeConfig) => {
+    if (!questions.length) {
+      setOspePhase('setup');
+      return;
+    }
+    if (!preOspeSnapshotRef.current) {
+      preOspeSnapshotRef.current = {state, chosen, details, peelMode};
+    }
+    setOspeConfig(cfg);
+    setOspeQuestions(questions);
+    setOspeIndex(0);
+    setOspeAnswers([]);
+    setOspeViewMode('xray');
+    setOspeRecallRevealed(false);
+    setOspeRecallInput('');
+    setOspeSummaryFocusIdx(0);
+    setOspeTimerRemaining(cfg.timerSeconds > 0 ? cfg.timerSeconds : null);
+    ospeQuestionStartedAtRef.current = Date.now();
+    setOspePhase('active');
+    applyOspeQuestionToScene(questions[0], 'xray');
+  };
+
+  const startOspeQuiz = async (override?: Partial<OspeConfig>, customTargets?: readonly OspeTargetRef[] | null) => {
+    if (!atlas || !regionIndex) return;
+    const cfg: OspeConfig = {...ospeConfig, ...override};
+    setOspeConfig(cfg);
+    setOspePhase('loading');
+    try {
+      const idx = inspectIndex ?? (await loadProInspectIndex().catch(() => null));
+      if (idx && !inspectIndex) setInspectIndex(idx);
+      const catalog = buildOspeCatalog(atlas, regionIndex, idx);
+
+      if (cfg.mode === 'theory' && !customTargets) {
+        if (!idx) {
+          setOspePhase('setup');
+          return;
+        }
+        const questions = await generateTheoryQuestions({
+          config: cfg,
+          catalog,
+          atlas,
+          regionIndex,
+          language,
+          savedStructures,
+          mistakes: ospeMistakes,
+          inspectIndex: idx,
+          fetchConcept: loadProInspectConcept,
+        });
+        beginOspeWithQuestions(questions, cfg);
+        return;
+      }
+
+      const questions = generateSpotterQuestions({
+        config: cfg,
+        catalog,
+        atlas,
+        regionIndex,
+        language,
+        savedStructures,
+        mistakes: ospeMistakes,
+        inspectIndex: idx,
+        customTargets,
+      });
+      beginOspeWithQuestions(questions, cfg);
+    } catch {
+      setOspePhase('setup');
+    }
+  };
+
+  const recordOspeOutcome = (question: OspeQuestion, status: 'correct' | 'wrong' | 'timeout', selectedOptionId?: string) => {
+    const elapsedMs = Math.max(0, Date.now() - ospeQuestionStartedAtRef.current);
+    setOspeAnswers(curr => curr.some(a => a.questionId === question.id)
+      ? curr
+      : [...curr, {questionId: question.id, status, selectedOptionId, elapsedMs}]);
+    setOspeTimerRemaining(null);
+    const target: OspeTargetRef = {conceptId: question.conceptId, ...(question.partId ? {partId: question.partId} : {})};
+    if (status === 'correct') {
+      setOspeMistakes(curr => clearOspeMistake(curr, target));
+    } else {
+      setOspeMistakes(curr => recordOspeMistake(curr, target));
+    }
+  };
+
+  const handleOspeAnswerOption = (optionId: string) => {
+    const q = ospeQuestions[ospeIndex];
+    if (!q || ospeAnswers.some(a => a.questionId === q.id)) return;
+    const opt = q.options?.find(o => o.id === optionId);
+    if (!opt) return;
+    recordOspeOutcome(q, opt.isCorrect ? 'correct' : 'wrong', optionId);
+  };
+
+  const handleOspeGradeRecall = (known: boolean) => {
+    const q = ospeQuestions[ospeIndex];
+    if (!q || ospeAnswers.some(a => a.questionId === q.id)) return;
+    recordOspeOutcome(q, known ? 'correct' : 'wrong');
+  };
+
+  const handleOspeNextQuestion = () => {
+    if (ospeIndex + 1 < ospeQuestions.length) {
+      const nextIdx = ospeIndex + 1;
+      setOspeIndex(nextIdx);
+      setOspeRecallRevealed(false);
+      setOspeRecallInput('');
+      setOspeTimerRemaining(ospeConfig.timerSeconds > 0 ? ospeConfig.timerSeconds : null);
+      ospeQuestionStartedAtRef.current = Date.now();
+      applyOspeQuestionToScene(ospeQuestions[nextIdx], ospeViewMode);
+    } else {
+      setOspeTimerRemaining(null);
+      setOspePhase('summary');
+      const firstMissedIdx = ospeQuestions.findIndex(q => {
+        const rec = ospeAnswers.find(a => a.questionId === q.id);
+        return rec && rec.status !== 'correct';
+      });
+      const focusIdx = firstMissedIdx >= 0 ? firstMissedIdx : 0;
+      setOspeSummaryFocusIdx(focusIdx);
+      if (ospeQuestions[focusIdx]) {
+        applyOspeQuestionToScene(ospeQuestions[focusIdx], ospeViewMode);
+      }
+    }
+  };
+
+  const handleOspeToggleViewMode = () => {
+    const next: OspeViewMode = ospeViewMode === 'xray' ? 'isolate' : 'xray';
+    setOspeViewMode(next);
+    const activeQ = ospePhase === 'summary' ? ospeQuestions[ospeSummaryFocusIdx] : ospeQuestions[ospeIndex];
+    if (activeQ) applyOspeQuestionToScene(activeQ, next);
+  };
+
+  const handleOspeRecenter = () => {
+    const activeQ = ospePhase === 'summary' ? ospeQuestions[ospeSummaryFocusIdx] : ospeQuestions[ospeIndex];
+    if (activeQ) applyOspeQuestionToScene(activeQ, ospeViewMode);
+  };
+
+  const handleOspeFocusSummaryQuestion = (index: number) => {
+    const q = ospeQuestions[index];
+    if (!q) return;
+    setOspeSummaryFocusIdx(index);
+    applyOspeQuestionToScene(q, ospeViewMode);
+  };
+
+  const handleOspeRetryMissed = () => {
+    const missedTargets: OspeTargetRef[] = ospeQuestions
+      .filter(q => {
+        const rec = ospeAnswers.find(a => a.questionId === q.id);
+        return rec && rec.status !== 'correct';
+      })
+      .map(q => ({conceptId: q.conceptId, ...(q.partId ? {partId: q.partId} : {})}));
+    if (!missedTargets.length) return;
+    void startOspeQuiz({mode: ospeConfig.mode === 'recall' ? 'recall' : 'mcq'}, missedTargets);
+  };
+
+  // Timer countdown during active OSPE station
+  useEffect(() => {
+    if (ospePhase !== 'active' || ospeConfig.timerSeconds <= 0) return;
+    const q = ospeQuestions[ospeIndex];
+    if (!q || ospeAnswers.some(a => a.questionId === q.id)) return;
+    if (ospeTimerRemaining === null) return;
+    if (ospeTimerRemaining <= 0) {
+      recordOspeOutcome(q, 'timeout');
+      return;
+    }
+    const id = window.setTimeout(() => {
+      setOspeTimerRemaining(curr => (curr === null ? null : Math.max(0, curr - 1)));
+    }, 1000);
+    return () => window.clearTimeout(id);
+  }, [ospeAnswers, ospeConfig.timerSeconds, ospeIndex, ospePhase, ospeQuestions, ospeTimerRemaining]);
+
+  const detailSheetOpen = details && selectedParts.length > 0 && !detailInspectActive && !studioMode && !ospeOpen;
   const mobileOverlayOpen = panel !== null || detailSheetOpen || detailInspectActive || studioMode || about;
-  const peelPillVisible = (peelMode || state.manuallyHidden.length > 0) && !panel && !detailSheetOpen && !detailInspectActive && !studioMode && !about && !optionsMenuOpen && !dockPopover && !themeMenuOpen && !cameraMenuOpen;
+  const peelPillVisible = !ospeOpen && (peelMode || state.manuallyHidden.length > 0) && !panel && !detailSheetOpen && !detailInspectActive && !studioMode && !about && !optionsMenuOpen && !dockPopover && !themeMenuOpen && !cameraMenuOpen;
   const activeRegionConfig = state.activeRegion ? ANATOMICAL_REGIONS.find(r => r.id === state.activeRegion) ?? null : null;
   const activeRegionPartIds = state.activeRegion ? regionIndex?.partIdSetsByRegion[state.activeRegion] ?? null : null;
   const handleDetailGrabTouchStart = (event: React.TouchEvent) => {
@@ -1154,18 +1465,20 @@ export default function Home() {
         : 'camera.leftScreenLeft');
 
   return (
-    <main className={`studio ${mobileOverlayOpen ? 'has-mobile-overlay' : ''}`}>
+    <main className={`studio ${mobileOverlayOpen || ospeOpen ? 'has-mobile-overlay' : ''}`}>
       {atlas && <AnatomyScene
         atlas={atlas}
-        state={{...state, regionPartIds: activeRegionPartIds, inspectorOpen: details && selectedParts.length > 0 && !detailInspectActive && !studioMode}}
+        state={{...state, regionPartIds: ospeStageActive ? null : activeRegionPartIds, inspectorOpen: !ospeStageActive && details && selectedParts.length > 0 && !detailInspectActive && !studioMode, cameraFrameInset: ospeStageActive ? ospeCameraInset : null}}
         theme={themeId}
         ariaLabel={t('scene.aria')}
-        peelMode={peelMode}
+        peelMode={ospeOpen ? false : peelMode}
+        disableKeyboardShortcuts={ospePhase === 'active'}
         getPartLabel={(part: Part) => {
+          if (ospePhase === 'active') return '';
           const concept = atlas.concepts.find(item => item.id === part.conceptId) ?? {id: part.conceptId, name: part.name, elements: [part.id]};
           return resolveConceptName(concept, language, TERMINOLOGY_OVERLAY, TERMINOLOGY_SOURCES);
         }}
-        onSelect={peelMode ? peelPart : choosePart}
+        onSelect={ospeOpen ? () => {} : (peelMode ? peelPart : choosePart)}
         onViewChange={view => flushSync(() => setState(current => current.view === view ? current : {...current, view}))}
         onOrientationChange={next => setOrientation(current => current.leftOnScreenRight === next.leftOnScreenRight && current.viewingFromLeft === next.viewingFromLeft && current.viewingFromRight === next.viewingFromRight ? current : next)}
         onTemporaryPanChange={setSpacePanActive}
@@ -1180,7 +1493,7 @@ export default function Home() {
         detailInspect={detailInspectBridge}
       />}
       <div className="vignette"/>
-      <div className="studio-header">
+      {!ospeStageActive && <div className="studio-header">
         <header className="identity">
           <div className="eyebrow"><span className="status-dot"/> {t('brand.interactiveAnatomy')}</div>
           <h1>{t('brand.name')}<Badge variant="outline" className="edition">3D</Badge></h1>
@@ -1275,6 +1588,10 @@ export default function Home() {
             <Button ref={savedTrigger} variant="ghost" className={`icon-button saved-trigger-btn ${panel === 'saved' ? 'active' : ''}`} aria-expanded={panel === 'saved'} onClick={() => openPanel('saved')} aria-label={t('saved.title')} title={t('saved.title')}>
               <Bookmark size={18}/>
               {savedStructures.length > 0 && <span className="action-badge" aria-label={t('saved.countAria', {count: savedStructures.length})}>{savedStructures.length}</span>}
+            </Button>
+            <Button variant="ghost" className={`ospe-trigger-btn ${ospeOpen ? 'active' : ''}`} onClick={() => openOspeSetup()} aria-label={t('ospe.triggerAria')} title={t('ospe.triggerAria')}>
+              <GraduationCap size={18}/>
+              <span>{t('ospe.trigger')}</span>
             </Button>
             {!details && state.manuallyHidden.length > 0 && <Button variant="ghost" className="icon-button desktop-only" onClick={undoLastHide} aria-label={t('controls.undoHide')} title={t('controls.undoHide')}><Undo2 size={18}/></Button>}
             <Button variant="ghost" className="icon-button desktop-only" aria-label={t('controls.about')} title={t('controls.about')} onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; setThemeMenuOpen(false); setOptionsMenuOpen(false); setDockPopover(null); closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}><Info size={18}/></Button>
@@ -1389,8 +1706,8 @@ export default function Home() {
             </div>
           </nav>
         </div>
-      </div>
-      {!detailInspectActive && !studioMode && <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
+      </div>}
+      {!detailInspectActive && !studioMode && !ospeStageActive && <section className={`layers-panel glass ${panel === 'layers' ? 'mobile-open' : ''}`} aria-label={t('controls.systems')}>
           <div className="panel-heading"><span>{t('controls.systems')}</span><Button variant="ghost" className="mobile-only icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closeSystems')} title={t('controls.closeSystems')}><X size={18}/></Button><Badge variant="secondary" className="desktop-only small-number">{formatNumber(activeSystems.length)}</Badge></div>
         <div className="layer-presets">
           <Button variant="ghost" aria-pressed={activeSystems.every(item => state.visible.includes(item.id)) && !state.activeRegion} onClick={() => setState(current => ({...current, selected: [], individualSelection: null, isolate: false, xray: false, activeRegion: null, visible: activeSystems.map(item => item.id)}))}>{t('controls.all')}</Button>
@@ -1453,7 +1770,7 @@ export default function Home() {
         <div className="panel-foot"><span>{t('controls.piecesVisible', {count: formatNumber(visibleCount)})}</span><Button variant="ghost" onClick={() => setState(current => ({...current, visible: [], selected: [], individualSelection: null, isolate: false}))}>{t('controls.hideAll')}</Button></div>
       </section>}
       <div className="compact-controls">
-      <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
+      {!ospeStageActive && <nav className={`view-controls glass ${cameraMenuOpen ? 'mobile-open' : ''}`} aria-label={t('camera.controls')}>
         <div className={`orientation-indicator ${orientation.leftOnScreenRight ? 'left-on-right' : 'left-on-left'} ${orientation.viewingFromLeft ? 'viewing-left' : ''} ${orientation.viewingFromRight ? 'viewing-right' : ''}`} role="img" aria-label={orientationLabel} title={orientationLabel}>
           <span>{t(orientation.leftOnScreenRight ? 'camera.sideRightShort' : 'camera.sideLeftShort')}</span><i/><span>{t(orientation.leftOnScreenRight ? 'camera.sideLeftShort' : 'camera.sideRightShort')}</span>
         </div>
@@ -1472,8 +1789,8 @@ export default function Home() {
             <Button variant="ghost" aria-label={t('controls.resetViewLayers')} title={t('controls.resetViewLayers')} onClick={reset}><RotateCcw size={17}/></Button>
           </div></div>
         </div>
-      </nav>
-      {panel === 'search' && <section ref={searchPanelRef} className="search-panel glass" aria-label={t('controls.search')}>
+      </nav>}
+      {!ospeStageActive && panel === 'search' && <section ref={searchPanelRef} className="search-panel glass" aria-label={t('controls.search')}>
         <div className="panel-heading"><span>{t('controls.search')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('search.close')} title={t('search.close')}><X size={18}/></Button></div>
         <Combobox<Concept>
           items={results}
@@ -1522,8 +1839,16 @@ export default function Home() {
         </Combobox>
         <p className="search-note">{query.trim() ? (results.length >= 80 ? t('search.resultsCountCapped', {count: formatNumber(results.length)}) : t('search.resultsCount', {count: formatNumber(results.length)})) : t('search.emptyHint')}</p>
       </section>}
-      {panel === 'saved' && <section className="search-panel saved-panel glass" aria-label={t('saved.title')}>
+      {!ospeStageActive && panel === 'saved' && <section className="search-panel saved-panel glass" aria-label={t('saved.title')}>
         <div className="panel-heading"><span>{t('saved.title')}</span><Button variant="ghost" className="icon-button" onClick={() => setPanel(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={18}/></Button></div>
+        {savedStructures.length > 0 && (
+          <div className="saved-ospe-bar">
+            <Button className="primary-action saved-ospe-btn" onClick={() => openOspeSetup({sourceType: 'saved'})}>
+              <GraduationCap size={16}/>
+              <span>{t('ospe.savedLaunch', {count: formatNumber(savedStructures.length)})}</span>
+            </Button>
+          </div>
+        )}
         {savedStructures.length === 0
           ? <p className="saved-empty">{t('saved.empty')}</p>
           : <div className="saved-structures-list">{savedStructures.map(entry => {
@@ -1539,7 +1864,7 @@ export default function Home() {
           })}</div>}
       </section>}
       </div>
-      {!detailInspectActive && !studioMode && !peelPillVisible && <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.xray ? (chosenName ? `${t('scene.xrayContext')} · ${chosenName}` : t('scene.xrayContext')) : activeRegionConfig ? t('regions.caption', {region: t(activeRegionConfig.labelKey)}) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>}
+      {!detailInspectActive && !studioMode && !ospeStageActive && !peelPillVisible && <div className="scene-caption"><span className="caption-line"/><span>{state.isolate ? (chosenName || t('scene.selectedStructure')) : state.xray ? (chosenName ? `${t('scene.xrayContext')} · ${chosenName}` : t('scene.xrayContext')) : activeRegionConfig ? t('regions.caption', {region: t(activeRegionConfig.labelKey)}) : state.explode > .95 ? t('scene.inventory') : state.explode > .05 ? t('scene.separatedStructures') : t('scene.adultMale')}</span><span className="caption-line"/></div>}
       {peelPillVisible && (
         <div className={`peel-pill glass ${peelMode ? 'is-peeling' : ''}`} role="region" aria-label={peelMode ? t('peel.toggle') : t('peel.hiddenStatus', {count: formatNumber(state.manuallyHidden.length)})}>
           <span className="peel-pill-status">
@@ -1569,7 +1894,7 @@ export default function Home() {
           </div>
         </div>
       )}
-      {!detailInspectActive && !studioMode && <div ref={mobileDockRef} className={`bottom-dock glass ${mobileOverlayOpen ? 'is-mobile-hidden' : ''}`}>
+      {!detailInspectActive && !studioMode && !ospeStageActive && <div ref={mobileDockRef} className={`bottom-dock glass ${mobileOverlayOpen ? 'is-mobile-hidden' : ''}`}>
         <div className="desktop-dock-content">
           <div className="explode-control"><div className="explode-label"><label id="explode-label">{t('controls.explode')}</label><output>{Math.round(state.explode * 100)}<span>%</span></output></div><Slider aria-labelledby="explode-label" min={0} max={100} step={1} value={[state.explode * 100]} onValueChange={value => { const v = Array.isArray(value) ? value[0] : value; setState(current => ({...current, explode: v / 100, xray: v > 2 ? false : current.xray, view: v > 80 ? 'anterior' : current.view, rotate: false})); }}/><div className="slider-endpoints"><span>{t('controls.assembled')}</span><span>{t('controls.everyPiece')}</span></div>{forcedExplodePan && <div className="explode-lock-note" role="status">{t('camera.explodeLockedHint')}</div>}</div>
           <Button variant="ghost" className="dock-reset" onClick={reset} aria-label={t('controls.reset')} title={t('controls.resetViewLayers')}><RotateCcw size={18}/><span>{t('controls.reset')}</span></Button>
@@ -1651,11 +1976,11 @@ export default function Home() {
           </Button>
         </div>
       </div>}
-      {!detailInspectActive && !studioMode && <footer className="studio-footer"><span>{effectivePan ? t('camera.dragPan') : <>{t('camera.dragOrbit')} <b>·</b> {t('camera.rightDragPan')}</>} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>}
+      {!detailInspectActive && !studioMode && !ospeStageActive && <footer className="studio-footer"><span>{effectivePan ? t('camera.dragPan') : <>{t('camera.dragOrbit')} <b>·</b> {t('camera.rightDragPan')}</>} <b>·</b> {t('camera.pinchZoom')} <b>·</b> {t('camera.tapInspect')}</span><Button variant="ghost" onClick={() => {panelFocusReturn.current = null; detailFocusReturn.current = null; closeCameraMenu(false); setDetails(false); setPanel(null); setAbout(true);}}>{t('controls.sourceCredits')} <ArrowUpRight size={12}/></Button></footer>}
       {shareNotice && <div className="share-notice glass" role={shareNotice === 'copied' ? 'status' : 'alert'}><span>{t(shareNoticeMessageKeys[shareNotice])}</span>{(shareNotice === 'invalid' || shareNotice === 'unavailable') && <Button variant="ghost" onClick={() => openPanel('search')}><Search size={15}/>{t('controls.search')}</Button>}<Button variant="ghost" className="share-notice-close" onClick={() => setShareNotice(null)} aria-label={t('controls.closePanel')} title={t('controls.closePanel')}><X size={16}/></Button></div>}
       {progress < 100 && !error && <div className="loading glass" role="status"><Activity size={18}/><div><strong>{t('loading.preparing')}</strong><span>{atlas ? t('loading.progress', {progress, count: formatNumber(atlas.parts.length)}) : `${progress}%`}</span><div className="loading-track"><i style={{width: `${progress}%`}}/></div>{failedChunks.map(({chunk, attempts}) => <p className="chunk-error" key={chunk} role="alert"><span>{t('errors.chunkLoad')} ({chunk + 1})</span>{attempts < MAX_CHUNK_ATTEMPTS ? <Button variant="ghost" onClick={() => setRetryRequests(current => ({...current, [chunk]: (current[chunk] ?? 0) + 1}))}>{t('controls.retryChunk')}</Button> : <span>{t('loading.retryLimit')}</span>}</p>)}</div></div>}
       {error && <div className="loading glass error" role="alert"><p>{error}</p><Button variant="ghost" onClick={() => location.reload()}>{t('controls.reload')}</Button></div>}
-      {!detailInspectActive && !studioMode && <Sheet open={detailSheetOpen} modal={false} disablePointerDismissal onOpenChange={setDetails}>
+      {!detailInspectActive && !studioMode && !ospeStageActive && <Sheet open={detailSheetOpen} modal={false} disablePointerDismissal onOpenChange={setDetails}>
         <SheetContent
           initialFocus={detailTitle}
           closeLabel={t('controls.closePanel')}
@@ -1962,6 +2287,42 @@ export default function Home() {
             }}
             onSelectStructure={handleSelectStudioStructure}
             onExit={exitDetailInspect}
+          />
+        </Suspense>
+      )}
+      {ospeOpen && (
+        <Suspense fallback={null}>
+          <OspePanel
+            phase={ospePhase}
+            language={language}
+            t={t}
+            config={ospeConfig}
+            availableCount={ospeAvailableCount}
+            savedCount={savedStructures.length}
+            mistakesCount={ospeMistakes.length}
+            inspectIndexLoaded={Boolean(inspectIndex)}
+            questions={ospeQuestions}
+            currentIndex={ospeIndex}
+            answers={ospeAnswers}
+            viewMode={ospeViewMode}
+            timerRemaining={ospeTimerRemaining}
+            recallRevealed={ospeRecallRevealed}
+            recallInput={ospeRecallInput}
+            summaryFocusIndex={ospeSummaryFocusIdx}
+            onChangeConfig={patch => setOspeConfig(curr => ({...curr, ...patch}))}
+            onStartQuiz={override => { void startOspeQuiz(override); }}
+            onCloseSetup={exitOspeSession}
+            onAnswerOption={handleOspeAnswerOption}
+            onRevealRecall={() => setOspeRecallRevealed(true)}
+            onRecallInputChange={setOspeRecallInput}
+            onGradeRecall={handleOspeGradeRecall}
+            onNextQuestion={handleOspeNextQuestion}
+            onToggleViewMode={handleOspeToggleViewMode}
+            onRecenter={handleOspeRecenter}
+            onExitSession={exitOspeSession}
+            onFocusSummaryQuestion={handleOspeFocusSummaryQuestion}
+            onRetryMissed={handleOspeRetryMissed}
+            onNewQuiz={() => openOspeSetup()}
           />
         </Suspense>
       )}

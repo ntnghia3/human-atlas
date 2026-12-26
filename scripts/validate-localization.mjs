@@ -322,6 +322,8 @@ assert.doesNotMatch(pageSource, /chosenLocalization\.blockers/);
 assert.doesNotMatch(pageSource, /chosenLocalization\.provenance\.map/);
 const detailPanelSource = await readFile(new URL('../app/pro-inspect/DetailInspectPanel.tsx', import.meta.url), 'utf8');
 assert.doesNotMatch(detailPanelSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)=["'][^"']+["']/, 'UI attributes in DetailInspectPanel.tsx must not use hardcoded literal strings');
+const ospePanelSource = await readFile(new URL('../app/ospe/OspePanel.tsx', import.meta.url), 'utf8');
+assert.doesNotMatch(ospePanelSource, /\b(?:aria-label|title|placeholder|closeLabel|dismissLabel)=["'][^"']+["']/, 'UI attributes in OspePanel.tsx must not use hardcoded literal strings');
 
 const registeredKeys = new Set(MESSAGE_KEYS);
 for (const match of pageSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
@@ -329,6 +331,9 @@ for (const match of pageSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
 }
 for (const match of detailPanelSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
   assert.equal(registeredKeys.has(match[1]), true, `rendered UI key in DetailInspectPanel must be registered: ${match[1]}`);
+}
+for (const match of ospePanelSource.matchAll(/\bt\(['"]([^'"]+)['"]/g)) {
+  assert.equal(registeredKeys.has(match[1]), true, `rendered UI key in OspePanel must be registered: ${match[1]}`);
 }
 
 for (const theme of STUDIO_THEMES) {
